@@ -1,0 +1,11 @@
+{
+  "source": "KorWithService2",
+  "list_endpoint": "areaBasedList2",
+  "detail_endpoint": "detailWithTour2",
+  "list_total": 9629,
+  "detail_cache_total": 980,
+  "detail_fetched": 979,
+  "detail_no_data": 0,
+  "detail_error": 1,
+  "detail_pending": 8649
+}
