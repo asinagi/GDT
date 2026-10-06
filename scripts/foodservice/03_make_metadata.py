@@ -1,4 +1,4 @@
-﻿import json
+import json
 from datetime import date
 from pathlib import Path
 
@@ -11,14 +11,14 @@ NORMALIZED_FILE = (
     ROOT
     / "data"
     / "normalized"
-    / "foodservice_gunsan_normalized.csv"
+    / "foodservice_normalized.csv"
 )
 
 METADATA_FILE = (
     ROOT
     / "data"
     / "metadata"
-    / "foodservice_gunsan_metadata.json"
+    / "foodservice_metadata.json"
 )
 
 CATALOG_FILE = (
@@ -27,15 +27,8 @@ CATALOG_FILE = (
     / "datasets.csv"
 )
 
-METADATA_FILE.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-CATALOG_FILE.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
+METADATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+CATALOG_FILE.parent.mkdir(parents=True, exist_ok=True)
 
 
 if not NORMALIZED_FILE.exists():
@@ -57,10 +50,7 @@ df = pd.read_csv(
 
 today = date.today()
 
-dataset_id = (
-    "FOODSERVICE-GUNSAN-"
-    + today.strftime("%Y%m%d")
-)
+dataset_id = "FOODSERVICE-KR-" + today.strftime("%Y%m%d")
 
 
 linking_keys = [
@@ -71,7 +61,6 @@ linking_keys = [
     "K5_category",
 ]
 
-
 missing_counts = {}
 
 for col in linking_keys:
@@ -79,15 +68,31 @@ for col in linking_keys:
     missing_counts[col] = int(
         (
             df[col].isna()
-            | (
-                df[col]
-                .astype(str)
-                .str.strip()
-                == ""
-            )
+            | (df[col].astype(str).str.strip() == "")
         ).sum()
     )
 
+
+coord_missing = int(
+    (
+        df["K3_latitude"].isna()
+        | (df["K3_latitude"].astype(str).str.strip() == "")
+    ).sum()
+)
+
+# 영업/폐업 분포
+status_dist = {}
+if "business_status" in df.columns:
+    status_dist = df["business_status"].value_counts().to_dict()
+    status_dist = {str(k): int(v) for k, v in status_dist.items()}
+
+# 업종 분포
+type_dist = {}
+if "normalized_business_type" in df.columns:
+    type_dist = df["normalized_business_type"].value_counts().to_dict()
+    type_dist = {str(k): int(v) for k, v in type_dist.items()}
+
+raw_file = "data/raw/foodservice/foodservice_raw.csv"
 
 metadata = {
 
@@ -95,13 +100,12 @@ metadata = {
         dataset_id,
 
     "title":
-        "식품접객업정보 군산시 음식점·카페 정규화 데이터",
+        "식품의약품안전처 식품접객업정보(I1200) 전국 전체 정규화 데이터",
 
     "description":
-        "식품안전나라 식품접객업정보(I1200)에서 "
-        "군산시에 위치한 영업 중인 일반음식점, "
-        "휴게음식점, 제과점영업 데이터를 추출하여 "
-        "프로젝트 공통 형식으로 정규화한 데이터셋",
+        "식품안전나라 식품접객업정보(I1200) 전국 전체 데이터를 "
+        "프로젝트 공통 형식으로 정규화한 데이터셋. "
+        "지역/영업상태/업종 필터 없음.",
 
     "provider":
         "식품의약품안전처 데이터활용서비스",
@@ -118,6 +122,8 @@ metadata = {
     "api_url":
         "https://openapi.foodsafetykorea.go.kr/",
 
+    "api_or_file": "식품안전나라 I1200/file",
+
     "license":
         "이용허락범위 제한 없음",
 
@@ -125,10 +131,10 @@ metadata = {
         today.isoformat(),
 
     "raw_file":
-        "data/raw/foodservice/foodservice_gunsan_raw.csv",
+        raw_file,
 
-    "instance_file":
-        "data/normalized/foodservice_gunsan_normalized.csv",
+    "normalized_file":
+        "data/normalized/foodservice_normalized.csv",
 
     "format":
         "CSV",
@@ -136,13 +142,11 @@ metadata = {
     "encoding":
         "UTF-8-SIG",
 
-    "row_count":
+    "raw_row_count":
         int(len(df)),
 
-    "unique_count":
-        int(
-            df["source_id"].nunique()
-        ),
+    "normalized_row_count":
+        int(len(df)),
 
     "primary_key":
         "source_id",
@@ -150,13 +154,23 @@ metadata = {
     "source_primary_key":
         "BSN_LCNS_LEDG_NO",
 
-    "filter_rules": [
-        "주소 또는 기관명에 군산시 포함",
-        "폐업일자가 없는 영업 중 업소",
-        "일반음식점",
-        "휴게음식점",
-        "제과점영업",
+    "coordinate_system":
+        "WGS84 (SITE_X/SITE_Y 범위 검증 후 사용; 범위 초과 시 빈 값)",
+
+    "normalization_rules": [
+        "컬럼명 통일 (source_id, name, address, latitude, longitude 등)",
+        "문자열 Unicode NFC 정규화",
+        "앞뒤 공백 제거 및 연속 공백 단일화",
+        "업종(INDUTY_NM) → normalized_business_type 표준화 (삭제 없음)",
+        "알 수 없는 업종은 other로 보존",
+        "CLSBIZ_DT 유무로 business_status(active/closed) 파생 — 행 삭제 없음",
+        "closed_date 원본값 보존",
+        "SITE_X/SITE_Y WGS84 범위(위도 33~39, 경도 124~132) 검증 후 사용",
+        "BSN_LCNS_LEDG_NO 기준 source_id 중복 제거",
+        "지역/영업상태/업종 필터 없음",
     ],
+
+    "known_missing_fields": [],
 
     "linking_keys":
         linking_keys,
@@ -164,32 +178,44 @@ metadata = {
     "linking_key_missing_count":
         missing_counts,
 
+    "coordinate_missing_count":
+        coord_missing,
+
+    "business_status_distribution":
+        status_dist,
+
+    "business_type_distribution":
+        type_dist,
+
     "columns":
         list(df.columns),
 
     "notes":
+        "군산시 포함 전국 데이터. "
+        "지역별/영업상태/업종별 조회는 서비스 계층에서 수행. "
         "휴게음식점은 반드시 카페만을 의미하지 않으므로 "
         "카페 여부는 향후 Google Places 등으로 보강한다. "
-        "좌표가 없는 업소는 삭제하지 않고 빈 값으로 유지한다."
+        "좌표가 없는 업소는 삭제하지 않고 빈 값으로 유지한다.",
 }
 
 
 with open(
     METADATA_FILE,
     "w",
-    encoding="utf-8"
+    encoding="utf-8",
 ) as f:
 
     json.dump(
         metadata,
         f,
         ensure_ascii=False,
-        indent=2
+        indent=2,
     )
 
 
 # --------------------------------------------------
 # docs/datasets.csv 갱신
+# 기존 FOODSERVICE-GUNSAN- 및 FOODSERVICE-KR- 행 교체
 # --------------------------------------------------
 
 catalog_row = {
@@ -207,7 +233,7 @@ catalog_row = {
         metadata["portal_url"],
 
     "api_or_file":
-        "식품안전나라 I1200/file",
+        metadata["api_or_file"],
 
     "license":
         metadata["license"],
@@ -216,7 +242,7 @@ catalog_row = {
         metadata["retrieved_at"],
 
     "row_count":
-        metadata["row_count"],
+        metadata["normalized_row_count"],
 
     "key_columns":
         "source_id",
@@ -229,34 +255,31 @@ catalog_row = {
 }
 
 
-new_row = pd.DataFrame(
-    [catalog_row]
-)
+new_row = pd.DataFrame([catalog_row])
 
 
 if CATALOG_FILE.exists():
 
     old = pd.read_csv(
         CATALOG_FILE,
+        dtype=str,
+        keep_default_na=False,
         encoding="utf-8-sig",
     )
 
-    # 이전 Foodservice 기록은 교체
     old = old[
-        ~old[
-            "dataset_id"
-        ].astype(str).str.startswith(
-            "FOODSERVICE-GUNSAN-"
-        )
+        ~old["dataset_id"]
+        .astype(str)
+        .str.startswith("FOODSERVICE-GUNSAN-")
     ]
 
-    catalog = pd.concat(
-        [
-            old,
-            new_row,
-        ],
-        ignore_index=True,
-    )
+    old = old[
+        ~old["dataset_id"]
+        .astype(str)
+        .str.startswith("FOODSERVICE-KR-")
+    ]
+
+    catalog = pd.concat([old, new_row], ignore_index=True)
 
 else:
 
@@ -274,32 +297,41 @@ print("메타데이터 생성 완료")
 
 print(
     "JSON 메타데이터:",
-    METADATA_FILE
+    METADATA_FILE,
 )
 
 print(
-    "인스턴스 CSV:",
-    NORMALIZED_FILE
+    "정규화 CSV:",
+    NORMALIZED_FILE,
 )
 
 print(
     "데이터셋 카탈로그:",
-    CATALOG_FILE
+    CATALOG_FILE,
 )
 
 print()
 
 print(
-    "인스턴스 행 수:",
-    len(df)
+    "정규화 행 수:",
+    len(df),
 )
 
 print(
     "source_id 고유 개수:",
-    df["source_id"].nunique()
+    df["source_id"].nunique(),
+)
+
+print(
+    "좌표 결측:",
+    coord_missing,
 )
 
 print(
     "연결키 결측:",
-    missing_counts
+    missing_counts,
 )
+
+print()
+print("영업/폐업 분포:", status_dist)
+print("업종 분포:", type_dist)

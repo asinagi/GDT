@@ -7,7 +7,7 @@ import pandas as pd
 
 
 INPUT_FILE = Path(
-    r"D:\JDT\data\raw\tourapi\tourapi_gunsan_all.json"
+    r"D:\JDT\data\raw\tourapi\tourapi_all.json"
 )
 
 OUTPUT_DIR = Path(
@@ -16,7 +16,7 @@ OUTPUT_DIR = Path(
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-OUTPUT_FILE = OUTPUT_DIR / "tourapi_gunsan_normalized.csv"
+OUTPUT_FILE = OUTPUT_DIR / "tourapi_normalized.csv"
 
 
 # TourAPI contentTypeId → 우리 프로젝트에서 사용할 넓은 분류

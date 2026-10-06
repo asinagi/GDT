@@ -1,6 +1,5 @@
-﻿import gzip
+import gzip
 import os
-import tempfile
 import time
 import zipfile
 from pathlib import Path
@@ -19,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw" / "foodservice"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
-OUTPUT_FILE = RAW_DIR / "foodservice_gunsan_raw.csv"
+OUTPUT_FILE = RAW_DIR / "foodservice_raw.csv"
 
 
 # --------------------------------------------------
@@ -89,7 +88,7 @@ def read_csv_auto(path):
 # 다운로드
 # --------------------------------------------------
 
-print("식품접객업정보 다운로드 시작")
+print("식품접객업정보 전국 전체 다운로드 시작")
 print("서비스:", SERVICE_ID)
 print()
 
@@ -108,7 +107,7 @@ for attempt, delay in enumerate(
 
     response = requests.get(
         URL,
-        timeout=180,
+        timeout=300,
         allow_redirects=True,
     )
 
@@ -153,8 +152,6 @@ if (
     or "INFO-" in preview
 ):
 
-    # 정상 CSV 안에 우연히 문자열이 들어갈 가능성을 피하기 위해
-    # 응답 시작 부분만 출력
     print()
     print("API 응답에서 오류/안내 코드가 확인되었습니다.")
     print(preview[:1000])
@@ -163,8 +160,10 @@ if (
 
 
 # --------------------------------------------------
-# 전국 파일은 임시 폴더에만 저장
+# 전국 전체 파일 저장
 # --------------------------------------------------
+
+import tempfile
 
 with tempfile.TemporaryDirectory() as temp:
 
@@ -176,7 +175,6 @@ with tempfile.TemporaryDirectory() as temp:
         print("ZIP 형식 응답 확인")
 
         zip_path = temp_dir / "foodservice.zip"
-
         zip_path.write_bytes(content)
 
         extract_dir = temp_dir / "extract"
@@ -185,9 +183,7 @@ with tempfile.TemporaryDirectory() as temp:
         with zipfile.ZipFile(zip_path) as zf:
             zf.extractall(extract_dir)
 
-        csv_files = list(
-            extract_dir.rglob("*.csv")
-        )
+        csv_files = list(extract_dir.rglob("*.csv"))
 
         if not csv_files:
 
@@ -202,7 +198,6 @@ with tempfile.TemporaryDirectory() as temp:
                 "ZIP 파일 안에서 CSV 파일을 찾지 못했습니다."
             )
 
-        # 여러 CSV가 있으면 가장 큰 파일 선택
         source_csv = max(
             csv_files,
             key=lambda p: p.stat().st_size,
@@ -225,12 +220,10 @@ with tempfile.TemporaryDirectory() as temp:
     else:
 
         source_csv = temp_dir / "foodservice_all.csv"
-
         source_csv.write_bytes(content)
 
-
     # --------------------------------------------------
-    # CSV 읽기
+    # CSV 읽기 후 전국 전체 저장
     # --------------------------------------------------
 
     df = read_csv_auto(source_csv)
@@ -242,119 +235,15 @@ with tempfile.TemporaryDirectory() as temp:
     print(list(df.columns))
     print()
 
-
-    # --------------------------------------------------
-    # 주소 컬럼 찾기
-    # --------------------------------------------------
-
-    address_candidates = [
-        "LOCP_ADDR",
-        "주소",
-    ]
-
-    address_col = None
-
-    for col in address_candidates:
-
-        if col in df.columns:
-            address_col = col
-            break
-
-
-    if address_col is None:
-
-        raise RuntimeError(
-            "주소 컬럼을 찾지 못했습니다.\n"
-            f"실제 컬럼: {list(df.columns)}"
-        )
-
-
-    # --------------------------------------------------
-    # 기관명 컬럼 찾기
-    # --------------------------------------------------
-
-    institution_candidates = [
-        "INSTT_NM",
-        "기관명",
-    ]
-
-    institution_col = None
-
-    for col in institution_candidates:
-
-        if col in df.columns:
-            institution_col = col
-            break
-
-
-    # --------------------------------------------------
-    # 군산시 데이터만 추출
-    # --------------------------------------------------
-
-    address_mask = (
-        df[address_col]
-        .astype(str)
-        .str.contains(
-            "군산시",
-            na=False,
-        )
-    )
-
-
-    if institution_col:
-
-        institution_mask = (
-            df[institution_col]
-            .astype(str)
-            .str.contains(
-                "군산시",
-                na=False,
-            )
-        )
-
-        gunsan_mask = (
-            address_mask
-            | institution_mask
-        )
-
-    else:
-
-        gunsan_mask = address_mask
-
-
-    gunsan = df[
-        gunsan_mask
-    ].copy()
-
-
-    print("군산시 추출 행 수:", len(gunsan))
-
-
-    if len(gunsan) == 0:
-
-        raise RuntimeError(
-            "군산시 데이터가 0건입니다. "
-            "원본 컬럼 또는 주소값을 확인해야 합니다."
-        )
-
-
-    # --------------------------------------------------
-    # 군산 원본 저장
-    # --------------------------------------------------
-
-    gunsan.to_csv(
+    # 전국 원본 전체를 그대로 저장 (필터 없음)
+    df.to_csv(
         OUTPUT_FILE,
         index=False,
         encoding="utf-8-sig",
     )
 
 
-# TemporaryDirectory를 빠져나오면
-# 전국 데이터는 자동 삭제됨
-
-
 print()
-print("군산시 식품접객업 데이터 저장 완료")
+print("전국 식품접객업 데이터 저장 완료")
 print("저장 위치:", OUTPUT_FILE)
-print("군산시 행 수:", len(gunsan))
-print("전국 임시 데이터는 자동 삭제되었습니다.")
+print("전국 행 수:", len(df))

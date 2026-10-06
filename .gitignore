@@ -14,3 +14,9 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Large data files — regenerate with pipeline scripts
+data/raw/foodservice/foodservice_raw.csv
+data/raw/tourapi/tourapi_all.json
+data/raw/tourapi/tourapi_all_page_*.json
+data/normalized/foodservice_normalized.csv
