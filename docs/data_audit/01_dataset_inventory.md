@@ -36,7 +36,7 @@
 | 범위 | 전국 (지역 필터 없음) |
 | 수집 상태 | 완료 |
 | SHA-256 (normalized) | `e7245f108fccd5ff962218cdfb9dc39e309e17421a416259aaf3cd792fef33dc` |
-| SHA-256 (gunsan raw) | `e650b7448a440d2cb4fd6f1e473940ce89d870ad88fd4c312e01125202e31495` |
+| SHA-256 (gunsan raw — `data/raw/tourapi/tourapi_gunsan_all.json`) | `e650b7448a440d2cb4fd6f1e473940ce89d870ad88fd4c312e01125202e31495` |
 | 고유 식별자 | `source_id` (= TourAPI `contentid`) |
 | 중복 source_id | 0 |
 
@@ -52,7 +52,7 @@
 | 군산시 행 수 | **26** |
 | 컬럼 수 | 85 (기본 19 + 무장애 acc_* 66) |
 | 범위 | 전국 (지역 필터 없음) |
-| 수집 상태 | 목록 완료; 상세(detailWithTour2) IN_PROGRESS (979/9,629 수집, 8,649 미수집) |
+| 수집 상태 | 목록 완료; 상세(detailWithTour2) IN_PROGRESS (전국: 979/9,629 수집 완료, 8,649 미수집; 군산: fetched=2건, not_collected=24건) |
 | SHA-256 (normalized) | `26011ab979b91f8c468db252d67623a0edd58b78a7ed313415580f50c14bd0b6` |
 | SHA-256 (gunsan filtered) | `ebeeb7feac9125a0a09f43c50a77287d2a5631d2334153a541e3a076d79da883` |
 | 고유 식별자 | `source_id` (= TourAPI `contentid`) |
@@ -113,7 +113,7 @@ DS-TOURAPI (전국 49,613 / 군산 115)
     └── DS-FOODSERVICE ← contentid 직접 연결 없음
                           name+좌표 기반 매칭 필요
                           군산 활성업소 5,975건
-                          기존 매칭 결과: EXACT_MATCH 38건, REVIEW 6건
+                          기존 매칭 결과: HIGH_CONFIDENCE 38건, REVIEW 6건
 ```
 
 ---

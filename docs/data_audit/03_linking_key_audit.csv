@@ -1,27 +1,26 @@
 dataset_id,column_name,k_type,sample_values,coverage_pct,notes
 TOURAPI-KR-20261006,source_id,K_ID,"2568281; 1827859; 133561",100.0,TourAPI contentid; 49613건 고유; Accessibility/Pet와 직접 연결 가능
-TOURAPI-KR-20261006,K1_name,K1,"갈비스토리; 게스트하우스소설여행; 경암동철길마을",100.0,normalized_name 복사; 이름 기반 fuzzy 매칭에 활용
+TOURAPI-KR-20261006,K1_name,K_NAME_FUZZY,"갈비스토리; 게스트하우스소설여행; 경암동철길마을",100.0,normalized_name 복사; K1(행정구역코드) 해당 없음 — 장소명(이름)임; 구 임시 연결키 체계
 TOURAPI-KR-20261006,K2_address,K2,"전북특별자치도 군산시 하나운1길 15 (나운동); 전북특별자치도 군산시 월명로 516-1",98.06,도로명주소; 전국 49613건 중 965건(1.94%) 결측
 TOURAPI-KR-20261006,K3_latitude,K3,"35.9679251522; 35.9858398862; 35.9813520474",99.89,위도 WGS84; 52건(0.11%) 결측; 군산 115건 결측 없음
 TOURAPI-KR-20261006,K4_longitude,K4,"126.6982062510; 126.7047940872; 126.7362330582",99.89,경도 WGS84; 52건(0.11%) 결측
 TOURAPI-KR-20261006,K5_category,K5,"food; accommodation; tourist_attraction; shopping; leisure_sports; cultural_facility; travel_course; event",100.0,contenttypeid 기반 표준화; 8개 값
-TOURAPI-KR-20261006,area_code,K1_sub,"37; 1; 31; 32; 35",62.5,광역시도 코드; 전국 49613건 중 30990건(62.4%) 공란 — 주의
-TOURAPI-KR-20261006,sigungu_code,K1_sub,"2; 1; 4; 113; 21",후보,area_code와 함께 사용; 군산=area_code:37 sigungu_code:2
+TOURAPI-KR-20261006,area_code,K1,"37; 1; 31; 32; 35",62.5,광역시도 숫자 코드(실제 K1); 전국 49613건 중 30990건(62.4%) 공란 — 주의; 군산=37
+TOURAPI-KR-20261006,sigungu_code,K1,"2; 1; 4; 113; 21",후보,시군구 숫자 코드(실제 K1 세부); area_code와 조합 사용; 군산=area_code:37+sigungu_code:2
 ACCESSIBILITY-KR-20261007,source_id,K_ID,"1433504; 126273; 2568281",100.0,TourAPI contentid와 동일; 9629건 전체가 TourAPI 49613건 내에 포함 (100% 포함 검증 완료)
-ACCESSIBILITY-KR-20261007,K1_name,K1,"가경터미널시장; 가계해수욕장; 갈비스토리",100.0,normalized_name 복사
+ACCESSIBILITY-KR-20261007,K1_name,K_NAME_FUZZY,"가경터미널시장; 가계해수욕장; 갈비스토리",100.0,normalized_name 복사; K1(행정구역코드) 해당 없음 — 장소명(이름)임; 구 임시 연결키 체계
 ACCESSIBILITY-KR-20261007,K2_address,K2,"충청북도 청주시 흥덕구 가경동 1438; 전남광주통합특별시 진도군",99.99,1건(0.01%) 결측
 ACCESSIBILITY-KR-20261007,K3_latitude,K3,"36.6286; 34.4354594945; 35.9679251522",99.87,13건(0.13%) 결측
 ACCESSIBILITY-KR-20261007,K4_longitude,K4,"127.4341; 126.3547412438; 126.698206251",99.87,13건(0.13%) 결측
 ACCESSIBILITY-KR-20261007,K5_category,K5,"shopping; tourist_attraction; food; cultural_facility; accommodation; leisure_sports; event",100.0,7개 값 (travel_course 없음)
 ACCESSIBILITY-KR-20261007,detail_status,K_ACC,"fetched; not_collected; error",100.0,무장애 상세 수집 상태 전용 컬럼; K1-K5 아님
 FOODSERVICE-KR-20261006,BSN_LCNS_LEDG_NO,K_ID,"1999001002176822; 2019001000110775",100.0,식품접객업 고유 PK; TourAPI/Accessibility와 직접 연결 불가
-FOODSERVICE-KR-20261006,BSSH_NM,K1_name,"갈비스토리; 계곡가든; 복성루",100.0,업소명; fuzzy matching에 사용
+FOODSERVICE-KR-20261006,BSSH_NM,K_NAME_FUZZY,"갈비스토리; 계곡가든; 복성루",100.0,업소명; fuzzy matching에 사용; K1(행정구역코드) 아님 — 이름이므로 K1 해당 없음
 FOODSERVICE-KR-20261006,LOCP_ADDR,K2,"전북특별자치도 군산시 하나운1길 15 (나운동); 전북특별자치도 군산시",100.0,일부 시군구만 기재 — 품질 불균일; 상세주소 없는 경우 매칭 어려움
-FOODSERVICE-KR-20261006,SITE_Y,K3,"35.9693869; 35.9641929; 35.9497088",99.29,위도; 군산 원시 131건(0.71%) 결측; 좌표계 WGS84 확인
+FOODSERVICE-KR-20261006,SITE_Y,K3,"35.9693869; 35.9641929; 35.9497088",99.29,위도; 군산 원시 131건(0.71%) 결측; WGS84 범위 호환 확인; 공식 CRS 원천 문서 미확인 — WGS84 단정 불가
 FOODSERVICE-KR-20261006,SITE_X,K4,"126.7406141; 126.746475; 126.657023",99.29,경도; 131건(0.71%) 결측
 FOODSERVICE-KR-20261006,INDUTY_NM,K5,"일반음식점; 휴게음식점; 제과점영업",100.0,업종 분류; TourAPI normalized_category와 다른 체계 — 직접 매핑 불가
 TOURAPI-GUNSAN-PET-20261006,contentid,K_ID,"2568281; 2569871; 2605528",100.0,DS-TOURAPI source_id와 동일; 115건 100% TourAPI 군산에 연결됨
-TOURAPI-GUNSAN-PET-20261006,K1_name,K1,"갈비스토리; 게스트하우스소설여행",100.0,DS-TOURAPI K1_name과 동일
 TOURAPI-GUNSAN-PET-20261006,K2_address,K2,"전북특별자치도 군산시 하나운1길 15 (나운동)",100.0,결측 없음
 TOURAPI-GUNSAN-PET-20261006,K3_latitude,K3,"35.9679251522",100.0,결측 없음
 TOURAPI-GUNSAN-PET-20261006,K4_longitude,K4,"126.6982062510",100.0,결측 없음

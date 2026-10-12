@@ -11,7 +11,7 @@
 |---------|------|--------------|------|
 | 1 | **직접 contentid 일치** | TourAPI ↔ Accessibility | 100% 일치 (9,629건 전국) |
 | 1 | **직접 contentid 일치** | TourAPI ↔ Pet | 100% 일치 (115건 군산) |
-| 2 | 주소 + 좌표 유사도 | TourAPI ↔ Foodservice | 51건 시도; 38 EXACT + 6 REVIEW |
+| 2 | 이름 + 좌표 유사도 | TourAPI ↔ Foodservice | 51건 시도; 38 HIGH_CONFIDENCE + 6 REVIEW |
 | 3 | 이름 + 주소 | TourAPI ↔ Foodservice | 우선순위 2에 포함 |
 | 4 | 이름 + 거리 + 카테고리 호환성 | 나머지 쌍 | 미시도 |
 
@@ -68,8 +68,8 @@
 생성 스크립트: scripts/mapping/01_map_tourapi_foodservice.py
 
 매칭 결과:
-  EXACT_MATCH: 38건 (이름 완전 일치 + 거리 <30m)
-  HIGH_CONFIDENCE_MATCH: 2건
+  HIGH_CONFIDENCE: 38건 (heuristic: 이름 완전일치 + 거리 ≤30m; source ID 일치 아님 — 수동 검증 권장)
+  HIGH_CONFIDENCE: 2건 (heuristic: 이름 유사도≥0.75 + 거리 ≤5m)
   REVIEW: 6건 (이름 유사 + 거리 <60m; 수동 검토 필요)
   AMBIGUOUS: 1건 (동명이소 가능성)
   NO_MATCH: 4건
@@ -99,14 +99,20 @@
 | evidence | 매칭 근거 (이름, 점수, contentid) |
 | distance_m | 좌표 기반 거리 (미터) |
 | confidence | 매칭 신뢰도 점수 (0-100) |
-| status | CONFIRMED / EXACT_MATCH / REVIEW / NO_MATCH / AMBIGUOUS |
+| status | CONFIRMED / HIGH_CONFIDENCE / REVIEW / NO_MATCH / AMBIGUOUS |
+
+**status 정의**:
+- CONFIRMED: source ID 직접 일치 (contentid exact match)
+- HIGH_CONFIDENCE: heuristic 이름+좌표 매칭 — 이름 완전일치+거리≤30m 또는 이름 유사도≥0.75+거리≤5m; 수동 검증 권장
+- REVIEW: 이름 유사 + 거리 조건 부분 충족; 수동 검토 필요
+- AMBIGUOUS: 동명이소 등 매칭 대상 복수
+- NO_MATCH: 기준 미충족
 
 **통계 (2026-10-12 기준)**:
 - 전체 후보: 192건
 - contentid_exact: 141건 (CONFIRMED)
 - name+distance 매칭: 51건
-  - EXACT_MATCH: 38건
-  - HIGH_CONFIDENCE_MATCH: 2건
+  - HIGH_CONFIDENCE: 40건 (이전 EXACT_MATCH 38 + HIGH_CONFIDENCE_MATCH 2 통합)
   - REVIEW: 6건 (수동 검토 필요)
   - AMBIGUOUS: 1건
   - NO_MATCH: 4건

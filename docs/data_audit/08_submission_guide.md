@@ -12,7 +12,7 @@
 | `docs/data_audit/01_dataset_inventory.md` | 4개 데이터셋 목록, 행수, SHA-256 | TourAPI 49,613행; Accessibility 9,629행; Foodservice 3,160,064행(전국); Pet 115행 |
 | `docs/data_audit/02_column_spec_*.csv` (4개) | 각 데이터셋 컬럼 명세 (K1-K5 매핑 포함) | TourAPI 25컬럼; Accessibility 85컬럼; Foodservice 22컬럼; Pet 28컬럼 |
 | `docs/data_audit/03_linking_key_audit.csv` | K1-K5 연결 키 검증 결과 | 전 데이터셋 K1-K5 커버리지 명세 |
-| `docs/data_audit/04_dataset_linkability_matrix.md` | 6쌍 연결 분석 (실제 컬럼명 근거 포함) | TourAPI↔Accessibility: 100% contentid 일치; TourAPI↔Foodservice: 38 EXACT+6 REVIEW |
+| `docs/data_audit/04_dataset_linkability_matrix.md` | 6쌍 연결 분석 (실제 컬럼명 근거 포함) | TourAPI↔Accessibility: 100% contentid 일치; TourAPI↔Foodservice: 38 HIGH_CONFIDENCE+6 REVIEW |
 | `docs/data_audit/05_data_quality_report.md` | 데이터 품질 보고서 | 좌표 범위 검증; 결측률; 주요 이슈 |
 | `docs/data_audit/06_entity_resolution_plan.md` | 개체 연결 계획 및 결과 | contentid 100% 일치 검증; 후보 192건 |
 | `data/metadata/datasets.csv` | 데이터셋 메타데이터 (11컬럼) | 4개 데이터셋 공식 목록 |
@@ -56,8 +56,9 @@
 ### 2. Foodservice는 간접 매칭
 
 > Foodservice는 TourAPI와 식별자 체계가 다릅니다 (BSN_LCNS_LEDG_NO vs contentid).  
-> 이름+좌표 기반 fuzzy 매칭으로 군산 food 카테고리 51건을 연결했습니다.  
-> EXACT_MATCH 38건, REVIEW 6건, NO_MATCH 4건.
+> 이름+좌표 기반 heuristic 매칭으로 군산 food 카테고리 51건을 연결했습니다.  
+> HIGH_CONFIDENCE 40건(이름 완전일치+거리≤30m 또는 유사도≥0.75+거리≤5m), REVIEW 6건, NO_MATCH 4건.  
+> ⚠️ HIGH_CONFIDENCE는 source ID 일치가 아닌 heuristic 결과 — 수동 검증 권장.
 
 ### 3. IN_PROGRESS 항목
 
@@ -77,8 +78,9 @@
 | 항목 | 수치 |
 |------|------|
 | 수집 데이터셋 수 | 4개 |
-| 전체 레코드 수 (군산 기준) | TourAPI 115 + Accessibility 26 + Foodservice 5,975 + Pet 115 = 6,231건 |
-| 전체 레코드 수 (전국 기준) | TourAPI 49,613 + Accessibility 9,629 + Foodservice 3,160,064 + Pet 115 = 3,219,421건 |
+| 감사 대상 원천 레코드 합계 | 77,761건 (전국 TourAPI 49,613 + 전국 Accessibility 9,629 + 군산 Foodservice 18,404 + 군산 Pet 115) ※ 데이터셋별 scope 상이; 동일 장소 중복 포함; 고유 장소 수 아님 |
+| 군산 서비스 대상 레코드 | TourAPI 115 + Accessibility 26 + Foodservice 5,975(활성) + Pet 115 = 6,231건 |
+| 전국 레코드 (참고) | TourAPI 49,613 + Accessibility 9,629 + Foodservice 3,160,064(전국 전체) ※ Pet Tour는 전국 미수집 상태 |
 | contentid 기반 직접 연결 확인 | 141쌍 (Accessibility 26 + Pet 115) |
 | name+coordinate 간접 연결 | 51쌍 (TourAPI↔Foodservice) |
 | 중복 레코드 | 0건 (전 데이터셋) |

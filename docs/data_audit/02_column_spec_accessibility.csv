@@ -79,7 +79,7 @@ acc_handicapetc_raw,장애인 기타 정보,string,"",후보,N,N,
 acc_handicapetc_available,장애인 기타 유무,string,"True; False",후보,N,N,
 acc_bigprint_raw,큰 글씨 정보,string,"",후보,N,N,
 acc_bigprint_available,큰 글씨 유무,string,"True; False",후보,N,N,
-K1_name,[K1] 장소명 (링크 키),string,"가경터미널시장; 갈비스토리",0.0,N,K1,
+K1_name,[K_NAME] 장소명 (fuzzy 매칭용),string,"가경터미널시장; 갈비스토리",0.0,N,K1 해당 없음 (장소명, 코드 아님; 구 임시 체계),normalized_name 복사본; 행정구역코드(K1) 해당 없음
 K2_address,[K2] 도로명주소 (링크 키),string,"충청북도 청주시 흥덕구 가경동 1438",0.0001,N,K2,
 K3_latitude,[K3] 위도 (링크 키),string,"36.6286; 35.9679251522",0.00135,N,K3,
 K4_longitude,[K4] 경도 (링크 키),string,"127.4341; 126.698206251",0.00135,N,K4,

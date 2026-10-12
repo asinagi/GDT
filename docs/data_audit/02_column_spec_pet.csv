@@ -22,7 +22,7 @@ rela_rntl_prdlst,관련 대여 상품,string,"",후보,N,N,
 rela_frnsh_prdlst,관련 제공 상품,string,"",후보,N,N,
 rela_acdnt_risk_mtr,사고 위험 사항,string,"",후보,N,N,
 raw_pet_fields,원본 pet API 응답 전체 (JSON),string,"null(None); {API응답}",후보,N,N,AVAILABLE 건에만 값 존재
-K1_name,[K1] 장소명 (링크 키),string,"갈비스토리",0.0,N,K1,
+K1_name,[K_NAME] 장소명 (fuzzy 매칭용),string,"갈비스토리",0.0,N,K1 해당 안 됨 (구 임시 체계),장소명(이름); 행정구역코드 아님 — K1 해당 없음; DS-TOURAPI normalized_name에서 복사
 K2_address,[K2] 도로명주소 (링크 키),string,"전북특별자치도 군산시 하나운1길 15 (나운동)",0.0,N,K2,
 K3_latitude,[K3] 위도 (링크 키),string,"35.9679251522",0.0,N,K3,
 K4_longitude,[K4] 경도 (링크 키),string,"126.6982062510",0.0,N,K4,

@@ -14,7 +14,8 @@
 
 | K 코드 | 컬럼명 | 확인 방법 | 결과 |
 |--------|--------|---------|------|
-| K1 (행정구역코드) | `area_code`, `sigungu_code`, `K1_name` | area_code="37" = 전북특별자치도; sigungu_code="2" = 군산시 | 확인됨 |
+| K1 (행정구역코드) | `area_code`, `sigungu_code` | area_code="37" = 전북특별자치도; sigungu_code="2" = 군산시 | 확인됨 |
+| K1 ❌ (해당 없음) | `K1_name` | 장소명(이름) — 행정구역코드 아님; 구 임시 연결키 체계의 잔재 | K1 해당 없음 |
 | K2 (도로명주소) | `address`, `normalized_address`, `K2_address` | "전북특별자치도 군산시 하나운1길 15 (나운동)" | 확인됨 (도로명 형식) |
 | K3 (위도) | `latitude`, `K3_latitude` | "35.9679251522" (33-38° 범위 내) | 확인됨 |
 | K4 (경도) | `longitude`, `K4_longitude` | "126.6982062510" (126-130° 범위 내) | 확인됨 |

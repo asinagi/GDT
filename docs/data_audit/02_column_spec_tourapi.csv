@@ -19,7 +19,7 @@ created_time,TourAPI 등록일시,string,"20181121202811; 20181127005828",0.0,N,
 modified_time,TourAPI 최종수정일시,string,"20250311140711; 20250904153001",0.0,N,K4(시간),YYYYMMDDHHmmss 형식
 first_image,대표이미지 URL,string,"http://tong.visitkorea.or.kr/cms/resource/50/3080250_image2_1.JPG",0.287,N,N,군산 115건 중 33건 결측 (이미지 없음)
 copyright_type,이미지 저작권 유형,string,"Type3; Type1",0.287,N,N,first_image와 동일 결측률
-K1_name,[K1] 장소명 (지역명 링크 키),string,"갈비스토리; 게스트하우스소설여행",0.0,N,K1,normalized_name 복사본
+K1_name,[K_NAME] 장소명 (fuzzy 매칭용),string,"갈비스토리; 게스트하우스소설여행",0.0,N,K1 해당 없음 (장소명, 코드 아님; 구 임시 체계),normalized_name 복사본; 행정구역코드(K1) 해당 없음
 K2_address,[K2] 도로명주소 (링크 키),string,"전북특별자치도 군산시 하나운1길 15 (나운동)",0.0195,N,K2,normalized_address 복사본
 K3_latitude,[K3] 위도 (링크 키),string,"35.9679251522",0.00105,N,K3,latitude 복사본
 K4_longitude,[K4] 경도 (링크 키),string,"126.6982062510",0.00105,N,K4,longitude 복사본

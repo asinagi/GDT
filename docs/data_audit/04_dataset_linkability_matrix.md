@@ -37,11 +37,11 @@
 | 항목 | 내용 |
 |------|------|
 | **연결 방법** | 직접 ID 없음; 이름+좌표 기반 간접 매칭 |
-| **TourAPI 매칭 컬럼** | `K1_name` (normalized_name) + `K3_latitude` + `K4_longitude` |
+| **TourAPI 매칭 컬럼** | `normalized_name` (구 K1_name; 장소명 — K1 해당 없음) + `latitude` + `longitude` |
 | **Foodservice 매칭 컬럼** | `BSSH_NM` + `SITE_Y` + `SITE_X` |
 | **기존 매칭 결과** | `data/mapped/tourapi_foodservice_mapping.csv` 51쌍 |
-| | EXACT_MATCH: 38쌍 (이름 동일 + 거리 <30m) |
-| | REVIEW: 6쌍 (이름 유사 + 거리 <50m) |
+| | HIGH_CONFIDENCE: 38쌍 (heuristic: 이름 완전일치 + 거리 ≤30m; source ID 일치 아님) |
+| | REVIEW: 6쌍 (이름 유사 + 거리 <60m; 수동 검토 필요) |
 | | 매칭 범위: TourAPI 군산 food 카테고리 기준 |
 | **샘플** | TourAPI 2568281 "갈비스토리" ↔ Foodservice 2010001002181158 "갈비스토리" (거리 2.2m) |
 | **연결 가능성** | 중간 — 이름+좌표 fuzzy 매칭 필요; Foodservice 주소 품질 낮음 |
@@ -64,7 +64,7 @@
 | 항목 | 내용 |
 |------|------|
 | **연결 방법** | 직접 ID 없음; 이름+좌표 간접 매칭 |
-| **Accessibility 컬럼** | `K1_name` + `K3_latitude` + `K4_longitude` |
+| **Accessibility 컬럼** | `normalized_name` (구 K1_name; 장소명 — K1 해당 없음) + `latitude` + `longitude` |
 | **Foodservice 컬럼** | `BSSH_NM` + `SITE_Y` + `SITE_X` |
 | **연결 가능성** | 낮음 — Accessibility food 카테고리 군산 3건; Foodservice 카테고리 미정렬 |
 | **주의사항** | Accessibility food + Foodservice 교집합은 TourAPI를 경유한 간접 연결이 현실적 |
@@ -85,7 +85,7 @@
 | 항목 | 내용 |
 |------|------|
 | **연결 방법** | 직접 ID 없음; 이름+좌표 간접 매칭 |
-| **Pet 컬럼** | `K1_name` + `K3_latitude` + `K4_longitude` |
+| **Pet 컬럼** | `normalized_name` (구 K1_name; 장소명 — K1 해당 없음) + `latitude` + `longitude` |
 | **Foodservice 컬럼** | `BSSH_NM` + `SITE_Y` + `SITE_X` |
 | **연결 가능성** | 낮음 — Pet AVAILABLE 4건만 food 카테고리 포함 |
 | **주의사항** | Foodservice PET_OUTIN_YN 컬럼 존재하나 97.2% 결측; 실질적 정보 없음 |
@@ -103,7 +103,7 @@ DS-TOURAPI (49,613) ←————————————→ DS-ACCESSIBILITY 
 DS-PET (115) ←—————————————————————————————┘
 
 DS-TOURAPI ←——— name+coordinate fuzzy ———→ DS-FOODSERVICE
-                  (38 EXACT + 6 REVIEW)
+                  (38 HIGH_CONFIDENCE + 6 REVIEW)
 ```
 
 ---

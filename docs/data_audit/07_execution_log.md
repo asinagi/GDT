@@ -74,11 +74,11 @@
 | 시각 | 2026-10-12 11:45 |
 | 파일 | data/mapped/tourapi_foodservice_mapping.csv |
 | 총 매핑 건수 | 51 |
-| EXACT_MATCH | 38 |
-| REVIEW | 6 |
-| HIGH_CONFIDENCE_MATCH | 2 |
-| AMBIGUOUS | 1 |
-| NO_MATCH | 4 |
+| EXACT_MATCH | 38 | ← 이후 수정: HIGH_CONFIDENCE로 명칭 변경 (정확성 수정 커밋) |
+| REVIEW | 6 |  |
+| HIGH_CONFIDENCE_MATCH | 2 | ← 이후 수정: HIGH_CONFIDENCE로 통합 (동일 커밋) |
+| AMBIGUOUS | 1 |  |
+| NO_MATCH | 4 |  |
 | 정규 장소 (canonical_places.csv) | 51 |
 
 ### STEP 5: 후보 매칭 파일 생성

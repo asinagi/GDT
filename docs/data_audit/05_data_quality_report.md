@@ -54,7 +54,7 @@
 ### 2.3 주요 품질 이슈
 
 1. **무장애 상세 미수집 (8,649건 = 89.8%)**: `detail_status=not_collected`. acc_* 컬럼이 모두 None. 재실행 시 checkpoint/resume 지원됨. **현재 서비스 불가 상태** — 상세 수집 완료 후 사용 가능.
-2. **군산 26건 중 상세 수집 완료**: 2568281(갈비스토리), 2605528(경암동철길마을), 1827859(복성루) 등. 일부 `not_collected` 포함.
+2. **군산 26건 중 상세 수집 상태**: fetched=2건, not_collected=24건. 실제 무장애 상세 데이터가 있는 군산 장소는 2건에 불과. (전국 979건 fetched 중 군산 2건 포함)
 3. **API 오류 1건**: 수집 중 HTTPSConnectionPool 오류. 재시도 필요.
 4. **area_code/sigungucode 일부 결측**: lDongRegnCd/lDongSignguCd로 대체 가능.
 5. **lclsSystm1-3 (KorWithService2 자체 분류)**: TourAPI cat1-cat3와 별도 분류 체계. 동일 contentid에 대해 두 체계 모두 보유.
@@ -74,9 +74,11 @@
 
 ### 3.2 좌표 범위 검증 (군산 원시)
 
-- SITE_X(경도) 샘플: 126.7406141 → 정상 범위
-- SITE_Y(위도) 샘플: 35.9693869 → 정상 범위
-- **주의**: SITE_X가 경도, SITE_Y가 위도 — TourAPI와 축 명칭 반대
+- SITE_X 샘플: 126.7406141 → 경도(longitude) 범위(126-130°E) 해당 → SITE_X = 경도(longitude) 역할
+- SITE_Y 샘플: 35.9693869 → 위도(latitude) 범위(33-38°N) 해당 → SITE_Y = 위도(latitude) 역할
+- 범위 초과: 0건
+- ⚠️ **공식 좌표계(CRS) 원천 문서 미확인** — WGS84로 단정 불가 (WGS84 범위와 호환함은 확인)
+- 참고: SITE_X=경도(동서축), SITE_Y=위도(남북축)은 수학적 X/Y 관례와 일치; TourAPI는 latitude/longitude로 명시적 표기
 
 ### 3.3 주요 품질 이슈
 
