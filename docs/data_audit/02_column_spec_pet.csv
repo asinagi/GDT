@@ -1,0 +1,29 @@
+원본_컬럼명,컬럼_의미,데이터_타입,실제_예시값,결측률,식별자_여부,K1_K5_해당,비고
+source,데이터 출처 식별자,string,"TOUR_API",0.0,N,N,모든 행 TOUR_API
+source_id,레코드 고유 식별자 (=contentid),string,"2568281; 2569871; 2605528",0.0,Y(PK),N,TourAPI contentid와 동일
+contentid,TourAPI contentid (링크 키),string,"2568281; 2569871; 2605528",0.0,Y(FK),N,source_id와 동일값; DS-TOURAPI 연결 키
+name,관광지명 원문,string,"갈비스토리; 게스트하우스 소설여행",0.0,N,N,DS-TOURAPI name과 동일
+normalized_name,관광지명 정규화,string,"갈비스토리; 게스트하우스소설여행",0.0,N,N,
+address,도로명주소,string,"전북특별자치도 군산시 하나운1길 15 (나운동)",0.0,N,K2,DS-TOURAPI address와 동일; 결측 없음
+normalized_address,도로명주소 정규화,string,"전북특별자치도 군산시 하나운1길 15 (나운동)",0.0,N,K2,
+latitude,위도 (WGS84),string,"35.9679251522",0.0,N,K3,DS-TOURAPI latitude와 동일; 결측 없음
+longitude,경도 (WGS84),string,"126.6982062510",0.0,N,K4,DS-TOURAPI longitude와 동일; 결측 없음
+normalized_category,표준화된 카테고리,string,"food; accommodation; tourist_attraction",0.0,N,K5,DS-TOURAPI normalized_category와 동일
+pet_data_status,반려동물 API 응답 상태,string,"NO_DATA; AVAILABLE",0.0,N,N,"AVAILABLE=4건; NO_DATA=111건; NO_DATA는 불가 의미 아님"
+pet_allowed,반려동물 동반 가능 여부,string,"null(None); true",후보,N,N,AVAILABLE 4건만 실제 값; null=정보 부족으로 확정 불가
+acmpy_type,동반 유형,string,"",후보,N,N,AVAILABLE 건에서만 유효
+acmpy_psbl_cpam,동반 가능 반려동물 종류,string,"",후보,N,N,
+acmpy_need_mtr,동반 필요 사항,string,"",후보,N,N,
+etc_acmpy_info_raw,기타 동반 정보 원문,string,"",후보,N,N,
+etc_acmpy_info,기타 동반 정보 정규화,string,"",후보,N,N,
+rela_poses_fclty,관련 보유 시설,string,"",후보,N,N,
+rela_purc_prdlst,관련 구매 상품,string,"",후보,N,N,
+rela_rntl_prdlst,관련 대여 상품,string,"",후보,N,N,
+rela_frnsh_prdlst,관련 제공 상품,string,"",후보,N,N,
+rela_acdnt_risk_mtr,사고 위험 사항,string,"",후보,N,N,
+raw_pet_fields,원본 pet API 응답 전체 (JSON),string,"null(None); {API응답}",후보,N,N,AVAILABLE 건에만 값 존재
+K1_name,[K1] 장소명 (링크 키),string,"갈비스토리",0.0,N,K1,
+K2_address,[K2] 도로명주소 (링크 키),string,"전북특별자치도 군산시 하나운1길 15 (나운동)",0.0,N,K2,
+K3_latitude,[K3] 위도 (링크 키),string,"35.9679251522",0.0,N,K3,
+K4_longitude,[K4] 경도 (링크 키),string,"126.6982062510",0.0,N,K4,
+K5_category,[K5] 표준 카테고리 (링크 키),string,"food; accommodation; tourist_attraction",0.0,N,K5,

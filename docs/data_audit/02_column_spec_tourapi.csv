@@ -1,0 +1,26 @@
+원본_컬럼명,컬럼_의미,데이터_타입,실제_예시값,결측률,식별자_여부,K1_K5_해당,비고
+source,데이터 출처 식별자,string,"TOUR_API",0.0,N,N,모든 행 TOUR_API
+source_id,레코드 고유 식별자 (=contentid),string,"2568281; 2569871; 2605528",0.0,Y(PK),N,contentid와 동일값; 49613건 모두 고유
+name,관광지명 원문,string,"갈비스토리; 게스트하우스 소설여행; 경암동 철길마을",0.0,N,N,
+normalized_name,관광지명 정규화(공백제거/NFC),string,"갈비스토리; 게스트하우스소설여행; 경암동철길마을",0.0,N,N,name에서 연속공백 제거
+address,도로명주소 원문,string,"전북특별자치도 군산시 하나운1길 15 (나운동); 전북특별자치도 군산시 월명로 516-1 (신흥동)",0.0195,N,K2,전국 49613건 중 965건 결측
+normalized_address,도로명주소 정규화,string,"전북특별자치도 군산시 하나운1길 15 (나운동)",0.0195,N,K2,address와 동일 (공백/NFC 정규화)
+latitude,위도 (WGS84),string,"35.9679251522; 35.9858398862; 35.9813520474",0.00105,N,K3,전국 52건 결측; 군산 0건 결측
+longitude,경도 (WGS84),string,"126.6982062510; 126.7047940872; 126.7362330582",0.00105,N,K4,전국 52건 결측; 군산 0건 결측
+contenttypeid,TourAPI 콘텐츠 유형 코드,string,"39; 32; 12",0.0,N,K5,음식점=39; 숙박=32; 관광지=12 등
+cat1,TourAPI 1차 분류 코드,string,"A05; B02; A02",0.0,N,K5,대분류
+cat2,TourAPI 2차 분류 코드,string,"A0502; B0201; A0203",0.0,N,K5,중분류
+cat3,TourAPI 3차 분류 코드,string,"A05020100; B02011100; A02030100",0.0,N,K5,소분류
+normalized_category,표준화된 카테고리,string,"food; accommodation; tourist_attraction",0.0,N,K5,contenttypeid 기반 표준화
+area_code,광역시도 코드,string,"37",0.0,N,K1,37=전북특별자치도; 전국 데이터는 1~51 범위
+sigungu_code,시군구 코드,string,"2",0.0,N,K1,군산시=2; area_code와 조합하여 사용
+zipcode,우편번호,string,"54131; 54020; 54033",0.0087,N,N,군산 115건 중 1건 결측
+created_time,TourAPI 등록일시,string,"20181121202811; 20181127005828",0.0,N,K4(시간),YYYYMMDDHHmmss 형식
+modified_time,TourAPI 최종수정일시,string,"20250311140711; 20250904153001",0.0,N,K4(시간),YYYYMMDDHHmmss 형식
+first_image,대표이미지 URL,string,"http://tong.visitkorea.or.kr/cms/resource/50/3080250_image2_1.JPG",0.287,N,N,군산 115건 중 33건 결측 (이미지 없음)
+copyright_type,이미지 저작권 유형,string,"Type3; Type1",0.287,N,N,first_image와 동일 결측률
+K1_name,[K1] 장소명 (지역명 링크 키),string,"갈비스토리; 게스트하우스소설여행",0.0,N,K1,normalized_name 복사본
+K2_address,[K2] 도로명주소 (링크 키),string,"전북특별자치도 군산시 하나운1길 15 (나운동)",0.0195,N,K2,normalized_address 복사본
+K3_latitude,[K3] 위도 (링크 키),string,"35.9679251522",0.00105,N,K3,latitude 복사본
+K4_longitude,[K4] 경도 (링크 키),string,"126.6982062510",0.00105,N,K4,longitude 복사본
+K5_category,[K5] 표준 카테고리 (링크 키),string,"food; accommodation; tourist_attraction",0.0,N,K5,normalized_category 복사본
