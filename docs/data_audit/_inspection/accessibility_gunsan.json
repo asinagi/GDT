@@ -1,0 +1,857 @@
+{
+  "dataset_id": "DS-ACCESSIBILITY-GUNSAN",
+  "file_path": "D:\\JDT-data-audit\\data\\filtered\\gunsan\\accessibility_gunsan.csv",
+  "file_size_bytes": 16386,
+  "sha256": "ebeeb7feac9125a0a09f43c50a77287d2a5631d2334153a541e3a076d79da883",
+  "row_count": 26,
+  "column_count": 85,
+  "column_names": [
+    "source",
+    "source_id",
+    "name",
+    "normalized_name",
+    "address",
+    "normalized_address",
+    "latitude",
+    "longitude",
+    "contenttypeid",
+    "cat1",
+    "cat2",
+    "cat3",
+    "lclsSystm1",
+    "lclsSystm2",
+    "lclsSystm3",
+    "normalized_category",
+    "area_code",
+    "sigungu_code",
+    "zipcode",
+    "tel",
+    "first_image",
+    "created_time",
+    "modified_time",
+    "detail_status",
+    "acc_wheelchair_raw",
+    "acc_wheelchair_available",
+    "acc_exit_raw",
+    "acc_exit_available",
+    "acc_elevator_raw",
+    "acc_elevator_available",
+    "acc_parking_raw",
+    "acc_parking_available",
+    "acc_restroom_raw",
+    "acc_restroom_available",
+    "acc_route_raw",
+    "acc_route_available",
+    "acc_room_raw",
+    "acc_room_available",
+    "acc_ticketoffice_raw",
+    "acc_ticketoffice_available",
+    "acc_promotion_raw",
+    "acc_promotion_available",
+    "acc_braileblock_raw",
+    "acc_braileblock_available",
+    "acc_brailepromotion_raw",
+    "acc_brailepromotion_available",
+    "acc_audioguide_raw",
+    "acc_audioguide_available",
+    "acc_videoguide_raw",
+    "acc_videoguide_available",
+    "acc_signguide_raw",
+    "acc_signguide_available",
+    "acc_guidesystem_raw",
+    "acc_guidesystem_available",
+    "acc_guidehuman_raw",
+    "acc_guidehuman_available",
+    "acc_helpdog_raw",
+    "acc_helpdog_available",
+    "acc_blindhandicapetc_raw",
+    "acc_blindhandicapetc_available",
+    "acc_hearinghandicapetc_raw",
+    "acc_hearinghandicapetc_available",
+    "acc_hearingroom_raw",
+    "acc_hearingroom_available",
+    "acc_auditorium_raw",
+    "acc_auditorium_available",
+    "acc_publictransport_raw",
+    "acc_publictransport_available",
+    "acc_stroller_raw",
+    "acc_stroller_available",
+    "acc_lactationroom_raw",
+    "acc_lactationroom_available",
+    "acc_babysparechair_raw",
+    "acc_babysparechair_available",
+    "acc_infantsfamilyetc_raw",
+    "acc_infantsfamilyetc_available",
+    "acc_handicapetc_raw",
+    "acc_handicapetc_available",
+    "acc_bigprint_raw",
+    "acc_bigprint_available",
+    "K1_name",
+    "K2_address",
+    "K3_latitude",
+    "K4_longitude",
+    "K5_category"
+  ],
+  "columns": [
+    {
+      "column": "source",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "KOR_WITH_SERVICE2",
+        "KOR_WITH_SERVICE2",
+        "KOR_WITH_SERVICE2"
+      ]
+    },
+    {
+      "column": "source_id",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2568281",
+        "2605528",
+        "2649961"
+      ]
+    },
+    {
+      "column": "name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "경암동 철길마을",
+        "군산 시간여행마을"
+      ]
+    },
+    {
+      "column": "normalized_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "경암동철길마을",
+        "군산시간여행마을"
+      ]
+    },
+    {
+      "column": "address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)",
+        "전북특별자치도 군산시 내항1길 8 (장미동)"
+      ]
+    },
+    {
+      "column": "normalized_address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)",
+        "전북특별자치도 군산시 내항1길 8 (장미동)"
+      ]
+    },
+    {
+      "column": "latitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "35.9679251522",
+        "35.9813520474",
+        "35.9887036766"
+      ]
+    },
+    {
+      "column": "longitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "126.698206251",
+        "126.7362330582",
+        "126.718131709"
+      ]
+    },
+    {
+      "column": "contenttypeid",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "39",
+        "12",
+        "12"
+      ]
+    },
+    {
+      "column": "cat1",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "A05",
+        "A02",
+        "A02"
+      ]
+    },
+    {
+      "column": "cat2",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "A0502",
+        "A0203",
+        "A0203"
+      ]
+    },
+    {
+      "column": "cat3",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "A05020100",
+        "A02030100",
+        "A02030100"
+      ]
+    },
+    {
+      "column": "lclsSystm1",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "FD",
+        "VE",
+        "VE"
+      ]
+    },
+    {
+      "column": "lclsSystm2",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "FD01",
+        "VE04",
+        "VE04"
+      ]
+    },
+    {
+      "column": "lclsSystm3",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "FD010100",
+        "VE040200",
+        "VE040200"
+      ]
+    },
+    {
+      "column": "normalized_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "food",
+        "tourist_attraction",
+        "tourist_attraction"
+      ]
+    },
+    {
+      "column": "area_code",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "37",
+        "37",
+        "37"
+      ]
+    },
+    {
+      "column": "sigungu_code",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "column": "zipcode",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "54131",
+        "54033",
+        "54026"
+      ]
+    },
+    {
+      "column": "tel",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "first_image",
+      "null_count": 5,
+      "null_ratio": 0.1923,
+      "samples": [
+        "http://tong.visitkorea.or.kr/cms/resource/50/3080250_image2_1.JPG",
+        "http://tong.visitkorea.or.kr/cms/resource/32/2642432_image2_1.jpg",
+        "http://tong.visitkorea.or.kr/cms/resource/70/3351370_image2_1.jpg"
+      ]
+    },
+    {
+      "column": "created_time",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "20181121202811",
+        "20190610190116",
+        "20200317015024"
+      ]
+    },
+    {
+      "column": "modified_time",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "20250311140711",
+        "20250711100057",
+        "20250711095939"
+      ]
+    },
+    {
+      "column": "detail_status",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "fetched",
+        "fetched",
+        "not_collected"
+      ]
+    },
+    {
+      "column": "acc_wheelchair_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_wheelchair_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_exit_raw",
+      "null_count": 25,
+      "null_ratio": 0.9615,
+      "samples": [
+        "주출입구는 턱이 없어 휠체어 접근 가능함(수동문)"
+      ]
+    },
+    {
+      "column": "acc_exit_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_elevator_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_elevator_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_parking_raw",
+      "null_count": 25,
+      "null_ratio": 0.9615,
+      "samples": [
+        "장애인 주차장 있음"
+      ]
+    },
+    {
+      "column": "acc_parking_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_restroom_raw",
+      "null_count": 25,
+      "null_ratio": 0.9615,
+      "samples": [
+        "대변기, 대변기 등받이 있음, 유아용 보호의자 있음,호출벨 있음"
+      ]
+    },
+    {
+      "column": "acc_restroom_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_route_raw",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "출입구까지 턱이 없어 휠체어 접근 가능함",
+        "출입구까지 단차가 없어 휠체어 접근 가능함"
+      ]
+    },
+    {
+      "column": "acc_route_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "True",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_room_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_room_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_ticketoffice_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_ticketoffice_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_promotion_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_promotion_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_braileblock_raw",
+      "null_count": 25,
+      "null_ratio": 0.9615,
+      "samples": [
+        "점자블록 있음 (화장실 앞)"
+      ]
+    },
+    {
+      "column": "acc_braileblock_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_brailepromotion_raw",
+      "null_count": 25,
+      "null_ratio": 0.9615,
+      "samples": [
+        "촉지·음성 안내판 있음"
+      ]
+    },
+    {
+      "column": "acc_brailepromotion_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_audioguide_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_audioguide_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_videoguide_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_videoguide_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_signguide_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_signguide_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_guidesystem_raw",
+      "null_count": 25,
+      "null_ratio": 0.9615,
+      "samples": [
+        "경사로 핸드레일 점자 표시 있음"
+      ]
+    },
+    {
+      "column": "acc_guidesystem_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_guidehuman_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_guidehuman_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_helpdog_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_helpdog_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_blindhandicapetc_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_blindhandicapetc_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_hearinghandicapetc_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_hearinghandicapetc_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_hearingroom_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_hearingroom_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_auditorium_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_auditorium_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_publictransport_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_publictransport_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_stroller_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_stroller_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_lactationroom_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_lactationroom_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_babysparechair_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_babysparechair_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_infantsfamilyetc_raw",
+      "null_count": 25,
+      "null_ratio": 0.9615,
+      "samples": [
+        "장애인 화장실 내 유아용 보호의자 있음"
+      ]
+    },
+    {
+      "column": "acc_infantsfamilyetc_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_handicapetc_raw",
+      "null_count": 25,
+      "null_ratio": 0.9615,
+      "samples": [
+        "의자식 테이블 있음_무장애 편의시설"
+      ]
+    },
+    {
+      "column": "acc_handicapetc_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "True",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_bigprint_raw",
+      "null_count": 26,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_bigprint_available",
+      "null_count": 24,
+      "null_ratio": 0.9231,
+      "samples": [
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "K1_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "경암동철길마을",
+        "군산시간여행마을"
+      ]
+    },
+    {
+      "column": "K2_address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)",
+        "전북특별자치도 군산시 내항1길 8 (장미동)"
+      ]
+    },
+    {
+      "column": "K3_latitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "35.9679251522",
+        "35.9813520474",
+        "35.9887036766"
+      ]
+    },
+    {
+      "column": "K4_longitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "126.698206251",
+        "126.7362330582",
+        "126.718131709"
+      ]
+    },
+    {
+      "column": "K5_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "food",
+        "tourist_attraction",
+        "tourist_attraction"
+      ]
+    }
+  ],
+  "identifier_column": "source_id",
+  "unique_ids": 26,
+  "duplicate_id_count": 0,
+  "k_mapping": {
+    "address": "K2",
+    "normalized_address": "K2",
+    "latitude": "K3",
+    "longitude": "K4",
+    "contenttypeid": "K5",
+    "cat1": "K5",
+    "cat2": "K5",
+    "cat3": "K5",
+    "lclsSystm1": "K1",
+    "lclsSystm2": "K5",
+    "lclsSystm3": "K5",
+    "normalized_category": "K5",
+    "area_code": "K1",
+    "sigungu_code": "K1",
+    "created_time": "K4_temporal",
+    "modified_time": "K4_temporal",
+    "K1_name": "K1",
+    "K2_address": "K2",
+    "K3_latitude": "K3",
+    "K4_longitude": "K4",
+    "K5_category": "K5"
+  },
+  "coordinate_check": {
+    "lat_column": "latitude",
+    "lon_column": "longitude",
+    "checked": 26,
+    "missing": 0,
+    "out_of_range": 0,
+    "valid": 26
+  },
+  "inspected_at": "2026-10-12T11:44:12.891364"
+}

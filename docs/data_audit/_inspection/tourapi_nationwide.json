@@ -1,0 +1,319 @@
+{
+  "dataset_id": "DS-TOURAPI-KR",
+  "file_path": "D:\\JDT-data-audit\\data\\normalized\\tourapi_normalized.csv",
+  "file_size_bytes": 22519826,
+  "sha256": "e7245f108fccd5ff962218cdfb9dc39e309e17421a416259aaf3cd792fef33dc",
+  "row_count": 49613,
+  "column_count": 25,
+  "column_names": [
+    "source",
+    "source_id",
+    "name",
+    "normalized_name",
+    "address",
+    "normalized_address",
+    "latitude",
+    "longitude",
+    "contenttypeid",
+    "cat1",
+    "cat2",
+    "cat3",
+    "normalized_category",
+    "area_code",
+    "sigungu_code",
+    "zipcode",
+    "created_time",
+    "modified_time",
+    "first_image",
+    "copyright_type",
+    "K1_name",
+    "K2_address",
+    "K3_latitude",
+    "K4_longitude",
+    "K5_category"
+  ],
+  "columns": [
+    {
+      "column": "source",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "TOUR_API",
+        "TOUR_API",
+        "TOUR_API"
+      ]
+    },
+    {
+      "column": "source_id",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2750144",
+        "2805408",
+        "2750143"
+      ]
+    },
+    {
+      "column": "name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "가가상점",
+        "가가와",
+        "가가책방"
+      ]
+    },
+    {
+      "column": "normalized_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "가가상점",
+        "가가와",
+        "가가책방"
+      ]
+    },
+    {
+      "column": "address",
+      "null_count": 965,
+      "null_ratio": 0.0195,
+      "samples": [
+        "충청남도 공주시 감영길 3 (반죽동)",
+        "부산광역시 부산진구 중앙번영로 (6)",
+        "충청남도 공주시 당간지주길 10 (반죽동) (반죽동)"
+      ]
+    },
+    {
+      "column": "normalized_address",
+      "null_count": 965,
+      "null_ratio": 0.0195,
+      "samples": [
+        "충청남도 공주시 감영길 3 (반죽동)",
+        "부산광역시 부산진구 중앙번영로 (6)",
+        "충청남도 공주시 당간지주길 10 (반죽동) (반죽동)"
+      ]
+    },
+    {
+      "column": "latitude",
+      "null_count": 52,
+      "null_ratio": 0.001,
+      "samples": [
+        "36.4528799330",
+        "35.1447671591569",
+        "36.4520715077"
+      ]
+    },
+    {
+      "column": "longitude",
+      "null_count": 52,
+      "null_ratio": 0.001,
+      "samples": [
+        "127.1216584808",
+        "129.059799436643",
+        "127.1219601080"
+      ]
+    },
+    {
+      "column": "contenttypeid",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "38",
+        "39",
+        "14"
+      ]
+    },
+    {
+      "column": "cat1",
+      "null_count": 30864,
+      "null_ratio": 0.6221,
+      "samples": [
+        "A01",
+        "A01",
+        "A05"
+      ]
+    },
+    {
+      "column": "cat2",
+      "null_count": 30864,
+      "null_ratio": 0.6221,
+      "samples": [
+        "A0101",
+        "A0101",
+        "A0502"
+      ]
+    },
+    {
+      "column": "cat3",
+      "null_count": 30864,
+      "null_ratio": 0.6221,
+      "samples": [
+        "A01011300",
+        "A01011200",
+        "A05020100"
+      ]
+    },
+    {
+      "column": "normalized_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "shopping",
+        "food",
+        "cultural_facility"
+      ]
+    },
+    {
+      "column": "area_code",
+      "null_count": 30990,
+      "null_ratio": 0.6246,
+      "samples": [
+        "38",
+        "38",
+        "32"
+      ]
+    },
+    {
+      "column": "sigungu_code",
+      "null_count": 30992,
+      "null_ratio": 0.6247,
+      "samples": [
+        "12",
+        "21",
+        "15"
+      ]
+    },
+    {
+      "column": "zipcode",
+      "null_count": 1178,
+      "null_ratio": 0.0237,
+      "samples": [
+        "32546",
+        "47361",
+        "32549"
+      ]
+    },
+    {
+      "column": "created_time",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "20210928012320",
+        "20220125140006",
+        "20210928012011"
+      ]
+    },
+    {
+      "column": "modified_time",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "20260831150117",
+        "20260227145625",
+        "20261001145814"
+      ]
+    },
+    {
+      "column": "first_image",
+      "null_count": 7695,
+      "null_ratio": 0.1551,
+      "samples": [
+        "https://tong.visitkorea.or.kr/cms/resource/48/4106048_image2_1.jpg",
+        "https://tong.visitkorea.or.kr/cms/resource/06/3564906_image2_1.jpg",
+        "http://tong.visitkorea.or.kr/cms/resource/28/3572128_image2_1.jpg"
+      ]
+    },
+    {
+      "column": "copyright_type",
+      "null_count": 7695,
+      "null_ratio": 0.1551,
+      "samples": [
+        "Type3",
+        "Type3",
+        "Type1"
+      ]
+    },
+    {
+      "column": "K1_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "가가상점",
+        "가가와",
+        "가가책방"
+      ]
+    },
+    {
+      "column": "K2_address",
+      "null_count": 965,
+      "null_ratio": 0.0195,
+      "samples": [
+        "충청남도 공주시 감영길 3 (반죽동)",
+        "부산광역시 부산진구 중앙번영로 (6)",
+        "충청남도 공주시 당간지주길 10 (반죽동) (반죽동)"
+      ]
+    },
+    {
+      "column": "K3_latitude",
+      "null_count": 52,
+      "null_ratio": 0.001,
+      "samples": [
+        "36.4528799330",
+        "35.1447671591569",
+        "36.4520715077"
+      ]
+    },
+    {
+      "column": "K4_longitude",
+      "null_count": 52,
+      "null_ratio": 0.001,
+      "samples": [
+        "127.1216584808",
+        "129.059799436643",
+        "127.1219601080"
+      ]
+    },
+    {
+      "column": "K5_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "shopping",
+        "food",
+        "cultural_facility"
+      ]
+    }
+  ],
+  "identifier_column": "source_id",
+  "unique_ids": 49613,
+  "duplicate_id_count": 0,
+  "k_mapping": {
+    "address": "K2",
+    "normalized_address": "K2",
+    "latitude": "K3",
+    "longitude": "K4",
+    "contenttypeid": "K5",
+    "cat1": "K5",
+    "cat2": "K5",
+    "cat3": "K5",
+    "normalized_category": "K5",
+    "area_code": "K1",
+    "sigungu_code": "K1",
+    "created_time": "K4_temporal",
+    "modified_time": "K4_temporal",
+    "K1_name": "K1",
+    "K2_address": "K2",
+    "K3_latitude": "K3",
+    "K4_longitude": "K4",
+    "K5_category": "K5"
+  },
+  "coordinate_check": {
+    "lat_column": "latitude",
+    "lon_column": "longitude",
+    "checked": 49560,
+    "missing": 52,
+    "out_of_range": 1563,
+    "valid": 47997
+  },
+  "inspected_at": "2026-10-12T11:44:12.038069"
+}
