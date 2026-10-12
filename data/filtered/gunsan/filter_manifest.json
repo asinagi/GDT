@@ -1,0 +1,28 @@
+{
+  "target": "군산시 (전북특별자치도 areaCode=37 sigunguCode=2)",
+  "generated_at": "2026-10-12",
+  "datasets": {
+    "tourapi": {
+      "source": "data\\normalized\\tourapi_normalized.csv",
+      "output": "data\\filtered\\gunsan\\tourapi_gunsan.csv",
+      "total_rows": 49613,
+      "gunsan_rows": 115,
+      "filter": "area_code=37 AND sigungu_code=2"
+    },
+    "foodservice": {
+      "source": "data\\normalized\\foodservice_normalized.csv",
+      "output": "data\\filtered\\gunsan\\foodservice_gunsan.csv",
+      "total_rows": 3160064,
+      "gunsan_rows": 18402,
+      "filter": "address contains '군산시'"
+    },
+    "accessibility": {
+      "source": "data\\normalized\\accessibility_normalized.csv",
+      "output": "data\\filtered\\gunsan\\accessibility_gunsan.csv",
+      "total_rows": 9629,
+      "gunsan_rows": 26,
+      "filter": "area_code=37 AND sigungu_code=2"
+    }
+  },
+  "note": "이 파일들은 전국 정규화 데이터의 서비스 계층 필터 결과다. 원본 전국 데이터(data/normalized/)는 변경되지 않는다."
+}
