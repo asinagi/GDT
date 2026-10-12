@@ -1,14 +1,10 @@
 """
-한국관광공사 무장애 여행 정보 (KorWithService2) 전국 수집 스크립트.
+한국관광공사 무장애 여행 정보 (KorWithService2) 수집 스크립트.
 
 Phase 1: areaBasedList2 전국 목록 수집 (~10 API calls)
-Phase 2: detailWithTour2 무장애 상세 수집 (contentid별, checkpoint/resume)
+Phase 2: detailWithTour2 무장애 상세 수집 — 군산시(areacode=37, sigungucode=2) 항목만
 
-개발계정 1,000회/일 제한:
-  - 목록 수집:  ~10회
-  - 상세 수집:  최대 DETAIL_QUOTA_PER_RUN회 (기본 980)
-  - 재실행 시 이미 수집한 contentid 건너뜀
-  - 전체 9,629건 완료까지 약 10일 소요
+군산시 항목: 26건 → 1회 실행으로 완료
 """
 
 import json
@@ -190,15 +186,24 @@ def save_cache(cache):
         json.dump(cache, f, ensure_ascii=False, indent=2)
 
 
+GUNSAN_AREA = "37"
+GUNSAN_SIGUNGU = "2"
+
+
 def collect_details(all_items):
-    print("\n=== Phase 2: detailWithTour2 무장애 상세 수집 ===")
+    print("\n=== Phase 2: detailWithTour2 무장애 상세 수집 (군산시) ===")
 
     cache = load_cache()
 
-    all_ids = [item["contentid"] for item in all_items]
+    gunsan_items = [
+        item for item in all_items
+        if str(item.get("areacode", "")) == GUNSAN_AREA
+        and str(item.get("sigungucode", "")) == GUNSAN_SIGUNGU
+    ]
+    all_ids = [item["contentid"] for item in gunsan_items]
     pending = [cid for cid in all_ids if cid not in cache]
 
-    print(f"  전체 contentid: {len(all_ids)}")
+    print(f"  군산시 contentid: {len(all_ids)}")
     print(f"  이미 수집됨:     {len(cache)} (fetched + no_data)")
     print(f"  이번 실행 대상:  {min(len(pending), DETAIL_QUOTA_PER_RUN)}")
     print(f"  남은 미수집:     {len(pending)}")
@@ -291,16 +296,23 @@ fetched_count = sum(1 for v in cache.values() if v == "fetched")
 no_data_count = sum(1 for v in cache.values() if v == "no_data")
 error_count = sum(1 for v in cache.values() if str(v).startswith("error"))
 
+gunsan_ids = [
+    item["contentid"] for item in all_items
+    if str(item.get("areacode", "")) == GUNSAN_AREA
+    and str(item.get("sigungucode", "")) == GUNSAN_SIGUNGU
+]
 manifest = {
     "source": "KorWithService2",
     "list_endpoint": "areaBasedList2",
     "detail_endpoint": "detailWithTour2",
     "list_total": len(all_items),
+    "detail_scope": "군산시 (areacode=37, sigungucode=2)",
+    "detail_target": len(gunsan_ids),
     "detail_cache_total": len(cache),
     "detail_fetched": fetched_count,
     "detail_no_data": no_data_count,
     "detail_error": error_count,
-    "detail_pending": len(all_items) - len(cache),
+    "detail_pending": sum(1 for cid in gunsan_ids if cid not in cache),
 }
 
 with open(MANIFEST_FILE, "w", encoding="utf-8") as f:
