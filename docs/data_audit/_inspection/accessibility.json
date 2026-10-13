@@ -1,0 +1,970 @@
+{
+  "dataset_id": "DS-ACCESSIBILITY",
+  "file_path": "D:\\JDT-data-audit\\data\\normalized\\accessibility_normalized.csv",
+  "file_size_bytes": 5674322,
+  "sha256": "26011ab979b91f8c468db252d67623a0edd58b78a7ed313415580f50c14bd0b6",
+  "row_count": 9629,
+  "column_count": 85,
+  "column_names": [
+    "source",
+    "source_id",
+    "name",
+    "normalized_name",
+    "address",
+    "normalized_address",
+    "latitude",
+    "longitude",
+    "contenttypeid",
+    "cat1",
+    "cat2",
+    "cat3",
+    "lclsSystm1",
+    "lclsSystm2",
+    "lclsSystm3",
+    "normalized_category",
+    "area_code",
+    "sigungu_code",
+    "zipcode",
+    "tel",
+    "first_image",
+    "created_time",
+    "modified_time",
+    "detail_status",
+    "acc_wheelchair_raw",
+    "acc_wheelchair_available",
+    "acc_exit_raw",
+    "acc_exit_available",
+    "acc_elevator_raw",
+    "acc_elevator_available",
+    "acc_parking_raw",
+    "acc_parking_available",
+    "acc_restroom_raw",
+    "acc_restroom_available",
+    "acc_route_raw",
+    "acc_route_available",
+    "acc_room_raw",
+    "acc_room_available",
+    "acc_ticketoffice_raw",
+    "acc_ticketoffice_available",
+    "acc_promotion_raw",
+    "acc_promotion_available",
+    "acc_braileblock_raw",
+    "acc_braileblock_available",
+    "acc_brailepromotion_raw",
+    "acc_brailepromotion_available",
+    "acc_audioguide_raw",
+    "acc_audioguide_available",
+    "acc_videoguide_raw",
+    "acc_videoguide_available",
+    "acc_signguide_raw",
+    "acc_signguide_available",
+    "acc_guidesystem_raw",
+    "acc_guidesystem_available",
+    "acc_guidehuman_raw",
+    "acc_guidehuman_available",
+    "acc_helpdog_raw",
+    "acc_helpdog_available",
+    "acc_blindhandicapetc_raw",
+    "acc_blindhandicapetc_available",
+    "acc_hearinghandicapetc_raw",
+    "acc_hearinghandicapetc_available",
+    "acc_hearingroom_raw",
+    "acc_hearingroom_available",
+    "acc_auditorium_raw",
+    "acc_auditorium_available",
+    "acc_publictransport_raw",
+    "acc_publictransport_available",
+    "acc_stroller_raw",
+    "acc_stroller_available",
+    "acc_lactationroom_raw",
+    "acc_lactationroom_available",
+    "acc_babysparechair_raw",
+    "acc_babysparechair_available",
+    "acc_infantsfamilyetc_raw",
+    "acc_infantsfamilyetc_available",
+    "acc_handicapetc_raw",
+    "acc_handicapetc_available",
+    "acc_bigprint_raw",
+    "acc_bigprint_available",
+    "K1_name",
+    "K2_address",
+    "K3_latitude",
+    "K4_longitude",
+    "K5_category"
+  ],
+  "columns": [
+    {
+      "column": "source",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "KOR_WITH_SERVICE2",
+        "KOR_WITH_SERVICE2",
+        "KOR_WITH_SERVICE2"
+      ]
+    },
+    {
+      "column": "source_id",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "1433504",
+        "126273",
+        "129854"
+      ]
+    },
+    {
+      "column": "name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "가경 터미널시장",
+        "가계해수욕장",
+        "가나아트센터"
+      ]
+    },
+    {
+      "column": "normalized_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "가경터미널시장",
+        "가계해수욕장",
+        "가나아트센터"
+      ]
+    },
+    {
+      "column": "address",
+      "null_count": 1,
+      "null_ratio": 0.0001,
+      "samples": [
+        "충청북도 청주시 흥덕구 가경동 1438",
+        "전남광주통합특별시 진도군 고군면 신비의바닷길 47 (고군면)",
+        "서울특별시 종로구 평창30길 28 (평창동)"
+      ]
+    },
+    {
+      "column": "normalized_address",
+      "null_count": 1,
+      "null_ratio": 0.0001,
+      "samples": [
+        "충청북도 청주시 흥덕구 가경동 1438",
+        "전남광주통합특별시 진도군 고군면 신비의바닷길 47 (고군면)",
+        "서울특별시 종로구 평창30길 28 (평창동)"
+      ]
+    },
+    {
+      "column": "latitude",
+      "null_count": 13,
+      "null_ratio": 0.0014,
+      "samples": [
+        "36.6286",
+        "34.4354594945",
+        "37.6122904729365"
+      ]
+    },
+    {
+      "column": "longitude",
+      "null_count": 13,
+      "null_ratio": 0.0014,
+      "samples": [
+        "127.4341",
+        "126.3547412438",
+        "126.97512913242"
+      ]
+    },
+    {
+      "column": "contenttypeid",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "38",
+        "12",
+        "14"
+      ]
+    },
+    {
+      "column": "cat1",
+      "null_count": 5617,
+      "null_ratio": 0.5833,
+      "samples": [
+        "A01",
+        "A02",
+        "A02"
+      ]
+    },
+    {
+      "column": "cat2",
+      "null_count": 5617,
+      "null_ratio": 0.5833,
+      "samples": [
+        "A0101",
+        "A0202",
+        "A0202"
+      ]
+    },
+    {
+      "column": "cat3",
+      "null_count": 5617,
+      "null_ratio": 0.5833,
+      "samples": [
+        "A01011200",
+        "A02020600",
+        "A02020700"
+      ]
+    },
+    {
+      "column": "lclsSystm1",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "SH",
+        "NA",
+        "VE"
+      ]
+    },
+    {
+      "column": "lclsSystm2",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "SH06",
+        "NA02",
+        "VE07"
+      ]
+    },
+    {
+      "column": "lclsSystm3",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "SH060200",
+        "NA020900",
+        "VE070600"
+      ]
+    },
+    {
+      "column": "normalized_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "shopping",
+        "tourist_attraction",
+        "cultural_facility"
+      ]
+    },
+    {
+      "column": "area_code",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "43",
+        "38",
+        "11"
+      ]
+    },
+    {
+      "column": "sigungu_code",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "113",
+        "21",
+        "110"
+      ]
+    },
+    {
+      "column": "zipcode",
+      "null_count": 38,
+      "null_ratio": 0.0039,
+      "samples": [
+        "28398",
+        "58911",
+        "03004"
+      ]
+    },
+    {
+      "column": "tel",
+      "null_count": 9627,
+      "null_ratio": 0.9998,
+      "samples": [
+        "062-515-6560",
+        "070-4681-0675"
+      ]
+    },
+    {
+      "column": "first_image",
+      "null_count": 1643,
+      "null_ratio": 0.1706,
+      "samples": [
+        "https://tong.visitkorea.or.kr/cms/resource/50/3492550_image2_1.jpg",
+        "http://tong.visitkorea.or.kr/cms/resource/36/3079736_image2_1.jpg",
+        "https://tong.visitkorea.or.kr/cms/resource/11/3506711_image2_1.jpg"
+      ]
+    },
+    {
+      "column": "created_time",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "20111111014944",
+        "20031107090000",
+        "20071106103314"
+      ]
+    },
+    {
+      "column": "modified_time",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "20260813160615",
+        "20260630184428",
+        "20260311100340"
+      ]
+    },
+    {
+      "column": "detail_status",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "fetched",
+        "fetched",
+        "fetched"
+      ]
+    },
+    {
+      "column": "acc_wheelchair_raw",
+      "null_count": 9411,
+      "null_ratio": 0.9774,
+      "samples": [
+        "대여가능",
+        "대여가능",
+        "대여 가능(1대/프론트)"
+      ]
+    },
+    {
+      "column": "acc_wheelchair_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_exit_raw",
+      "null_count": 8927,
+      "null_ratio": 0.9271,
+      "samples": [
+        "주출입구는 턱이 없어 휠체어 접근 가능함",
+        "지하주차장 입구는 단차가 없어 휠체어 접근 가능함",
+        "출입통로 형태 : 상시 개방형<br/>출입통로가 넓어 휠체어, 전동 스쿠터 사용자 진입 쉬움.<br/>경사로 있음."
+      ]
+    },
+    {
+      "column": "acc_exit_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "True",
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_elevator_raw",
+      "null_count": 9337,
+      "null_ratio": 0.9697,
+      "samples": [
+        "엘리베이터 있음",
+        "엘리베이터 있음",
+        "엘리베이터 있음. 점자 표기 및 비상벨 구비"
+      ]
+    },
+    {
+      "column": "acc_elevator_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_parking_raw",
+      "null_count": 8975,
+      "null_ratio": 0.9321,
+      "samples": [
+        "장애인 주차장 있음(2)_무장애 편의시설",
+        "장애인 전용 주차구역 있음(가계리 경로당 근처 대형주차장)_무장애 편의시설",
+        "장애인 전용 주차구역 있음_무장애 편의정보"
+      ]
+    },
+    {
+      "column": "acc_parking_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "True",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_restroom_raw",
+      "null_count": 9052,
+      "null_ratio": 0.9401,
+      "samples": [
+        "장애인 전용 화장실 있음(주차장 안 아름다운가계 화장실,경사로설치)",
+        "장애인 화장실 있음",
+        "시안미술관 내에 위치한 장애인 전용 화장실 이용_무장애 편의시설"
+      ]
+    },
+    {
+      "column": "acc_restroom_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_route_raw",
+      "null_count": 8841,
+      "null_ratio": 0.9182,
+      "samples": [
+        "출입구까지 턱이 없어 휠체어 접근 가능함",
+        "해변가에 접근 가능한 경사로가 있으나 모래로 된 길임",
+        "주출입구는 계단이 있어 지하주차장 입구를 통해 접근 가능함"
+      ]
+    },
+    {
+      "column": "acc_route_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "True",
+        "True",
+        "True"
+      ]
+    },
+    {
+      "column": "acc_room_raw",
+      "null_count": 9587,
+      "null_ratio": 0.9956,
+      "samples": [
+        "장애인 객실 있음",
+        "무장애 카라반 2대",
+        "장애인 객실 있음"
+      ]
+    },
+    {
+      "column": "acc_room_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_ticketoffice_raw",
+      "null_count": 9622,
+      "null_ratio": 0.9993,
+      "samples": [
+        "매표소 있음",
+        "매표소 있음 (상판 높이 90cm 이하 / 깊이 45cm 이상)",
+        "매표소 있음(높이 높음)"
+      ]
+    },
+    {
+      "column": "acc_ticketoffice_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_promotion_raw",
+      "null_count": 9626,
+      "null_ratio": 0.9997,
+      "samples": [
+        "열린관광지 리플렛 있음",
+        "열린관광지 리플렛 있음",
+        "홍보 리플릿"
+      ]
+    },
+    {
+      "column": "acc_promotion_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_braileblock_raw",
+      "null_count": 9485,
+      "null_ratio": 0.985,
+      "samples": [
+        "점자블록 있음(아름다운가계 화장실 앞)_시각장애인 편의시설",
+        "점자블록 있음(주요시설 앞)_시각장애인 편의시설",
+        "점자블록 있음"
+      ]
+    },
+    {
+      "column": "acc_braileblock_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "True",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_brailepromotion_raw",
+      "null_count": 9561,
+      "null_ratio": 0.9929,
+      "samples": [
+        "점자안내판 있음_시각장애인 편의시설",
+        "안내데스크에 점자홍보물 있음",
+        "위치 : 안내데스크"
+      ]
+    },
+    {
+      "column": "acc_brailepromotion_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_audioguide_raw",
+      "null_count": 9567,
+      "null_ratio": 0.9936,
+      "samples": [
+        "음성안내기 있음",
+        "오디오 가이드 있음",
+        "음성시스템"
+      ]
+    },
+    {
+      "column": "acc_audioguide_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_videoguide_raw",
+      "null_count": 9628,
+      "null_ratio": 0.9999,
+      "samples": [
+        "수화영상도서 제공(홈페이지)_청각장애인 편의시설"
+      ]
+    },
+    {
+      "column": "acc_videoguide_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_signguide_raw",
+      "null_count": 9629,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_signguide_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_guidesystem_raw",
+      "null_count": 9624,
+      "null_ratio": 0.9995,
+      "samples": [
+        "촉지도식 점자 안내판 있음",
+        "촉지도식 점자 안내판 있음, 음성 안내 서비스 있음",
+        "경사로 핸드레일 점자 표시 있음"
+      ]
+    },
+    {
+      "column": "acc_guidesystem_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_guidehuman_raw",
+      "null_count": 9592,
+      "null_ratio": 0.9962,
+      "samples": [
+        "안내요원 있음",
+        "안내요원 있음",
+        "안내요원 있음"
+      ]
+    },
+    {
+      "column": "acc_guidehuman_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_helpdog_raw",
+      "null_count": 9542,
+      "null_ratio": 0.991,
+      "samples": [
+        "동반가능_시각장애인 편의시설",
+        "동반가능_시각장애인 편의시설",
+        "보조견 동반 가능"
+      ]
+    },
+    {
+      "column": "acc_helpdog_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_blindhandicapetc_raw",
+      "null_count": 9588,
+      "null_ratio": 0.9957,
+      "samples": [
+        "점자블록 있음, 보조견동반 가능",
+        "점자블록 있음",
+        "점자블록 있음"
+      ]
+    },
+    {
+      "column": "acc_blindhandicapetc_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_hearinghandicapetc_raw",
+      "null_count": 9620,
+      "null_ratio": 0.9991,
+      "samples": [
+        "점자 키오스크 있음",
+        "음성시스템",
+        "카지노객실 청각장애인용 초인종 있음"
+      ]
+    },
+    {
+      "column": "acc_hearinghandicapetc_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_hearingroom_raw",
+      "null_count": 9629,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "acc_hearingroom_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_auditorium_raw",
+      "null_count": 9576,
+      "null_ratio": 0.9945,
+      "samples": [
+        "장애인 전용 관람석 있음(대강당 1층 3석)",
+        "장애인 전용 관람석 있음(7개)",
+        "장애인 전용 관람석 있음(10석, 대극장 1층 6석 + 2층 4석)"
+      ]
+    },
+    {
+      "column": "acc_auditorium_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_publictransport_raw",
+      "null_count": 9440,
+      "null_ratio": 0.9804,
+      "samples": [
+        "227번버스, 자루뫼역 하차 후 도보 2분",
+        "대중교통 이용 가능 : 상공회의소 정류장저상버스 운행 : 수완12, 지원25, 지원56번",
+        "대중교통 이용가능 : 삼산사거리(한국아파트) 정류장.저상버스 운행 : 10,34,79,526번"
+      ]
+    },
+    {
+      "column": "acc_publictransport_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_stroller_raw",
+      "null_count": 9497,
+      "null_ratio": 0.9863,
+      "samples": [
+        "대여가능",
+        "유모차 대여 가능 (24개월 미만 유아만 가능)",
+        "대여가능"
+      ]
+    },
+    {
+      "column": "acc_stroller_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_lactationroom_raw",
+      "null_count": 9479,
+      "null_ratio": 0.9844,
+      "samples": [
+        "수유실 있음 (가나어린이미술관 내)",
+        "수유실 있음(영관 6층, 테크노관 5층, 리빙관 4층)",
+        "수유실 있음 (로마 키즈카페 옆)"
+      ]
+    },
+    {
+      "column": "acc_lactationroom_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_babysparechair_raw",
+      "null_count": 9569,
+      "null_ratio": 0.9938,
+      "samples": [
+        "유아용 보조의자 있음",
+        "구비",
+        "아기의자 9개"
+      ]
+    },
+    {
+      "column": "acc_babysparechair_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_infantsfamilyetc_raw",
+      "null_count": 9531,
+      "null_ratio": 0.9898,
+      "samples": [
+        "어린이화장실있음 (어린이체험관 내), 화장실에 기저귀교환대 있음, 실내외 놀이터 이용가능, 아이들을 위한 다양체험 프로그램 운영, 카페 내 간식(샌드위치,쿠키등) 판매",
+        "유아 식기 있음",
+        "유아용 식기 있음"
+      ]
+    },
+    {
+      "column": "acc_infantsfamilyetc_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_handicapetc_raw",
+      "null_count": 9478,
+      "null_ratio": 0.9843,
+      "samples": [
+        "의자식 테이블 있음_무장애 편의시설",
+        "의자식 테이블 있음",
+        "의자식 테이블 있음_무장애 편의시설"
+      ]
+    },
+    {
+      "column": "acc_handicapetc_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "acc_bigprint_raw",
+      "null_count": 9627,
+      "null_ratio": 0.9998,
+      "samples": [
+        "위치 : 안내데스크",
+        "큰활자홍보물 있음(점자안내문)"
+      ]
+    },
+    {
+      "column": "acc_bigprint_available",
+      "null_count": 8650,
+      "null_ratio": 0.8983,
+      "samples": [
+        "False",
+        "False",
+        "False"
+      ]
+    },
+    {
+      "column": "K1_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "가경터미널시장",
+        "가계해수욕장",
+        "가나아트센터"
+      ]
+    },
+    {
+      "column": "K2_address",
+      "null_count": 1,
+      "null_ratio": 0.0001,
+      "samples": [
+        "충청북도 청주시 흥덕구 가경동 1438",
+        "전남광주통합특별시 진도군 고군면 신비의바닷길 47 (고군면)",
+        "서울특별시 종로구 평창30길 28 (평창동)"
+      ]
+    },
+    {
+      "column": "K3_latitude",
+      "null_count": 13,
+      "null_ratio": 0.0014,
+      "samples": [
+        "36.6286",
+        "34.4354594945",
+        "37.6122904729365"
+      ]
+    },
+    {
+      "column": "K4_longitude",
+      "null_count": 13,
+      "null_ratio": 0.0014,
+      "samples": [
+        "127.4341",
+        "126.3547412438",
+        "126.97512913242"
+      ]
+    },
+    {
+      "column": "K5_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "shopping",
+        "tourist_attraction",
+        "cultural_facility"
+      ]
+    }
+  ],
+  "identifier_column": "source_id",
+  "unique_ids": 9629,
+  "duplicate_id_count": 0,
+  "k_mapping": {
+    "address": "K2",
+    "normalized_address": "K2",
+    "latitude": "K3",
+    "longitude": "K4",
+    "contenttypeid": "K5",
+    "cat1": "K5",
+    "cat2": "K5",
+    "cat3": "K5",
+    "lclsSystm1": "K1",
+    "lclsSystm2": "K5",
+    "lclsSystm3": "K5",
+    "normalized_category": "K5",
+    "area_code": "K1",
+    "sigungu_code": "K1",
+    "created_time": "K4_temporal",
+    "modified_time": "K4_temporal",
+    "K1_name": "K1",
+    "K2_address": "K2",
+    "K3_latitude": "K3",
+    "K4_longitude": "K4",
+    "K5_category": "K5"
+  },
+  "coordinate_check": {
+    "lat_column": "latitude",
+    "lon_column": "longitude",
+    "checked": 9616,
+    "missing": 13,
+    "out_of_range": 265,
+    "valid": 9351
+  },
+  "inspected_at": "2026-10-12T11:44:12.619028"
+}

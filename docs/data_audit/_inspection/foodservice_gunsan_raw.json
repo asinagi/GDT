@@ -1,0 +1,242 @@
+{
+  "dataset_id": "DS-FOODSERVICE-GUNSAN-RAW",
+  "file_path": "D:\\JDT-data-audit\\data\\raw\\foodservice\\foodservice_gunsan_raw.csv",
+  "file_size_bytes": 4225244,
+  "sha256": "64009f51ca52006e2fd1912c02d2561e89f5895b7a861ec03b5c2334c784a017",
+  "row_count": 18404,
+  "column_count": 22,
+  "column_names": [
+    "LCNS_NO",
+    "BSSH_NM",
+    "PRSDNT_NM",
+    "INDUTY_NM",
+    "PRMS_DT",
+    "LOCP_ADDR",
+    "TELNO",
+    "INSTT_NM",
+    "HG_LV",
+    "ASGN_GIGAN_FROM",
+    "ASGN_GIGAN_TO",
+    "PART_GBN",
+    "JOIN_YMD",
+    "APPT_YMD",
+    "CALC_YMD",
+    "CLSBIZ_DT",
+    "SITE_X",
+    "SITE_Y",
+    "LAST_UPDT_DTM",
+    "CRET_DTM",
+    "BSN_LCNS_LEDG_NO",
+    "PET_OUTIN_YN"
+  ],
+  "columns": [
+    {
+      "column": "LCNS_NO",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "19990484140",
+        "20190488195",
+        "20190488247"
+      ]
+    },
+    {
+      "column": "BSSH_NM",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "(구)동양식당",
+        "(사)군산발전포럼",
+        "(사)군산시새마을회"
+      ]
+    },
+    {
+      "column": "PRSDNT_NM",
+      "null_count": 18404,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "INDUTY_NM",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "일반음식점",
+        "일반음식점",
+        "일반음식점"
+      ]
+    },
+    {
+      "column": "PRMS_DT",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "19990329",
+        "20190326",
+        "20190411"
+      ]
+    },
+    {
+      "column": "LOCP_ADDR",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시",
+        "전북특별자치도 군산시",
+        "전북특별자치도 군산시"
+      ]
+    },
+    {
+      "column": "TELNO",
+      "null_count": 18404,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "INSTT_NM",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시",
+        "전북특별자치도 군산시",
+        "전북특별자치도 군산시"
+      ]
+    },
+    {
+      "column": "HG_LV",
+      "null_count": 18071,
+      "null_ratio": 0.9819,
+      "samples": [
+        "적합",
+        "적합",
+        "적합"
+      ]
+    },
+    {
+      "column": "ASGN_GIGAN_FROM",
+      "null_count": 18071,
+      "null_ratio": 0.9819,
+      "samples": [
+        "20250124",
+        "20240612",
+        "20250809"
+      ]
+    },
+    {
+      "column": "ASGN_GIGAN_TO",
+      "null_count": 18071,
+      "null_ratio": 0.9819,
+      "samples": [
+        "20270123",
+        "20260611",
+        "20280808"
+      ]
+    },
+    {
+      "column": "PART_GBN",
+      "null_count": 18401,
+      "null_ratio": 0.9998,
+      "samples": [
+        "지정",
+        "지정",
+        "지정"
+      ]
+    },
+    {
+      "column": "JOIN_YMD",
+      "null_count": 18404,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "APPT_YMD",
+      "null_count": 18404,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "CALC_YMD",
+      "null_count": 18404,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "CLSBIZ_DT",
+      "null_count": 6353,
+      "null_ratio": 0.3452,
+      "samples": [
+        "20010221",
+        "20190408",
+        "20190507"
+      ]
+    },
+    {
+      "column": "SITE_X",
+      "null_count": 131,
+      "null_ratio": 0.0071,
+      "samples": [
+        "126.7406141",
+        "126.746475",
+        "126.657023"
+      ]
+    },
+    {
+      "column": "SITE_Y",
+      "null_count": 131,
+      "null_ratio": 0.0071,
+      "samples": [
+        "35.9693869",
+        "35.9641929",
+        "35.9497088"
+      ]
+    },
+    {
+      "column": "LAST_UPDT_DTM",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2024-01-17 20:38:22.174902",
+        "2024-01-17 20:38:22.174902",
+        "2024-01-17 20:38:22.174902"
+      ]
+    },
+    {
+      "column": "CRET_DTM",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2015-05-23 02:04:58.522229",
+        "2019-03-26 17:00:00.793782",
+        "2019-04-11 17:00:00.992965"
+      ]
+    },
+    {
+      "column": "BSN_LCNS_LEDG_NO",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "1999001002176822",
+        "2019001000110775",
+        "2019001000135769"
+      ]
+    },
+    {
+      "column": "PET_OUTIN_YN",
+      "null_count": 17887,
+      "null_ratio": 0.9719,
+      "samples": [
+        "N",
+        "N",
+        "N"
+      ]
+    }
+  ],
+  "identifier_column": "BSN_LCNS_LEDG_NO",
+  "unique_ids": 18404,
+  "duplicate_id_count": 0,
+  "k_mapping": {},
+  "coordinate_check": {
+    "status": "no_coordinate_columns"
+  },
+  "inspected_at": "2026-10-12T11:44:12.858340"
+}

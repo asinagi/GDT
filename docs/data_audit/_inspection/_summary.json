@@ -1,0 +1,44 @@
+{
+  "DS-TOURAPI-GUNSAN": {
+    "row_count": 115,
+    "column_count": 25,
+    "sha256": "ba0914a482f2122c82b95da50c307bc1165c6fa23d293fcb7ff8512049af15b1",
+    "duplicate_id_count": 0,
+    "file_path": "D:\\JDT-data-audit\\data\\normalized\\tourapi_gunsan_normalized.csv"
+  },
+  "DS-TOURAPI-KR": {
+    "row_count": 49613,
+    "column_count": 25,
+    "sha256": "e7245f108fccd5ff962218cdfb9dc39e309e17421a416259aaf3cd792fef33dc",
+    "duplicate_id_count": 0,
+    "file_path": "D:\\JDT-data-audit\\data\\normalized\\tourapi_normalized.csv"
+  },
+  "DS-ACCESSIBILITY": {
+    "row_count": 9629,
+    "column_count": 85,
+    "sha256": "26011ab979b91f8c468db252d67623a0edd58b78a7ed313415580f50c14bd0b6",
+    "duplicate_id_count": 0,
+    "file_path": "D:\\JDT-data-audit\\data\\normalized\\accessibility_normalized.csv"
+  },
+  "DS-FOODSERVICE-GUNSAN-RAW": {
+    "row_count": 18404,
+    "column_count": 22,
+    "sha256": "64009f51ca52006e2fd1912c02d2561e89f5895b7a861ec03b5c2334c784a017",
+    "duplicate_id_count": 0,
+    "file_path": "D:\\JDT-data-audit\\data\\raw\\foodservice\\foodservice_gunsan_raw.csv"
+  },
+  "DS-PET-GUNSAN": {
+    "row_count": 115,
+    "column_count": 28,
+    "sha256": "274166ed9061b3b8c32b5388c5f07a4b3d80ffb1acfba6c0f7194a2578d3b95e",
+    "duplicate_id_count": 0,
+    "file_path": "D:\\JDT-data-audit\\data\\normalized\\tourapi_gunsan_pet_normalized.json"
+  },
+  "DS-ACCESSIBILITY-GUNSAN": {
+    "row_count": 26,
+    "column_count": 85,
+    "sha256": "ebeeb7feac9125a0a09f43c50a77287d2a5631d2334153a541e3a076d79da883",
+    "duplicate_id_count": 0,
+    "file_path": "D:\\JDT-data-audit\\data\\filtered\\gunsan\\accessibility_gunsan.csv"
+  }
+}
