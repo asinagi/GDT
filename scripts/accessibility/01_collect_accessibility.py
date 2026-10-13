@@ -292,15 +292,21 @@ collect_details(all_items)
 
 # 매니페스트 생성
 cache = load_cache()
-fetched_count = sum(1 for v in cache.values() if v == "fetched")
-no_data_count = sum(1 for v in cache.values() if v == "no_data")
-error_count = sum(1 for v in cache.values() if str(v).startswith("error"))
 
 gunsan_ids = [
     item["contentid"] for item in all_items
     if str(item.get("areacode", "")) == GUNSAN_AREA
     and str(item.get("sigungucode", "")) == GUNSAN_SIGUNGU
 ]
+
+# 전체 cache 기준 (누적 이력 보존)
+cache_fetched_total = sum(1 for v in cache.values() if v == "fetched")
+
+# Gunsan scope 기준 (detail_scope와 일관)
+gunsan_fetched = sum(1 for cid in gunsan_ids if cache.get(cid) == "fetched")
+gunsan_no_data = sum(1 for cid in gunsan_ids if cache.get(cid) == "no_data")
+gunsan_error = sum(1 for cid in gunsan_ids if str(cache.get(cid, "")).startswith("error"))
+
 manifest = {
     "source": "KorWithService2",
     "list_endpoint": "areaBasedList2",
@@ -309,9 +315,10 @@ manifest = {
     "detail_scope": "군산시 (areacode=37, sigungucode=2)",
     "detail_target": len(gunsan_ids),
     "detail_cache_total": len(cache),
-    "detail_fetched": fetched_count,
-    "detail_no_data": no_data_count,
-    "detail_error": error_count,
+    "cache_fetched_total": cache_fetched_total,
+    "detail_fetched": gunsan_fetched,
+    "detail_no_data": gunsan_no_data,
+    "detail_error": gunsan_error,
     "detail_pending": sum(1 for cid in gunsan_ids if cid not in cache),
 }
 

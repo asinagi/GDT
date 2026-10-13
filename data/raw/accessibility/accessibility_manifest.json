@@ -3,9 +3,12 @@
   "list_endpoint": "areaBasedList2",
   "detail_endpoint": "detailWithTour2",
   "list_total": 9629,
-  "detail_cache_total": 980,
-  "detail_fetched": 979,
+  "detail_scope": "군산시 (areacode=37, sigungucode=2)",
+  "detail_target": 26,
+  "detail_cache_total": 1004,
+  "cache_fetched_total": 1003,
+  "detail_fetched": 26,
   "detail_no_data": 0,
-  "detail_error": 1,
-  "detail_pending": 8649
+  "detail_error": 0,
+  "detail_pending": 0
 }
