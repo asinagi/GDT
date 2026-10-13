@@ -1,0 +1,26 @@
+column_name,meaning,data_type,example_value,k_role,null_ratio_nationwide,null_ratio_gunsan,notes
+source,원천 식별자,string,TOUR_API,Provenance,0.0,0.0,고정값
+source_id,TourAPI contentid,string,2568281,PK/Source ID,0.0,0.0,49613건 100% 고유; Accessibility·Pet와 직접 연결
+name,원본 장소명,string,갈비스토리,서비스 속성,0.0,0.0,
+normalized_name,정규화 장소명,string,갈비스토리,MATCH 보조,0.0,0.0,공백·특수문자 제거
+address,원본 주소,string,전북특별자치도 군산시 하나운1길 15,K3 도로명주소,0.019,0.0,
+normalized_address,정규화 주소,string,전북특별자치도 군산시 하나운1길 15,K3 도로명주소,0.019,0.0,
+latitude,위도 WGS84,decimal,35.9679251522,K2 좌표,0.001,0.0,
+longitude,경도 WGS84,decimal,126.6982062510,K2 좌표,0.001,0.0,
+contenttypeid,콘텐츠 유형 숫자 코드,string,39,K5 분류,0.0,0.0,
+cat1,TourAPI 대분류 코드,string,A01,K5 분류,0.622,0.0,전국 62.2% 결측 주의
+cat2,TourAPI 중분류 코드,string,A0101,K5 분류,0.622,0.0,
+cat3,TourAPI 소분류 코드,string,A01011300,K5 분류,0.622,0.0,
+normalized_category,정규화 분류,string,food,K5 분류,0.0,0.0,8개 값
+area_code,광역시도 코드,string,37,K1 행정구역,0.625,0.0,전국 62.5% 결측; 군산=37
+sigungu_code,시군구 코드,string,2,K1 행정구역,0.625,0.0,area_code와 조합; 군산=2
+zipcode,우편번호,string,54093,서비스 속성,0.024,0.009,
+created_time,최초 등록 일시,string,20210928012320,K4 시간,0.0,0.0,YYYYMMDDHHmmss 형식
+modified_time,최종 수정 일시,string,20260831150117,K4 시간,0.0,0.0,YYYYMMDDHHmmss 형식
+first_image,대표 이미지 URL,string,https://tong.visitkorea.or.kr/...,서비스 속성,0.155,0.287,
+copyright_type,이미지 저작권 유형,string,Type3,Provenance,0.155,0.287,first_image와 동일 결측률
+K1_name,(임시) 정규화 장소명 복사,string,갈비스토리,—,0.0,0.0,K1(행정구역코드) 아님; 구 임시 컬럼
+K2_address,(임시) address 복사,string,전북특별자치도 군산시...,—,0.019,0.0,구 임시 컬럼 (수업 K2=좌표)
+K3_latitude,(임시) latitude 복사,decimal,35.9679251522,—,0.001,0.0,구 임시 컬럼 (수업 K3=주소)
+K4_longitude,(임시) longitude 복사,decimal,126.6982062510,—,0.001,0.0,구 임시 컬럼 (수업 K4=시간)
+K5_category,(임시) normalized_category 복사,string,food,—,0.0,0.0,구 임시 컬럼

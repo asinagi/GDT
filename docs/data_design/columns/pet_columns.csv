@@ -1,0 +1,29 @@
+column_name,meaning,data_type,example_value,k_role,null_ratio_gunsan,notes
+source,원천 식별자,string,TOUR_API,Provenance,0.0,고정값
+source_id,TourAPI contentid,string,2568281,PK/Source ID,0.0,TourAPI와 직접 연결
+contentid,TourAPI contentid (중복),string,2568281,PK/Source ID,0.0,source_id와 동일값
+name,원본 장소명,string,갈비스토리,서비스 속성,0.0,TourAPI name과 동일
+normalized_name,정규화 장소명,string,갈비스토리,MATCH 보조,0.0,
+address,주소,string,전북특별자치도 군산시 하나운1길 15,K3 도로명주소,0.0,TourAPI address 복사
+normalized_address,정규화 주소,string,전북특별자치도 군산시 하나운1길 15,K3 도로명주소,0.0,
+latitude,위도 WGS84,decimal,35.9679251522,K2 좌표,0.0,TourAPI에서 복사
+longitude,경도 WGS84,decimal,126.6982062510,K2 좌표,0.0,TourAPI에서 복사
+normalized_category,정규화 분류,string,food,K5 분류,0.0,TourAPI와 동일 체계
+pet_data_status,반려동물 정보 등록 상태,string,NO_DATA,서비스 속성,0.0,AVAILABLE(4건) / NO_DATA(111건)
+pet_allowed,반려동물 동반 허용 여부,string/null,(없음),서비스 속성,0.965,96.5% 결측 (NO_DATA 행)
+acmpy_type,동반 유형,string/null,(없음),서비스 속성,0.965,96.5% 결측
+acmpy_psbl_cpam,동반 가능 반려동물,string/null,(없음),서비스 속성,0.983,98.3% 결측
+acmpy_need_mtr,동반 시 준비물,string/null,(없음),서비스 속성,0.983,98.3% 결측
+etc_acmpy_info_raw,기타 동반 정보 원문,string/null,(없음),서비스 속성,0.983,98.3% 결측
+etc_acmpy_info,기타 동반 정보 정제,string/null,(없음),서비스 속성,0.983,98.3% 결측
+rela_poses_fclty,관련 편의시설,string/null,(없음),서비스 속성,1.0,100% 결측
+rela_purc_prdlst,구입 가능 용품,string/null,(없음),서비스 속성,1.0,100% 결측
+rela_rntl_prdlst,대여 가능 용품,string/null,(없음),서비스 속성,1.0,100% 결측
+rela_frnsh_prdlst,제공 가능 용품,string/null,(없음),서비스 속성,1.0,100% 결측
+rela_acdnt_risk_mtr,사고 위험 물질,string/null,(없음),서비스 속성,1.0,100% 결측
+raw_pet_fields,원시 API 응답 필드,JSON/null,(없음),Provenance,0.965,96.5% 결측 (NO_DATA)
+K1_name,(임시) 정규화 장소명 복사,string,갈비스토리,—,0.0,K1 아님; 구 임시 컬럼; area_code 없으므로 K1 해당 없음
+K2_address,(임시) address 복사,string,전북특별자치도...,—,0.0,구 임시 컬럼
+K3_latitude,(임시) latitude 복사,decimal,35.9679...,—,0.0,구 임시 컬럼
+K4_longitude,(임시) longitude 복사,decimal,126.698...,—,0.0,구 임시 컬럼
+K5_category,(임시) normalized_category 복사,string,food,—,0.0,구 임시 컬럼

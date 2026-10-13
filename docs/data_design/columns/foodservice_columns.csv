@@ -1,0 +1,44 @@
+column_name,meaning,data_type,example_value,k_role,null_ratio_gunsan_raw,notes
+BSN_LCNS_LEDG_NO,사업자등록 식품접객업 관리번호,string,1999001002176822,PK/Source ID,0.0,원시 고유 PK; TourAPI contentid와 다른 체계
+LCNS_NO,허가 번호,string,19990484140,서비스 속성,0.0,
+BSSH_NM,업소명,string,갈비스토리,MATCH 보조,0.0,fuzzy 매칭에 사용
+PRSDNT_NM,대표자명,string,(없음),—,1.0,100% 결측 (개인정보)
+INDUTY_NM,업종,string,일반음식점,K5 분류,0.0,3개 값: 일반음식점/휴게음식점/제과점영업
+PRMS_DT,허가일,string,19990329,K4 시간,0.0,YYYYMMDD 형식
+LOCP_ADDR,소재지 주소,string,전북특별자치도 군산시 하나운1길 15,K3 도로명주소,0.0,품질 불균일 — 일부 시군구명만 기재
+TELNO,전화번호,string,(없음),서비스 속성,1.0,100% 결측
+INSTT_NM,담당 기관명,string,전북특별자치도 군산시,서비스 속성,0.0,
+HG_LV,위생 등급,string,(없음),서비스 속성,0.982,98.2% 결측 (지정 업소만)
+ASGN_GIGAN_FROM,위생등급 부여 시작일,string,20250124,K4 시간,0.982,
+ASGN_GIGAN_TO,위생등급 부여 종료일,string,20270123,K4 시간,0.982,
+PART_GBN,구분,string,(없음),—,1.0,100% 결측
+JOIN_YMD,가입일,string,(없음),K4 시간,1.0,100% 결측
+APPT_YMD,지정일,string,(없음),K4 시간,1.0,100% 결측
+CALC_YMD,산정일,string,(없음),K4 시간,1.0,100% 결측
+CLSBIZ_DT,폐업일,string,20010221,K4 시간,0.345,34.5% 결측 = 65.5%가 폐업; 영업 중이면 공란
+SITE_X,좌표 X (경도 역할),decimal,126.7406141,K2 좌표,0.007,0.71% 결측; WGS84 범위 호환; 공식 CRS 미확인
+SITE_Y,좌표 Y (위도 역할),decimal,35.9693869,K2 좌표,0.007,SITE_X=경도/SITE_Y=위도; WGS84 가정 사용
+LAST_UPDT_DTM,최종 갱신 일시,datetime,2024-01-17 20:38:22,K4 시간,0.0,모든 행 동일값 — 일괄 갱신 시점; 개별 업소 수정일 아님
+CRET_DTM,생성 일시,datetime,2015-05-23 02:04:58,K4 시간,0.0,
+PET_OUTIN_YN,반려동물 외출 허용 여부,string,(없음),서비스 속성,0.972,97.2% 결측; 값 있는 경우 모두 'N'
+source,원천 식별자 (정규화),string,FOOD_SAFETY_I1200,Provenance,—,정규화 파일에만 존재
+source_id,BSN_LCNS_LEDG_NO 복사 (정규화),string,1999001002176822,PK/Source ID,—,정규화 파일에만 존재
+license_no,허가 번호 (정규화),string,19990484140,서비스 속성,—,정규화 파일에만 존재
+name,업소명 (정규화),string,갈비스토리,MATCH 보조,—,정규화 파일에만 존재
+normalized_name,정규화 업소명,string,갈비스토리,MATCH 보조,—,정규화 파일에만 존재
+address,소재지 주소 (정규화),string,전북특별자치도 군산시...,K3 도로명주소,—,정규화 파일에만 존재
+normalized_address,정규화 주소,string,전북특별자치도 군산시...,K3 도로명주소,—,정규화 파일에만 존재
+latitude,위도 (정규화),decimal,35.9693869,K2 좌표,—,SITE_Y에서 변환; 정규화 파일에만 존재
+longitude,경도 (정규화),decimal,126.7406141,K2 좌표,—,SITE_X에서 변환; 정규화 파일에만 존재
+business_type,업종 원본 (정규화),string,일반음식점,K5 분류,—,정규화 파일에만 존재
+normalized_business_type,정규화 업종,string,restaurant,K5 분류,—,정규화 파일에만 존재
+phone,전화번호 (정규화),string,(없음),서비스 속성,—,100% 결측; 정규화 파일에만 존재
+hygiene_grade,위생 등급 (정규화),string,(없음),서비스 속성,—,98.2% 결측; 정규화 파일에만 존재
+pet_allowed,반려동물 허용 (정규화),string,(없음),서비스 속성,—,97.2% 결측; 정규화 파일에만 존재
+license_date,허가일 (정규화),string,20020515,K4 시간,—,정규화 파일에만 존재
+last_updated,최종 갱신 (정규화),datetime,2024-01-18 18:49:53,K4 시간,—,정규화 파일에만 존재
+K1_name,(임시) 업소명 복사,string,갈비스토리,—,—,K1 아님; 구 임시 컬럼
+K2_address,(임시) address 복사,string,전북특별자치도...,—,—,구 임시 컬럼
+K3_latitude,(임시) latitude 복사,decimal,35.96...,—,—,구 임시 컬럼
+K4_longitude,(임시) longitude 복사,decimal,126.74...,—,—,구 임시 컬럼
+K5_category,(임시) normalized_business_type 복사,string,food,—,—,구 임시 컬럼
