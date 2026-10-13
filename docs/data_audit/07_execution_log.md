@@ -117,7 +117,7 @@
 |---------|------------|------|
 | TourAPI (KorService2) | 완료 (49,613건) | 재수집 불필요 |
 | Accessibility 목록 (KorWithService2/areaBasedList2) | 완료 (9,629건) | 재수집 불필요 |
-| Accessibility 상세 (KorWithService2/detailWithTour2) | **IN_PROGRESS** 979/9,629 (10.2%) | `01_collect_accessibility.py` 재실행 시 자동 이어받기 |
+| Accessibility 상세 (KorWithService2/detailWithTour2) | **완료 (군산 26/26)** 전국 1003/9,629 (10.4%) | 군산 26건 2026-10-13 완료. 전국 이어받기 가능 |
 | Foodservice (I1200) | 완료 (3,160,064건 전국) | 재수집 불필요 |
 | Pet Tour (KorService2/detailPetTour2) | 군산 완료 (115건) | 전국 확장 시 재수집 필요 |
 
@@ -140,4 +140,14 @@
 3. Foodservice ↔ TourAPI 직접 ID 연결 없음 — name+coordinate 간접 매칭 필요
 4. Foodservice LOCP_ADDR 품질 불균일 — 일부 시군구만 기재
 5. Foodservice TELNO 100% 결측, PRSDNT_NM 100% 결측 (개인정보)
-6. Accessibility 무장애 상세 89.8% 미수집 — 재수집 우선순위 높음
+6. Accessibility 무장애 상세 군산 26건 완료 (2026-10-13); 전국 1003/9629 (10.4%) 수집 중
+
+### 추가 실행 기록 (2026-10-13)
+
+| 항목 | 내용 |
+|------|------|
+| 작업 | Gunsan accessibility 상세 완료 확인 + manifest 오류 수정 |
+| accessibility_manifest.json 수정 | detail_fetched: 1003→26 (Gunsan scope), detail_pending: -978→0 |
+| 코드 수정 | 01_collect_accessibility.py: detail_fetched/no_data/error를 Gunsan scope로 변경; cache_fetched_total(1003) 보존 |
+| 브랜치 병합 | data-audit-prep → main (--no-ff, 충돌 없음, 26개 신규 파일) |
+| datasets.csv 업데이트 | ACCESSIBILITY row: IN_PROGRESS→완료 (군산 26/26), SHA-256 갱신 |

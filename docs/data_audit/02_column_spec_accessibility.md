@@ -30,7 +30,7 @@
 
 ## 주요 품질 이슈
 
-- `detail_status=not_collected`: 8,649건(89.8%) — **IN_PROGRESS**
+- `detail_status=not_collected`: 8,626건(89.6%) 전국 미수집 — 군산 26건은 완료 (2026-10-13)
 - `address` 1건 결측, `latitude`/`longitude` 13건 결측
 - `lclsSystm1-3`: TourAPI `cat1-3`와 다른 분류 체계. 동일 contentid에 대해 두 체계 모두 존재.
 

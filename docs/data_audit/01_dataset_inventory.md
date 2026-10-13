@@ -16,7 +16,7 @@
 | **API/서비스** | KorService2/areaBasedList2 | KorWithService2/areaBasedList2 + detailWithTour2 | 식품안전나라 I1200 | KorService2/detailPetTour2 |
 | **수집일** | 2026-10-06 | 2026-10-07 | 2026-10-06 | 2026-10-06 |
 | **범위** | 전국 | 전국 | 전국 | 군산시 115건 |
-| **수집 상태** | 완료 | 목록 완료; 상세 IN_PROGRESS | 완료 | 완료 |
+| **수집 상태** | 완료 | 목록 완료; 군산 상세 완료 | 완료 | 완료 |
 
 ---
 
@@ -52,9 +52,9 @@
 | 군산시 행 수 | **26** |
 | 컬럼 수 | 85 (기본 19 + 무장애 acc_* 66) |
 | 범위 | 전국 (지역 필터 없음) |
-| 수집 상태 | 목록 완료; 상세(detailWithTour2) IN_PROGRESS (전국: 979/9,629 수집 완료, 8,649 미수집; 군산: fetched=2건, not_collected=24건) |
-| SHA-256 (normalized) | `26011ab979b91f8c468db252d67623a0edd58b78a7ed313415580f50c14bd0b6` |
-| SHA-256 (gunsan filtered) | `ebeeb7feac9125a0a09f43c50a77287d2a5631d2334153a541e3a076d79da883` |
+| 수집 상태 | 목록 완료; 군산 상세 완료 (26/26, 2026-10-13); 전국 상세 1,003/9,629 수집 완료 (10.4%) |
+| SHA-256 (normalized) | `7775fc1e3523d02c98216ff96e2975ae81eb503c5c649503f6c845e5dd972273` |
+| SHA-256 (gunsan filtered) | `16f667022cde53dca31371a70f09c8ddf30ffc5870f279270ba0ea4a4d981612` |
 | 고유 식별자 | `source_id` (= TourAPI `contentid`) |
 | 중복 source_id | 0 |
 | **중요**: contentid 100% TourAPI 포함 | 전국 9,629건 전체가 TourAPI 49,613건 내에 포함됨 (완전 부분집합) |
@@ -108,7 +108,7 @@
 ```
 DS-TOURAPI (전국 49,613 / 군산 115)
     ├── DS-ACCESSIBILITY ← contentid 100% 포함 (9,629건 전국 / 26건 군산)
-    │                       무장애 상세 IN_PROGRESS: 979/9,629 수집
+    │                       군산 상세 완료 (26/26); 전국 상세 1,003/9,629 수집
     ├── DS-PET ← contentid 100% 일치 (군산 115건)
     └── DS-FOODSERVICE ← contentid 직접 연결 없음
                           name+좌표 기반 매칭 필요
@@ -124,6 +124,6 @@ DS-TOURAPI (전국 49,613 / 군산 115)
 |---------|------------|--------------|
 | TourAPI | 완료 (49,613건) | 없음 |
 | Accessibility 목록 | 완료 (9,629건) | 없음 |
-| Accessibility 상세 | **IN_PROGRESS** (979/9,629 = 10.2%) | 재실행 시 checkpoint resume 가능 |
+| Accessibility 상세 | **군산 완료 (26/26)** 전국 1,003/9,629 (10.4%) | 재실행 시 checkpoint resume 가능 |
 | Foodservice | 완료 (전국 3,160,064건) | 없음 |
 | Pet Tour | 완료 (군산 115건) | 전국 확장 시 신규 수집 필요 |

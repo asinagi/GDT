@@ -53,9 +53,9 @@
 
 ### 2.3 주요 품질 이슈
 
-1. **무장애 상세 미수집 (8,649건 = 89.8%)**: `detail_status=not_collected`. acc_* 컬럼이 모두 None. 재실행 시 checkpoint/resume 지원됨. **현재 서비스 불가 상태** — 상세 수집 완료 후 사용 가능.
-2. **군산 26건 중 상세 수집 상태**: fetched=2건, not_collected=24건. 실제 무장애 상세 데이터가 있는 군산 장소는 2건에 불과. (전국 979건 fetched 중 군산 2건 포함)
-3. **API 오류 1건**: 수집 중 HTTPSConnectionPool 오류. 재시도 필요.
+1. **군산 무장애 상세 완료 (2026-10-13)**: 군산 26/26건 all `detail_status=fetched`. acc_* 컬럼 모두 수집 완료.
+2. **전국 무장애 상세 미수집 (8,626건 = 89.6%)**: `detail_status=not_collected`. acc_* 컬럼 None. 재실행 시 checkpoint/resume 지원됨.
+3. **API 오류 1건 (비군산 scope)**: 수집 중 HTTPSConnectionPool 오류. 전국 이어받기 재실행 시 자동 재시도.
 4. **area_code/sigungucode 일부 결측**: lDongRegnCd/lDongSignguCd로 대체 가능.
 5. **lclsSystm1-3 (KorWithService2 자체 분류)**: TourAPI cat1-cat3와 별도 분류 체계. 동일 contentid에 대해 두 체계 모두 보유.
 
@@ -123,7 +123,7 @@
 | 데이터셋 | 중복 ID | 좌표 품질 | 주소 품질 | 카테고리 | 주요 이슈 |
 |---------|---------|---------|---------|---------|---------|
 | DS-TOURAPI | 없음 | 양호 (0.11% 결측) | 보통 (1.94% 결측) | 완전 | area_code 62% 결측; 이미지 28.7% 결측 |
-| DS-ACCESSIBILITY | 없음 | 양호 (0.13% 결측) | 완전 | 완전 | 무장애 상세 89.8% 미수집 |
+| DS-ACCESSIBILITY | 없음 | 양호 (0.13% 결측) | 완전 | 완전 | 군산 26건 상세 완료; 전국 89.6% 미수집 |
 | DS-FOODSERVICE | 없음 | 보통 (0.71% 결측) | 낮음 (불균일) | 완전 | 주소 품질 낮음; 전화번호 100% 결측; 폐업 혼재 |
 | DS-PET | 없음 | 완전 | 완전 | 완전 | NO_DATA 96.5%; 전국 미수집 |
 
@@ -133,7 +133,7 @@
 
 | 우선순위 | 항목 | 조치 |
 |---------|------|------|
-| 높음 | Accessibility 무장애 상세 수집 완료 | `01_collect_accessibility.py` 재실행 (checkpoint resume 지원) |
+| 높음 | Accessibility 전국 무장애 상세 수집 | `01_collect_accessibility.py` 재실행 (checkpoint resume; 군산 완료, 전국 10.4% 진행 중) |
 | 높음 | Foodservice 주소 품질 보강 | 좌표 역지오코딩 또는 도로명주소 API 보강 |
 | 중간 | Foodservice 전화번호 획득 | 다른 공공 데이터 소스 확인 필요 |
 | 중간 | Pet Tour 전국 확장 수집 | `06_collect_pet_tour.py` 전국 범위 수정 후 재실행 |
