@@ -1,0 +1,2 @@
+﻿dataset,contentid,title,address,contenttypeid,ldong_regn_cd,ldong_signgu_cd,areacode,sigungucode,address_sigungu_code,address_sigungu_name,evidence_legal,evidence_address,evidence_legacy,decision,confidence,reason,in_legacy_rule
+TourAPI,2743296,새만금무궁화공원,전북특별자치도 김제시 진봉면 새만금로 1502,12,52,210,37,2,5221000000,전북특별자치도 김제시,OTHER,OTHER,GUNSAN,REVIEW,,"근거 충돌: 군산=legacy, 다른 지역=legal+address",Y

@@ -1,28 +1,51 @@
 {
-  "target": "군산시 (전북특별자치도 areaCode=37 sigunguCode=2)",
-  "generated_at": "2026-10-12",
+  "target": "군산시(전북특별자치도). 법정동 시군구 코드는 법정동 코드표에서 찾는다",
+  "generated_at": "2026-11-02",
   "datasets": {
     "tourapi": {
-      "source": "data\\normalized\\tourapi_normalized.csv",
-      "output": "data\\filtered\\gunsan\\tourapi_gunsan.csv",
+      "source": "data/normalized/tourapi_normalized.csv",
+      "evidence_source": "data/raw/tourapi/tourapi_all.json",
+      "evidence_source_sha256": "9407a2150f89cec5c3d2c4d49a7bfa16e1f5d01652be3ee3af05e4c76464298b",
+      "output": "data/filtered/gunsan/tourapi_gunsan.csv",
+      "scope_file": "data/filtered/gunsan/gunsan_scope_tourapi.csv",
       "total_rows": 49613,
-      "gunsan_rows": 115,
-      "filter": "area_code=37 AND sigungu_code=2"
+      "gunsan_rows": 330,
+      "review_rows": 1,
+      "confidence": {
+        "high": 328,
+        "medium": 2
+      },
+      "legacy_rule_rows": 115,
+      "recovered_vs_legacy_rule": 216,
+      "legacy_rule_rows_moved_to_review": 1,
+      "filter": "법정동 코드·주소·구 지역코드 세 근거 판정. 군산 근거가 있고 다른 지역 근거가 없으면 포함, 충돌하면 검토",
+      "source_items_file": "data/filtered/gunsan/tourapi_gunsan_source_items.json"
     },
     "foodservice": {
-      "source": "data\\normalized\\foodservice_normalized.csv",
-      "output": "data\\filtered\\gunsan\\foodservice_gunsan.csv",
+      "source": "data/normalized/foodservice_normalized.csv",
+      "output": "data/filtered/gunsan/foodservice_gunsan.csv",
       "total_rows": 3160064,
       "gunsan_rows": 18402,
       "filter": "address contains '군산시'"
     },
     "accessibility": {
-      "source": "data\\normalized\\accessibility_normalized.csv",
-      "output": "data\\filtered\\gunsan\\accessibility_gunsan.csv",
+      "source": "data/normalized/accessibility_normalized.csv",
+      "evidence_source": "data/raw/accessibility/accessibility_list.json",
+      "evidence_source_sha256": "ff00424287bf7dc4d64f6a3860db5b8d2988524a336073e0942c20e7e2bc4bbf",
+      "output": "data/filtered/gunsan/accessibility_gunsan.csv",
+      "scope_file": "data/filtered/gunsan/gunsan_scope_accessibility.csv",
       "total_rows": 9629,
-      "gunsan_rows": 26,
-      "filter": "area_code=37 AND sigungu_code=2"
+      "gunsan_rows": 72,
+      "review_rows": 0,
+      "confidence": {
+        "high": 72
+      },
+      "legacy_rule_rows": 26,
+      "recovered_vs_legacy_rule": 46,
+      "legacy_rule_rows_moved_to_review": 0,
+      "filter": "법정동 코드·주소·구 지역코드 세 근거 판정. 군산 근거가 있고 다른 지역 근거가 없으면 포함, 충돌하면 검토"
     }
   },
-  "note": "이 파일들은 전국 정규화 데이터의 서비스 계층 필터 결과다. 원본 전국 데이터(data/normalized/)는 변경되지 않는다."
+  "review_file": "data/review/gunsan_scope_review.csv",
+  "note": "이 파일들은 전국 정규화 데이터의 서비스 계층 필터 결과다. 원본 전국 데이터(data/raw/, data/normalized/)는 변경되지 않는다. TourAPI·무장애 판정 규칙은 scripts/filter/filter_gunsan.py 머리말에 있다."
 }
