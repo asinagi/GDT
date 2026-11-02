@@ -1,0 +1,164 @@
+# JDT — 군산시 조건형 당일치기 여행 코스 추천
+
+군산시 공공데이터(관광정보, 무장애 정보, 식품접객업, 반려동물 동반 정보, 공영주차장, 법정동코드)를 모아 정제하고, 조건(무장애·반려동물·주차)에 맞는 당일치기 코스를 추천하는 팀 프로젝트다.
+
+- 현재 단계: P4 정제까지 동작한다. 데이터 현황과 알려진 결함은 [2026-11-02 감사 보고서](docs/data_audit/project_full_audit_2026-11-02.md)에 있다.
+- 다음 단계: [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)의 S1(군산 범위 복구)부터 진행한다.
+- 알려진 결함: 군산 추출이 구 지역코드 기준이라 TourAPI 330곳 중 114곳, 무장애 72곳 중 26곳만 들어 있다(로드맵 S1에서 보정).
+
+---
+
+## 1. 저장소 구조
+
+| 경로 | 내용 |
+|---|---|
+| `scripts/tourapi/`, `scripts/accessibility/`, `scripts/foodservice/` | 원천 수집·정규화(공공데이터 API 키 필요) |
+| `scripts/filter/` | 전국 정규화본에서 군산 추출 |
+| `scripts/mapping/`, `scripts/audit/` | TourAPI↔Foodservice 매칭, 데이터 점검 |
+| `scripts/clean/` | P4 정제 파이프라인(00~11 단계, 검증·보고서) |
+| `scripts/docs/` | 컬럼 명세·정제 결과 문서 생성 |
+| `scripts/security/` | 비밀정보 차단 검사(Git 훅이 실행) |
+| `data/raw/` → `data/normalized/` → `data/filtered/gunsan/` → `data/clean/` | 원천 → 정규화 → 군산 추출 → 정제 |
+| `data/review/`, `data/mapped/`, `data/metadata/` | 보류·제외 레코드, 연결 후보, 메타데이터·카탈로그 |
+| `logs/` | 정제 실행 로그(`wk05_*`) |
+| `docs/` | 수집·감사·설계·계획 문서 |
+| `.claude/skills/` | 정제·문서 갱신 절차(Claude Code 스킬) |
+
+---
+
+## 2. 설치
+
+Windows PowerShell 기준이다. Python 3.12.1에서 확인했다.
+
+```powershell
+git clone https://github.com/asinagi/JDT.git
+cd JDT
+git config core.hooksPath .githooks          # 필수: 비밀정보 차단 훅을 켠다(클론마다 한 번)
+
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\Activate.ps1                   # 이후 python 은 가상환경의 Python
+```
+
+수집 스크립트를 실행할 때만 API 키가 필요하다. 정제(5장)에는 키가 필요 없다.
+
+```powershell
+Copy-Item .env.example .env                  # 그다음 .env에 발급받은 키를 넣는다
+```
+
+| `.env` 키 | 서비스 | 사용하는 스크립트 |
+|---|---|---|
+| `TOUR_API_KEY` | 한국관광공사 국문 관광정보 KorService2 | `scripts/tourapi/02_collect_*.py`, `06_collect_pet_tour.py`, `scripts/acquisition/collect_pet_nationwide.py` |
+| `ACCESSIBLE_TOUR_API_KEY` | 한국관광공사 무장애 여행 정보 KorWithService2 | `scripts/accessibility/00_probe_api.py`, `01_collect_accessibility.py` |
+| `FOOD_SAFETY_API_KEY` | 식품의약품안전처 식품접객업 I1200 | `scripts/foodservice/01_download_foodservice.py` |
+
+---
+
+## 3. 보안 규칙
+
+- `.env`는 절대 커밋하지 않는다. `.gitignore`가 `.env`, `.env.*`를 제외하고 `.env.example`만 허용한다.
+- `git config core.hooksPath .githooks`를 켜면 두 훅이 동작한다.
+  - `pre-commit`: 스테이징한 파일에 `.env` 파일, 로컬 `.env`의 실제 키 값(원문·URL 인코딩), 키 형태 할당문, PDF가 있으면 커밋을 멈춘다.
+  - `pre-push`: 원격에 없는 새 커밋 전부를 같은 기준으로 다시 검사한다. `--no-verify`로 만든 커밋도 여기서 걸린다.
+- 훅 출력에는 키 값이 나오지 않는다. 파일 경로와 키 이름만 나온다.
+- 훅을 우회하는 `--no-verify`는 쓰지 않는다.
+- 수강생 전용 교안 PDF는 저장소에 넣지 않는다. `.gitignore`가 `*.pdf`를 제외한다. 공개해도 되는 PDF만 `git add -f`로 추가하고 `JDT_ALLOW_PDF=1`을 설정해 커밋·푸시한다.
+- 전체 점검: 작업 트리와 전체 Git 이력에서 현재 `.env` 값을 찾는다.
+
+```powershell
+python -I -X utf8 scripts/security/check_secrets.py --all
+```
+
+- 알려진 이력: 첫 커밋 `fcad983`과 원격 `main`(`7e60719`)에 예전 `.env`가 들어 있다. 그 키는 재발급으로 폐기해야 하며, 키 교체 전에는 공개 저장소로 푸시하지 않는다.
+
+---
+
+## 4. 데이터: Git에 있는 것과 없는 것
+
+P4 정제에 필요한 입력 14개는 모두 Git에 들어 있다. 새로 클론해도 API 호출 없이 정제를 다시 돌릴 수 있다.
+
+Git에서 제외한 파일과 다시 얻는 방법은 다음과 같다.
+
+| 파일 | 크기 | 다시 얻는 방법 | 필요한 곳 |
+|---|---|---|---|
+| `data/raw/tourapi/tourapi_all.json`, `tourapi_all_page_*.json` 50개 | 약 44MB + 50MB | `scripts/tourapi/02_collect_all.py`(TOUR_API_KEY) | TourAPI 전국 재정규화(`03_normalize.py`). 정규화 결과 `data/normalized/tourapi_normalized.csv`는 Git에 있음 |
+| `data/raw/foodservice/foodservice_raw.csv` | 약 699MB | `scripts/foodservice/01_download_foodservice.py`(FOOD_SAFETY_API_KEY) | 전국 재정규화 |
+| `data/normalized/foodservice_normalized.csv` | 약 992MB | `scripts/foodservice/02_normalize.py` | `scripts/filter/filter_gunsan.py`, 컬럼 명세 검사 |
+| `data/raw/accessibility/pages/`, `details/` | 약 13MB | `scripts/accessibility/01_collect_accessibility.py`(ACCESSIBLE_TOUR_API_KEY) | 무장애 재정규화. 목록·상세 캐시 JSON은 Git에 있음 |
+
+- `scripts/tourapi/03_normalize.py`는 입력 경로가 `D:\JDT\...` 절대경로로 적혀 있다. 다른 위치에 클론했다면 실행 전에 경로를 확인한다.
+- `data/raw/foodservice/foodservice_gunsan_raw.csv`(군산 원천)는 Git에 있다. 지금 수집 스크립트는 전국을 받으므로 이 파일은 커밋 `950a547` 시점의 스크립트로 만든 고정 입력이다.
+- 주차장(`data/normalized/parking_gunsan_normalized.csv`), 지역별 관광명소 500건, 법정동코드 원본은 제공받은 파일이라 수집 스크립트가 없다. 주차장과 법정동코드는 출처 URL·라이선스가 파일에 적혀 있지 않다.
+
+---
+
+## 5. P4 정제 실행
+
+가상환경을 켠 상태에서 프로젝트 루트에서 실행한다. `-I`(격리 모드)에서는 환경변수가 무시되므로 한글 출력을 위해 `-X utf8`을 붙인다.
+
+```powershell
+python -I -X utf8 scripts/clean/run_all.py                    # 1. 정제(00~08 단계)
+python -I -X utf8 scripts/clean/09_validate.py                # 2. 검증
+python -I -X utf8 scripts/clean/10_build_reports.py           # 3. 규칙서·보고서·제출 문서
+python -I -X utf8 scripts/clean/summary.py                    # 4. 요약
+python -I -X utf8 scripts/clean/11_clean_tourist_spots_sample.py   # 5. 관광명소 500건 컬럼 정제 사본
+python -I -X utf8 scripts/docs/generate_column_dictionary.py       # 6. 컬럼 명세
+python -I -X utf8 scripts/docs/build_cleaning_results.py           # 7. 컬럼별 정제 결과·차트
+```
+
+같은 순서가 `.claude/skills/jdt-p4-clean`, `.claude/skills/jdt-column-cleaning-report`에 적혀 있다.
+
+---
+
+## 6. 검증과 기대 결과
+
+2026-11-02에 새로 클론한 저장소와 `requirements.txt`로 만든 새 가상환경에서 위 7개 명령을 실행해 확인한 결과다.
+
+| 명령 | 기대 결과 |
+|---|---|
+| 1. `run_all.py` | 종료코드 0. "입력 14개 파일 해시 불변 확인" |
+| 2. `09_validate.py` | 종료코드 0. PASS 15, BLOCKED 5, FAIL 0 |
+| 3. `10_build_reports.py` | **현재 종료코드 1**(알려진 결함). 제출 문서 md에 15절이 없어 멈춘다. 규칙서와 조치 보고서는 그 전에 다시 쓴다. 로드맵 S1-4에서 고친다 |
+| 4. `summary.py` | 종료코드 0 |
+| 5. `11_clean_tourist_spots_sample.py` | 종료코드 0 |
+| 6. `generate_column_dictionary.py` | 전국 Foodservice 파일 2개(4장)와 루트의 `tourist_spots_all_normalized.csv`, `parking_gunsan_normalized.csv`, `국토교통부_전국 법정동_20260630.csv`가 없으면 "헤더 일치" 검사 1건이 실패하고 종료코드 1. 산출물은 그대로 만든다 |
+| 7. `build_cleaning_results.py` | 종료코드 0 |
+
+**회귀 확인**: 실행 후 `git status`에서 `data/` 아래 파일은 바뀌지 않아야 한다. 바뀌어도 되는 것은 `logs/wk05_*`와 생성 문서의 실행 시각, 스크립트 수가 들어가는 V16 문구, 다시 그린 차트 PNG(픽셀은 같음), 6번 검사 결과 문구뿐이다. 그 밖의 변경은 회귀로 본다.
+
+---
+
+## 7. 강의 마일스톤
+
+강의 산출물 번호(P0~P13)와 개발 우선순위는 다른 체계다. 개발 작업 순서와 우선순위는 [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)을 따른다.
+
+| 산출물 | 내용 | 상태(2026-11-02) |
+|---|---|---|
+| P0 | 실행 환경 | `requirements.txt`, 이 README, 보안 훅 마련. 새 클론·새 가상환경 재현 확인 |
+| P1 | 저장소 | 작업 브랜치 `s0-stabilization`에 보존. 원격 푸시는 키 교체 후 |
+| P2 | 기획서 | 저장소에 없음(확인 필요) |
+| P3 | 수집·카탈로그 | 수집 완료, 카탈로그 `data/metadata/datasets.csv`. 군산 범위 결함 |
+| P4 | 정제 | 정제 로직 검증 완료. 보고서 생성 단계 결함 |
+| P5 | EDA·개체 관계 후보 | 관계 후보 있음(정확 매칭 141, 휴리스틱 51, 주차장 근접 8,206). EDA는 정제 품질 차트뿐 |
+| P6 | 대시보드 | 미구현 |
+| P7 | XML·HTML·JSON-LD | JSON·생성 HTML만 있음. XML·JSON-LD 미구현 |
+| P8 | 온톨로지 | 미구현 |
+| P9 | RDF 그래프·중간발표 | 미구현 |
+| P10 | SPARQL | 미구현 |
+| P11 | 그래프 ML | 미구현 |
+| P12 | 그래프 병합·추론·GraphRAG | 미구현 |
+| P13 | 웹 UI·배포 | 미구현 |
+
+---
+
+## 8. 문서
+
+| 문서 | 경로 |
+|---|---|
+| 전수 감사 보고서(2026-11-02) | `docs/data_audit/project_full_audit_2026-11-02.md` |
+| 개발 로드맵 | `docs/planning/development_roadmap_2026-11-02.md` |
+| UI 설계 초안 | `docs/ui_design/ui_design_draft_2026-11-02.md` |
+| 정제 규칙서 | `docs/cleaning_rules.md` |
+| P4 감사·조치 보고서 | `docs/data_audit/p4_full_compliance_audit_2026-10-13.md`, `p4_remediation_report_2026-10-13.md` |
+| 컬럼 명세·정제 결과 | `docs/data_design/column_dictionary/`, `docs/data_design/cleaning_results/` |
+| 수집 범위·이력 | `docs/data_acquisition/` |
