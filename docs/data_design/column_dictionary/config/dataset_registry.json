@@ -1,0 +1,780 @@
+{
+  "intro": "JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데이터셋의 모든 컬럼을 실제 파일 기준으로 정리한 데이터 사전이다. 서비스와 지식그래프에 투입할 최신 정제(Clean) 스키마를 주 명세로 삼고, 원천 단계(Raw/Normalized) 스키마와 연결 테이블은 따로 구분해 실었다. 예시값·결측·고유값 수는 모두 데이터 파일에서 읽은 값이다.",
+  "required_datasets": [
+    "tourapi",
+    "accessibility",
+    "foodservice",
+    "pet_tour",
+    "parking",
+    "legal_dong",
+    "regional_tourism",
+    "regional_tourism_metadata",
+    "regional_tourism_clean"
+  ],
+  "sections_before": [
+    {
+      "title": "읽는 법",
+      "body": "**연결키 K1~K5 (교안 정의)**\n\n| 키 | 의미 | 이 프로젝트의 표준 컬럼 |\n|---|---|---|\n| K1 | 행정구역 (10자리 법정동코드) | `area_code`, `k1_beopjeong_code`, `k1_sigungu_code` |\n| K2 | 좌표 (WGS84 위도·경도) | `lat`, `lng` |\n| K3 | 주소 | `addr`, `addr_norm` |\n| K4 | 시간 (ISO-8601) | `k4_*_iso` |\n| K5 | 분류 | `category`, `k5_skos_concept_id` |\n\n원천 정규화 파일에 남아 있는 `K1_name`, `K2_address`, `K3_latitude`, `K4_longitude`, `K5_category`는 초기 스크립트의 임시 컬럼으로, 위 K번호와 뜻이 다르다. 정제 산출물에는 없다.\n\n**데이터 타입 표기**\n\n- '데이터 타입/예시' 칸의 타입은 의미상 타입(논리 타입)이다. CSV는 모든 값을 텍스트로 저장하므로, 실제 저장 형태는 기술 상세 표의 '저장 타입'에 따로 적었다.\n- 법정동코드, 우편번호, 콘텐츠 ID, 인허가번호처럼 숫자 모양인 코드·식별자는 모두 문자열이다. 정수로 읽으면 앞자리 0이 사라지거나 조인이 깨진다.\n- '불리언(결측 허용)'은 True/False 외에 빈 값(미확인)이 있을 수 있다는 뜻이다.\n- 예시는 해당 컬럼에서 처음 나오는 비어 있지 않은 실제 값이다. 전화번호는 뒷자리를 가렸다.\n\n**검증 상태**\n\n- `확정(코드 추적)`: 저장소의 정규화·정제 스크립트에서 생성 규칙을 확인했다.\n- `확정(원천 필드)`: 원천 헤더나 API 필드명이 뜻을 직접 드러내고 실제 값과도 맞는다. 다만 이번 작업에서 기관 공식 명세서를 새로 내려받아 대조하지는 않았다.\n- `추정`: 이름과 값으로 뜻을 추정했다. 공식 명세 확인이 필요하다.\n- `의미 확인 필요`: 뜻을 정하지 못했다."
+    }
+  ],
+  "sections_after": [
+    {
+      "title": "K1: TourAPI 지역코드와 법정동코드는 다른 체계다",
+      "body": "이름이 비슷한 컬럼이 세 종류 있어 혼동하기 쉽다.\n\n| 컬럼 | 체계 | 군산 값 | 자릿수 |\n|---|---|---|---|\n| `tourapi_area_code` / `tourapi_sigungu_code` (정규화본의 `area_code` / `sigungu_code`) | TourAPI 자체 지역코드 | 37 / 2 | 1~2자리 |\n| `tourapi_ldong_regn_cd` / `tourapi_ldong_signgu_cd` (원천 `lDongRegnCd` / `lDongSignguCd`) | 법정동코드의 시도·시군구 부분 | 52 / 130 | 2 / 3자리 |\n| 정제본의 `area_code`, `k1_beopjeong_code`, `k1_sigungu_code` | 국토교통부 법정동코드 | 5213000000 (군산시) | 10자리 |\n\n- 정규화 파일의 `area_code`는 TourAPI 코드(37)이고, 정제 파일의 `area_code`는 법정동코드(5213…)다. 같은 이름이지만 값의 체계가 다르다.\n- 교안의 K1은 10자리 법정동코드다. TourAPI 코드 37+2로는 K1을 충족하지 못한다.\n- 정제본의 K1은 주소 문자열에 적힌 법정동명을 법정동코드표와 대조해 정한다. 매칭 수준은 `k1_match_status`(EXACT / PARTIAL / AMBIGUOUS / UNMATCHED / MISSING)와 `k1_code_level`(ri / dong / eupmyeon / sigungu / sido)에 남는다. EXACT일 때만 `k1_beopjeong_code`가 채워진다.\n- EXACT는 '주소에 적힌 법정동명이 코드표와 유일하게 일치'라는 뜻이며 공식 주소 API 검증은 아니다 (`k3_official_validation`은 전 건 not_validated).\n- 법정동코드 원본에는 폐지여부 컬럼이 없다. 정규화본의 `code_status`는 전 건 active_presumed(현행으로 추정)이고, 폐지 코드 판별은 구현되어 있지 않다.\n- 구 전라북도 체계의 4513000000은 2026-06-30 기준 코드표에 없다. 군산시는 5213000000이다."
+    },
+    {
+      "title": "확인된 불일치와 남은 확인 사항",
+      "body": "문서화 과정에서 데이터와 기존 문서가 어긋나는 곳을 발견했다. 이번 작업에서는 데이터를 고치지 않고 기록만 한다.\n\n- **기준 시점**: 이 명세는 정제 파이프라인 2.0.0 산출물(`logs/wk05_clean_log.csv`)을 읽어 만들었다. 정제 스크립트가 바뀌면 생성기를 재실행해 스키마 변경을 확인한다.\n- **라이선스·포털 URL**: 법정동코드와 주차장은 카탈로그에 등록되어 있지만 상세 URL과 라이선스는 원본 파일에 적혀 있지 않아 확인하지 못한 상태다.\n- **Foodservice 주소**: 원천 `LOCP_ADDR`가 전 건 '전북특별자치도 군산시'까지만 있어 K1이 전 건 시군구 수준(PARTIAL)이고, 주소 유사도 매칭을 할 수 없다.\n- **Foodservice 좌표계**: `SITE_X`/`SITE_Y`의 공식 CRS 선언을 확인하지 못했다 (`k2_crs_status` = assumed_wgs84_unverified). 주차장 좌표도 같다.\n- **Foodservice 원천 컬럼 의미 미확정**: `PART_GBN`, `JOIN_YMD`, `APPT_YMD`, `CALC_YMD`는 의미 확인 필요, `HG_LV`, `ASGN_GIGAN_FROM/TO`, `PET_OUTIN_YN`, `BSN_LCNS_LEDG_NO`는 추정이다. 식품안전나라 I1200 공식 명세로 확인해야 한다.\n- **기존 문서와 다른 점**: 기존 컬럼 명세는 `PET_OUTIN_YN` 값이 모두 N이라고 적었지만 실제로는 Y가 9건 있다.\n- **전국 TourAPI 정규화본 좌표**: source_id 125483 한 건의 `latitude`/`longitude`가 문자열 'null'이다.\n- **place_match_candidates.right_id**: '2568281.0'처럼 소수점이 붙은 ID가 저장되어 있다. 조인 전에 '.0'을 떼야 한다.\n- **매칭 상태 용어 불일치**: `tourapi_foodservice_mapping`은 EXACT_MATCH / HIGH_CONFIDENCE_MATCH, `place_match_candidates`는 CONFIRMED / HIGH_CONFIDENCE를 쓴다.\n- **지역별 관광명소 메타데이터**: `raw_file`에 적힌 `data/raw/tourist_spots_all_raw.csv`가 저장소에 없다. '카테고리를 한글 텍스트로 변환해 K5_category에 넣었다'는 설명과 달리 실제 `K5_category` 값은 숫자 코드다.\n- **TourAPI 군산 115건 중 1건**: contentid 2743296(새만금무궁화공원)은 주소가 김제시라 `k1_in_gunsan`이 N이다. TourAPI 지역코드로는 군산(37, 2)에 들어 있다.\n- **주차장**: 원시 파일과 정규화 스크립트가 저장소에 없어 정규화 컬럼의 생성 규칙은 추정이다. `source_id`(주차장관리번호) 4개가 중복이고, 유료 2곳은 요금 금액이 없다.\n- **루트 폴더의 중복 파일**: `tourist_spots_all_normalized.csv`, `parking_gunsan_normalized.csv`, `국토교통부_전국 법정동_20260630.csv`, `data_metadata_tourist_spots_all_metadata.json`이 `data/` 아래 사본과 함께 루트에도 남아 있다. 이 명세는 `data/` 아래 파일을 기준으로 한다."
+    },
+    {
+      "title": "Notion으로 가져오기",
+      "body": "이 폴더의 `*_columns.csv`는 데이터셋 하나당 파일 하나이고, 헤더는 `이름,한글 컬럼명,데이터 타입/예시`, 인코딩은 UTF-8(BOM)이다.\n\n- Notion에서 '컬럼 명세하기' 페이지를 만들고 데이터셋마다 토글 제목(또는 제목 2)을 만든다.\n- 각 토글 안에서 `/` → 가져오기 → CSV로 해당 `*_columns.csv`를 올린다. `이름`이 제목 속성, 나머지 둘이 텍스트 속성으로 들어온다.\n- 권장 순서: `tourapi_columns.csv` → `accessibility_columns.csv` → `foodservice_columns.csv` → `pet_tour_columns.csv` → `parking_columns.csv` → `legal_dong_columns.csv` → `regional_tourism_clean_columns.csv`. 원천 단계와 연결 테이블 CSV는 필요할 때 추가한다.\n- 기본정보와 미리보기는 이 문서(Markdown)나 HTML에서 해당 데이터셋 구간을 복사해 토글 안 데이터베이스 위에 붙인다.\n- 파일 생성까지만 자동이다. Notion 안의 데이터베이스 생성과 속성 설정은 직접 해야 한다."
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "tourapi",
+      "title": "군산시 관광명소 (TourAPI, 정제)",
+      "group": "service",
+      "stage": "Clean",
+      "path": "data/clean/tour_spots.csv",
+      "notion_csv": "tourapi_columns.csv",
+      "catalog_id": "TOURAPI-KR-20261006",
+      "provider_short": "한국관광공사",
+      "raw_path": "data/raw/tourapi/tourapi_gunsan_all.json (군산), data/raw/tourapi/tourapi_all.json (전국)",
+      "normalized_path": "data/normalized/tourapi_normalized.csv → data/filtered/gunsan/tourapi_gunsan.csv",
+      "clean_path": "data/clean/tour_spots.csv",
+      "rows_note": "전국 정규화본은 49,613건",
+      "gunsan_rows_note": "115건 (TourAPI 지역코드 37+2 기준. 주소 기준 군산은 114건)",
+      "pk": "content_id (= TourAPI contentid)",
+      "linking_keys": "K1 area_code · K2 lat/lng · K3 addr · K4 k4_created_iso/k4_modified_iso · K5 category; content_id로 Accessibility·Pet Tour와 직접 연결",
+      "relation": "전국 정규화본에서 군산만 걸러 정제한 결과. 지역별 관광명소 파일과 원천이 같다.",
+      "summary": "한국관광공사 TourAPI(KorService2 areaBasedList2)의 군산시 관광지·음식점·숙박·쇼핑 등 115건.",
+      "preview_columns": [
+        "content_id",
+        "name",
+        "addr",
+        "lat",
+        "lng",
+        "area_code",
+        "category"
+      ]
+    },
+    {
+      "dataset_id": "accessibility",
+      "title": "군산시 무장애 관광정보 (Accessibility, 정제)",
+      "group": "service",
+      "stage": "Clean",
+      "path": "data/clean/accessibility.csv",
+      "notion_csv": "accessibility_columns.csv",
+      "catalog_id": "ACCESSIBILITY-KR-20261007",
+      "provider_short": "한국관광공사",
+      "raw_path": "data/raw/accessibility/accessibility_list.json, data/raw/accessibility/details/*.json",
+      "normalized_path": "data/normalized/accessibility_normalized.csv → data/filtered/gunsan/accessibility_gunsan.csv",
+      "clean_path": "data/clean/accessibility.csv",
+      "rows_note": "전국 정규화본은 9,629건",
+      "gunsan_rows_note": "26건 (무장애 상세 26/26 수집)",
+      "pk": "content_id (= TourAPI contentid)",
+      "linking_keys": "K1 area_code · K2 lat/lng · K3 addr · K4 k4_created_iso/k4_modified_iso · K5 category; content_id로 TourAPI와 직접 연결",
+      "relation": "TourAPI와 같은 contentid 체계를 쓰는 별도 API(KorWithService2). 26건 모두 TourAPI 115건에 포함된다.",
+      "summary": "한국관광공사 무장애 여행정보(KorWithService2)의 군산 26건. 무장애 항목 28개가 각각 원문(`_raw`)과 정보 유무(`_available`) 두 컬럼으로 들어 있다.",
+      "notes": [
+        "`acc_*_available`의 False는 '시설 없음'이 아니라 '원천에 설명이 없음'이다."
+      ],
+      "preview_columns": [
+        "content_id",
+        "name",
+        "addr",
+        "lat",
+        "lng",
+        "category",
+        "acc_parking_available",
+        "acc_restroom_available"
+      ]
+    },
+    {
+      "dataset_id": "foodservice",
+      "title": "군산시 음식점·카페·제과점 (Foodservice, 정제)",
+      "group": "service",
+      "stage": "Clean",
+      "path": "data/clean/foodservice.csv",
+      "notion_csv": "foodservice_columns.csv",
+      "catalog_id": "FOODSERVICE-KR-20261006",
+      "provider_short": "식품의약품안전처",
+      "schema_same_as": [
+        "data/clean/foodservice_routable.csv"
+      ],
+      "raw_path": "data/raw/foodservice/foodservice_gunsan_raw.csv (군산 18,404건), data/raw/foodservice/foodservice_raw.csv (전국)",
+      "normalized_path": "data/normalized/foodservice_normalized.csv (전국), data/filtered/gunsan/foodservice_gunsan.csv (정제 입력으로는 쓰지 않음)",
+      "clean_path": "data/clean/foodservice.csv, data/clean/foodservice_routable.csv (좌표 유효 5,967건 부분집합, 같은 스키마)",
+      "rows_note": "군산 원시 18,404건 중 영업 중·서비스 업종",
+      "gunsan_rows_note": "전 건 군산",
+      "pk": "content_id (= BSN_LCNS_LEDG_NO)",
+      "linking_keys": "K1 area_code (전 건 시군구 수준) · K2 lat/lng · K3 addr (시군구까지만) · K4 k4_license_date_iso · K5 category; TourAPI와는 이름+좌표 후보 매칭만 가능",
+      "relation": "정제는 군산 원시 파일에서 직접 한다. 폐업·서비스 밖 업종은 data/review/foodservice_excluded.csv로 빠진다.",
+      "summary": "식품안전나라 식품접객업 정보(I1200) 중 군산시에서 영업 중인 일반음식점·휴게음식점·제과점.",
+      "preview_columns": [
+        "content_id",
+        "name",
+        "addr",
+        "lat",
+        "lng",
+        "category_source",
+        "category"
+      ]
+    },
+    {
+      "dataset_id": "pet_tour",
+      "title": "군산시 반려동물 동반 관광정보 (Pet Tour, 정제)",
+      "group": "service",
+      "stage": "Clean",
+      "path": "data/clean/pet_tour.csv",
+      "notion_csv": "pet_tour_columns.csv",
+      "catalog_id": "TOURAPI-GUNSAN-PET-20261006",
+      "provider_short": "한국관광공사",
+      "raw_path": "data/raw/tourapi/pet/pet_tour_gunsan_raw.json",
+      "normalized_path": "data/normalized/tourapi_gunsan_pet_normalized.json",
+      "clean_path": "data/clean/pet_tour.csv",
+      "gunsan_rows_note": "115건 (군산만 수집)",
+      "pk": "content_id (= TourAPI contentid)",
+      "linking_keys": "K1 area_code · K2 lat/lng · K3 addr · K4 없음 · K5 category; content_id로 TourAPI와 직접 연결",
+      "relation": "TourAPI 군산 115건 각각에 대해 detailPetTour2를 조회한 보조 데이터. 이름·주소·좌표는 TourAPI에서 복사했다.",
+      "summary": "TourAPI 군산 115건의 반려동물 동반 정보. 실제 정보가 있는 곳은 4건(AVAILABLE)이고 111건은 NO_DATA다.",
+      "notes": [
+        "NO_DATA는 동반 불가가 아니라 정보 미등록이다."
+      ],
+      "preview_columns": [
+        "content_id",
+        "name",
+        "addr",
+        "pet_data_status",
+        "pet_allowed",
+        "acmpy_type"
+      ]
+    },
+    {
+      "dataset_id": "parking",
+      "title": "군산시 주차장 (정제)",
+      "group": "service",
+      "stage": "Clean",
+      "path": "data/clean/parking.csv",
+      "notion_csv": "parking_columns.csv",
+      "provider": "전북특별자치도 군산시 (공공데이터포털 표기. 원천 URL은 파일에 기록되어 있지 않아 미확인)",
+      "provider_short": "군산시 (공공데이터포털)",
+      "raw_path": "저장소에 없음",
+      "normalized_path": "data/normalized/parking_gunsan_normalized.csv",
+      "clean_path": "data/clean/parking.csv",
+      "gunsan_rows_note": "176건 (전 건 군산)",
+      "pk": "content_id (= parking_id, JDT 대리키)",
+      "linking_keys": "K1 area_code · K2 lat/lng · K3 addr · K4 k4_data_ref_date_iso · K5 category; 관광지·음식점과는 lat/lng 거리로만 연결 (data/mapped/parking_nearby_candidates.csv)",
+      "retrieved_at": "수집일 미기록 (데이터 기준일자 2026-04-17)",
+      "relation": "독립된 시설 데이터셋. 관광지의 속성이 아니다.",
+      "summary": "군산시 공영주차장 176곳의 위치, 유형, 구획 수, 운영시간, 요금 구분, 장애인 주차구역 보유 여부.",
+      "notes": [
+        "주차장 고유 식별자는 `content_id`다. 원천 `source_id`(주차장관리번호)는 4개 번호가 중복이라 PK로 쓸 수 없다.",
+        "요금 금액 컬럼(`base_fee` 등 8개)은 원천이 전부 비어 있다."
+      ],
+      "preview_columns": [
+        "content_id",
+        "name",
+        "addr",
+        "lat",
+        "lng",
+        "parking_type",
+        "capacity",
+        "fee_type",
+        "disabled_parking"
+      ],
+      "catalog_id": "PARKING-GUNSAN-20260417"
+    },
+    {
+      "dataset_id": "regional_tourism_clean",
+      "title": "지역별 관광명소 (전국 표본 500건, 컬럼 정제 사본)",
+      "group": "service",
+      "stage": "Clean",
+      "path": "data/clean/tourist_spots_all_sample.csv",
+      "notion_csv": "regional_tourism_clean_columns.csv",
+      "catalog_id": "TOURAPI-ALL-SAMPLE-20261012",
+      "provider_short": "한국관광공사",
+      "raw_path": "메타데이터에 적힌 data/raw/tourist_spots_all_raw.csv는 저장소에 없음",
+      "normalized_path": "data/normalized/tourist_spots_all_normalized.csv",
+      "clean_path": "data/clean/tourist_spots_all_sample.csv",
+      "gunsan_filter": [
+        {
+          "column": "k1_in_gunsan",
+          "op": "eq",
+          "value": "Y"
+        }
+      ],
+      "pk": "content_id (= TourAPI contentid)",
+      "linking_keys": "K1 area_code · K2 lat/lng · K3 addr · K4 k4_created_iso/k4_modified_iso · K5 category",
+      "relation": "TourAPI 관광명소와 같은 원천. 499건이 기존 전국 TourAPI와 중복이라 서비스 장소로 등록하지 않고 컬럼 정제 사본만 둔다.",
+      "summary": "지역별 관광명소 500건에 다른 장소 데이터와 같은 정제 규칙을 적용한 사본. `scripts/clean/11_clean_tourist_spots_sample.py`가 만든다.",
+      "notes": [
+        "`registration_decision`이 DUPLICATE_OF_TOURAPI인 행은 기존 TourAPI 레코드와 같은 장소다. 장소 건수에 더하지 않는다."
+      ],
+      "preview_columns": [
+        "content_id",
+        "name",
+        "addr",
+        "lat",
+        "lng",
+        "area_code",
+        "category",
+        "registration_decision"
+      ]
+    },
+    {
+      "dataset_id": "legal_dong",
+      "title": "전국 법정동코드 (정규화, K1 참조)",
+      "group": "reference",
+      "stage": "Normalized",
+      "path": "data/normalized/beopjeongdong_normalized.csv",
+      "notion_csv": "legal_dong_columns.csv",
+      "schema_same_as": [
+        "data/filtered/gunsan/beopjeongdong_gunsan.csv"
+      ],
+      "provider": "국토교통부",
+      "provider_short": "국토교통부",
+      "raw_path": "data/raw/beopjeongdong/국토교통부_전국 법정동_20260630.csv",
+      "normalized_path": "data/normalized/beopjeongdong_normalized.csv, data/filtered/gunsan/beopjeongdong_gunsan.csv (군산 140건)",
+      "clean_path": "해당 없음 (참조 데이터)",
+      "gunsan_filter": [
+        {
+          "column": "sigungu_name",
+          "op": "eq",
+          "value": "군산시"
+        }
+      ],
+      "pk": "beopjeong_code",
+      "linking_keys": "K1의 기준 코드표. 정제 데이터의 area_code / k1_beopjeong_code / k1_sigungu_code가 이 코드를 참조",
+      "retrieved_at": "코드표 기준일 2026-06-30 (파일명 기준)",
+      "relation": "원본 7개 컬럼의 값은 바꾸지 않고 계층·전체 명칭·상위 코드 등을 파생해 붙였다. 장소 레코드가 아니므로 장소 건수에 넣지 않는다.",
+      "summary": "10자리 법정동코드와 시도·시군구·읍면동·리 명칭. 원본에 있는 것은 코드, 명칭 4종, 순번, 생성일자뿐이고 나머지는 파생 컬럼이다.",
+      "notes": [
+        "현존·폐지 상태는 원본에 없다. `code_status`는 전 건 active_presumed이며 폐지 코드 판별은 미구현이다."
+      ],
+      "preview_columns": [
+        "beopjeong_code",
+        "full_name",
+        "level",
+        "sigungu_code",
+        "parent_code",
+        "created_date"
+      ],
+      "catalog_id": "BEOPJEONGDONG-KR-20260630"
+    },
+    {
+      "dataset_id": "regional_tourism",
+      "title": "지역별 관광명소 (TourAPI 전국 표본 500건)",
+      "group": "reference",
+      "stage": "Normalized",
+      "path": "data/normalized/tourist_spots_all_normalized.csv",
+      "notion_csv": "regional_tourism_columns.csv",
+      "schema_same_as": [
+        "tourist_spots_all_normalized.csv"
+      ],
+      "provider": "한국관광공사",
+      "provider_short": "한국관광공사",
+      "raw_path": "메타데이터에 적힌 data/raw/tourist_spots_all_raw.csv는 저장소에 없음",
+      "normalized_path": "data/normalized/tourist_spots_all_normalized.csv",
+      "clean_path": "data/clean/tourist_spots_all_sample.csv (컬럼 정제 사본, 장소 미등록). 중복 판정은 data/review/tourist_spots_all_dedup.csv",
+      "gunsan_filter": [
+        {
+          "column": "addr1",
+          "op": "contains",
+          "value": "군산시"
+        }
+      ],
+      "pk": "contentid",
+      "linking_keys": "contentid로 TourAPI와 직접 대조. lDongRegnCd+lDongSignguCd는 법정동코드 앞 5자리",
+      "retrieved_at": "2026-10-12 (메타데이터 기재)",
+      "relation": "TourAPI 관광명소와 같은 원천(areaBasedList2)의 일부. 500건 중 499건이 기존 전국 TourAPI와 contentid가 겹치고, 군산 레코드는 1건이며 그것도 기존에 있다.",
+      "summary": "TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 `firstimage2`, `mlevel`, `lDongRegnCd`, `lDongSignguCd`, `lclsSystm1~3`, `addr2`가 있다.",
+      "notes": [
+        "기존 TourAPI 정규화본과 이름만 다른 컬럼: `contentid`=`source_id`, `title`=`name`, `mapx`/`mapy`=`longitude`/`latitude`, `areacode`/`sigungucode`=`area_code`/`sigungu_code`, `createdtime`/`modifiedtime`=`created_time`/`modified_time`, `firstimage`=`first_image`, `cpyrhtDivCd`=`copyright_type`."
+      ],
+      "preview_columns": [
+        "contentid",
+        "title",
+        "addr1",
+        "mapy",
+        "mapx",
+        "contenttypeid",
+        "lDongRegnCd",
+        "lDongSignguCd"
+      ],
+      "catalog_id": "TOURAPI-ALL-SAMPLE-20261012"
+    },
+    {
+      "dataset_id": "regional_tourism_metadata",
+      "title": "지역별 관광명소 메타데이터",
+      "group": "reference",
+      "stage": "Metadata",
+      "format": "json_object",
+      "path": "data/metadata/tourist_spots_all_metadata.json",
+      "notion_csv": "regional_tourism_metadata_columns.csv",
+      "provider": "JDT 프로젝트 작성 (대상 데이터의 제공기관은 한국관광공사)",
+      "provider_short": "JDT 프로젝트",
+      "rows_note": "JSON 객체 1개",
+      "gunsan_rows_note": "해당 없음",
+      "pk": "dataset_id",
+      "linking_keys": "instance_file이 지역별 관광명소 파일을 가리킴",
+      "retrieved_at": "2026-10-12",
+      "license": "해당 없음",
+      "relation": "지역별 관광명소 파일을 설명하는 메타데이터. 아래 표는 데이터 컬럼이 아니라 이 JSON 파일의 필드다.",
+      "summary": "지역별 관광명소 파일의 출처·형식·키를 적은 JSON."
+    },
+    {
+      "dataset_id": "tourapi_normalized",
+      "title": "TourAPI 전국 정규화본",
+      "group": "upstream",
+      "stage": "Normalized",
+      "path": "data/normalized/tourapi_normalized.csv",
+      "notion_csv": "tourapi_normalized_columns.csv",
+      "catalog_id": "TOURAPI-KR-20261006",
+      "provider_short": "한국관광공사",
+      "schema_same_as": [
+        "data/filtered/gunsan/tourapi_gunsan.csv",
+        "data/normalized/tourapi_gunsan_normalized.csv"
+      ],
+      "raw_path": "data/raw/tourapi/tourapi_all.json",
+      "normalized_path": "data/normalized/tourapi_normalized.csv",
+      "clean_path": "data/clean/tour_spots.csv (군산)",
+      "gunsan_filter": [
+        {
+          "column": "area_code",
+          "op": "eq",
+          "value": "37"
+        },
+        {
+          "column": "sigungu_code",
+          "op": "eq",
+          "value": "2"
+        }
+      ],
+      "pk": "source_id",
+      "linking_keys": "원천 단계. area_code/sigungu_code는 TourAPI 자체 코드",
+      "relation": "정제 입력의 상위 파일. 군산 필터본(data/filtered/gunsan/tourapi_gunsan.csv)과 스키마가 같다.",
+      "numeric_exceptions": [
+        "latitude",
+        "longitude",
+        "K3_latitude",
+        "K4_longitude"
+      ],
+      "notes": [
+        "source_id 125483 한 건은 위도·경도에 숫자 대신 문자열 'null'이 들어 있다. 숫자로 읽기 전에 걸러야 한다 (군산 레코드는 아님)."
+      ],
+      "preview_columns": [
+        "source_id",
+        "name",
+        "address",
+        "latitude",
+        "longitude",
+        "normalized_category",
+        "area_code",
+        "sigungu_code"
+      ]
+    },
+    {
+      "dataset_id": "accessibility_normalized",
+      "title": "Accessibility 전국 정규화본",
+      "group": "upstream",
+      "stage": "Normalized",
+      "path": "data/normalized/accessibility_normalized.csv",
+      "notion_csv": "accessibility_normalized_columns.csv",
+      "catalog_id": "ACCESSIBILITY-KR-20261007",
+      "provider_short": "한국관광공사",
+      "schema_same_as": [
+        "data/filtered/gunsan/accessibility_gunsan.csv"
+      ],
+      "raw_path": "data/raw/accessibility/accessibility_list.json, details/*.json",
+      "normalized_path": "data/normalized/accessibility_normalized.csv",
+      "clean_path": "data/clean/accessibility.csv (군산)",
+      "gunsan_filter": [
+        {
+          "column": "area_code",
+          "op": "eq",
+          "value": "37"
+        },
+        {
+          "column": "sigungu_code",
+          "op": "eq",
+          "value": "2"
+        }
+      ],
+      "pk": "source_id",
+      "linking_keys": "원천 단계",
+      "relation": "전국 9,629건 중 무장애 상세를 수집한 것은 약 1천 건이고 나머지는 acc_* 값이 비어 있다.",
+      "preview_columns": [
+        "source_id",
+        "name",
+        "address",
+        "latitude",
+        "longitude",
+        "normalized_category",
+        "detail_status"
+      ]
+    },
+    {
+      "dataset_id": "foodservice_raw",
+      "title": "Foodservice 군산 원시 (식품안전나라 I1200)",
+      "group": "upstream",
+      "stage": "Raw",
+      "path": "data/raw/foodservice/foodservice_gunsan_raw.csv",
+      "notion_csv": "foodservice_raw_columns.csv",
+      "catalog_id": "FOODSERVICE-KR-20261006",
+      "provider_short": "식품의약품안전처",
+      "schema_same_as": [
+        "data/raw/foodservice/foodservice_raw.csv"
+      ],
+      "raw_path": "data/raw/foodservice/foodservice_gunsan_raw.csv, data/raw/foodservice/foodservice_raw.csv (전국 3,160,064건, 같은 헤더)",
+      "clean_path": "data/clean/foodservice.csv",
+      "gunsan_rows_note": "18,404건 (전 건 군산)",
+      "pk": "BSN_LCNS_LEDG_NO",
+      "linking_keys": "원천 단계",
+      "relation": "정제 파이프라인의 직접 입력. 폐업 12,051건과 서비스 밖 업종 378건이 정제에서 빠진다.",
+      "preview_columns": [
+        "BSN_LCNS_LEDG_NO",
+        "BSSH_NM",
+        "INDUTY_NM",
+        "PRMS_DT",
+        "LOCP_ADDR",
+        "SITE_X",
+        "SITE_Y",
+        "CLSBIZ_DT"
+      ]
+    },
+    {
+      "dataset_id": "foodservice_normalized",
+      "title": "Foodservice 정규화본 (군산 필터)",
+      "group": "upstream",
+      "stage": "Normalized/Filtered",
+      "path": "data/filtered/gunsan/foodservice_gunsan.csv",
+      "notion_csv": "foodservice_normalized_columns.csv",
+      "catalog_id": "FOODSERVICE-KR-20261006",
+      "provider_short": "식품의약품안전처",
+      "schema_same_as": [
+        "data/normalized/foodservice_normalized.csv"
+      ],
+      "raw_path": "data/raw/foodservice/foodservice_raw.csv",
+      "normalized_path": "data/normalized/foodservice_normalized.csv (전국, 약 1GB, 헤더만 대조) → data/filtered/gunsan/foodservice_gunsan.csv",
+      "gunsan_rows_note": "18,402건 (주소에 '군산시' 포함. 폐업 포함)",
+      "pk": "source_id",
+      "linking_keys": "원천 단계",
+      "relation": "전국 정규화본을 주소로 걸러 낸 군산분. 현재 정제 파이프라인은 이 파일이 아니라 군산 원시 파일을 입력으로 쓴다.",
+      "preview_columns": [
+        "source_id",
+        "name",
+        "address",
+        "latitude",
+        "longitude",
+        "business_type",
+        "business_status"
+      ]
+    },
+    {
+      "dataset_id": "foodservice_gunsan_normalized",
+      "title": "Foodservice 군산 정규화본 (초기 버전)",
+      "group": "upstream",
+      "stage": "Normalized",
+      "path": "data/normalized/foodservice_gunsan_normalized.csv",
+      "notion_csv": "foodservice_gunsan_normalized_columns.csv",
+      "catalog_id": "FOODSERVICE-KR-20261006",
+      "provider_short": "식품의약품안전처",
+      "raw_path": "data/raw/foodservice/foodservice_gunsan_raw.csv",
+      "normalized_path": "data/normalized/foodservice_gunsan_normalized.csv",
+      "gunsan_rows_note": "5,975건 (영업 중·서비스 업종)",
+      "pk": "source_id",
+      "linking_keys": "원천 단계",
+      "relation": "closed_date·business_status가 없는 초기 정규화본. TourAPI↔Foodservice 매칭(data/mapped)에 쓰였다.",
+      "preview_columns": [
+        "source_id",
+        "name",
+        "address",
+        "latitude",
+        "longitude",
+        "business_type"
+      ]
+    },
+    {
+      "dataset_id": "pet_tour_normalized",
+      "title": "Pet Tour 군산 정규화본 (JSON)",
+      "group": "upstream",
+      "stage": "Normalized",
+      "format": "json_records",
+      "path": "data/normalized/tourapi_gunsan_pet_normalized.json",
+      "notion_csv": "pet_tour_normalized_columns.csv",
+      "catalog_id": "TOURAPI-GUNSAN-PET-20261006",
+      "provider_short": "한국관광공사",
+      "raw_path": "data/raw/tourapi/pet/pet_tour_gunsan_raw.json",
+      "normalized_path": "data/normalized/tourapi_gunsan_pet_normalized.json",
+      "clean_path": "data/clean/pet_tour.csv",
+      "gunsan_rows_note": "115건",
+      "pk": "source_id (= contentid)",
+      "linking_keys": "원천 단계",
+      "relation": "정제 입력. 정제본에는 etc_acmpy_info_raw, raw_pet_fields, 구 임시 K 컬럼이 빠진다.",
+      "preview_columns": [
+        "contentid",
+        "name",
+        "address",
+        "pet_data_status",
+        "pet_allowed",
+        "acmpy_type"
+      ]
+    },
+    {
+      "dataset_id": "legal_dong_raw",
+      "title": "전국 법정동코드 원본",
+      "group": "upstream",
+      "stage": "Raw",
+      "path": "data/raw/beopjeongdong/국토교통부_전국 법정동_20260630.csv",
+      "notion_csv": "legal_dong_raw_columns.csv",
+      "schema_same_as": [
+        "국토교통부_전국 법정동_20260630.csv"
+      ],
+      "provider": "국토교통부",
+      "provider_short": "국토교통부",
+      "raw_path": "data/raw/beopjeongdong/국토교통부_전국 법정동_20260630.csv",
+      "normalized_path": "data/normalized/beopjeongdong_normalized.csv",
+      "gunsan_filter": [
+        {
+          "column": "시군구명",
+          "op": "eq",
+          "value": "군산시"
+        }
+      ],
+      "pk": "법정동코드",
+      "linking_keys": "K1 기준 코드표의 원본",
+      "retrieved_at": "코드표 기준일 2026-06-30 (파일명 기준)",
+      "relation": "정규화본의 원본. 폐지여부·적용 종료 시점 컬럼은 없다.",
+      "preview_columns": [
+        "법정동코드",
+        "시도명",
+        "시군구명",
+        "읍면동명",
+        "리명",
+        "순번",
+        "생성일자"
+      ],
+      "catalog_id": "BEOPJEONGDONG-KR-20260630"
+    },
+    {
+      "dataset_id": "parking_normalized",
+      "title": "군산시 주차장 정규화본",
+      "group": "upstream",
+      "stage": "Normalized",
+      "path": "data/normalized/parking_gunsan_normalized.csv",
+      "notion_csv": "parking_normalized_columns.csv",
+      "schema_same_as": [
+        "parking_gunsan_normalized.csv"
+      ],
+      "provider": "전북특별자치도 군산시 (공공데이터포털 표기. 원천 URL 미확인)",
+      "provider_short": "군산시 (공공데이터포털)",
+      "raw_path": "저장소에 없음",
+      "normalized_path": "data/normalized/parking_gunsan_normalized.csv",
+      "clean_path": "data/clean/parking.csv",
+      "gunsan_rows_note": "176건",
+      "pk": "parking_id",
+      "linking_keys": "원천 단계",
+      "retrieved_at": "수집일 미기록 (데이터 기준일자 2026-04-17)",
+      "relation": "정제 입력. 영문 정규화 컬럼 15개 뒤에 원천 한글 컬럼 26개가 그대로 붙어 있다.",
+      "preview_columns": [
+        "parking_id",
+        "source_id",
+        "name",
+        "address",
+        "latitude",
+        "longitude",
+        "주차장유형",
+        "주차구획수",
+        "요금정보"
+      ],
+      "catalog_id": "PARKING-GUNSAN-20260417"
+    },
+    {
+      "dataset_id": "place_match_candidates",
+      "title": "장소 연결 후보 (Entity Resolution)",
+      "group": "linking",
+      "stage": "Linking",
+      "path": "docs/data_audit/place_match_candidates.csv",
+      "notion_csv": "place_match_candidates_columns.csv",
+      "provider": "JDT 프로젝트 생성",
+      "provider_short": "JDT 프로젝트",
+      "gunsan_rows_note": "192건 (전 건 군산)",
+      "pk": "left_id + right_dataset + right_id",
+      "linking_keys": "TourAPI ↔ Accessibility / Pet / Foodservice 레코드 쌍",
+      "retrieved_at": "2026-10-13",
+      "license": "해당 없음",
+      "relation": "CONFIRMED 141쌍은 contentid 일치, 나머지는 이름+좌표 후보. 지식그래프로 넘길 연결 근거.",
+      "preview_columns": [
+        "left_dataset",
+        "left_id",
+        "right_dataset",
+        "right_id",
+        "match_method",
+        "distance_m",
+        "status"
+      ]
+    },
+    {
+      "dataset_id": "parking_nearby_candidates",
+      "title": "장소별 가까운 주차장 후보",
+      "group": "linking",
+      "stage": "Linking",
+      "path": "data/mapped/parking_nearby_candidates.csv",
+      "notion_csv": "parking_nearby_candidates_columns.csv",
+      "provider": "JDT 프로젝트 생성",
+      "provider_short": "JDT 프로젝트",
+      "gunsan_rows_note": "전 건 군산",
+      "pk": "place_dataset + place_id + parking_id",
+      "linking_keys": "K2 좌표 거리로 만든 장소 ↔ 주차장 공간 연결 후보",
+      "retrieved_at": "2026-10-13",
+      "license": "해당 없음",
+      "relation": "관광지·음식점마다 반경 300m 안 주차장을 가까운 순으로 최대 3곳. 전 건 CANDIDATE이며 전용 주차장이라는 뜻이 아니다.",
+      "preview_columns": [
+        "place_dataset",
+        "place_id",
+        "place_name",
+        "parking_id",
+        "parking_name",
+        "distance_m",
+        "rank"
+      ]
+    },
+    {
+      "dataset_id": "tourapi_foodservice_mapping",
+      "title": "TourAPI ↔ Foodservice 매핑",
+      "group": "linking",
+      "stage": "Linking",
+      "path": "data/mapped/tourapi_foodservice_mapping.csv",
+      "notion_csv": "tourapi_foodservice_mapping_columns.csv",
+      "provider": "JDT 프로젝트 생성",
+      "provider_short": "JDT 프로젝트",
+      "gunsan_rows_note": "51건 (TourAPI 음식 분류)",
+      "pk": "tourapi_source_id",
+      "linking_keys": "이름 유사도 + 좌표 거리",
+      "retrieved_at": "미기록",
+      "license": "해당 없음",
+      "relation": "place_match_candidates의 Foodservice 51건의 바탕이 된 초기 매칭 결과.",
+      "preview_columns": [
+        "tourapi_source_id",
+        "foodservice_source_id",
+        "tourapi_name",
+        "foodservice_name",
+        "distance_m",
+        "match_status"
+      ]
+    },
+    {
+      "dataset_id": "canonical_places",
+      "title": "통합 장소 초안 (음식 51건)",
+      "group": "linking",
+      "stage": "Linking",
+      "path": "data/mapped/canonical_places.csv",
+      "notion_csv": "canonical_places_columns.csv",
+      "provider": "JDT 프로젝트 생성",
+      "provider_short": "JDT 프로젝트",
+      "gunsan_rows_note": "51건",
+      "pk": "canonical_place_id",
+      "linking_keys": "tourapi_source_id, foodservice_source_id",
+      "retrieved_at": "미기록",
+      "license": "해당 없음",
+      "relation": "음식 분류만 다룬 초기 산출물. 전체 Place Master는 아직 없다.",
+      "preview_columns": [
+        "canonical_place_id",
+        "canonical_name",
+        "tourapi_source_id",
+        "foodservice_source_id",
+        "match_status"
+      ]
+    },
+    {
+      "dataset_id": "k5_category_skos_map",
+      "title": "K5 분류 SKOS 매핑표",
+      "group": "linking",
+      "stage": "Metadata",
+      "path": "data/metadata/k5_category_skos_map.csv",
+      "notion_csv": "k5_category_skos_map_columns.csv",
+      "provider": "JDT 프로젝트 생성",
+      "provider_short": "JDT 프로젝트",
+      "gunsan_rows_note": "해당 없음",
+      "pk": "source_vocab + source_code",
+      "linking_keys": "K5 분류의 원천 코드 → JDT SKOS 개념",
+      "retrieved_at": "2026-10-13",
+      "license": "해당 없음",
+      "relation": "정제본의 k5_skos_concept_id가 따르는 매핑.",
+      "preview_columns": [
+        "source_vocab",
+        "source_code",
+        "source_label_ko",
+        "skos_concept_id",
+        "parent_concept",
+        "mapping_confidence"
+      ]
+    },
+    {
+      "dataset_id": "dataset_catalog",
+      "title": "데이터셋 카탈로그",
+      "group": "linking",
+      "stage": "Metadata",
+      "path": "data/metadata/datasets.csv",
+      "notion_csv": "dataset_catalog_columns.csv",
+      "provider": "JDT 프로젝트 작성",
+      "provider_short": "JDT 프로젝트",
+      "gunsan_rows_note": "해당 없음",
+      "pk": "dataset_id",
+      "linking_keys": "linking_keys 컬럼에 데이터셋별 보유 K키 기재",
+      "retrieved_at": "2026-10-13",
+      "license": "해당 없음",
+      "relation": "원천 4종과 법정동코드·주차장·지역별 관광명소 표본까지 7건이 등록되어 있다.",
+      "preview_columns": [
+        "dataset_id",
+        "title",
+        "provider",
+        "retrieved_at",
+        "row_count",
+        "key_columns",
+        "linking_keys"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "path": "data/review/*.csv",
+      "reason": "정제에서 제외·보류된 행과 조회용 사본 (foodservice_excluded, foodservice_coord_hold, parking_review, place_match_k1_recheck, tourist_spots_all_dedup, *_review). 서비스 데이터가 아니라 검토 기록"
+    },
+    {
+      "path": "logs/*.csv",
+      "reason": "파이프라인 실행 로그와 지표"
+    },
+    {
+      "path": "data/clean/foodservice_routable.csv",
+      "reason": "foodservice.csv에서 좌표가 유효한 행만 뽑은 부분집합. 스키마가 같아 Foodservice 명세로 갈음 (헤더 일치 검증)"
+    },
+    {
+      "path": "data/filtered/gunsan/tourapi_gunsan.csv, accessibility_gunsan.csv, beopjeongdong_gunsan.csv / data/normalized/tourapi_gunsan_normalized.csv",
+      "reason": "전국 정규화본과 스키마가 같은 군산 필터본. 해당 명세로 갈음 (헤더 일치 검증)"
+    },
+    {
+      "path": "data/raw/tourapi/*.json, data/raw/accessibility/**",
+      "reason": "API 응답 원본 JSON. 필드명은 각 컬럼의 '원본 컬럼'에 기록"
+    },
+    {
+      "path": "data/metadata/*_metadata.json (tourist_spots_all 제외), data/filtered/gunsan/filter_manifest.json",
+      "reason": "수집·필터 실행 메타데이터"
+    },
+    {
+      "path": "docs/data_audit/_inspection/*.json",
+      "reason": "감사용 검사 결과"
+    },
+    {
+      "path": "루트의 tourist_spots_all_normalized.csv, parking_gunsan_normalized.csv, 국토교통부_전국 법정동_20260630.csv, data_metadata_tourist_spots_all_metadata.json",
+      "reason": "data/ 아래 파일과 같은 내용의 사본"
+    },
+    {
+      "path": "docs/data_design/columns/*.csv, docs/data_audit/02_column_spec_*",
+      "reason": "이전 컬럼 명세 문서 (구 스키마 기준). 데이터가 아님"
+    }
+  ]
+}

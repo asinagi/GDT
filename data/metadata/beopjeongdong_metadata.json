@@ -1,0 +1,62 @@
+{
+  "dataset_id": "BEOPJEONGDONG-KR-20260630",
+  "title": "국토교통부 전국 법정동 코드 (K1 참조 데이터)",
+  "provider": "국토교통부",
+  "source_portal": "공공데이터포털 (파일명 기준; 상세 URL·라이선스는 파일에 기재되지 않아 미확인)",
+  "data_kind": "원본 파일데이터 → 정규화 참조 데이터",
+  "source_version": "2026-06-30",
+  "raw_file": "data/raw/beopjeongdong/국토교통부_전국 법정동_20260630.csv",
+  "raw_sha256": "e5657d4b53a16f72e42e9c0d91e84ff2d647e70dc56b9408da6fd057d0da45c3",
+  "instance_file": "data/normalized/beopjeongdong_normalized.csv",
+  "gunsan_file": "data/filtered/gunsan/beopjeongdong_gunsan.csv",
+  "encoding": "UTF-8-SIG",
+  "primary_key": "beopjeong_code",
+  "row_count": 20561,
+  "level_counts": {
+    "sido": 16,
+    "sigungu": 269,
+    "eupmyeondong": 5067,
+    "ri": 15209
+  },
+  "gunsan_row_count": 140,
+  "gunsan_level_counts": {
+    "sigungu": 1,
+    "eupmyeondong": 63,
+    "ri": 76
+  },
+  "sido_count": 16,
+  "code_status": "active_presumed",
+  "code_status_basis": "원천에 폐지여부 컬럼 없음; 현행 법정동 목록으로 판단(폐지 코드 미수록)",
+  "legacy_prefix_45_rows": 0,
+  "raw_columns": [
+    "법정동코드",
+    "시도명",
+    "시군구명",
+    "읍면동명",
+    "리명",
+    "순번",
+    "생성일자"
+  ],
+  "columns": [
+    "beopjeong_code",
+    "full_name",
+    "level",
+    "sido_name",
+    "sigungu_name",
+    "eupmyeondong_name",
+    "ri_name",
+    "sido_code",
+    "sigungu_code",
+    "parent_code",
+    "code_status",
+    "code_status_basis",
+    "created_date",
+    "source_order",
+    "source_row_no",
+    "source_dataset",
+    "source_version",
+    "raw_beopjeong_code",
+    "normalization_note"
+  ],
+  "notes": "장소 레코드가 아닌 참조 데이터. 장소 건수 합계에 포함하지 않는다."
+}

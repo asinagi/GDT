@@ -1,0 +1,222 @@
+﻿dataset,key,metric,numerator,denominator,rate_pct,note
+TourAPI,K1,verified_code_any_level,115,115,100.0,코드표에 존재하는 10자리 코드 보유(수준 무관)
+TourAPI,K1,detail_beopjeongdong_identified,55,115,47.8,동/리 수준 확정(EXACT)
+TourAPI,K1,level_ri,9,115,7.8,
+TourAPI,K1,level_dong,46,115,40.0,
+TourAPI,K1,level_eupmyeon,31,115,27.0,
+TourAPI,K1,level_sigungu,29,115,25.2,
+TourAPI,K1,level_sido,0,115,0.0,
+TourAPI,K1,status_EXACT,55,115,47.8,
+TourAPI,K1,status_PARTIAL,60,115,52.2,
+TourAPI,K1,status_AMBIGUOUS,0,115,0.0,
+TourAPI,K1,status_UNMATCHED,0,115,0.0,
+TourAPI,K1,status_MISSING,0,115,0.0,
+TourAPI,K1,source_sigungu_code_agree,115,115,100.0,TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정
+TourAPI,K1,address_in_gunsan,114,115,99.1,주소의 시군구가 군산시(5213000000)
+TourAPI,K2,coord_present,115,115,100.0,
+TourAPI,K2,coord_valid_range,115,115,100.0,"위도 33~39, 경도 124~132"
+TourAPI,K2,crs_declared_verified,115,115,100.0,원천 명세의 WGS84 선언 확인
+TourAPI,K2,routable,115,115,100.0,거리·경로 계산에 쓸 수 있는 레코드
+TourAPI,K3,addr_present,115,115,100.0,
+TourAPI,K3,addr_detail_road_or_jibun,112,115,97.4,도로명 또는 지번까지 있는 상세주소
+TourAPI,K3,type_road,102,115,88.7,
+TourAPI,K3,type_jibun,10,115,8.7,
+TourAPI,K3,type_admin_only,3,115,2.6,
+TourAPI,K3,type_sigungu_only,0,115,0.0,
+TourAPI,K3,type_unknown,0,115,0.0,
+TourAPI,K3,type_missing,0,115,0.0,
+TourAPI,K3,string_normalized,115,115,100.0,공백·NFC·괄호 정리(문자열 정규화)
+TourAPI,K3,official_address_validated,0,115,0.0,공식 주소 API 검증(인증키 없음)
+TourAPI,K3,quality_flagged,0,115,0.0,도로명 분절 의심 등
+TourAPI,K4,time_attribute_exists,115,115,100.0,시간 속성 2종
+TourAPI,K4,created_time_present,115,115,100.0,TourAPI 등록일시
+TourAPI,K4,created_time_iso8601_ok,115,115,100.0,분모=값이 있는 행
+TourAPI,K4,modified_time_present,115,115,100.0,TourAPI 수정일시
+TourAPI,K4,modified_time_iso8601_ok,115,115,100.0,분모=값이 있는 행
+TourAPI,N,N1N2_name_norm_differs_from_name,0,115,0.0,공백·NFC 정리로 값이 달라진 이름
+TourAPI,N,N3_parenthetical_split,13,115,11.3,
+TourAPI,N,N4_legal_suffix_split,0,115,0.0,
+TourAPI,N,N5_facility_suffix_split,3,115,2.6,
+TourAPI,N,N6_comparison_key_present,115,115,100.0,
+TourAPI,K5,skos_mapped,115,115,100.0,JDT:unmapped·JDT:other 제외
+TourAPI,K5,unmapped_or_other,0,115,0.0,
+TourAPI,K5,concept_in_skos_map_file,115,115,100.0,data/metadata/k5_category_skos_map.csv에 정의된 개념
+Accessibility,K1,verified_code_any_level,26,26,100.0,코드표에 존재하는 10자리 코드 보유(수준 무관)
+Accessibility,K1,detail_beopjeongdong_identified,15,26,57.7,동/리 수준 확정(EXACT)
+Accessibility,K1,level_ri,2,26,7.7,
+Accessibility,K1,level_dong,13,26,50.0,
+Accessibility,K1,level_eupmyeon,3,26,11.5,
+Accessibility,K1,level_sigungu,8,26,30.8,
+Accessibility,K1,level_sido,0,26,0.0,
+Accessibility,K1,status_EXACT,15,26,57.7,
+Accessibility,K1,status_PARTIAL,11,26,42.3,
+Accessibility,K1,status_AMBIGUOUS,0,26,0.0,
+Accessibility,K1,status_UNMATCHED,0,26,0.0,
+Accessibility,K1,status_MISSING,0,26,0.0,
+Accessibility,K1,source_sigungu_code_agree,26,26,100.0,TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정
+Accessibility,K1,address_in_gunsan,26,26,100.0,주소의 시군구가 군산시(5213000000)
+Accessibility,K2,coord_present,26,26,100.0,
+Accessibility,K2,coord_valid_range,26,26,100.0,"위도 33~39, 경도 124~132"
+Accessibility,K2,crs_declared_verified,26,26,100.0,원천 명세의 WGS84 선언 확인
+Accessibility,K2,routable,26,26,100.0,거리·경로 계산에 쓸 수 있는 레코드
+Accessibility,K3,addr_present,26,26,100.0,
+Accessibility,K3,addr_detail_road_or_jibun,26,26,100.0,도로명 또는 지번까지 있는 상세주소
+Accessibility,K3,type_road,24,26,92.3,
+Accessibility,K3,type_jibun,2,26,7.7,
+Accessibility,K3,type_admin_only,0,26,0.0,
+Accessibility,K3,type_sigungu_only,0,26,0.0,
+Accessibility,K3,type_unknown,0,26,0.0,
+Accessibility,K3,type_missing,0,26,0.0,
+Accessibility,K3,string_normalized,26,26,100.0,공백·NFC·괄호 정리(문자열 정규화)
+Accessibility,K3,official_address_validated,0,26,0.0,공식 주소 API 검증(인증키 없음)
+Accessibility,K3,quality_flagged,0,26,0.0,도로명 분절 의심 등
+Accessibility,K4,time_attribute_exists,26,26,100.0,시간 속성 2종
+Accessibility,K4,created_time_present,26,26,100.0,등록일시
+Accessibility,K4,created_time_iso8601_ok,26,26,100.0,분모=값이 있는 행
+Accessibility,K4,modified_time_present,26,26,100.0,수정일시
+Accessibility,K4,modified_time_iso8601_ok,26,26,100.0,분모=값이 있는 행
+Accessibility,N,N1N2_name_norm_differs_from_name,0,26,0.0,공백·NFC 정리로 값이 달라진 이름
+Accessibility,N,N3_parenthetical_split,2,26,7.7,
+Accessibility,N,N4_legal_suffix_split,0,26,0.0,
+Accessibility,N,N5_facility_suffix_split,0,26,0.0,
+Accessibility,N,N6_comparison_key_present,26,26,100.0,
+Accessibility,K5,skos_mapped,26,26,100.0,JDT:unmapped·JDT:other 제외
+Accessibility,K5,unmapped_or_other,0,26,0.0,
+Accessibility,K5,concept_in_skos_map_file,26,26,100.0,data/metadata/k5_category_skos_map.csv에 정의된 개념
+Foodservice,K1,verified_code_any_level,5975,5975,100.0,코드표에 존재하는 10자리 코드 보유(수준 무관)
+Foodservice,K1,detail_beopjeongdong_identified,0,5975,0.0,동/리 수준 확정(EXACT)
+Foodservice,K1,level_ri,0,5975,0.0,
+Foodservice,K1,level_dong,0,5975,0.0,
+Foodservice,K1,level_eupmyeon,0,5975,0.0,
+Foodservice,K1,level_sigungu,5975,5975,100.0,
+Foodservice,K1,level_sido,0,5975,0.0,
+Foodservice,K1,status_EXACT,0,5975,0.0,
+Foodservice,K1,status_PARTIAL,5975,5975,100.0,
+Foodservice,K1,status_AMBIGUOUS,0,5975,0.0,
+Foodservice,K1,status_UNMATCHED,0,5975,0.0,
+Foodservice,K1,status_MISSING,0,5975,0.0,
+Foodservice,K1,address_in_gunsan,5975,5975,100.0,주소의 시군구가 군산시(5213000000)
+Foodservice,K2,coord_present,5967,5975,99.9,
+Foodservice,K2,coord_valid_range,5967,5975,99.9,"위도 33~39, 경도 124~132"
+Foodservice,K2,crs_declared_verified,0,5975,0.0,원천 명세의 WGS84 선언 확인
+Foodservice,K2,routable,5967,5975,99.9,거리·경로 계산에 쓸 수 있는 레코드
+Foodservice,K3,addr_present,5975,5975,100.0,
+Foodservice,K3,addr_detail_road_or_jibun,0,5975,0.0,도로명 또는 지번까지 있는 상세주소
+Foodservice,K3,type_road,0,5975,0.0,
+Foodservice,K3,type_jibun,0,5975,0.0,
+Foodservice,K3,type_admin_only,0,5975,0.0,
+Foodservice,K3,type_sigungu_only,5975,5975,100.0,
+Foodservice,K3,type_unknown,0,5975,0.0,
+Foodservice,K3,type_missing,0,5975,0.0,
+Foodservice,K3,string_normalized,5975,5975,100.0,공백·NFC·괄호 정리(문자열 정규화)
+Foodservice,K3,official_address_validated,0,5975,0.0,공식 주소 API 검증(인증키 없음)
+Foodservice,K3,quality_flagged,0,5975,0.0,도로명 분절 의심 등
+Foodservice,K4,time_attribute_exists,5975,5975,100.0,시간 속성 3종
+Foodservice,K4,PRMS_DT_present,5975,5975,100.0,허가일
+Foodservice,K4,PRMS_DT_iso8601_ok,5975,5975,100.0,분모=값이 있는 행
+Foodservice,K4,CRET_DTM_present,5975,5975,100.0,레코드 생성시각(의미 미검증)
+Foodservice,K4,CRET_DTM_iso8601_ok,5975,5975,100.0,분모=값이 있는 행
+Foodservice,K4,LAST_UPDT_DTM_present,5975,5975,100.0,갱신시각; 일괄 갱신 행 별도 표시
+Foodservice,K4,LAST_UPDT_DTM_iso8601_ok,5975,5975,100.0,분모=값이 있는 행
+Foodservice,K4,LAST_UPDT_DTM_bulk_shared,3423,5975,57.3,같은 일괄 갱신 시각을 공유하는 행
+Foodservice,N,N1N2_name_norm_differs_from_name,0,5975,0.0,공백·NFC 정리로 값이 달라진 이름
+Foodservice,N,N3_parenthetical_split,373,5975,6.2,
+Foodservice,N,N4_legal_suffix_split,32,5975,0.5,
+Foodservice,N,N5_facility_suffix_split,62,5975,1.0,
+Foodservice,N,N6_comparison_key_present,5975,5975,100.0,
+Foodservice,K5,skos_mapped,5975,5975,100.0,JDT:unmapped·JDT:other 제외
+Foodservice,K5,unmapped_or_other,0,5975,0.0,
+Foodservice,K5,concept_in_skos_map_file,5975,5975,100.0,data/metadata/k5_category_skos_map.csv에 정의된 개념
+PetTour,K1,verified_code_any_level,115,115,100.0,코드표에 존재하는 10자리 코드 보유(수준 무관)
+PetTour,K1,detail_beopjeongdong_identified,55,115,47.8,동/리 수준 확정(EXACT)
+PetTour,K1,level_ri,9,115,7.8,
+PetTour,K1,level_dong,46,115,40.0,
+PetTour,K1,level_eupmyeon,31,115,27.0,
+PetTour,K1,level_sigungu,29,115,25.2,
+PetTour,K1,level_sido,0,115,0.0,
+PetTour,K1,status_EXACT,55,115,47.8,
+PetTour,K1,status_PARTIAL,60,115,52.2,
+PetTour,K1,status_AMBIGUOUS,0,115,0.0,
+PetTour,K1,status_UNMATCHED,0,115,0.0,
+PetTour,K1,status_MISSING,0,115,0.0,
+PetTour,K1,source_sigungu_code_agree,115,115,100.0,TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정
+PetTour,K1,address_in_gunsan,114,115,99.1,주소의 시군구가 군산시(5213000000)
+PetTour,K2,coord_present,115,115,100.0,
+PetTour,K2,coord_valid_range,115,115,100.0,"위도 33~39, 경도 124~132"
+PetTour,K2,crs_declared_verified,115,115,100.0,원천 명세의 WGS84 선언 확인
+PetTour,K2,routable,115,115,100.0,거리·경로 계산에 쓸 수 있는 레코드
+PetTour,K3,addr_present,115,115,100.0,
+PetTour,K3,addr_detail_road_or_jibun,112,115,97.4,도로명 또는 지번까지 있는 상세주소
+PetTour,K3,type_road,102,115,88.7,
+PetTour,K3,type_jibun,10,115,8.7,
+PetTour,K3,type_admin_only,3,115,2.6,
+PetTour,K3,type_sigungu_only,0,115,0.0,
+PetTour,K3,type_unknown,0,115,0.0,
+PetTour,K3,type_missing,0,115,0.0,
+PetTour,K3,string_normalized,115,115,100.0,공백·NFC·괄호 정리(문자열 정규화)
+PetTour,K3,official_address_validated,0,115,0.0,공식 주소 API 검증(인증키 없음)
+PetTour,K3,quality_flagged,0,115,0.0,도로명 분절 의심 등
+PetTour,K4,time_attribute_exists,0,115,0.0,원천에 시간 속성 없음
+PetTour,N,N1N2_name_norm_differs_from_name,0,115,0.0,공백·NFC 정리로 값이 달라진 이름
+PetTour,N,N3_parenthetical_split,13,115,11.3,
+PetTour,N,N4_legal_suffix_split,0,115,0.0,
+PetTour,N,N5_facility_suffix_split,3,115,2.6,
+PetTour,N,N6_comparison_key_present,115,115,100.0,
+PetTour,K5,skos_mapped,115,115,100.0,JDT:unmapped·JDT:other 제외
+PetTour,K5,unmapped_or_other,0,115,0.0,
+PetTour,K5,concept_in_skos_map_file,115,115,100.0,data/metadata/k5_category_skos_map.csv에 정의된 개념
+Parking,K1,verified_code_any_level,176,176,100.0,코드표에 존재하는 10자리 코드 보유(수준 무관)
+Parking,K1,detail_beopjeongdong_identified,166,176,94.3,동/리 수준 확정(EXACT)
+Parking,K1,level_ri,30,176,17.0,
+Parking,K1,level_dong,136,176,77.3,
+Parking,K1,level_eupmyeon,1,176,0.6,
+Parking,K1,level_sigungu,9,176,5.1,
+Parking,K1,level_sido,0,176,0.0,
+Parking,K1,status_EXACT,166,176,94.3,
+Parking,K1,status_PARTIAL,10,176,5.7,
+Parking,K1,status_AMBIGUOUS,0,176,0.0,
+Parking,K1,status_UNMATCHED,0,176,0.0,
+Parking,K1,status_MISSING,0,176,0.0,
+Parking,K1,address_in_gunsan,176,176,100.0,주소의 시군구가 군산시(5213000000)
+Parking,K2,coord_present,175,176,99.4,
+Parking,K2,coord_valid_range,175,176,99.4,"위도 33~39, 경도 124~132"
+Parking,K2,crs_declared_verified,0,176,0.0,원천 명세의 WGS84 선언 확인
+Parking,K2,routable,175,176,99.4,거리·경로 계산에 쓸 수 있는 레코드
+Parking,K3,addr_present,176,176,100.0,
+Parking,K3,addr_detail_road_or_jibun,176,176,100.0,도로명 또는 지번까지 있는 상세주소
+Parking,K3,type_road,167,176,94.9,
+Parking,K3,type_jibun,9,176,5.1,
+Parking,K3,type_admin_only,0,176,0.0,
+Parking,K3,type_sigungu_only,0,176,0.0,
+Parking,K3,type_unknown,0,176,0.0,
+Parking,K3,type_missing,0,176,0.0,
+Parking,K3,string_normalized,176,176,100.0,공백·NFC·괄호 정리(문자열 정규화)
+Parking,K3,official_address_validated,0,176,0.0,공식 주소 API 검증(인증키 없음)
+Parking,K3,quality_flagged,18,176,10.2,도로명 분절 의심 등
+Parking,K4,time_attribute_exists,176,176,100.0,시간 속성 2종
+Parking,K4,데이터기준일자_present,176,176,100.0,데이터 기준일(전 행 동일)
+Parking,K4,데이터기준일자_iso8601_ok,176,176,100.0,분모=값이 있는 행
+Parking,K4,운영시각 6종_present,176,176,100.0,HH:MM 형식 점검
+Parking,K4,운영시각 6종_iso8601_ok,176,176,100.0,분모=값이 있는 행
+Parking,N,N1N2_name_norm_differs_from_name,0,176,0.0,공백·NFC 정리로 값이 달라진 이름
+Parking,N,N3_parenthetical_split,2,176,1.1,
+Parking,N,N4_legal_suffix_split,0,176,0.0,
+Parking,N,N5_facility_suffix_split,6,176,3.4,
+Parking,N,N6_comparison_key_present,176,176,100.0,
+Parking,K5,skos_mapped,176,176,100.0,JDT:unmapped·JDT:other 제외
+Parking,K5,unmapped_or_other,0,176,0.0,
+Parking,K5,concept_in_skos_map_file,176,176,100.0,data/metadata/k5_category_skos_map.csv에 정의된 개념
+TouristSpotsAll(검증용·장소 미포함),K1,verified_code_any_level,484,500,96.8,코드표에 존재하는 10자리 코드 보유(수준 무관)
+TouristSpotsAll(검증용·장소 미포함),K1,detail_beopjeongdong_identified,178,500,35.6,동/리 수준 확정(EXACT)
+TouristSpotsAll(검증용·장소 미포함),K1,level_ri,47,500,9.4,
+TouristSpotsAll(검증용·장소 미포함),K1,level_dong,131,500,26.2,
+TouristSpotsAll(검증용·장소 미포함),K1,level_eupmyeon,213,500,42.6,
+TouristSpotsAll(검증용·장소 미포함),K1,level_sigungu,93,500,18.6,
+TouristSpotsAll(검증용·장소 미포함),K1,level_sido,0,500,0.0,
+TouristSpotsAll(검증용·장소 미포함),K1,status_EXACT,178,500,35.6,
+TouristSpotsAll(검증용·장소 미포함),K1,status_PARTIAL,305,500,61.0,
+TouristSpotsAll(검증용·장소 미포함),K1,status_AMBIGUOUS,0,500,0.0,
+TouristSpotsAll(검증용·장소 미포함),K1,status_UNMATCHED,1,500,0.2,
+TouristSpotsAll(검증용·장소 미포함),K1,status_MISSING,16,500,3.2,
+TouristSpotsAll(검증용·장소 미포함),K1,source_sigungu_code_agree,478,480,99.6,TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정
+Foodservice,K2,empirical_name_exact_pairs_within_30m,39,40,97.5,TourAPI(WGS84)와 이름이 같은 후보 쌍의 좌표 거리; CRS 공식 확인은 아님

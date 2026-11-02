@@ -1,0 +1,107 @@
+"""
+scripts/clean/common.py
+------------------------
+모든 장소형 데이터셋이 공유하는 정제 행 머리 부분.
+
+교안 기본 스키마 9컬럼(content_id, name, name_norm, addr, lat, lng, area_code, category, tel)을
+맨 앞에 두고, 그 뒤에 K1~K5 근거 컬럼을 붙인다.
+
+  area_code          = 주소에서 확인한 법정동코드(확인된 가장 상세한 수준). TourAPI 자체 지역코드가 아니다.
+  k1_beopjeong_code  = 동/리 수준으로 확정(EXACT)된 경우에만 채운다.
+  k1_code_level      = ri / dong / eupmyeon / sigungu / sido
+"""
+
+import json
+import re
+from functools import lru_cache
+
+from scripts.clean.k1_beopjeong import k1_and_k3
+from scripts.clean.utils import (
+    K1_GUNSAN_SIGUNGU_CODE, ROOT, build_name_fields, get_k5_skos, normalize_address,
+    normalize_text, validate_and_round_coords,
+)
+
+_SPLIT_ROAD = re.compile(r"(?:^| )동 [가-힣0-9]|[가-힣]동 (?:로|안길|\d+길)")
+
+TOURAPI_GUNSAN_RAW = ROOT / "data" / "raw" / "tourapi" / "tourapi_gunsan_all.json"
+
+
+def place_head(content_id, name, addr, lat, lng, category_key, tel, crs_status) -> dict:
+    name_raw = name or ""
+    nf = build_name_fields(name_raw)
+    addr_raw = normalize_text(addr or "")
+    addr_norm = normalize_address(addr_raw)
+    coords = validate_and_round_coords(lat, lng)
+    k1 = k1_and_k3(addr_norm)
+    k5 = get_k5_skos(category_key)
+
+    flags = []
+    if _SPLIT_ROAD.search(addr_norm):
+        flags.append("road_name_split_suspected")
+
+    return {
+        "content_id": content_id,
+        "name": name_raw,
+        "name_norm": nf["name_norm"],
+        "addr": addr_raw,
+        "lat": coords["k2_lat"],
+        "lng": coords["k2_lng"],
+        "area_code": k1["area_code"],
+        "category": k5["concept_id"],
+        "tel": normalize_text(tel or ""),
+        "name_comparison_key": nf["name_comparison_key"],
+        "name_parenthetical": nf["name_parenthetical"],
+        "name_main": nf["name_main"],
+        "name_legal_suffix": nf["name_legal_suffix"],
+        "name_facility_suffix": nf["name_facility_suffix"],
+        "addr_norm": addr_norm,
+        "k3_addr_type": k1["k3_addr_type"],
+        "k3_quality_flag": ";".join(flags),
+        "k3_official_validation": "not_validated",
+        "k2_status": coords["k2_status"],
+        "k2_note": coords["k2_note"],
+        "k2_crs_status": crs_status if coords["k2_status"] == "ok" else "",
+        "routable": "Y" if coords["k2_status"] == "ok" else "N",
+        "k1_code_level": k1["k1_code_level"],
+        "k1_match_status": k1["k1_match_status"],
+        "k1_beopjeong_code": k1["k1_beopjeong_code"],
+        "k1_sigungu_code": k1["k1_sigungu_code"],
+        "k1_matched_name": k1["k1_matched_name"],
+        "k1_evidence": k1["k1_evidence"],
+        "k1_note": k1["k1_note"],
+        "k1_in_gunsan": (
+            "" if not k1["k1_sigungu_code"]
+            else "Y" if k1["k1_sigungu_code"] == K1_GUNSAN_SIGUNGU_CODE else "N"
+        ),
+        "category_source": category_key,
+        "k5_skos_concept_id": k5["concept_id"],
+        "k5_skos_label_ko": k5["label_ko"],
+        "k5_parent": k5["parent"],
+    }
+
+
+@lru_cache(maxsize=1)
+def tourapi_raw_by_id() -> dict:
+    """TourAPI 군산 원본(JSON) — 정규화 과정에서 빠진 원천 속성을 읽기 전용으로 참조."""
+    with open(TOURAPI_GUNSAN_RAW, encoding="utf-8") as f:
+        return {str(i["contentid"]): i for i in json.load(f)["items"]}
+
+
+def tourapi_region_fields(content_id: str, head: dict) -> dict:
+    """TourAPI 원천의 법정동 시도/시군구 코드와 주소 기반 K1의 교차 확인."""
+    raw = tourapi_raw_by_id().get(str(content_id), {})
+    regn = str(raw.get("lDongRegnCd") or "")
+    signgu = str(raw.get("lDongSignguCd") or "")
+    source5 = regn + signgu if regn and signgu else ""
+    addr5 = head["k1_sigungu_code"][:5]
+    if not source5 or not addr5:
+        check = "not_comparable"
+    elif source5 == addr5:
+        check = "agree"
+    else:
+        check = "disagree"
+    return {
+        "tourapi_ldong_regn_cd": regn,
+        "tourapi_ldong_signgu_cd": signgu,
+        "k1_source_sigungu_check": check,
+    }

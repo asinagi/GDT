@@ -1,0 +1,23 @@
+{
+    "dataset_id": "TOURAPI-ALL",
+    "title": "한국관광공사 전국 통합 관광 정보",
+    "description": "한국관광공사 TourAPI를 활용하여 수집한 전국 모든 분류(관광지, 음식점, 숙박, 레포츠 등)의 관광 데이터. 카테고리(contentTypeId)를 텍스트로 변환하여 K5_category에 정규화함.",
+    "provider": "한국관광공사",
+    "service_id": "KorService2",
+    "source_portal": "공공데이터포털",
+    "api_url": "https://apis.data.go.kr/B551011/KorService2/areaBasedList2",
+    "retrieved_at": "2026-10-12",
+    "raw_file": "data/raw/tourist_spots_all_raw.csv",
+    "instance_file": "data/normalized/tourist_spots_all_normalized.csv",
+    "format": "CSV",
+    "encoding": "UTF-8-SIG",
+    "primary_key": "contentid",
+    "linking_keys": [
+        "K1_name",
+        "K2_address",
+        "K3_latitude",
+        "K4_longitude",
+        "K5_category"
+    ],
+    "notes": "contentTypeId를 한글 카테고리로 변환하여 K5에 매핑. K1_name(관광지명), K3_latitude(위도) 존재 여부에 따라 linked_key(k1;k3) 할당."
+}

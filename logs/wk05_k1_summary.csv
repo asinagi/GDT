@@ -1,0 +1,29 @@
+﻿dataset,k1_match_status,k1_code_level,k1_evidence,count
+TourAPI,EXACT,dong,jibun_dong_token,1
+TourAPI,EXACT,dong,road_ref_paren_dong,45
+TourAPI,EXACT,ri,jibun_ri_token,9
+TourAPI,PARTIAL,eupmyeon,eupmyeon_token,31
+TourAPI,PARTIAL,sigungu,sigungu_token,29
+Accessibility,EXACT,dong,road_ref_paren_dong,13
+Accessibility,EXACT,ri,jibun_ri_token,2
+Accessibility,PARTIAL,eupmyeon,eupmyeon_token,3
+Accessibility,PARTIAL,sigungu,sigungu_token,8
+Foodservice,PARTIAL,sigungu,sigungu_token,5975
+PetTour,EXACT,dong,jibun_dong_token,1
+PetTour,EXACT,dong,road_ref_paren_dong,45
+PetTour,EXACT,ri,jibun_ri_token,9
+PetTour,PARTIAL,eupmyeon,eupmyeon_token,31
+PetTour,PARTIAL,sigungu,sigungu_token,29
+Parking,EXACT,dong,jibun_dong_token,4
+Parking,EXACT,dong,road_ref_paren_dong,132
+Parking,EXACT,ri,jibun_ri_token,5
+Parking,EXACT,ri,road_ref_paren_ri,25
+Parking,PARTIAL,eupmyeon,eupmyeon_token,1
+Parking,PARTIAL,sigungu,sigungu_token,9
+TouristSpotsAll(검증용·장소 미포함),EXACT,dong,jibun_dong_token,13
+TouristSpotsAll(검증용·장소 미포함),EXACT,dong,road_ref_paren_dong,118
+TouristSpotsAll(검증용·장소 미포함),EXACT,ri,jibun_ri_token,47
+TouristSpotsAll(검증용·장소 미포함),MISSING,,,16
+TouristSpotsAll(검증용·장소 미포함),PARTIAL,eupmyeon,eupmyeon_token,213
+TouristSpotsAll(검증용·장소 미포함),PARTIAL,sigungu,sigungu_token,92
+TouristSpotsAll(검증용·장소 미포함),UNMATCHED,sigungu,admin_token,1

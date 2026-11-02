@@ -1,0 +1,12 @@
+﻿이름,한글 컬럼명,데이터 타입/예시
+canonical_place_id,통합 장소 ID,문자열/식별자 (예: PLACE_000001)
+canonical_name,대표 장소명,문자열 (예: 계곡가든꽃게장)
+canonical_address,대표 주소,문자열 (예: 전북특별자치도 군산시 개정면 금강로 470)
+latitude,대표 위도,실수 (예: 35.9831246695)
+longitude,대표 경도,실수 (예: 126.7713770921)
+category,대표 분류,문자열/범주 (예: food)
+tourapi_source_id,TourAPI 콘텐츠 ID,문자열/식별자 (예: 133561)
+foodservice_source_id,Foodservice 업소 식별자,문자열/식별자 (예: 1991001002174062)
+match_status,매칭 상태,문자열/범주 (예: REVIEW)
+source_count,연결된 원천 수,정수 (예: 2)
+source_list,연결된 원천 목록,문자열 (세미콜론 구분) (예: TOURAPI;FOOD_SAFETY_I1200)

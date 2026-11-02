@@ -1,0 +1,501 @@
+﻿contentid,title,addr,decision,in_gunsan,changed_attributes_vs_existing,modifiedtime,existing_modified_time,lDongRegnCd,lDongSignguCd,area_code,k1_code_level,k1_match_status,k1_matched_name,k1_evidence,k1_note,k1_source_sigungu_check
+2750144,가가상점,충청남도 공주시 감영길 3 (반죽동),DUPLICATE_OF_TOURAPI,N,,20260831150117,20260831150117,44,150,4415010100,dong,EXACT,충청남도 공주시 반죽동,road_ref_paren_dong,,agree
+2805408,가가와,부산광역시 부산진구 중앙번영로 (6),DUPLICATE_OF_TOURAPI,N,,20260227145625,20260227145625,26,230,2623000000,sigungu,PARTIAL,부산광역시 부산진구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2750143,가가책방,충청남도 공주시 당간지주길 10 (반죽동) (반죽동),DUPLICATE_OF_TOURAPI,N,,20261001145814,20261001145814,44,150,4415010100,dong,EXACT,충청남도 공주시 반죽동,road_ref_paren_dong,,agree
+127480,가거도,전남광주통합특별시 신안군 흑산면 가거도길 38-2,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,870,1287036000,eupmyeon,PARTIAL,전남광주통합특별시 신안군 흑산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1433504,가경 터미널시장,충청북도 청주시 흥덕구 가경동 1438,DUPLICATE_OF_TOURAPI,N,,20260813160615,20260813160615,43,113,4311311300,dong,EXACT,충청북도 청주시흥덕구 가경동,jibun_dong_token,,agree
+2901530,가경목장,경기도 안산시 상록구 감골로 173 (사동),DUPLICATE_OF_TOURAPI,N,,20260414091950,20260414091950,41,271,4127110300,dong,EXACT,경기도 안산시상록구 사동,road_ref_paren_dong,,agree
+1797757,가경식당,충청남도 부여군 부여읍 성왕로 286,DUPLICATE_OF_TOURAPI,N,,20260224121340,20260224121340,44,760,4476025000,eupmyeon,PARTIAL,충청남도 부여군 부여읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+126273,가계해수욕장,전남광주통합특별시 진도군 고군면 신비의바닷길 47 (고군면),DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,860,1286032000,eupmyeon,PARTIAL,전남광주통합특별시 진도군 고군면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2019720,가고파 꼬부랑길 벽화마을,경상남도 창원시 마산합포구 성호서7길 15-8,DUPLICATE_OF_TOURAPI,N,,20260330140109,20260330140109,48,125,4812500000,sigungu,PARTIAL,경상남도 창원시마산합포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2788416,가고파부치기,강원특별자치도 평창군 평창읍 평창시장1길 14,DUPLICATE_OF_TOURAPI,N,,20250122152511,20250122152511,51,760,5176025000,eupmyeon,PARTIAL,강원특별자치도 평창군 평창읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2866408,가고파생삼겹구이,경상남도 창원시 마산합포구 해양관광로 962,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,48,125,4812500000,sigungu,PARTIAL,경상남도 창원시마산합포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2572443,가고파식당,경상남도 통영시 한산면 한산일주로 856,DUPLICATE_OF_TOURAPI,N,,20250317195322,20250317195322,48,220,4822036000,eupmyeon,PARTIAL,경상남도 통영시 한산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2792802,가고파캠핑장,경상남도 산청군 시천면 지리산대로1478번길 31-10,DUPLICATE_OF_TOURAPI,N,,20260608175754,20260608175754,48,860,4886036000,eupmyeon,PARTIAL,경상남도 산청군 시천면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2994101,가곡국민여가캠핑장,강원특별자치도 삼척시 가곡면 가곡천로 1512,DUPLICATE_OF_TOURAPI,N,,20260804082628,20260804082628,51,230,5123035000,eupmyeon,PARTIAL,강원특별자치도 삼척시 가곡면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2994116,가곡유황온천&스파,강원특별자치도 삼척시 가곡면 가곡천로 1510,DUPLICATE_OF_TOURAPI,N,,20260805160453,20260805160453,51,230,5123035000,eupmyeon,PARTIAL,강원특별자치도 삼척시 가곡면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3534460,가곡유황족욕체험장,강원특별자치도 삼척시 가곡면 가곡천로 1476,DUPLICATE_OF_TOURAPI,N,,20260420180827,20260420180827,51,230,5123035000,eupmyeon,PARTIAL,강원특별자치도 삼척시 가곡면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3482667,가금철교 문화공원,경기도 의정부시 가능동 15-28,DUPLICATE_OF_TOURAPI,N,,20260728095523,20260728095523,41,150,4115011000,dong,EXACT,경기도 의정부시 가능동,jibun_dong_token,,agree
+2930927,가까운약국,부산광역시 부산진구 가야대로 779 (부전동),DUPLICATE_OF_TOURAPI,N,,20260316103559,20260316103559,26,230,2623010300,dong,EXACT,부산광역시 부산진구 부전동,road_ref_paren_dong,,agree
+2871024,가나돈까스의집,서울특별시 강남구 언주로 608,DUPLICATE_OF_TOURAPI,N,,20250116153020,20250116153020,11,680,1168000000,sigungu,PARTIAL,서울특별시 강남구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1928589,가나샤브샤브,대전광역시 유성구 신성로84번길 49,DUPLICATE_OF_TOURAPI,N,,20260831105822,20260831105822,30,200,3020000000,sigungu,PARTIAL,대전광역시 유성구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+129854,가나아트센터,서울특별시 종로구 평창30길 28 (평창동),DUPLICATE_OF_TOURAPI,N,,20260311100340,20260311100340,11,110,1111018300,dong,EXACT,서울특별시 종로구 평창동,road_ref_paren_dong,,agree
+129194,가나아트파크,경기도 양주시 장흥면 권율로 117,DUPLICATE_OF_TOURAPI,N,,20251030173026,20251030173026,41,630,4163034000,eupmyeon,PARTIAL,경기도 양주시 장흥면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+4012773,가나안경원 명동점,서울특별시 중구 명동8가길 33 (충무로2가),DUPLICATE_OF_TOURAPI,N,,20260318101005,20260318101005,11,140,1114012500,dong,EXACT,서울특별시 중구 충무로2가,road_ref_paren_dong,,agree
+2894914,가나안국수,경기도 고양시 덕양구 행주로15번길 16,DUPLICATE_OF_TOURAPI,N,,20260804133612,20260804133612,41,281,4128100000,sigungu,PARTIAL,경기도 고양시덕양구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2899721,가나안약국,서울특별시 강남구 도산대로 113 (신사동) 1층,DUPLICATE_OF_TOURAPI,N,,20260316103559,20260316103559,11,680,1168010700,dong,EXACT,서울특별시 강남구 신사동,road_ref_paren_dong,,agree
+2831563,가나안장어마을,경기도 고양시 일산동구 애니골길 54 (풍동),DUPLICATE_OF_TOURAPI,N,,20260605174902,20260605174902,41,285,4128510700,dong,EXACT,경기도 고양시일산동구 풍동,road_ref_paren_dong,,agree
+2777865,가남체육공원,경기도 여주시 가남읍 대명산길 98,DUPLICATE_OF_TOURAPI,N,,20250731161057,20250731161057,41,670,4167025000,eupmyeon,PARTIAL,경기도 여주시 가남읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2928947,가네시 롯데백화점 본점,서울특별시 중구 남대문로 81 (소공동) B1층,DUPLICATE_OF_TOURAPI,N,,20260330091611,20260330091611,11,140,1114011100,dong,EXACT,서울특별시 중구 소공동,road_ref_paren_dong,,agree
+3306525,가넷옴므 마리오아울렛 1관점,서울특별시 금천구 디지털로 185 (가산동),DUPLICATE_OF_TOURAPI,N,,20260330091611,20260330091611,11,545,1154510100,dong,EXACT,서울특별시 금천구 가산동,road_ref_paren_dong,,agree
+2850913,가는곶 세화,제주특별자치도 제주시 구좌읍 세화14길 3,DUPLICATE_OF_TOURAPI,N,,20250610161806,20250610161806,50,110,5011025600,eupmyeon,PARTIAL,제주특별자치도 제주시 구좌읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2869760,가담,서울특별시 강남구 언주로167길 35 (신사동),DUPLICATE_OF_TOURAPI,N,,20250707103442,20250707103442,11,680,1168010700,dong,EXACT,서울특별시 강남구 신사동,road_ref_paren_dong,,agree
+2715601,가덕도,부산광역시 강서구 서천로42번길 351 (천성동),DUPLICATE_OF_TOURAPI,N,,20260309093631,20260309093631,26,440,2644012100,dong,EXACT,부산광역시 강서구 천성동,road_ref_paren_dong,,agree
+129156,가덕도 등대,부산광역시 강서구 외양포로 10,DUPLICATE_OF_TOURAPI,N,,20250318220404,20250318220404,26,440,2644000000,sigungu,PARTIAL,부산광역시 강서구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2726843,가덕도 연대봉,부산광역시 강서구 천성동,DUPLICATE_OF_TOURAPI,N,,20250325102838,20250325102838,26,440,2644012100,dong,EXACT,부산광역시 강서구 천성동,jibun_dong_token,,agree
+3015365,가덕도외양포전망대,부산광역시 강서구 외양포로 10 (대항동),DUPLICATE_OF_TOURAPI,N,mapx;mapy;modifiedtime;firstimage,20261008160914,20260212163911,26,440,2644012200,dong,EXACT,부산광역시 강서구 대항동,road_ref_paren_dong,,agree
+597467,가덕도횟집,인천광역시 제물포구 연안부두로 61,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,28,125,2812500000,sigungu,PARTIAL,인천광역시 제물포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+125462,가덕산,경기도 가평군 북면 목동리 산 1-1,DUPLICATE_OF_TOURAPI,N,,20251120135219,20251120135219,41,820,4182035021,ri,EXACT,경기도 가평군 북면 목동리,jibun_ri_token,,agree
+2903777,가덕한우정육점,충청북도 청주시 상당구 단재로 940,DUPLICATE_OF_TOURAPI,N,,20260929173048,20260929173048,43,111,4311100000,sigungu,PARTIAL,충청북도 청주시상당구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2866692,가데나 레스토랑,대전광역시 유성구 반석로 136-6 (반석동),DUPLICATE_OF_TOURAPI,N,,20250827133625,20250827133625,30,200,3020013900,dong,EXACT,대전광역시 유성구 반석동,road_ref_paren_dong,,agree
+2361026,가도 가도 또 가고 싶은 여행지의 스테디셀러,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+2846052,가드너스,경기도 파주시 탄현면 헤이리마을길 59-52,DUPLICATE_OF_TOURAPI,N,,20250728112948,20250728112948,41,480,4148032000,eupmyeon,PARTIAL,경기도 파주시 탄현면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2901496,가드니아 제빵소 본점,경기도 구리시 동구릉로460번길 114 (사노동),DUPLICATE_OF_TOURAPI,N,,20260804112715,20260804112715,41,310,4131010200,dong,EXACT,경기도 구리시 사노동,road_ref_paren_dong,,agree
+4090201,가든 나이트 마켓,울산광역시 남구 대공원로 94 (옥동),DUPLICATE_OF_TOURAPI,N,,20260722161226,20260722161226,31,140,3114010200,dong,EXACT,울산광역시 남구 옥동,road_ref_paren_dong,,agree
+798518,가든갤러리,경기도 남양주시 강변북로632번길 57-28 (수석동),DUPLICATE_OF_TOURAPI,N,,20260417133837,20260417133837,41,360,4136010800,dong,EXACT,경기도 남양주시 수석동,road_ref_paren_dong,,agree
+4008808,가든뷰,서울특별시 강서구 마곡동로 166 (마곡동),DUPLICATE_OF_TOURAPI,N,,20260406201517,20260406201517,11,500,1150010500,dong,EXACT,서울특별시 강서구 마곡동,road_ref_paren_dong,,agree
+2900308,가든세계평화,경상북도 청송군 경동로 5185,DUPLICATE_OF_TOURAPI,N,,20260701180255,20260701180255,47,750,4775000000,sigungu,PARTIAL,경상북도 청송군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+732484,가든파이브라이프(Garden5life),서울특별시 송파구 충민로 66 (문정동),DUPLICATE_OF_TOURAPI,N,,20260309145058,20260309145058,11,710,1171010800,dong,EXACT,서울특별시 송파구 문정동,road_ref_paren_dong,,agree
+2876098,가든파티 계양점,인천광역시 계양구 경명대로 977,DUPLICATE_OF_TOURAPI,N,,20260512113817,20260512113817,28,245,2824500000,sigungu,PARTIAL,인천광역시 계양구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2860348,가든포레스트,충청북도 청주시 청원구 도원세교로 222-6,DUPLICATE_OF_TOURAPI,N,,20250624093829,20250624093829,43,114,4311400000,sigungu,PARTIAL,충청북도 청주시청원구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+127257,가라산,경남 거제시 남부면 탑포리 산60-28,DUPLICATE_OF_TOURAPI,N,,20261001103400,20261001103400,48,310,4831033021,ri,EXACT,경상남도 거제시 남부면 탑포리,jibun_ri_token,시도 약칭/구명칭 '경남'→'경상남도',agree
+3379778,가락 옥토버페스트,서울특별시 송파구 양재대로 932 (가락동) 가락몰 3층 하늘공원,NEW_OUT_OF_SCOPE,N,,20261006091502,,11,710,1171010700,dong,EXACT,서울특별시 송파구 가락동,road_ref_paren_dong,,agree
+2757617,가락골마산아구찜,서울특별시 송파구 송이로19길 3 (가락동),DUPLICATE_OF_TOURAPI,N,,20260212175021,20260212175021,11,710,1171010700,dong,EXACT,서울특별시 송파구 가락동,road_ref_paren_dong,,agree
+132215,가락농수산물종합도매시장,서울특별시 송파구 양재대로 932 (가락동),DUPLICATE_OF_TOURAPI,N,,20251128134613,20251128134613,11,710,1171010700,dong,EXACT,서울특별시 송파구 가락동,road_ref_paren_dong,,agree
+2757647,가락몰,서울특별시 송파구 양재대로 932 (가락동),DUPLICATE_OF_TOURAPI,N,,20250611104430,20250611104430,11,710,1171010700,dong,EXACT,서울특별시 송파구 가락동,road_ref_paren_dong,,agree
+2757640,가락수산시장,서울특별시 송파구 양재대로 932 (가락동),DUPLICATE_OF_TOURAPI,N,,20251128132347,20251128132347,11,710,1171010700,dong,EXACT,서울특별시 송파구 가락동,road_ref_paren_dong,,agree
+2671267,가락청,전북특별자치도 전주시 완산구 한지길 68 (풍남동3가),DUPLICATE_OF_TOURAPI,N,,20241126104237,20241126104237,52,111,5211111000,dong,EXACT,전북특별자치도 전주시완산구 풍남동3가,road_ref_paren_dong,,agree
+2013680,가람,충청북도 제천시 수산면 월악로 2970,DUPLICATE_OF_TOURAPI,N,,20260827153338,20260827153338,43,150,4315033000,eupmyeon,PARTIAL,충청북도 제천시 수산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2736710,가람,경기도 광주시 남종면 산수로 1633-20,DUPLICATE_OF_TOURAPI,N,,20250115171148,20250115171148,41,610,4161035000,eupmyeon,PARTIAL,경기도 광주시 남종면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2906155,가람,제주특별자치도 제주시 복지로북길 4 1층,DUPLICATE_OF_TOURAPI,N,,20260722175706,20260722175706,50,110,5011000000,sigungu,PARTIAL,제주특별자치도 제주시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2740980,가람관광농원,경상남도 합천군 봉산면 인덕로 930,DUPLICATE_OF_TOURAPI,N,mapx;mapy;cat3;areacode;sigungucode;modifiedtime;firstimage,20261008153455,20250109175401,48,890,4889031000,eupmyeon,PARTIAL,경상남도 합천군 봉산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2627867,가람나무,경기도 파주시 소라지로327번길 126-21 (송촌동),DUPLICATE_OF_TOURAPI,N,,20241126104303,20241126104303,41,480,4148011600,dong,EXACT,경기도 파주시 송촌동,road_ref_paren_dong,,agree
+2755053,가람돌솥밥,제주특별자치도 서귀포시 중문관광로 332 (대포동),DUPLICATE_OF_TOURAPI,N,,20251104141249,20251104141249,50,130,5013011400,dong,EXACT,제주특별자치도 서귀포시 대포동,road_ref_paren_dong,,agree
+2761729,가람리조트,강원특별자치도 홍천군 두촌면 부채들길 29,DUPLICATE_OF_TOURAPI,N,,20251117152045,20251117152045,51,720,5172032000,eupmyeon,PARTIAL,강원특별자치도 홍천군 두촌면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2994669,가람문학관,전북특별자치도 익산시 가람1길 76 가람문학관,DUPLICATE_OF_TOURAPI,N,,20260803104037,20260803104037,52,140,5214000000,sigungu,PARTIAL,전북특별자치도 익산시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2507936,가람복집,전남광주통합특별시 여수시 화산로 20,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,130,1213000000,sigungu,PARTIAL,전남광주통합특별시 여수시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3045767,가람수상스키,경기도 남양주시 화도읍 북한강로1570번길 16,DUPLICATE_OF_TOURAPI,N,,20260408150146,20260408150146,41,360,4136025600,eupmyeon,PARTIAL,경기도 남양주시 화도읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2860249,가람오리구이,경기도 용인시 처인구 원삼면 원양로 250-14,DUPLICATE_OF_TOURAPI,N,,20260304100426,20260304100426,41,461,4146134000,eupmyeon,PARTIAL,경기도 용인시처인구 원삼면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2868839,가람집옹심이,강원특별자치도 강릉시 공항길30번길 16,DUPLICATE_OF_TOURAPI,N,,20250904141526,20250904141526,51,150,5115000000,sigungu,PARTIAL,강원특별자치도 강릉시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1865597,가람초연재,경상북도 안동시 풍천면 하회종가길 76-6,DUPLICATE_OF_TOURAPI,N,,20250829090506,20250829090506,47,170,4717034000,eupmyeon,PARTIAL,경상북도 안동시 풍천면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+129898,가람화랑,서울특별시 종로구 인사동10길 11 (관훈동),DUPLICATE_OF_TOURAPI,N,,20260318101005,20260318101005,11,110,1111012800,dong,EXACT,서울특별시 종로구 관훈동,road_ref_paren_dong,,agree
+2640274,가랑드,전남광주통합특별시 곡성군 곡성읍 낙동원로 10,DUPLICATE_OF_TOURAPI,N,,20260831104201,20260831104201,12,720,1272025000,eupmyeon,PARTIAL,전남광주통합특별시 곡성군 곡성읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2726655,가래골농원캠핑장,경기도 포천시 창수면 포천로2811번길 178,DUPLICATE_OF_TOURAPI,N,,20250805131336,20250805131336,41,650,4165035000,eupmyeon,PARTIAL,경기도 포천시 창수면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2748296,가래비시장(가납시장),경기도 양주시 광적면 가납리 738-29,DUPLICATE_OF_TOURAPI,N,,20250620113641,20250620113641,41,630,4163033021,ri,EXACT,경기도 양주시 광적면 가납리,jibun_ri_token,,agree
+1839077,가래실문화마을(별별미술마을),경상북도 영천시 화산면 가래실로 364,DUPLICATE_OF_TOURAPI,N,,20251223174316,20251223174316,47,230,4723033000,eupmyeon,PARTIAL,경상북도 영천시 화산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2768070,가래울해장국,경기도 여주시 점동면 가래울길 29,DUPLICATE_OF_TOURAPI,N,,20250701142707,20250701142707,41,670,4167031000,eupmyeon,PARTIAL,경기도 여주시 점동면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2743285,가력도항,전북특별자치도 부안군 변산면 새만금로 447-27,DUPLICATE_OF_TOURAPI,N,,20250318212635,20250318212635,52,800,5280036000,eupmyeon,PARTIAL,전북특별자치도 부안군 변산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+125658,가령폭포,강원특별자치도 홍천군 내촌면 와야리 산12-1,DUPLICATE_OF_TOURAPI,N,,20260309093631,20260309093631,51,720,5172033022,ri,EXACT,강원특별자치도 홍천군 내촌면 와야리,jibun_ri_token,,agree
+2792073,가로림글램핑,충청남도 서산시 팔봉면 범머리길 80,DUPLICATE_OF_TOURAPI,N,,20260818094143,20260818094143,44,210,4421033000,eupmyeon,PARTIAL,충청남도 서산시 팔봉면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1553085,가루매마을,경기도 양평군 지평면 옥현리 1452-7,DUPLICATE_OF_TOURAPI,N,,20251105101918,20251105101918,41,830,4183039530,ri,EXACT,경기도 양평군 지평면 옥현리,jibun_ri_token,,agree
+2823496,가루실가든,충청남도 예산군 가루실길 180,DUPLICATE_OF_TOURAPI,N,,20260317101258,20260317101258,44,810,4481000000,sigungu,PARTIAL,충청남도 예산군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2726649,가루실캠핑장,충청남도 예산군 덕산면 가루실길 307-8,DUPLICATE_OF_TOURAPI,N,,20251126131027,20251126131027,44,810,4481036000,eupmyeon,PARTIAL,충청남도 예산군 덕산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1896032,가름게스트하우스,제주특별자치도 서귀포시 법환하로9번길 10,DUPLICATE_OF_TOURAPI,N,,20260312133810,20260312133810,50,130,5013000000,sigungu,PARTIAL,제주특별자치도 서귀포시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2758198,가리봉시장,서울특별시 구로구 우마3길 19,DUPLICATE_OF_TOURAPI,N,,20260417091444,20260417091444,11,530,1153000000,sigungu,PARTIAL,서울특별시 구로구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2768130,가리비칼국수,인천광역시 남동구 오봉동로4번길 9 (도림동),DUPLICATE_OF_TOURAPI,N,,20260304100426,20260304100426,28,200,2820010900,dong,EXACT,인천광역시 남동구 도림동,road_ref_paren_dong,,agree
+125463,가리산(포천),경기도 포천시 이동면 도평리,DUPLICATE_OF_TOURAPI,N,,20251204161652,20251204161652,41,650,4165038022,ri,EXACT,경기도 포천시 이동면 도평리,jibun_ri_token,,agree
+125593,가리산(홍천),강원특별자치도 홍천군 두촌면 가리산길 260-9,DUPLICATE_OF_TOURAPI,N,,20260206173531,20260206173531,51,720,5172032000,eupmyeon,PARTIAL,강원특별자치도 홍천군 두촌면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+608471,가리산막국수,강원특별자치도 홍천군 두촌면 가리산길23번길 7,DUPLICATE_OF_TOURAPI,N,,20260205104318,20260205104318,51,720,5172032000,eupmyeon,PARTIAL,강원특별자치도 홍천군 두촌면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+126905,가리산자연휴양림,강원특별자치도 홍천군 두촌면 가리산길 426 (두촌면),DUPLICATE_OF_TOURAPI,N,,20260206174111,20260206174111,51,720,5172032000,eupmyeon,PARTIAL,강원특별자치도 홍천군 두촌면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+127508,가리왕산,강원특별자치도 평창군 진부면 장전리 산 1,DUPLICATE_OF_TOURAPI,N,,20260629163244,20260629163244,51,770,5176036037,ri,EXACT,강원특별자치도 평창군 진부면 장전리,jibun_ri_token,,disagree
+582215,가리왕산이야기 펜션,강원특별자치도 정선군 정선읍 청량길 32,DUPLICATE_OF_TOURAPI,N,,20260213175634,20260213175634,51,770,5177025000,eupmyeon,PARTIAL,강원특별자치도 정선군 정선읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3068424,가리왕산케이블카,강원특별자치도 정선군 북평면 중봉길 41-35,DUPLICATE_OF_TOURAPI,N,,20250909112314,20250909112314,51,770,5177034000,eupmyeon,PARTIAL,강원특별자치도 정선군 북평면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2820640,가림상회,충청남도 부여군 임천면 성흥로97번길 4-5,DUPLICATE_OF_TOURAPI,N,,20250701151301,20250701151301,44,760,4476041000,eupmyeon,PARTIAL,충청남도 부여군 임천면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2832447,가림시골밥상,경기도 파주시 탄현면 새오리로 68,DUPLICATE_OF_TOURAPI,N,,20250725135942,20250725135942,41,480,4148032000,eupmyeon,PARTIAL,경기도 파주시 탄현면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2893648,가마골,경상남도 양산시 물금읍 오봉7길 23,DUPLICATE_OF_TOURAPI,N,,20260313141827,20260313141827,48,330,4833025300,eupmyeon,PARTIAL,경상남도 양산시 물금읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+127423,가마골계곡,전남광주통합특별시 담양군 용면 용소길 261,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,710,1271038000,eupmyeon,PARTIAL,전남광주통합특별시 담양군 용면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2737354,가마골계곡 핫캠핑장,전남광주통합특별시 담양군 용면 용소길 131,DUPLICATE_OF_TOURAPI,N,mapx;mapy;cat3;areacode;sigungucode;modifiedtime;firstimage,20261007225716,20260630212627,12,710,1271038000,eupmyeon,PARTIAL,전남광주통합특별시 담양군 용면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2525533,가마골백숙,경기도 양주시 장흥면 북한산로 1028,DUPLICATE_OF_TOURAPI,N,,20251110172223,20251110172223,41,630,4163034000,eupmyeon,PARTIAL,경기도 양주시 장흥면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2828299,가마골쉼터,충청북도 단양군 새밭로 547-8,DUPLICATE_OF_TOURAPI,N,,20260227145824,20260227145824,43,800,4380000000,sigungu,PARTIAL,충청북도 단양군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2893649,가마등,경상남도 양산시 원동로 1123,DUPLICATE_OF_TOURAPI,N,,20251126094303,20251126094303,48,330,4833000000,sigungu,PARTIAL,경상남도 양산시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+126289,가마미해수욕장,전남광주통합특별시 영광군 홍농읍 가마미로 355,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,830,1283025600,eupmyeon,PARTIAL,전남광주통합특별시 영광군 홍농읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1625067,가마소계곡,전북특별자치도 부안군 상서면 청림리,DUPLICATE_OF_TOURAPI,N,,20260323152427,20260323152427,52,800,5280039027,ri,EXACT,전북특별자치도 부안군 상서면 청림리,jibun_ri_token,,agree
+2844860,가마솥 솔뚜껑,경상남도 창원시 마산합포구 해양관광로 1594,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,48,125,4812500000,sigungu,PARTIAL,경상남도 창원시마산합포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2905359,가마솥 양푼이 밥상,경상북도 경주시 북군3길 12-1 (북군동),DUPLICATE_OF_TOURAPI,N,,20260929183120,20260929183120,47,130,4713014000,dong,EXACT,경상북도 경주시 북군동,road_ref_paren_dong,,agree
+2577474,가마솥국밥,경상남도 거제시 동부면 동부로 2,DUPLICATE_OF_TOURAPI,N,,20260220091442,20260220091442,48,310,4831032000,eupmyeon,PARTIAL,경상남도 거제시 동부면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2736051,가마솥밥상 철산본점,경기도 광명시 안양천로 459 (철산동),DUPLICATE_OF_TOURAPI,N,,20250424182557,20250424182557,41,210,4121010200,dong,EXACT,경기도 광명시 철산동,road_ref_paren_dong,,agree
+2577481,가마솥보리밥,"경상남도 거제시 거제중앙로5길 18 (고현동), 1층",DUPLICATE_OF_TOURAPI,N,,20260220091112,20260220091112,48,310,4831010900,dong,EXACT,경상남도 거제시 고현동,road_ref_paren_dong,,agree
+2845011,가마솥생복집,부산광역시 기장군 차성로 327-2 가마솥생복집,DUPLICATE_OF_TOURAPI,N,,20250828133132,20250828133132,26,710,2671000000,sigungu,PARTIAL,부산광역시 기장군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+135696,가마솥손두부,인천광역시 미추홀구 소성로326번길 4 (문학동),DUPLICATE_OF_TOURAPI,N,,20251113131604,20251113131604,28,177,2817710700,dong,EXACT,인천광역시 미추홀구 문학동,road_ref_paren_dong,,agree
+2906287,가마솥에누룽지,경상남도 밀양시 얼음골로 54,DUPLICATE_OF_TOURAPI,N,,20260722165641,20260722165641,48,270,4827000000,sigungu,PARTIAL,경상남도 밀양시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2905610,가마솥찜,경상남도 거제시 중곡1로 34,DUPLICATE_OF_TOURAPI,N,,20260922194342,20260922194342,48,310,4831000000,sigungu,PARTIAL,경상남도 거제시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2834411,가마솥한우진곰탕,충청남도 금산군 금산로 2428 화목가든,DUPLICATE_OF_TOURAPI,N,,20250611093237,20250611093237,44,710,4471000000,sigungu,PARTIAL,충청남도 금산군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2838121,가마솥회관,경기도 과천시 과천대로 161 (갈현동),DUPLICATE_OF_TOURAPI,N,,20250424152011,20250424152011,41,290,4129010300,dong,EXACT,경기도 과천시 갈현동,road_ref_paren_dong,,agree
+2727283,가마실캠핑장,충청북도 제천시 의병대로61길 50 (자작동),DUPLICATE_OF_TOURAPI,N,,20260707101833,20260707101833,43,150,4315012700,dong,EXACT,충청북도 제천시 자작동,road_ref_paren_dong,,agree
+1884191,가마오름,제주특별자치도 제주시 한경면 청수리 1205,DUPLICATE_OF_TOURAPI,N,,20250430134222,20250430134222,50,110,5011031021,ri,EXACT,제주특별자치도 제주시 한경면 청수리,jibun_ri_token,,agree
+2849631,가막골흑염소요리전문점,서울특별시 강서구 화곡로56길 37-11,DUPLICATE_OF_TOURAPI,N,,20250120131025,20250120131025,11,500,1150000000,sigungu,PARTIAL,서울특별시 강서구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2745573,가막들공원,경기도 의왕시 양지편로 41-2 (청계동),DUPLICATE_OF_TOURAPI,N,,20260617113550,20260617113550,41,430,4143010800,dong,EXACT,경기도 의왕시 청계동,road_ref_paren_dong,,agree
+728386,가매일식,전남광주통합특별시 서구 상무대로 1104-26,DUPLICATE_OF_TOURAPI,N,,20260630212627,20260630212627,12,240,1224000000,sigungu,PARTIAL,전남광주통합특별시 서구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+128498,가뫼골마을,경상남도 진주시 명석면 관덕길 174 (명석면),DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,48,170,4817044000,eupmyeon,PARTIAL,경상남도 진주시 명석면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1052741,가문,서울특별시 강북구 노해로 13,DUPLICATE_OF_TOURAPI,N,,20250315131544,20250315131544,11,305,1130500000,sigungu,PARTIAL,서울특별시 강북구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1884505,가문이오름(감은이오름),제주특별자치도 서귀포시 표선면 가시리,DUPLICATE_OF_TOURAPI,N,,20250522111143,20250522111143,50,130,5013032024,ri,EXACT,제주특별자치도 서귀포시 표선면 가시리,jibun_ri_token,,agree
+2909215,가반나야영장,경상남도 남해군 서부로 892-9,DUPLICATE_OF_TOURAPI,N,,20260916093436,20260916093436,48,840,4884000000,sigungu,PARTIAL,경상남도 남해군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2782537,가방속커피향기,강원특별자치도 평창군 봉평면 기풍3길 29,DUPLICATE_OF_TOURAPI,N,,20250822113102,20250822113102,51,760,5176034000,eupmyeon,PARTIAL,강원특별자치도 평창군 봉평면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2859186,가배당,전남광주통합특별시 서구 눌재로 434 1층,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,240,1224000000,sigungu,PARTIAL,전남광주통합특별시 서구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+127268,가배량진성,경상남도 거제시 동부면 가배리 산17-1,DUPLICATE_OF_TOURAPI,N,,20250904170820,20250904170820,48,310,4831032026,ri,EXACT,경상남도 거제시 동부면 가배리,jibun_ri_token,,agree
+2869971,가배서림,세종특별자치시 금남면 안금로 241,DUPLICATE_OF_TOURAPI,N,,20250624130844,20250624130844,36110,36110,3611034000,eupmyeon,PARTIAL,세종특별자치시 세종시 금남면,eupmyeon_token,읍·면까지만 확인(리 미상),disagree
+3033063,가배원,경상북도 포항시 북구 기북면 덕동문화길 12-2,DUPLICATE_OF_TOURAPI,N,,20260602103434,20260602103434,47,113,4711336000,eupmyeon,PARTIAL,경상북도 포항시북구 기북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2924584,가버 현대아울렛 가든파이브점,서울특별시 송파구 충민로 66 (문정동) 2층,DUPLICATE_OF_TOURAPI,N,,20260327092150,20260327092150,11,710,1171010800,dong,EXACT,서울특별시 송파구 문정동,road_ref_paren_dong,,agree
+2905752,가버 현대아울렛 동대문점,서울특별시 중구 장충단로13길 20 (을지로6가) 3층,DUPLICATE_OF_TOURAPI,N,,20260325093432,20260325093432,11,140,1114014800,dong,EXACT,서울특별시 중구 을지로6가,road_ref_paren_dong,,agree
+600680,가보,인천광역시 부평구 평천로 394 (삼산동) 6층,DUPLICATE_OF_TOURAPI,N,,20260820094646,20260820094646,28,237,2823710500,dong,EXACT,인천광역시 부평구 삼산동,road_ref_paren_dong,,agree
+2869301,가보,충청남도 서산시 호수공원9로 47 1층,DUPLICATE_OF_TOURAPI,N,,20250624173246,20250624173246,44,210,4421000000,sigungu,PARTIAL,충청남도 서산시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2891703,가보자순대국,강원특별자치도 춘천시 율문2길 11,DUPLICATE_OF_TOURAPI,N,,20250115093853,20250115093853,51,110,5111000000,sigungu,PARTIAL,강원특별자치도 춘천시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+602895,가보정갈비,경기도 수원시 팔달구 장다리로 282 (인계동),DUPLICATE_OF_TOURAPI,N,,20250731160532,20250731160532,41,115,4111514100,dong,EXACT,경기도 수원시팔달구 인계동,road_ref_paren_dong,,agree
+2838704,가봉반과,경상북도 경주시 첨성로 61-7,DUPLICATE_OF_TOURAPI,N,,20251127171730,20251127171730,47,130,4713000000,sigungu,PARTIAL,경상북도 경주시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2922967,가비가배,경기도 포천시 산정호수로 849-130,DUPLICATE_OF_TOURAPI,N,,20260720142451,20260720142451,41,650,4165000000,sigungu,PARTIAL,경기도 포천시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2870356,가비양,경기도 성남시 분당구 안골로 33 (서현동),DUPLICATE_OF_TOURAPI,N,,20250521095526,20250521095526,41,135,4113510500,dong,EXACT,경기도 성남시분당구 서현동,road_ref_paren_dong,,agree
+1953998,가빈,경상남도 사천시 각산로 140,DUPLICATE_OF_TOURAPI,N,,20260901100628,20260901100628,48,240,4824000000,sigungu,PARTIAL,경상남도 사천시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2917485,가빈정,경기도 화성시 동학산2길 7 (석우동),DUPLICATE_OF_TOURAPI,N,,20260529101650,20260529101650,41,590,4159000000,sigungu,UNMATCHED,경기도 화성시,admin_token,코드표에 없는 법정동 후보: 석우동,agree
+578400,가사도,전남광주통합특별시 진도군 조도면 가사도길 106,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,860,1286036000,eupmyeon,PARTIAL,전남광주통합특별시 진도군 조도면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+129141,가사도 등대,전남광주통합특별시 진도군 조도면 가사도돌목길,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,860,1286036000,eupmyeon,PARTIAL,전남광주통합특별시 진도군 조도면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2615324,가사동백숲해변,전남광주통합특별시 완도군 약산면 해동리,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,850,1285034025,ri,EXACT,전남광주통합특별시 완도군 약산면 해동리,jibun_ri_token,,agree
+1885246,가사문학의 향을 따라가는 가사문학로드,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+1916695,가사해수욕장,전남광주통합특별시 완도군 약산면,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,850,1285034000,eupmyeon,PARTIAL,전남광주통합특별시 완도군 약산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2726650,가산글램핑,경상북도 칠곡군 가산면 학하2길 54-55,DUPLICATE_OF_TOURAPI,N,,20250903095825,20250903095825,47,850,4785033000,eupmyeon,PARTIAL,경상북도 칠곡군 가산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2752670,가산낚시터 (구 우금저수지),경기도 포천시 가산면 우금길 13-32,DUPLICATE_OF_TOURAPI,N,mapx;mapy;cat3;areacode;sigungucode;modifiedtime;firstimage,20261006211540,20250819092635,41,650,4165033000,eupmyeon,PARTIAL,경기도 포천시 가산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2836567,가산물갈비&백년불고기,서울특별시 금천구 가산디지털1로 128 에스티엑스브이타워 110호,DUPLICATE_OF_TOURAPI,N,,20250903160052,20250903160052,11,545,1154500000,sigungu,PARTIAL,서울특별시 금천구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+294369,가산사,충청북도 옥천군 안내면 안내회남로 671,DUPLICATE_OF_TOURAPI,N,,20250316160131,20250316160131,43,730,4373033000,eupmyeon,PARTIAL,충청북도 옥천군 안내면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2629074,가산산성마을,경상북도 칠곡군 가산면 가산로 891,DUPLICATE_OF_TOURAPI,N,,20260313153442,20260313153442,47,850,4785033000,eupmyeon,PARTIAL,경상북도 칠곡군 가산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1957336,가산서원,전남광주통합특별시 장성군 삼서면 영장로 2015,DUPLICATE_OF_TOURAPI,N,,20260630212627,20260630212627,12,840,1284034000,eupmyeon,PARTIAL,전남광주통합특별시 장성군 삼서면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2784347,가산수변공원,경상남도 양산시 동면 가산리 759,DUPLICATE_OF_TOURAPI,N,,20260911165441,20260911165441,48,330,4833031028,ri,EXACT,경상남도 양산시 동면 가산리,jibun_ri_token,,agree
+2633896,가산수피아,경상북도 칠곡군 가산면 학하들안2길 105,DUPLICATE_OF_TOURAPI,N,,20260929171315,20260929171315,47,850,4785033000,eupmyeon,PARTIAL,경상북도 칠곡군 가산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3532168,가상플레이그라운드,경상북도 의성군 안계면 서부로 1858 의성푸드빌리지 3층,DUPLICATE_OF_TOURAPI,N,,20260930164828,20260930164828,47,730,4773043000,eupmyeon,PARTIAL,경상북도 의성군 안계면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1884521,가새기오름,제주특별자치도 제주시 오라삼동 2848,DUPLICATE_OF_TOURAPI,N,,20251230161028,20251230161028,50,110,5011012100,dong,EXACT,제주특별자치도 제주시 오라삼동,jibun_dong_token,,agree
+686404,가선식당,충청북도 영동군 양산면 금강로 760,DUPLICATE_OF_TOURAPI,N,,20260622113130,20260622113130,43,740,4374039000,eupmyeon,PARTIAL,충청북도 영동군 양산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+294390,가섭사,충청북도 음성군 음성읍 가섭길 494,DUPLICATE_OF_TOURAPI,N,,20250316211827,20250316211827,43,770,4377025000,eupmyeon,PARTIAL,충청북도 음성군 음성읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1885746,가세오름,제주특별자치도 서귀포시 표선면 녹산로 554,DUPLICATE_OF_TOURAPI,N,,20250520165953,20250520165953,50,130,5013032000,eupmyeon,PARTIAL,제주특별자치도 서귀포시 표선면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2680214,가슴 탁 트이는 속초여행,강원특별자치도 속초시 중앙로147번길 12 (중앙동),DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,5121010300,dong,EXACT,강원특별자치도 속초시 중앙동,road_ref_paren_dong,,not_comparable
+3026711,가시리국산화풍력발전단지,제주특별자치도 서귀포시 표선면 녹산로 464-78,DUPLICATE_OF_TOURAPI,N,,20250408135047,20250408135047,50,130,5013032000,eupmyeon,PARTIAL,제주특별자치도 서귀포시 표선면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2795029,가시머리식당,강원특별자치도 평창군 대관령면 대관령마루길 369,DUPLICATE_OF_TOURAPI,N,,20250827151947,20250827151947,51,760,5176038000,eupmyeon,PARTIAL,강원특별자치도 평창군 대관령면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1866904,가시식당,제주특별자치도 서귀포시 표선면 가시로565번길 24,DUPLICATE_OF_TOURAPI,N,,20260908104827,20260908104827,50,130,5013032000,eupmyeon,PARTIAL,제주특별자치도 서귀포시 표선면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2791481,가시아방국수,제주특별자치도 서귀포시 성산읍 섭지코지로 10,DUPLICATE_OF_TOURAPI,N,,20250905161836,20250905161836,50,130,5013025900,eupmyeon,PARTIAL,제주특별자치도 서귀포시 성산읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2837181,가시어멍김밥,제주특별자치도 제주시 월랑로 36,DUPLICATE_OF_TOURAPI,N,,20250530104902,20250530104902,50,110,5011000000,sigungu,PARTIAL,제주특별자치도 제주시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1885754,가시오름,제주 서귀포시 대정읍 동일리 1706,DUPLICATE_OF_TOURAPI,N,,20260918101751,20260918101751,50,130,5013025028,ri,EXACT,제주특별자치도 서귀포시 대정읍 동일리,jibun_ri_token,시도 약칭/구명칭 '제주'→'제주특별자치도',agree
+3023389,가실벚꽃길,경기도 용인시 처인구 포곡읍 가실리 190-14,DUPLICATE_OF_TOURAPI,N,,20260305173635,20260305173635,41,461,4146125026,ri,EXACT,경기도 용인시처인구 포곡읍 가실리,jibun_ri_token,,agree
+2513971,가실성당,경상북도 칠곡군 왜관읍 가실1길 1,DUPLICATE_OF_TOURAPI,N,,20260828180423,20260828180423,47,850,4785025000,eupmyeon,PARTIAL,경상북도 칠곡군 왜관읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1968165,가야 유적지의 데이트하기 좋은 곳,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+2740987,가야경 오토캠핑장,경상북도 성주군 가천면 동신로 209,DUPLICATE_OF_TOURAPI,N,,20260929104307,20260929104307,47,840,4784034000,eupmyeon,PARTIAL,경상북도 성주군 가천면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2788410,가야공원,부산광역시 부산진구 엄광로 118 (가야동),DUPLICATE_OF_TOURAPI,N,,20260311100340,20260311100340,26,230,2623011000,dong,EXACT,부산광역시 부산진구 가야동,road_ref_paren_dong,,agree
+3459087,가야금산조기념관,전남광주통합특별시 영암군 영암읍 기찬랜드로 19-10 영암군가야금산조기념관,DUPLICATE_OF_TOURAPI,N,,20260909103318,20260909103318,12,800,1280025000,eupmyeon,PARTIAL,전남광주통합특별시 영암군 영암읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2732489,가야금산조테마공원,전남광주통합특별시 영암군 영암읍 기찬랜드로 19-10,DUPLICATE_OF_TOURAPI,N,mapx;mapy;contenttypeid;cat3;areacode;sigungucode;modifiedtime;firstimage,20261007101401,20260630184428,12,800,1280025000,eupmyeon,PARTIAL,전남광주통합특별시 영암군 영암읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2726658,가야달빛야영장,경상남도 김해시 신어산길 67,DUPLICATE_OF_TOURAPI,N,,20260908102537,20260908102537,48,250,4825000000,sigungu,PARTIAL,경상남도 김해시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2714140,가야랜드,경상남도 김해시 인제로 368 (삼방동),DUPLICATE_OF_TOURAPI,N,,20250924181702,20250924181702,48,250,4825011900,dong,EXACT,경상남도 김해시 삼방동,road_ref_paren_dong,,agree
+2847797,가야마루,경상남도 김해시 인제로51번길 6,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,48,250,4825000000,sigungu,PARTIAL,경상남도 김해시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2873184,가야밀냉면해물칼국수,서울특별시 은평구 대서문길 36 (진관동),DUPLICATE_OF_TOURAPI,N,,20250919164244,20250919164244,11,380,1138011400,dong,EXACT,서울특별시 은평구 진관동,road_ref_paren_dong,,agree
+2846903,가야밀면,경기도 광명시 일직로12번길 21 (일직동),DUPLICATE_OF_TOURAPI,N,,20250425092542,20250425092542,41,210,4121010600,dong,EXACT,경기도 광명시 일직동,road_ref_paren_dong,,agree
+2891928,가야밀면돼지국밥 일산본점,경기도 고양시 일산서구 호수로856번길 8-9 (대화동),DUPLICATE_OF_TOURAPI,N,,20250423132516,20250423132516,41,287,4128710400,dong,EXACT,경기도 고양시일산서구 대화동,road_ref_paren_dong,,agree
+2414679,가야산 소리길,경상남도 합천군 가야면 황산리 소리길입구~영산교,DUPLICATE_OF_TOURAPI,N,,20260311100340,20260311100340,48,890,4889033031,ri,EXACT,경상남도 합천군 가야면 황산리,jibun_ri_token,,agree
+129212,가야산 야생화식물원,경상북도 성주군 수륜면 가야산식물원길 49,DUPLICATE_OF_TOURAPI,N,,20260820171459,20260820171459,47,840,4784033000,eupmyeon,PARTIAL,경상북도 성주군 수륜면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+125822,가야산(서산),충청남도 서산시 해미면 산수리,DUPLICATE_OF_TOURAPI,N,,20250731160223,20250731160223,44,210,4421039024,ri,EXACT,충청남도 서산시 해미면 산수리,jibun_ri_token,,agree
+2747464,가야산국립공원 백운동 자동차야영장,경상북도 성주군 수륜면 가야산식물원길 49,DUPLICATE_OF_TOURAPI,N,,20260731100731,20260731100731,47,840,4784033000,eupmyeon,PARTIAL,경상북도 성주군 수륜면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2739362,가야산국립공원 치인자동차야영장,경상남도 합천군 가야면 가야산로 1645-8,DUPLICATE_OF_TOURAPI,N,,20251113153552,20251113153552,48,890,4889033000,eupmyeon,PARTIAL,경상남도 합천군 가야면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+126023,가야산국립공원(백운동 지구),경상북도 성주군 수륜면 가야산식물원길 17,DUPLICATE_OF_TOURAPI,N,,20260311100340,20260311100340,47,840,4784033000,eupmyeon,PARTIAL,경상북도 성주군 수륜면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+126022,가야산국립공원(합천),경상남도 합천군 가야산로 1200 가야산국립공원관리사무소,DUPLICATE_OF_TOURAPI,N,,20260203155721,20260203155721,48,890,4889000000,sigungu,PARTIAL,경상남도 합천군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2753087,가야산백운오토캠핑장,경상북도 성주군 수륜면 백운2길 51-32,DUPLICATE_OF_TOURAPI,N,,20260821085408,20260821085408,47,840,4784033000,eupmyeon,PARTIAL,경상북도 성주군 수륜면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2784167,가야산생태탐방원,경상북도 성주군 수륜면 봉양로1길 313,DUPLICATE_OF_TOURAPI,N,,20260311100340,20260311100340,47,840,4784033000,eupmyeon,PARTIAL,경상북도 성주군 수륜면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2733515,가야산역사신화테마관,경상북도 성주군 수륜면 가야산식물원길 21,DUPLICATE_OF_TOURAPI,N,,20260820171233,20260820171233,47,840,4784033000,eupmyeon,PARTIAL,경상북도 성주군 수륜면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2740968,가야산캠핑장,충청남도 예산군 덕산면 윤봉길로 489-8,DUPLICATE_OF_TOURAPI,N,,20251125162601,20251125162601,44,810,4481036000,eupmyeon,PARTIAL,충청남도 예산군 덕산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2737976,가야성,대구광역시 달서구 월배로83길 7 (송현동),DUPLICATE_OF_TOURAPI,N,,20250709144555,20250709144555,27,290,2729012200,dong,EXACT,대구광역시 달서구 송현동,road_ref_paren_dong,,agree
+250121,가야의 거리,경상남도 김해시 구지로 95 (대성동),DUPLICATE_OF_TOURAPI,N,,20260313173841,20260313173841,48,250,4825010500,dong,EXACT,경상남도 김해시 대성동,road_ref_paren_dong,,agree
+1949308,가야의 고대문화가 잠든 고령 땅을 밟다,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+1908287,가야의 자취를 따라 길을 걷다,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+2514870,가야의 흔적을 찾아서,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+2736701,가야정,경기도 안성시 양성면 양성로 688-4,DUPLICATE_OF_TOURAPI,N,,20250617120623,20250617120623,41,550,4155036000,eupmyeon,PARTIAL,경기도 안성시 양성면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3013529,가야정원,전남광주통합특별시 순천시 해룡면 농주리 230-10,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,150,1215031036,ri,EXACT,전남광주통합특별시 순천시 해룡면 농주리,jibun_ri_token,,agree
+1236556,가야진사,경상남도 양산시 원동면 용당들길 43-62,DUPLICATE_OF_TOURAPI,N,,20250904092145,20250904092145,48,330,4833032000,eupmyeon,PARTIAL,경상남도 양산시 원동면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+130986,가야컨트리클럽,경상남도 김해시 인제로 502,DUPLICATE_OF_TOURAPI,N,,20260211081009,20260211081009,48,250,4825000000,sigungu,PARTIAL,경상남도 김해시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+4098571,가야테마파크 빛 축제 빛을 향한 항해,경상남도 김해시 가야테마길 161 (어방동),DUPLICATE_OF_TOURAPI,N,,20260813124849,20260813124849,48,250,4825011800,dong,EXACT,경상남도 김해시 어방동,road_ref_paren_dong,,agree
+2778443,가야포차선지국,부산광역시 기장군 정관읍 정관8로 28,DUPLICATE_OF_TOURAPI,N,,20250325143557,20250325143557,26,710,2671025600,eupmyeon,PARTIAL,부산광역시 기장군 정관읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+849929,가야할매 밀면,부산광역시 연제구 월드컵대로145번길 32,DUPLICATE_OF_TOURAPI,N,,20250307142014,20250307142014,26,470,2647000000,sigungu,PARTIAL,부산광역시 연제구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+136485,가야호텔,경상북도 성주군 수륜면 가야산식물원길 52,DUPLICATE_OF_TOURAPI,N,,20251215093246,20251215093246,47,840,4784033000,eupmyeon,PARTIAL,경상북도 성주군 수륜면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3337798,가얏고마을,경상북도 고령군 대가야읍 정정골길 55 가얏고마을,DUPLICATE_OF_TOURAPI,N,,20260619103109,20260619103109,47,830,4783025300,eupmyeon,PARTIAL,경상북도 고령군 대가야읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2850213,가양칼국수버섯매운탕,서울특별시 영등포구 국제금융로 78 (여의도동),DUPLICATE_OF_TOURAPI,N,,20250918105257,20250918105257,11,560,1156011000,dong,EXACT,서울특별시 영등포구 여의도동,road_ref_paren_dong,,agree
+2741103,가연,충청북도 단양군 단양읍 삼봉로 87,DUPLICATE_OF_TOURAPI,N,,20250704132728,20250704132728,43,800,4380025000,eupmyeon,PARTIAL,충청북도 단양군 단양읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2835371,가연식당,인천광역시 제물포구 어촌로 7 (만석동),DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,28,125,2812510100,dong,EXACT,인천광역시 제물포구 만석동,road_ref_paren_dong,,agree
+2707444,가영당,충청북도 청주시 청원구 오창읍 미래지로 71-54,DUPLICATE_OF_TOURAPI,N,,20250813155303,20250813155303,43,114,4311425300,eupmyeon,PARTIAL,충청북도 청주시청원구 오창읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2739440,가오리와 방패연,경기도 용인시 기흥구 하갈로 98 (하갈동),DUPLICATE_OF_TOURAPI,N,,20250717093156,20250717093156,41,463,4146310400,dong,EXACT,경기도 용인시기흥구 하갈동,road_ref_paren_dong,,agree
+128132,가오실공원,경상북도 예천군 개포면 가곡리 436,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,47,900,4790039027,ri,EXACT,경상북도 예천군 개포면 가곡리,jibun_ri_token,,agree
+2785625,가오치선착장,경상남도 통영시 도산면 도산일주로 542-55,DUPLICATE_OF_TOURAPI,N,,20260304100426,20260304100426,48,220,4822033000,eupmyeon,PARTIAL,경상남도 통영시 도산면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2852072,가온길,경기도 의왕시 왕송못서길 149 (초평동),DUPLICATE_OF_TOURAPI,N,,20250721133816,20250721133816,41,430,4143011100,dong,EXACT,경기도 의왕시 초평동,road_ref_paren_dong,,agree
+2726663,가온누리캠핑체험장,경상북도 경주시 안강읍 호국로 2037,DUPLICATE_OF_TOURAPI,N,,20250903102559,20250903102559,47,130,4713025300,eupmyeon,PARTIAL,경상북도 경주시 안강읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2726667,가온빌리지,경상남도 밀양시 산외면 산외강변로 309,DUPLICATE_OF_TOURAPI,N,,20260401144815,20260401144815,48,270,4827033000,eupmyeon,PARTIAL,경상남도 밀양시 산외면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2908968,가온오토캠핑장,경상북도 포항시 북구 새마을로 3351,DUPLICATE_OF_TOURAPI,N,,20260909171753,20260909171753,47,113,4711300000,sigungu,PARTIAL,경상북도 포항시북구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2904704,가온전복,전남광주통합특별시 진도군 의신면 초평길 70-1,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,860,1286033000,eupmyeon,PARTIAL,전남광주통합특별시 진도군 의신면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2900016,가온칼국수 송도본점,인천광역시 연수구 송도과학로28번길 8 (송도동),DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,28,185,2818510600,dong,EXACT,인천광역시 연수구 송도동,road_ref_paren_dong,,agree
+2755784,가온휴양빌리지,강원특별자치도 홍천군 서면 한서로 1304,DUPLICATE_OF_TOURAPI,N,,20260930155101,20260930155101,51,720,5172037000,eupmyeon,PARTIAL,강원특별자치도 홍천군 서면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2788127,가왕 송흥록·국창 박초월 생가,전북특별자치도 남원시 운봉읍 비전길 7,DUPLICATE_OF_TOURAPI,N,,20260910113206,20260910113206,52,190,5219025000,eupmyeon,PARTIAL,전북특별자치도 남원시 운봉읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2024432,가우도,전남광주통합특별시 강진군 도암면 신기리 산31-2,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,780,1278034028,ri,EXACT,전남광주통합특별시 강진군 도암면 신기리,jibun_ri_token,,agree
+3006493,가우도 모노레일,전남광주통합특별시 강진군 가우도길 2-87,DUPLICATE_OF_TOURAPI,N,,20260730161919,20260730161919,12,780,1278000000,sigungu,PARTIAL,전남광주통합특별시 강진군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2514003,가우도 출렁다리,전남광주통합특별시 강진군 도암면 신기리,DUPLICATE_OF_TOURAPI,N,,20260828091440,20260828091440,12,780,1278034028,ri,EXACT,전남광주통합특별시 강진군 도암면 신기리,jibun_ri_token,,agree
+2823338,가우도친구집,전남광주통합특별시 강진군 가우도길 2-7,DUPLICATE_OF_TOURAPI,N,,20260630212627,20260630212627,12,780,1278000000,sigungu,PARTIAL,전남광주통합특별시 강진군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2740970,가우도카라반펜션,전남광주통합특별시 강진군 대구면 저두바닷길 3,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,780,1278033000,eupmyeon,PARTIAL,전남광주통합특별시 강진군 대구면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+404116,가운데집,전북특별자치도 전주시 덕진구 추천로 171,DUPLICATE_OF_TOURAPI,N,,20260929090437,20260929090437,52,113,5211300000,sigungu,PARTIAL,전북특별자치도 전주시덕진구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2844697,가원,경기도 수원시 영통구 영통로 277-3 (신동),DUPLICATE_OF_TOURAPI,N,,20250526163931,20250526163931,41,117,4111710600,dong,EXACT,경기도 수원시영통구 신동,road_ref_paren_dong,,agree
+2714751,가원미술관,경기도 과천시 새빛로 24 (문원동),DUPLICATE_OF_TOURAPI,N,,20260916082055,20260916082055,41,290,4129010200,dong,EXACT,경기도 과천시 문원동,road_ref_paren_dong,,agree
+2714889,가원습지 생태자연공원,강원특별자치도 동해시 지가동 77-6,DUPLICATE_OF_TOURAPI,N,,20250317200314,20250317200314,51,170,5117011700,dong,EXACT,강원특별자치도 동해시 지가동,jibun_dong_token,,agree
+2846092,가원식당,대구광역시 동구 팔공산로199길 6-3 (용수동),DUPLICATE_OF_TOURAPI,N,,20250909092327,20250909092327,27,140,2714013700,dong,EXACT,대구광역시 동구 용수동,road_ref_paren_dong,,agree
+2838595,가월돈까스,경상남도 창원시 의창구 주남로71번길 7-8,DUPLICATE_OF_TOURAPI,N,,20250904163506,20250904163506,48,121,4812100000,sigungu,PARTIAL,경상남도 창원시의창구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2875310,가월리손두부,경기도 파주시 적성면 감악산로 1473,DUPLICATE_OF_TOURAPI,N,,20250729111937,20250729111937,41,480,4148037000,eupmyeon,PARTIAL,경기도 파주시 적성면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2756644,가은아자개장터,경상북도 문경시 가은읍 가은3길 17,DUPLICATE_OF_TOURAPI,N,,20260318101005,20260318101005,47,280,4728025300,eupmyeon,PARTIAL,경상북도 문경시 가은읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2593271,가은채,전북특별자치도 전주시 완산구 한지길 68-13 (풍남동3가),DUPLICATE_OF_TOURAPI,N,,20241222184217,20241222184217,52,111,5211111000,dong,EXACT,전북특별자치도 전주시완산구 풍남동3가,road_ref_paren_dong,,agree
+2593272,가은채2,전북특별자치도 전주시 완산구 한지길 100-20 (풍남동3가),DUPLICATE_OF_TOURAPI,N,,20260610140203,20260610140203,52,111,5211111000,dong,EXACT,전북특별자치도 전주시완산구 풍남동3가,road_ref_paren_dong,,agree
+2740974,가은해솔캠핑장,경상북도 문경시 가은읍 원북길 148-15,DUPLICATE_OF_TOURAPI,N,,20260921092352,20260921092352,47,280,4728025300,eupmyeon,PARTIAL,경상북도 문경시 가은읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3021762,"가을 , 명동으로",서울특별시 중구 퇴계로 지하126 (충무로2가),DUPLICATE_OF_TOURAPI,N,,20251031132445,20251031132445,11,140,1114012500,dong,EXACT,서울특별시 중구 충무로2가,road_ref_paren_dong,,agree
+2916281,가을 바다를 즐길 수 있는 목포 1박2일 여행 코스,전남광주통합특별시 목포시 영산로29번길 6,DUPLICATE_OF_TOURAPI,N,,20260630193525,20260630193525,12,110,1211000000,sigungu,PARTIAL,전남광주통합특별시 목포시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2677792,가을 홍성을 즐기는 방법,충청남도 홍성군 홍성읍 아문길 27,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,4480025000,eupmyeon,PARTIAL,충청남도 홍성군 홍성읍,eupmyeon_token,읍·면까지만 확인(리 미상),not_comparable
+3410648,가을동화 감귤밭,제주특별자치도 서귀포시 남원읍 하례로 504,DUPLICATE_OF_TOURAPI,N,,20260330173313,20260330173313,50,130,5013025300,eupmyeon,PARTIAL,제주특별자치도 서귀포시 남원읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2376711,가을동화펜션,강원특별자치도 평창군 봉평면 흥정계곡길 72,DUPLICATE_OF_TOURAPI,N,,20260305112635,20260305112635,51,760,5176034000,eupmyeon,PARTIAL,강원특별자치도 평창군 봉평면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1985801,가을빛묵은지,전남광주통합특별시 장성군 북하면 백양로 1102-1,DUPLICATE_OF_TOURAPI,N,,20260910102048,20260910102048,12,840,1284040000,eupmyeon,PARTIAL,전남광주통합특별시 장성군 북하면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2619120,가을여행주간 맞이 '오늘은 예천에서!',경상북도 예천군 예천읍 양궁장길 38,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,4790025000,eupmyeon,PARTIAL,경상북도 예천군 예천읍,eupmyeon_token,읍·면까지만 확인(리 미상),not_comparable
+2514028,가을은 향기로운 허브와 맑은 공기로 몸과 마음을 채우자,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+2910497,가음당 본점,경상남도 양산시 월리길 7,DUPLICATE_OF_TOURAPI,N,,20260710111905,20260710111905,48,330,4833000000,sigungu,PARTIAL,경상남도 양산시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2783811,가음정시장,경상남도 창원시 성산구 대정로35번길 8 (가음동),DUPLICATE_OF_TOURAPI,N,,20251112092855,20251112092855,48,123,4812313100,dong,EXACT,경상남도 창원시성산구 가음동,road_ref_paren_dong,,agree
+125848,가의도,충청남도 태안군 근흥면 가의도리,DUPLICATE_OF_TOURAPI,N,,20260305170458,20260305170458,44,825,4482533029,ri,EXACT,충청남도 태안군 근흥면 가의도리,jibun_ri_token,,agree
+2927087,가이거 현대프리미엄아울렛 김포점,경기도 김포시 고촌읍 아라육로152번길 100 1층,DUPLICATE_OF_TOURAPI,N,,20260318101005,20260318101005,41,570,4157025300,eupmyeon,PARTIAL,경기도 김포시 고촌읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2357441,가인 김병로 생가터,전북특별자치도 순창군 복흥면 하리길 160,DUPLICATE_OF_TOURAPI,N,,20260908161403,20260908161403,52,770,5277037000,eupmyeon,PARTIAL,전북특별자치도 순창군 복흥면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2726677,가인야영장,전남광주통합특별시 장성군 북하면 약수리 108,DUPLICATE_OF_TOURAPI,N,,20260720161513,20260720161513,12,840,1284040025,ri,EXACT,전남광주통합특별시 장성군 북하면 약수리,jibun_ri_token,,agree
+2997700,가일서가,경상북도 안동시 풍천면 노동길 16,DUPLICATE_OF_TOURAPI,N,,20260803153909,20260803153909,47,170,4717034000,eupmyeon,PARTIAL,경상북도 안동시 풍천면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2793231,가장마을,전북특별자치도 남원시 운봉읍 가장길 4,DUPLICATE_OF_TOURAPI,N,,20250318212819,20250318212819,52,190,5219025000,eupmyeon,PARTIAL,전북특별자치도 남원시 운봉읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2708335,가재와곰펜션,강원특별자치도 평창군 봉평면 흥정계곡4길 212-27,DUPLICATE_OF_TOURAPI,N,,20250121103441,20250121103441,51,760,5176034000,eupmyeon,PARTIAL,강원특별자치도 평창군 봉평면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+128427,가정녹색농촌체험마을,전남광주통합특별시 곡성군 고달면 가정마을길 65,DUPLICATE_OF_TOURAPI,N,mapx;mapy;modifiedtime;firstimage,20261007095342,20260630212627,12,720,1272036000,eupmyeon,PARTIAL,전남광주통합특별시 곡성군 고달면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2384832,"가정의 달, 싱글을 위한 혼자 먹는 밥상 코스",,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+2839132,가정초밥 효자점,경상북도 포항시 남구 효자동길2번길 3 효자역전종합상가,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,47,111,4711100000,sigungu,PARTIAL,경상북도 포항시남구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3034222,가제산,충청남도 태안군 이원면 포지리,DUPLICATE_OF_TOURAPI,N,,20260414132719,20260414132719,44,825,4482536024,ri,EXACT,충청남도 태안군 이원면 포지리,jibun_ri_token,,agree
+127956,가조 백두산천지온천,경상남도 거창군 가조면 온천길 161,DUPLICATE_OF_TOURAPI,N,,20260420145016,20260420145016,48,880,4888040000,eupmyeon,PARTIAL,경상남도 거창군 가조면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2837554,가조가마솥육개장순두부,경상남도 거창군 가조가야로 1129,DUPLICATE_OF_TOURAPI,N,,20250903162805,20250903162805,48,880,4888000000,sigungu,PARTIAL,경상남도 거창군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2754985,가조도,경상남도 거제시 사등면 가조로 1298,DUPLICATE_OF_TOURAPI,N,,20251128112651,20251128112651,48,310,4831036000,eupmyeon,PARTIAL,경상남도 거제시 사등면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2910349,가조도 어부횟집,경상남도 거제시 사등면 가조로4길 6 (우창 블루오션),DUPLICATE_OF_TOURAPI,N,,20260625153230,20260625153230,48,310,4831036000,eupmyeon,PARTIAL,경상남도 거제시 사등면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2754996,가조도선착장,경상남도 거제시 사등면 가조로2길 62,DUPLICATE_OF_TOURAPI,N,,20250317111641,20250317111641,48,310,4831036000,eupmyeon,PARTIAL,경상남도 거제시 사등면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+4116683,가조온천족욕장,경상남도 거창군 가조면 온천길 174,DUPLICATE_OF_TOURAPI,N,,20260930151822,20260930151822,48,880,4888040000,eupmyeon,PARTIAL,경상남도 거창군 가조면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2901229,가조쿠,서울특별시 성동구 연무장길 31-2 (성수동2가),DUPLICATE_OF_TOURAPI,N,,20250923132114,20250923132114,11,200,1120011500,dong,EXACT,서울특별시 성동구 성수동2가,road_ref_paren_dong,,agree
+3310483,가족 예술축제 [톡톡],서울특별시 양천구 남부순환로64길 2 (신월동) 서울문화예술교육센터 양천,DUPLICATE_OF_TOURAPI,N,,20260909094716,20260909094716,11,470,1147010300,dong,EXACT,서울특별시 양천구 신월동,road_ref_paren_dong,,agree
+2961651,"가족, 연인이 함께 즐길 수 있는 문화 체험 여행 코스",인천광역시 강화군 남문안길20번길 8,DUPLICATE_OF_TOURAPI,N,,20230510193522,20230510193522,28,710,2871000000,sigungu,PARTIAL,인천광역시 강화군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1942787,가족끼리 대부도 나들이,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+1873302,가족들 웃음소리 가득 찬 하루,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+1871375,가족들을 위한 알짜배기 태백여행,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+135563,가족마당,전북특별자치도 무주군 설천면 만선1로 60,DUPLICATE_OF_TOURAPI,N,,20260225181301,20260225181301,52,730,5273032000,eupmyeon,PARTIAL,전북특별자치도 무주군 설천면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+130523,가족문화센터,울산광역시 남구 대공원로 84 (옥동),DUPLICATE_OF_TOURAPI,N,,20260205144946,20260205144946,31,140,3114010200,dong,EXACT,울산광역시 남구 옥동,road_ref_paren_dong,,agree
+2738718,가족쉼터,경기도 남양주시 수동면 비룡로 1603,DUPLICATE_OF_TOURAPI,N,,20250513155541,20250513155541,41,360,4136034000,eupmyeon,PARTIAL,경기도 남양주시 수동면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2932743,가족여행으로 떠나기 좋은 세종 1박2일 여행 코스,세종특별자치시 수목원로 136 국립세종수목원,DUPLICATE_OF_TOURAPI,N,,20260210175516,20260210175516,,,3611000000,sigungu,PARTIAL,세종특별자치시 세종시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),not_comparable
+2986679,가족의 달 어린이 축제,인천광역시 영종구 하늘달빛로2번길 6 (중산동) 영종씨사이드파크 하늘구름광장,DUPLICATE_OF_TOURAPI,N,,20260702151613,20260702151613,28,155,2815510100,dong,EXACT,인천광역시 영종구 중산동,road_ref_paren_dong,,agree
+2854328,가족천하 본점,서울특별시 영등포구 가마산로 330 (대림동),DUPLICATE_OF_TOURAPI,N,,20250306095827,20250306095827,11,560,1156013300,dong,EXACT,서울특별시 영등포구 대림동,road_ref_paren_dong,,agree
+579046,가족회관,전북특별자치도 전주시 완산구 전라감영5길 17,DUPLICATE_OF_TOURAPI,N,,20260225100319,20260225100319,52,111,5211100000,sigungu,PARTIAL,전북특별자치도 전주시완산구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3424150,가족회관,전남광주통합특별시 동구 동명로 50 (동명동),DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,210,1221010800,dong,EXACT,전남광주통합특별시 동구 동명동,road_ref_paren_dong,,agree
+2786064,가좌산대나무숲길,경상남도 진주시 진주대로629번길 15-32 (가좌동),DUPLICATE_OF_TOURAPI,N,,20260807131507,20260807131507,48,170,4817013100,dong,EXACT,경상남도 진주시 가좌동,road_ref_paren_dong,,agree
+2768173,가좌시장,인천광역시 서해구 원적로96번길 26 (가좌동),DUPLICATE_OF_TOURAPI,N,,20261001165035,20261001165035,28,275,2827511000,dong,EXACT,인천광역시 서해구 가좌동,road_ref_paren_dong,,agree
+126027,가지산도립공원(밀양),경상남도 밀양시 산내면,DUPLICATE_OF_TOURAPI,N,,20251125101007,20251125101007,48,270,4827034000,eupmyeon,PARTIAL,경상남도 밀양시 산내면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2821680,가지산돌짜장,울산광역시 울주군 상북면 웃궁평길 6-4,DUPLICATE_OF_TOURAPI,N,,20260414091950,20260414091950,31,710,3171038000,eupmyeon,PARTIAL,울산광역시 울주군 상북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2852552,가지산언양불고기,울산광역시 울주군 언양읍 헌양길 96,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,31,710,3171025300,eupmyeon,PARTIAL,울산광역시 울주군 언양읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2514820,가진항,강원특별자치도 고성군 죽왕면 가진해변길 121-12,DUPLICATE_OF_TOURAPI,N,,20260313152510,20260313152510,51,820,5182032000,eupmyeon,PARTIAL,강원특별자치도 고성군 죽왕면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+126785,가진해변,강원특별자치도 고성군 죽왕면 가진리 168-1,DUPLICATE_OF_TOURAPI,N,,20260312090840,20260312090840,51,820,5182032023,ri,EXACT,강원특별자치도 고성군 죽왕면 가진리,jibun_ri_token,,agree
+4008098,가진혼수이불,부산광역시 중구 광복로35번길 25-3 (신창동3가) 1층,DUPLICATE_OF_TOURAPI,N,,20260715193801,20260715193801,26,110,2611012900,dong,EXACT,부산광역시 중구 신창동3가,road_ref_paren_dong,,agree
+2034446,가창 찐빵 골목,대구광역시 달성군 가창면 가창로 1099,DUPLICATE_OF_TOURAPI,N,,20251128132541,20251128132541,27,710,2771031000,eupmyeon,PARTIAL,대구광역시 달성군 가창면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2753101,가창글램핑장,대구광역시 달성군 가창면 단산1길 47-1,DUPLICATE_OF_TOURAPI,N,,20260323095249,20260323095249,27,710,2771031000,eupmyeon,PARTIAL,대구광역시 달성군 가창면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2740978,가창농원글램핑오토캠핑장,대구광역시 달성군 가창면 가창로10길 56,DUPLICATE_OF_TOURAPI,N,,20251030111334,20251030111334,27,710,2771031000,eupmyeon,PARTIAL,대구광역시 달성군 가창면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2841662,가창닭갈비,대구광역시 달성군 가창면 가창로119길 13,DUPLICATE_OF_TOURAPI,N,,20250909173100,20250909173100,27,710,2771031000,eupmyeon,PARTIAL,대구광역시 달성군 가창면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1857201,가창오리의 화려한 군무를 만나다,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+130105,가천박물관,인천광역시 연수구 청량로102번길 40-9,DUPLICATE_OF_TOURAPI,N,,20260818150838,20260818150838,28,185,2818500000,sigungu,PARTIAL,인천광역시 연수구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2874859,가츠잇,경기도 고양시 일산동구 경의로 459-112 (정발산동),DUPLICATE_OF_TOURAPI,N,,20250422150400,20250422150400,41,285,4128510300,dong,EXACT,경기도 고양시일산동구 정발산동,road_ref_paren_dong,,agree
+2909061,가치서울 롯데백화점 본점,서울특별시 중구 남대문로 81 (소공동) B1층,DUPLICATE_OF_TOURAPI,N,,20260319094959,20260319094959,11,140,1114011100,dong,EXACT,서울특별시 중구 소공동,road_ref_paren_dong,,agree
+2923449,가치커피,전남광주통합특별시 여수시 장성3길 20 1층,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,130,1213000000,sigungu,PARTIAL,전남광주통합특별시 여수시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2785941,가탄마을,경상남도 하동군 화개면 탑리,DUPLICATE_OF_TOURAPI,N,,20250905161415,20250905161415,48,850,4885031023,ri,EXACT,경상남도 하동군 화개면 탑리,jibun_ri_token,,agree
+3006131,가톨릭 목포 성지,전남광주통합특별시 목포시 노송길 35 (산정동),DUPLICATE_OF_TOURAPI,N,,20260630212627,20260630212627,12,110,1211010200,dong,EXACT,전남광주통합특별시 목포시 산정동,road_ref_paren_dong,,agree
+1935608,가톨릭 특성화 거리,부산광역시 금정구 부곡동,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,26,410,2641010900,dong,EXACT,부산광역시 금정구 부곡동,jibun_dong_token,,agree
+126446,가파도,제주특별자치도 서귀포시 대정읍 가파로,DUPLICATE_OF_TOURAPI,N,,20260909013001,20260909013001,50,130,5013025000,eupmyeon,PARTIAL,제주특별자치도 서귀포시 대정읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3344437,가파도 소망전망대,제주특별자치도 서귀포시 대정읍 가파리 513,DUPLICATE_OF_TOURAPI,N,,20260406094239,20260406094239,50,130,5013025026,ri,EXACT,제주특별자치도 서귀포시 대정읍 가파리,jibun_ri_token,,agree
+2805240,가파도별미식당,제주특별자치도 서귀포시 대정읍 영서중로 59,DUPLICATE_OF_TOURAPI,N,,20260227144602,20260227144602,50,130,5013025000,eupmyeon,PARTIAL,제주특별자치도 서귀포시 대정읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+128418,가파마을,충청남도 청양군 대치면 가파로 506-8,DUPLICATE_OF_TOURAPI,N,,20251118172035,20251118172035,44,790,4479032000,eupmyeon,PARTIAL,충청남도 청양군 대치면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2909629,가평 네잎클로버 카라반 글램핑,경기도 가평군 장수로 156-20,DUPLICATE_OF_TOURAPI,N,,20250410150900,20250410150900,41,820,4182000000,sigungu,PARTIAL,경기도 가평군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2361081,가평 레일바이크,경기도 가평군 가평읍 장터길 14,DUPLICATE_OF_TOURAPI,N,mapx;mapy;cat3;areacode;sigungucode;modifiedtime;firstimage,20261010013004,20251023144737,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2763412,가평 물골숲 계곡 캠핑장,경기도 가평군 상면 물골길 120,DUPLICATE_OF_TOURAPI,N,,20250327112608,20250327112608,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2752045,가평 사과나무 캠핑장,경기도 가평군 상면 한사간길 85-107,DUPLICATE_OF_TOURAPI,N,,20250411184618,20250411184618,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+630461,가평 아홉마지기마을,경기도 가평군 가평읍 용추로 238,DUPLICATE_OF_TOURAPI,N,,20250315122025,20250315122025,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+129285,가평 연인산마을,경기도 가평군 북면 백둔로 417-11,DUPLICATE_OF_TOURAPI,N,,20250409135746,20250409135746,41,820,4182035000,eupmyeon,PARTIAL,경기도 가평군 북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1200950,가평 연하리향나무,경기도 가평군 상면 연하리 226,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,41,820,4182033021,ri,EXACT,경기도 가평군 상면 연하리,jibun_ri_token,,agree
+129407,가평 영양잣마을,경기도 가평군 상면 축령로 70,DUPLICATE_OF_TOURAPI,N,,20250318190819,20250318190819,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+132785,가평 잣고을 전통시장,경기도 가평군 가평읍 장터2길 10,DUPLICATE_OF_TOURAPI,N,,20250722104930,20250722104930,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1979670,가평 하이랜드,경기도 가평군 북면 가화로 2369-19,DUPLICATE_OF_TOURAPI,N,,20261002113411,20261002113411,41,820,4182035000,eupmyeon,PARTIAL,경기도 가평군 북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+132786,가평 현리5일장,경기도 가평군 조종면 현창로44번길 14,DUPLICATE_OF_TOURAPI,N,,20260323095249,20260323095249,41,820,4182034500,eupmyeon,PARTIAL,경기도 가평군 조종면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1104176,가평 현충탑,경기도 가평군 가평읍 호반로 2540,DUPLICATE_OF_TOURAPI,N,,20250318191023,20250318191023,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2747505,가평 황정민키즈글램핑,경기도 가평군 조종면 명지산로 523,DUPLICATE_OF_TOURAPI,N,mapx;mapy;cat3;areacode;sigungucode;modifiedtime;firstimage,20261007235057,20250411181110,41,820,4182034500,eupmyeon,PARTIAL,경기도 가평군 조종면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3083085,가평1등수상레저,강원특별자치도 춘천시 남면 박암관천길 511-55,DUPLICATE_OF_TOURAPI,N,,20260930094740,20260930094740,51,110,5111034000,eupmyeon,PARTIAL,강원특별자치도 춘천시 남면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3077222,가평군어린이음악놀이터,경기도 가평군 가평읍 중앙로 10,DUPLICATE_OF_TOURAPI,N,,20260319162647,20260319162647,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2909594,가평글램핑 사그막끝마을,경기도 가평군 가평읍 대곡리 563-2,DUPLICATE_OF_TOURAPI,N,,20260616132109,20260616132109,41,820,4182025022,ri,EXACT,경기도 가평군 가평읍 대곡리,jibun_ri_token,,agree
+2781442,가평냉면 부손 설악본점,경기도 가평군 설악면 유명로 1818-13,DUPLICATE_OF_TOURAPI,N,,20260915161534,20260915161534,41,820,4182031000,eupmyeon,PARTIAL,경기도 가평군 설악면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2774105,가평달맞이빵,경기도 가평군 상면 수목원로 123,DUPLICATE_OF_TOURAPI,N,,20260911150024,20260911150024,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2763770,가평레저카트장,경기도 가평군 상면 수목원로 40,DUPLICATE_OF_TOURAPI,N,,20260818152406,20260818152406,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2726672,가평명지산카라반글램핑,경기도 가평군 북면 가화로 2932-23,DUPLICATE_OF_TOURAPI,N,,20261001140215,20261001140215,41,820,4182035000,eupmyeon,PARTIAL,경기도 가평군 북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2792265,가평무릉도원캠핑장,경기도 가평군 상면 임초밤안골로 207,DUPLICATE_OF_TOURAPI,N,,20260522152453,20260522152453,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+130220,가평문화예술회관,경기도 가평군 가평읍 문화로 131,DUPLICATE_OF_TOURAPI,N,,20251205152825,20251205152825,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+129877,가평문화원,경기도 가평군 가평읍 문화로 121,DUPLICATE_OF_TOURAPI,N,,20261001111938,20261001111938,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2814152,가평미라몬티풀빌라펜션,경기도 가평군 가화로 1364-59,DUPLICATE_OF_TOURAPI,N,,20260825143929,20260825143929,41,820,4182000000,sigungu,PARTIAL,경기도 가평군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3512952,가평베고니아새정원,경기도 가평군 설악면 미사리로270번길 28,DUPLICATE_OF_TOURAPI,N,,20260311100340,20260311100340,41,820,4182031000,eupmyeon,PARTIAL,경기도 가평군 설악면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+131810,가평베네스트 골프클럽,경기도 가평군 상면 둔덕말길 232,DUPLICATE_OF_TOURAPI,N,,20260317101258,20260317101258,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1201082,가평별묘,경기도 가평군 설악면 방일리 355,DUPLICATE_OF_TOURAPI,N,,20250318191243,20250318191243,41,820,4182031033,ri,EXACT,경기도 가평군 설악면 방일리,jibun_ri_token,,agree
+2747467,가평사계절캠핑장,경기도 가평군 북면 가화로 988,DUPLICATE_OF_TOURAPI,N,,20260911101111,20260911101111,41,820,4182035000,eupmyeon,PARTIAL,경기도 가평군 북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2740086,가평설악 하늘계곡 캠핑장,경기도 가평군 설악면 봉미산안길 190-27,DUPLICATE_OF_TOURAPI,N,,20250626130857,20250626130857,41,820,4182031000,eupmyeon,PARTIAL,경기도 가평군 설악면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2763418,가평썬캠핑,경기도 가평군 상면 청군로 1579-14,DUPLICATE_OF_TOURAPI,N,,20260814114315,20260814114315,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2724858,가평양떼목장카페,경기도 가평군 설악면 유명로 1209,DUPLICATE_OF_TOURAPI,N,,20260626104209,20260626104209,41,820,4182031000,eupmyeon,PARTIAL,경기도 가평군 설악면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2012017,"가평에서 만나보는 유럽, 이색체험 여행",,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+3018553,가평역레져,경기도 가평군 가평읍 달전리 627-1,DUPLICATE_OF_TOURAPI,N,,20260422135833,20260422135833,41,820,4182025023,ri,EXACT,경기도 가평군 가평읍 달전리,jibun_ri_token,,agree
+1214552,가평장원추어탕,경기도 가평군 가평읍 광장로 5,DUPLICATE_OF_TOURAPI,N,,20260911150657,20260911150657,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2740097,가평카라반캠핑농원,경기도 가평군 가평읍 문화로 291-25,DUPLICATE_OF_TOURAPI,N,,20250411141413,20250411141413,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3083766,가평카페109,경기도 가평군 상면 축령로 109,DUPLICATE_OF_TOURAPI,N,,20260421112651,20260421112651,41,820,4182033000,eupmyeon,PARTIAL,경기도 가평군 상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2726710,가평캠핑스마일,경기도 가평군 조종면 연인산로474번길 91-27,DUPLICATE_OF_TOURAPI,N,,20250410132052,20250410132052,41,820,4182034500,eupmyeon,PARTIAL,경기도 가평군 조종면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3539194,가평크루즈,경기도 가평군 설악면 미사리로 267-19,DUPLICATE_OF_TOURAPI,N,,20260409133004,20260409133004,41,820,4182031000,eupmyeon,PARTIAL,경기도 가평군 설악면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3006200,가평탑랜드(KTOPLAND),경기도 가평군 가평읍 북한강변로 1044-15,DUPLICATE_OF_TOURAPI,N,,20260506132937,20260506132937,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3532761,가평풀빌라스테이청평,경기도 가평군 청평면 호명리길 151,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,41,820,4182032500,eupmyeon,PARTIAL,경기도 가평군 청평면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1283850,가평학도의용대 참전비,경기도 가평군 가평읍 문화로 131,DUPLICATE_OF_TOURAPI,N,,20260312141159,20260312141159,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+921096,가평향교,경기도 가평군 가평읍 향교로 23-1,DUPLICATE_OF_TOURAPI,N,,20260319173823,20260319173823,41,820,4182025000,eupmyeon,PARTIAL,경기도 가평군 가평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2740118,가평황토은글램핑,경기도 가평군 설악면 장수로79번길 63-18,DUPLICATE_OF_TOURAPI,N,,20250116145809,20250116145809,41,820,4182031000,eupmyeon,PARTIAL,경기도 가평군 설악면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2783808,가포본동친수문화공원,경상남도 창원시 마산합포구 가포본동7길 11-13,DUPLICATE_OF_TOURAPI,N,,20260914172927,20260914172927,48,125,4812500000,sigungu,PARTIAL,경상남도 창원시마산합포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2844175,가포영도장어구이전문점,경상남도 창원시 마산합포구 가포해안길 47 가포영도장어구이,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,48,125,4812500000,sigungu,PARTIAL,경상남도 창원시마산합포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2756705,가포옛날영도집,경상남도 창원시 마산합포구 가포해안길 37 (가포동),DUPLICATE_OF_TOURAPI,N,,20251104172451,20251104172451,48,125,4812510100,dong,EXACT,경상남도 창원시마산합포구 가포동,road_ref_paren_dong,,agree
+2864214,가포해안변공원,경상남도 창원시 마산합포구 드림베이대로 361,DUPLICATE_OF_TOURAPI,N,,20250827174931,20250827174931,48,125,4812500000,sigungu,PARTIAL,경상남도 창원시마산합포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+799819,가학산,전남광주통합특별시 완도군 소안면 미라리,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,850,1285036026,ri,EXACT,전남광주통합특별시 완도군 소안면 미라리,jibun_ri_token,,agree
+4033455,가현산,인천광역시 검단구 대곡동 48-7,DUPLICATE_OF_TOURAPI,N,,20260702102904,20260702102904,28,290,2829010600,dong,EXACT,인천광역시 검단구 대곡동,jibun_dong_token,,agree
+2844590,가현산 잔치국수,인천광역시 검단구 대곡로368번길 25 (대곡동),DUPLICATE_OF_TOURAPI,N,,20260630212627,20260630212627,28,290,2829010600,dong,EXACT,인천광역시 검단구 대곡동,road_ref_paren_dong,,agree
+4064508,가혜리,경기도 김포시 대곶면 덕포진로103번길 84,DUPLICATE_OF_TOURAPI,N,,20260514113540,20260514113540,41,570,4157034000,eupmyeon,PARTIAL,경기도 김포시 대곶면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1959464,가호서원,경상남도 진주시 이반성면 용암길 59-2,DUPLICATE_OF_TOURAPI,N,,20250814110450,20250814110450,48,170,4817037000,eupmyeon,PARTIAL,경상남도 진주시 이반성면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+132960,가화한정식,충청북도 청주시 청원구 내덕로 27,DUPLICATE_OF_TOURAPI,N,,20260205164645,20260205164645,43,114,4311400000,sigungu,PARTIAL,충청북도 청주시청원구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2853680,가회동샤브칼국수 송도컨벤시아점,인천광역시 연수구 센트럴로 123 (송도동),DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,28,185,2818510600,dong,EXACT,인천광역시 연수구 송도동,road_ref_paren_dong,,agree
+2733967,가회동성당,서울특별시 종로구 북촌로 57 (가회동),DUPLICATE_OF_TOURAPI,N,,20260713163148,20260713163148,11,110,1111014600,dong,EXACT,서울특별시 종로구 가회동,road_ref_paren_dong,,agree
+130446,가회민화박물관,서울특별시 종로구 북촌로 52 (가회동),DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,11,110,1111014600,dong,EXACT,서울특별시 종로구 가회동,road_ref_paren_dong,,agree
+2863978,각골공원,경기도 안산시 상록구 본오동 45-6,DUPLICATE_OF_TOURAPI,N,,20260629170134,20260629170134,41,271,4127110400,dong,EXACT,경기도 안산시상록구 본오동,jibun_dong_token,,agree
+538472,각사산촌생태마을,경상남도 합천군 가야면 야천로 101,DUPLICATE_OF_TOURAPI,N,,20251120095650,20251120095650,48,890,4889033000,eupmyeon,PARTIAL,경상남도 합천군 가야면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+129537,각산,경상남도 사천시 동림동 산196-2,DUPLICATE_OF_TOURAPI,N,,20260708162704,20260708162704,48,240,4824010600,dong,EXACT,경상남도 사천시 동림동,jibun_dong_token,,agree
+1887368,각시바위오름,제주특별자치도 서귀포시 호근동 2124,DUPLICATE_OF_TOURAPI,N,,20250513172327,20250513172327,50,130,5013010400,dong,EXACT,제주특별자치도 서귀포시 호근동,jibun_dong_token,,agree
+2853860,각시보쌈,서울특별시 마포구 성지길 25 보광빌딩,DUPLICATE_OF_TOURAPI,N,,20250918114740,20250918114740,11,440,1144000000,sigungu,PARTIAL,서울특별시 마포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+127241,각연사(괴산),충청북도 괴산군 칠성면 각연길 451,DUPLICATE_OF_TOURAPI,N,,20250718171214,20250718171214,43,760,4376034000,eupmyeon,PARTIAL,충청북도 괴산군 칠성면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+125885,각원사,충청남도 천안시 동남구 각원사길 245 (안서동),DUPLICATE_OF_TOURAPI,N,,20250911092346,20250911092346,44,131,4413111900,dong,EXACT,충청남도 천안시동남구 안서동,road_ref_paren_dong,,agree
+2767699,각평낚시터,경기도 이천시 마장면 덕이로154번길 273,DUPLICATE_OF_TOURAPI,N,,20250724113241,20250724113241,41,500,4150034000,eupmyeon,PARTIAL,경기도 이천시 마장면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2726713,각흘계곡캠핑장,경기도 포천시 이동면 금강로 6439,DUPLICATE_OF_TOURAPI,N,,20250805132710,20250805132710,41,650,4165038000,eupmyeon,PARTIAL,경기도 포천시 이동면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+580102,각흘도,전남광주통합특별시 진도군 조도면 관매작흘도길 6,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,860,1286036000,eupmyeon,PARTIAL,전남광주통합특별시 진도군 조도면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2989027,간격 드로잉스페이스,서울특별시 마포구 월드컵로23길 20 망원빌 4층,DUPLICATE_OF_TOURAPI,N,,20250609113102,20250609113102,11,440,1144000000,sigungu,PARTIAL,서울특별시 마포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1956297,간곡서원,충청남도 부여군 임천면 성흥로283번길 31-4,DUPLICATE_OF_TOURAPI,N,,20250319185643,20250319185643,44,760,4476041000,eupmyeon,PARTIAL,충청남도 부여군 임천면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2763807,간데메공원,서울특별시 동대문구 서울시립대로2길 59 (답십리동),DUPLICATE_OF_TOURAPI,N,,20260312090840,20260312090840,11,230,1123010500,dong,EXACT,서울특별시 동대문구 답십리동,road_ref_paren_dong,,agree
+2912774,간사이,대전광역시 유성구 온천서로 8-13 (봉명동),DUPLICATE_OF_TOURAPI,N,,20260720110104,20260720110104,30,200,3020011100,dong,EXACT,대전광역시 유성구 봉명동,road_ref_paren_dong,,agree
+2766259,간석자유시장,인천광역시 남동구 백범로 312-1 (간석동),DUPLICATE_OF_TOURAPI,N,,20260630212627,20260630212627,28,200,2820010200,dong,EXACT,인천광역시 남동구 간석동,road_ref_paren_dong,,agree
+132783,간성전통시장,강원특별자치도 고성군 간성읍 간성시장2길 9-3,DUPLICATE_OF_TOURAPI,N,,20250507132627,20250507132627,51,820,5182025000,eupmyeon,PARTIAL,강원특별자치도 고성군 간성읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+126792,간성향교,강원특별자치도 고성군 간성읍 진부령로 2659,DUPLICATE_OF_TOURAPI,N,,20260313091814,20260313091814,51,820,5182025000,eupmyeon,PARTIAL,강원특별자치도 고성군 간성읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+130511,간송미술관(서울 보화각),서울특별시 성북구 성북로 102-11 (성북동),DUPLICATE_OF_TOURAPI,N,,20251223092947,20251223092947,11,290,1129010100,dong,EXACT,서울특별시 성북구 성북동,road_ref_paren_dong,,agree
+3483083,간송옛집,서울특별시 도봉구 시루봉로 149-18 (방학동),DUPLICATE_OF_TOURAPI,N,,20260305095851,20260305095851,11,320,1132010600,dong,EXACT,서울특별시 도봉구 방학동,road_ref_paren_dong,,agree
+2877406,간양길카페,충청남도 예산군 간양길 197-26,DUPLICATE_OF_TOURAPI,N,,20250627103951,20250627103951,44,810,4481000000,sigungu,PARTIAL,충청남도 예산군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+579017,간월도 맛동산,충청남도 서산시 부석면 간월도1길 95-5,DUPLICATE_OF_TOURAPI,N,,20260318101005,20260318101005,44,210,4421032000,eupmyeon,PARTIAL,충청남도 서산시 부석면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+129181,간월도 어리굴젓 기념탑,충청남도 서산시 부석면 간월도리 89-3,DUPLICATE_OF_TOURAPI,N,,20250316214156,20250316214156,44,210,4421032034,ri,EXACT,충청남도 서산시 부석면 간월도리,jibun_ri_token,,agree
+129045,간월도마을,충청남도 서산시 부석면 간월도리,DUPLICATE_OF_TOURAPI,N,,20250718090000,20250718090000,44,210,4421032034,ri,EXACT,충청남도 서산시 부석면 간월도리,jibun_ri_token,,agree
+128213,간월산,울산광역시 울주군 상북면 간월산길 614,DUPLICATE_OF_TOURAPI,N,,20251121133035,20251121133035,31,710,3171038000,eupmyeon,PARTIAL,울산광역시 울주군 상북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+125880,간월암(서산),충청남도 서산시 부석면 간월도1길 119-29,DUPLICATE_OF_TOURAPI,N,,20260309150922,20260309150922,44,210,4421032000,eupmyeon,PARTIAL,충청남도 서산시 부석면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2723688,간월재,울산광역시 울주군 상북면 간월산길 614,DUPLICATE_OF_TOURAPI,N,modifiedtime;firstimage,20261007112823,20260618164522,31,710,3171038000,eupmyeon,PARTIAL,울산광역시 울주군 상북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2750389,간월호 쉼터공원,충청남도 서산시 부석면 창리 265-8,DUPLICATE_OF_TOURAPI,N,mapx;mapy;modifiedtime;firstimage,20261007101359,20260519110431,44,210,4421032033,ri,EXACT,충청남도 서산시 부석면 창리,jibun_ri_token,,agree
+1608562,간재선생유지,전북특별자치도 부안군 계화면 양지길 12,DUPLICATE_OF_TOURAPI,N,,20260323145019,20260323145019,52,800,5280034000,eupmyeon,PARTIAL,전북특별자치도 부안군 계화면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+128022,간절곶,울산광역시 울주군 서생면 간절곶1길 39-2,DUPLICATE_OF_TOURAPI,N,,20251212174710,20251212174710,31,710,3171031000,eupmyeon,PARTIAL,울산광역시 울주군 서생면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2848971,간절곶 돌문어,울산광역시 울주군 신암해안2길 23,DUPLICATE_OF_TOURAPI,N,,20250121105856,20250121105856,31,710,3171000000,sigungu,PARTIAL,울산광역시 울주군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2848966,간절곶 보광 보리밥 손칼국수,울산광역시 울주군 해맞이로 787,DUPLICATE_OF_TOURAPI,N,,20250114110505,20250114110505,31,710,3171000000,sigungu,PARTIAL,울산광역시 울주군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2610509,간절곶 소망길,울산광역시 울주군 서생면 나사리,DUPLICATE_OF_TOURAPI,N,,20250611175109,20250611175109,31,710,3171031023,ri,EXACT,울산광역시 울주군 서생면 나사리,jibun_ri_token,,agree
+2871364,간절곶관광회센터,울산광역시 울주군 서생면 간절곶해안길 246,DUPLICATE_OF_TOURAPI,N,,20250903100955,20250903100955,31,710,3171031000,eupmyeon,PARTIAL,울산광역시 울주군 서생면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2871546,간절곶소망우체통,울산광역시 울주군 서생면 대송리 산110-22,DUPLICATE_OF_TOURAPI,N,,20260619093209,20260619093209,31,710,3171031025,ri,EXACT,울산광역시 울주군 서생면 대송리,jibun_ri_token,,agree
+2848963,간절바당,울산광역시 울주군 신암해안길 11,DUPLICATE_OF_TOURAPI,N,,20250115141601,20250115141601,31,710,3171000000,sigungu,PARTIAL,울산광역시 울주군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2381376,간판 하나로 유명해진 원촌마을,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+126644,간현관광지,강원특별자치도 원주시 소금산길 12,DUPLICATE_OF_TOURAPI,N,,20260828102731,20260828102731,51,130,5113000000,sigungu,PARTIAL,강원특별자치도 원주시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+129681,갈거계곡,전북특별자치도 진안군 정천면 갈용리,DUPLICATE_OF_TOURAPI,N,,20260318101005,20260318101005,52,720,5272039022,ri,EXACT,전북특별자치도 진안군 정천면 갈용리,jibun_ri_token,,agree
+1577238,갈계숲,경상남도 거창군 북상면 송계로 731-42,DUPLICATE_OF_TOURAPI,N,,20260807174654,20260807174654,48,880,4888034000,eupmyeon,PARTIAL,경상남도 거창군 북상면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3539725,갈골한과체험전시관,강원특별자치도 강릉시 사천면 중앙서로 62,DUPLICATE_OF_TOURAPI,N,,20250917144811,20250917144811,51,150,5115036000,eupmyeon,PARTIAL,강원특별자치도 강릉시 사천면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+127781,갈기산,충청북도 영동군 양산면 호탄리,DUPLICATE_OF_TOURAPI,N,,20250916142404,20250916142404,43,740,4374039027,ri,EXACT,충청북도 영동군 양산면 호탄리,jibun_ri_token,,agree
+2753051,갈기산캠핑장,경기도 양평군 청운면 신론새터길 21,DUPLICATE_OF_TOURAPI,N,,20260910091932,20260910091932,41,830,4183037000,eupmyeon,PARTIAL,경기도 양평군 청운면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2715990,갈남항,강원특별자치도 삼척시 원덕읍 갈남리 99-20,DUPLICATE_OF_TOURAPI,N,,20250318170953,20250318170953,51,230,5123025321,ri,EXACT,강원특별자치도 삼척시 원덕읍 갈남리,jibun_ri_token,,agree
+2514616,갈담부대찌개,경기도 용인시 처인구 모현읍 파담로 140-23,DUPLICATE_OF_TOURAPI,N,,20261002152007,20261002152007,41,461,4146125300,eupmyeon,PARTIAL,경기도 용인시처인구 모현읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2629105,갈두천마을,충청남도 태안군 원북면 대기길 12-20,DUPLICATE_OF_TOURAPI,N,mapx;mapy;modifiedtime;firstimage,20261007181620,20260206102018,44,825,4482535000,eupmyeon,PARTIAL,충청남도 태안군 원북면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+753397,갈론계곡,충청북도 괴산군 칠성면 칠성로10길 547,DUPLICATE_OF_TOURAPI,N,,20250718170834,20250718170834,43,760,4376034000,eupmyeon,PARTIAL,충청북도 괴산군 칠성면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2727214,갈론계곡캠핑장,충청북도 괴산군 칠성면 칠성로10길 466-3,DUPLICATE_OF_TOURAPI,N,,20250626113713,20250626113713,43,760,4376034000,eupmyeon,PARTIAL,충청북도 괴산군 칠성면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2735333,갈릴리농원 본관,경기도 파주시 탄현면 방촌로 1196,DUPLICATE_OF_TOURAPI,N,,20250523095008,20250523095008,41,480,4148032000,eupmyeon,PARTIAL,경기도 파주시 탄현면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2727183,갈릴리캠핑장,경기도 평택시 안중읍 안중북로 119,DUPLICATE_OF_TOURAPI,N,,20250731130541,20250731130541,41,220,4122025300,eupmyeon,PARTIAL,경기도 평택시 안중읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+626353,갈릴리회집,강원특별자치도 속초시 장사항해안길 55,DUPLICATE_OF_TOURAPI,N,,20260224121340,20260224121340,51,210,5121000000,sigungu,PARTIAL,강원특별자치도 속초시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2766514,갈마가든,충청북도 충주시 살미면 용천갈마길 45,DUPLICATE_OF_TOURAPI,N,,20260821144533,20260821144533,43,130,4313031000,eupmyeon,PARTIAL,충청북도 충주시 살미면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3074319,갈마공원,대전광역시 서구 한밭대로 664 (갈마동),DUPLICATE_OF_TOURAPI,N,,20260330113318,20260330113318,30,170,3017011100,dong,EXACT,대전광역시 서구 갈마동,road_ref_paren_dong,,agree
+130820,갈마도서관,대전광역시 서구 신갈마로127번길 138,DUPLICATE_OF_TOURAPI,N,,20260318101005,20260318101005,30,170,3017000000,sigungu,PARTIAL,대전광역시 서구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1887381,갈마못(갈뫼못),제주특별자치도 서귀포시 표선면 성읍리,DUPLICATE_OF_TOURAPI,N,,20250820113210,20250820113210,50,130,5013032023,ri,EXACT,제주특별자치도 서귀포시 표선면 성읍리,jibun_ri_token,,agree
+2899643,갈마짬뽕,대전광역시 서구 월평동로 5-11 (갈마동),DUPLICATE_OF_TOURAPI,N,,20250911093021,20250911093021,30,170,3017011100,dong,EXACT,대전광역시 서구 갈마동,road_ref_paren_dong,,agree
+2850392,갈매골순두부,경기도 구리시 갈매길 18,DUPLICATE_OF_TOURAPI,N,,20250113145811,20250113145811,41,310,4131000000,sigungu,PARTIAL,경기도 구리시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3447845,갈매구릉산자락길,경기도 구리시 산마루로 106 (갈매동),DUPLICATE_OF_TOURAPI,N,,20260526165927,20260526165927,41,310,4131010100,dong,EXACT,경기도 구리시 갈매동,road_ref_paren_dong,,agree
+131845,갈매기배낚시,인천광역시 제물포구 보세로 6-1,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,28,125,2812500000,sigungu,PARTIAL,인천광역시 제물포구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2876625,갈매기식당,전남광주통합특별시 영광군 법성면 진굴비길 46,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,830,1283037000,eupmyeon,PARTIAL,전남광주통합특별시 영광군 법성면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2874188,갈매기횟집,"강원특별자치도 고성군 아야진해변길 80 동해활어, 처갓집양념통닭",DUPLICATE_OF_TOURAPI,N,,20250114143109,20250114143109,51,820,5182000000,sigungu,PARTIAL,강원특별자치도 고성군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2905383,갈매기횟집,경상북도 경주시 대밑길 12-17,DUPLICATE_OF_TOURAPI,N,,20260414091950,20260414091950,47,130,4713000000,sigungu,PARTIAL,경상북도 경주시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3007381,갈매중앙공원,경기도 구리시 산마루로 41 (갈매동),DUPLICATE_OF_TOURAPI,N,,20260429174129,20260429174129,41,310,4131010100,dong,EXACT,경기도 구리시 갈매동,road_ref_paren_dong,,agree
+3018842,갈멜정원,전남광주통합특별시 보성군 웅치면 일림로 530-26,DUPLICATE_OF_TOURAPI,N,,20260630212627,20260630212627,12,750,1275040000,eupmyeon,PARTIAL,전남광주통합특별시 보성군 웅치면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2579457,갈모봉 힐링스테이,경상남도 고성군 고성읍 이당5길 149-21,DUPLICATE_OF_TOURAPI,N,,20260219134523,20260219134523,48,820,4882025000,eupmyeon,PARTIAL,경상남도 고성군 고성읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+580288,갈목도,전남광주통합특별시 진도군 조도면 진목도갈목길 10,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,860,1286036000,eupmyeon,PARTIAL,전남광주통합특별시 진도군 조도면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2750364,갈목해변,충청남도 서천군 마서면 송석리,DUPLICATE_OF_TOURAPI,N,,20260319094959,20260319094959,44,770,4477031025,ri,EXACT,충청남도 서천군 마서면 송석리,jibun_ri_token,,agree
+2749170,갈미한글공원,경기도 의왕시 문화예술로 65 (내손동),DUPLICATE_OF_TOURAPI,N,,20250912181731,20250912181731,41,430,4143010700,dong,EXACT,경기도 의왕시 내손동,road_ref_paren_dong,,agree
+2580078,갈밭식당,대전광역시 대덕구 대청호수로 1553 (갈전동),DUPLICATE_OF_TOURAPI,N,,20260916153921,20260916153921,30,230,3023012100,dong,EXACT,대전광역시 대덕구 갈전동,road_ref_paren_dong,,agree
+2826592,갈비1987,경기도 포천시 이동면 화동로 2065-1,DUPLICATE_OF_TOURAPI,N,,20251215175839,20251215175839,41,650,4165038000,eupmyeon,PARTIAL,경기도 포천시 이동면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+719757,갈비구락부,울산광역시 울주군 삼남읍 남상평2길 34-12,DUPLICATE_OF_TOURAPI,N,,20251027174907,20251027174907,31,710,3171026500,eupmyeon,PARTIAL,울산광역시 울주군 삼남읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2837603,갈비도락,경기도 하남시 미사대로 584 (덕풍동),DUPLICATE_OF_TOURAPI,N,,20250820100022,20250820100022,41,450,4145010800,dong,EXACT,경기도 하남시 덕풍동,road_ref_paren_dong,,agree
+2766502,갈비만 대구본점,대구광역시 달서구 조암로 58 (월성동),DUPLICATE_OF_TOURAPI,N,,20250317131548,20250317131548,27,290,2729012000,dong,EXACT,대구광역시 달서구 월성동,road_ref_paren_dong,,agree
+2836651,갈비명가이상 돈암본관,서울특별시 성북구 정릉로 364,DUPLICATE_OF_TOURAPI,N,,20250903161153,20250903161153,11,290,1129000000,sigungu,PARTIAL,서울특별시 성북구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2863282,갈비본질 프리미엄,경기도 김포시 양촌읍 김포한강4로 317,DUPLICATE_OF_TOURAPI,N,,20260305102058,20260305102058,41,570,4157025600,eupmyeon,PARTIAL,경기도 김포시 양촌읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2860770,갈비사랑,서울특별시 서초구 강남대로 204 (양재동),DUPLICATE_OF_TOURAPI,N,,20250902134439,20250902134439,11,650,1165010200,dong,EXACT,서울특별시 서초구 양재동,road_ref_paren_dong,,agree
+2853490,갈비생각 광릉수목원본점,경기도 포천시 소흘읍 광릉수목원로 1189,DUPLICATE_OF_TOURAPI,N,,20250806110637,20250806110637,41,650,4165025000,eupmyeon,PARTIAL,경기도 포천시 소흘읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2568281,갈비스토리,전북특별자치도 군산시 하나운1길 15 (나운동),DUPLICATE_OF_TOURAPI,Y,,20250311140711,20250311140711,52,130,5213014400,dong,EXACT,전북특별자치도 군산시 나운동,road_ref_paren_dong,,agree
+2854711,갈비장터,경기도 포천시 소흘읍 솔모루로58번길 4-1,DUPLICATE_OF_TOURAPI,N,,20250806131306,20250806131306,41,650,4165025000,eupmyeon,PARTIAL,경기도 포천시 소흘읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+1116925,갈산공원,서울특별시 양천구 신정동 162-56,DUPLICATE_OF_TOURAPI,N,,20250624100230,20250624100230,11,470,1147010100,dong,EXACT,서울특별시 양천구 신정동,jibun_dong_token,,agree
+2755829,갈산공원,경기도 양평군 양평읍 양평체육공원길 24,DUPLICATE_OF_TOURAPI,N,,20250318142534,20250318142534,41,830,4183025000,eupmyeon,PARTIAL,경기도 양평군 양평읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+127311,갈음이해수욕장,충청남도 태안군 근흥면 정죽리 산 147-46,DUPLICATE_OF_TOURAPI,N,,20250319184428,20250319184428,44,825,4482533027,ri,EXACT,충청남도 태안군 근흥면 정죽리,jibun_ri_token,,agree
+635593,갈중이(천연염색체험),제주특별자치도 서귀포시 사계남로216번길 24-61 갈중이,DUPLICATE_OF_TOURAPI,N,,20260624104459,20260624104459,50,130,5013000000,sigungu,PARTIAL,제주특별자치도 서귀포시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1959468,갈천서원,경상남도 고성군 대가면 갈천로 620 (대가면),DUPLICATE_OF_TOURAPI,N,,20250316103735,20250316103735,48,820,4882035000,eupmyeon,PARTIAL,경상남도 고성군 대가면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+127535,갈천약수터,강원특별자치도 양양군 서면 구룡령로 1103-66,DUPLICATE_OF_TOURAPI,N,,20250311135819,20250311135819,51,830,5183031000,eupmyeon,PARTIAL,강원특별자치도 양양군 서면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2733989,갈천오토캠핑장,강원특별자치도 양양군 서면 구룡령로 1103-12,DUPLICATE_OF_TOURAPI,N,,20250902132526,20250902132526,51,830,5183031000,eupmyeon,PARTIAL,강원특별자치도 양양군 서면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2908152,갈천힐링캠프,강원특별자치도 양양군 구룡령로 1103-41,DUPLICATE_OF_TOURAPI,N,,20260928135731,20260928135731,51,830,5183000000,sigungu,PARTIAL,강원특별자치도 양양군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3017600,갈촌126,강원특별자치도 원주시 갈촌길 126 (관설동),DUPLICATE_OF_TOURAPI,N,,20260424091626,20260424091626,51,130,5113011600,dong,EXACT,강원특별자치도 원주시 관설동,road_ref_paren_dong,,agree
+2853435,갈치공장,제주특별자치도 제주시 해맞이해안로 1296,DUPLICATE_OF_TOURAPI,N,,20250113135044,20250113135044,50,110,5011000000,sigungu,PARTIAL,제주특별자치도 제주시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3545966,갈치바다 애월,제주특별자치도 제주시 애월읍 애월로 15-1 1~2층 갈치바다 애월,DUPLICATE_OF_TOURAPI,N,,20260427102747,20260427102747,50,110,5011025300,eupmyeon,PARTIAL,제주특별자치도 제주시 애월읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2783304,갈치왕,제주특별자치도 서귀포시 일주서로 1146 (상예동),DUPLICATE_OF_TOURAPI,N,,20250905111243,20250905111243,50,130,5013012000,dong,EXACT,제주특별자치도 서귀포시 상예동,road_ref_paren_dong,,agree
+2751315,갈치저수지,경기도 군포시 속달동,DUPLICATE_OF_TOURAPI,N,,20260916223225,20260916223225,41,410,4141010700,dong,EXACT,경기도 군포시 속달동,jibun_dong_token,,agree
+2838717,갈치조림 토박이식당,경상북도 경주시 북군길 21,DUPLICATE_OF_TOURAPI,N,,20250904174824,20250904174824,47,130,4713000000,sigungu,PARTIAL,경상북도 경주시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2931185,갈치조림기똥차게맛있는집,전남광주통합특별시 여수시 돌산읍 향일암로 379-2,DUPLICATE_OF_TOURAPI,N,,20260630184428,20260630184428,12,130,1213025000,eupmyeon,PARTIAL,전남광주통합특별시 여수시 돌산읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2848359,갈풍집,경기도 수원시 영통구 대학1로8번길 83 (이의동),DUPLICATE_OF_TOURAPI,N,,20250526180943,20250526180943,41,117,4111710300,dong,EXACT,경기도 수원시영통구 이의동,road_ref_paren_dong,,agree
+2873395,갈현냉면집,경기도 고양시 덕양구 용두로 57 (용두동),DUPLICATE_OF_TOURAPI,N,,20250421175716,20250421175716,41,281,4128111300,dong,EXACT,경기도 고양시덕양구 용두동,road_ref_paren_dong,,agree
+2875276,갈현동할머니떡볶이,서울특별시 은평구 통일로87길 8-1 (갈현동),DUPLICATE_OF_TOURAPI,N,,20250919170312,20250919170312,11,380,1138010400,dong,EXACT,서울특별시 은평구 갈현동,road_ref_paren_dong,,agree
+3061205,갈현체육공원,인천광역시 계양구 황어로 66 (갈현동),DUPLICATE_OF_TOURAPI,N,,20260407135416,20260407135416,28,245,2824511900,dong,EXACT,인천광역시 계양구 갈현동,road_ref_paren_dong,,agree
+2385684,감각적으로 탈바꿈한 마산,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+1114686,감곡매괴성모순례지성당,충청북도 음성군 감곡면 성당길 10,DUPLICATE_OF_TOURAPI,N,,20251128151335,20251128151335,43,770,4377037000,eupmyeon,PARTIAL,충청북도 음성군 감곡면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+132406,감곡전통시장,충청북도 음성군 감곡면 장감로132번길 22,DUPLICATE_OF_TOURAPI,N,,20260814153837,20260814153837,43,770,4377037000,eupmyeon,PARTIAL,충청북도 음성군 감곡면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+3035896,감골시민홀,경기도 안산시 상록구 석호로 226 (사동),DUPLICATE_OF_TOURAPI,N,,20260414091950,20260414091950,41,271,4127110300,dong,EXACT,경기도 안산시상록구 사동,road_ref_paren_dong,,agree
+590415,감귤박물관,제주특별자치도 서귀포시 효돈순환로 441,DUPLICATE_OF_TOURAPI,N,,20260928094239,20260928094239,50,130,5013000000,sigungu,PARTIAL,제주특별자치도 서귀포시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3030930,감귤카트,제주특별자치도 서귀포시 중문관광로 42 (색달동),DUPLICATE_OF_TOURAPI,N,,20260416102536,20260416102536,50,130,5013011900,dong,EXACT,제주특별자치도 서귀포시 색달동,road_ref_paren_dong,,agree
+2622715,감꽃당,서울특별시 종로구 돈화문로11다길 38,DUPLICATE_OF_TOURAPI,N,,20250918141506,20250918141506,11,110,1111000000,sigungu,PARTIAL,서울특별시 종로구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2877949,감나무,강원특별자치도 삼척시 대학로 74-7 (교동),DUPLICATE_OF_TOURAPI,N,,20250909173100,20250909173100,51,230,5123010600,dong,EXACT,강원특별자치도 삼척시 교동,road_ref_paren_dong,,agree
+133832,감나무집,경기도 남양주시 조안면 다산로747번길 45,DUPLICATE_OF_TOURAPI,N,,20250404132937,20250404132937,41,360,4136036000,eupmyeon,PARTIAL,경기도 남양주시 조안면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+686369,감나무집,충청북도 충주시 수안보면 미륵송계로 339-1,DUPLICATE_OF_TOURAPI,N,,20260209110607,20260209110607,43,130,4313032500,eupmyeon,PARTIAL,충청북도 충주시 수안보면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+849941,감나무집,부산광역시 금정구 공해2길 2,DUPLICATE_OF_TOURAPI,N,,20260206153956,20260206153956,26,410,2641000000,sigungu,PARTIAL,부산광역시 금정구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1866954,감나무집,제주특별자치도 제주시 오남로 12,DUPLICATE_OF_TOURAPI,N,,20260224121340,20260224121340,50,110,5011000000,sigungu,PARTIAL,제주특별자치도 제주시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2841682,감나무집,대구광역시 달성군 우록3길 73,DUPLICATE_OF_TOURAPI,N,,20250116103417,20250116103417,27,710,2771000000,sigungu,PARTIAL,대구광역시 달성군,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+1828984,감나무집 감자옹심이,강원특별자치도 속초시 중앙시장로 110-8 (중앙동),DUPLICATE_OF_TOURAPI,N,,20260205132304,20260205132304,51,210,5121010300,dong,EXACT,강원특별자치도 속초시 중앙동,road_ref_paren_dong,,agree
+2869265,감나무집 계룡점,충청남도 계룡시 평리길 20,DUPLICATE_OF_TOURAPI,N,,20250624171711,20250624171711,44,250,4425000000,sigungu,PARTIAL,충청남도 계룡시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2843816,감나무집기사식당,서울특별시 마포구 연남로 25 (연남동),DUPLICATE_OF_TOURAPI,N,,20250917104946,20250917104946,11,440,1144012400,dong,EXACT,서울특별시 마포구 연남동,road_ref_paren_dong,,agree
+1887493,감낭오름,제주특별자치도 서귀포시 안덕면 동광리 산41,DUPLICATE_OF_TOURAPI,N,,20250513174151,20250513174151,50,130,5013031028,ri,EXACT,제주특별자치도 서귀포시 안덕면 동광리,jibun_ri_token,,agree
+2484386,감내맛집,부산광역시 사하구 감내2로 159,DUPLICATE_OF_TOURAPI,N,,20260304100426,20260304100426,26,380,2638000000,sigungu,PARTIAL,부산광역시 사하구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2833002,감동식당,서울특별시 노원구 한글비석로47길 58 1층,DUPLICATE_OF_TOURAPI,N,,20250828161622,20250828161622,11,350,1135000000,sigungu,PARTIAL,서울특별시 노원구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2854455,감따남,제주특별자치도 서귀포시 월산로 16 1층,DUPLICATE_OF_TOURAPI,N,,20250117110540,20250117110540,50,130,5013000000,sigungu,PARTIAL,제주특별자치도 서귀포시,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2795303,감로다원,강원특별자치도 평창군 진부면 오대산로 164,DUPLICATE_OF_TOURAPI,N,,20260921155402,20260921155402,51,760,5176036000,eupmyeon,PARTIAL,강원특별자치도 평창군 진부면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+294439,감로암(서울),서울특별시 종로구 율곡로23길 16 (충신동),DUPLICATE_OF_TOURAPI,N,,20260305095851,20260305095851,11,110,1111016700,dong,EXACT,서울특별시 종로구 충신동,road_ref_paren_dong,,agree
+1595441,감로헌,전북특별자치도 전주시 덕진구 권삼득로 247,DUPLICATE_OF_TOURAPI,N,,20260211081009,20260211081009,52,113,5211300000,sigungu,PARTIAL,전북특별자치도 전주시덕진구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+2788422,감만시민부두,부산광역시 남구 감만동,DUPLICATE_OF_TOURAPI,N,,20260305102925,20260305102925,26,290,2629011100,dong,EXACT,부산광역시 남구 감만동,jibun_dong_token,,agree
+3008288,감만창의 문화촌,부산광역시 남구 우암로 84-1,DUPLICATE_OF_TOURAPI,N,,20260428140843,20260428140843,26,290,2629000000,sigungu,PARTIAL,부산광역시 남구,sigungu_token,주소에 법정동명 없음(도로명만 또는 시군구까지),agree
+3351911,감못(부지),경상북도 경산시 감못둑길 20 (갑제동),DUPLICATE_OF_TOURAPI,N,,20241107092047,20241107092047,47,290,4729012800,dong,EXACT,경상북도 경산시 갑제동,road_ref_paren_dong,,agree
+2781641,감미옥 본점,경기도 성남시 분당구 탄천로 181 (야탑동),DUPLICATE_OF_TOURAPI,N,,20260313172943,20260313172943,41,135,4113510700,dong,EXACT,경기도 성남시분당구 야탑동,road_ref_paren_dong,,agree
+3082301,감사공묘역,제주특별자치도 제주시 조천읍 함대로 362,DUPLICATE_OF_TOURAPI,N,,20260331094812,20260331094812,50,110,5011025900,eupmyeon,PARTIAL,제주특별자치도 제주시 조천읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+4080919,감사의 정원,서울특별시 종로구 세종대로 175 (세종로),DUPLICATE_OF_TOURAPI,N,,20260703085630,20260703085630,11,110,1111011900,dong,EXACT,서울특별시 종로구 세종로,road_ref_paren_dong,,agree
+1118418,감삼못공원,대구광역시 서구 서대구로3길 43 (내당동),DUPLICATE_OF_TOURAPI,N,,20251128131816,20251128131816,27,170,2717010100,dong,EXACT,대구광역시 서구 내당동,road_ref_paren_dong,,agree
+4011323,감성 광복점,부산광역시 중구 광복로 46-2 (창선동1가),DUPLICATE_OF_TOURAPI,N,,20260317101259,20260317101259,26,110,2611013100,dong,EXACT,부산광역시 중구 창선동1가,road_ref_paren_dong,,agree
+4061306,감성골실비국밥,대구광역시 달서구 조암남로 70 (월성동) 1층,DUPLICATE_OF_TOURAPI,N,,20260429112429,20260429112429,27,290,2729012000,dong,EXACT,대구광역시 달서구 월성동,road_ref_paren_dong,,agree
+2820184,감성공작소,강원특별자치도 삼척시 대학로 13-1 (당저동) 1층,DUPLICATE_OF_TOURAPI,N,,20250626144704,20250626144704,51,230,5123010500,dong,EXACT,강원특별자치도 삼척시 당저동,road_ref_paren_dong,,agree
+3533129,감성보다 양평서종점,경기도 양평군 서종면 당산공원길 21-52,DUPLICATE_OF_TOURAPI,N,,20251023143000,20251023143000,41,830,4183035000,eupmyeon,PARTIAL,경기도 양평군 서종면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2781669,감성식탁,경기도 여주시 칠산길 39 (상동),DUPLICATE_OF_TOURAPI,N,,20250701144604,20250701144604,41,670,4167010100,dong,EXACT,경기도 여주시 상동,road_ref_paren_dong,,agree
+2568556,감성이 꿈틀꿈틀 파주 여행,,DUPLICATE_OF_TOURAPI,N,,20260820172930,20260820172930,,,,,MISSING,,,주소 결측,not_comparable
+3056401,감수굴 밭담길,제주특별자치도 제주시 구좌읍 평대7길 34,DUPLICATE_OF_TOURAPI,N,,20260401133236,20260401133236,50,110,5011025600,eupmyeon,PARTIAL,제주특별자치도 제주시 구좌읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2746930,감악산 꽃별 여행,경상남도 거창군 신원면 연수사길 452,DUPLICATE_OF_TOURAPI,N,,20260923181010,20260923181010,48,880,4888039000,eupmyeon,PARTIAL,경상남도 거창군 신원면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2569511,감악산 출렁다리,경기 파주시 적성면 설마천로 238,DUPLICATE_OF_TOURAPI,N,,20260309093631,20260309093631,41,480,4148037000,eupmyeon,PARTIAL,경기도 파주시 적성면,eupmyeon_token,시도 약칭/구명칭 '경기'→'경기도'; 읍·면까지만 확인(리 미상),agree
+1506389,감악산 해맞이 행사,경상남도 거창군 신원면 덕산리 산57 감악산 정상,DUPLICATE_OF_TOURAPI,N,,20260521143343,20260521143343,48,880,4888039028,ri,EXACT,경상남도 거창군 신원면 덕산리,jibun_ri_token,,agree
+1576464,감악산(거창),경상남도 거창군 신원면 연수사길 452,DUPLICATE_OF_TOURAPI,N,,20260313163100,20260313163100,48,880,4888039000,eupmyeon,PARTIAL,경상남도 거창군 신원면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+125600,감악산(원주),강원특별자치도 원주시 신림면 황둔리,DUPLICATE_OF_TOURAPI,N,,20260908152402,20260908152402,51,130,5113039026,ri,EXACT,강원특별자치도 원주시 신림면 황둔리,jibun_ri_token,,agree
+125450,감악산(파주),경기도 파주시 적성면 자장리,DUPLICATE_OF_TOURAPI,N,,20250915103229,20250915103229,41,480,4148037036,ri,EXACT,경기도 파주시 적성면 자장리,jibun_ri_token,,agree
+2756569,감악산낚시터레저타운,경기도 파주시 적성면 감골길 48,DUPLICATE_OF_TOURAPI,N,,20250730111520,20250730111520,41,480,4148037000,eupmyeon,PARTIAL,경기도 파주시 적성면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+134877,감악산생꼬기꾸이,경기도 구리시 이문안로 6-1 (교문동),DUPLICATE_OF_TOURAPI,N,,20251118165812,20251118165812,41,310,4131010400,dong,EXACT,경기도 구리시 교문동,road_ref_paren_dong,,agree
+2732999,감악산캠핑숲,강원특별자치도 원주시 신림면 신림황둔로 714,DUPLICATE_OF_TOURAPI,N,mapx;mapy;cat3;areacode;sigungucode;modifiedtime;firstimage,20261007232742,20250902131146,51,130,5113039000,eupmyeon,PARTIAL,강원특별자치도 원주시 신림면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+987769,감우재전승기념관,충청북도 음성군 음성읍 생음대로 594,DUPLICATE_OF_TOURAPI,N,,20250316145805,20250316145805,43,770,4377025000,eupmyeon,PARTIAL,충청북도 음성군 음성읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+294441,감응사(성주),경상북도 성주군 월항면 대산1길 234,DUPLICATE_OF_TOURAPI,N,,20251202141248,20251202141248,47,840,4784039000,eupmyeon,PARTIAL,경상북도 성주군 월항면,eupmyeon_token,읍·면까지만 확인(리 미상),agree
+2876420,감자골옹심이,강원특별자치도 춘천시 공지로317번길 20 (효자동),DUPLICATE_OF_TOURAPI,N,,20260813161114,20260813161114,51,110,5111011200,dong,EXACT,강원특별자치도 춘천시 효자동,road_ref_paren_dong,,agree
+2892186,감자바우,강원특별자치도 속초시 청초호반로 242 (청학동) 감자바우식당,DUPLICATE_OF_TOURAPI,N,,20260305163915,20260305163915,51,210,5121010500,dong,EXACT,강원특별자치도 속초시 청학동,road_ref_paren_dong,,agree
+2807380,감자밭,강원특별자치도 춘천시 신북읍 신샘밭로 674,DUPLICATE_OF_TOURAPI,N,,20260304100426,20260304100426,51,110,5111025000,eupmyeon,PARTIAL,강원특별자치도 춘천시 신북읍,eupmyeon_token,읍·면까지만 확인(리 미상),agree

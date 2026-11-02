@@ -1,0 +1,59 @@
+﻿컬럼명,정제·전처리 내용,정제 전 예시,정제 후 예시,변경 건수,결과
+content_id,"[ID] 앞뒤 공백 제거, 문자열 그대로 보존, 결측·중복 검사 (원본: contentid)",2750144,2750144,0,"검증 통과, 값 변경 없음"
+name,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: title)",가가상점,가가상점,0,NO_OP
+name_norm,[NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: title),가가상점,가가상점,0,"검증 통과, 값 변경 없음"
+addr,"[TXT] NFC 정규화, 앞뒤 공백 제거, 연속 공백을 1칸으로 (정규식 `\s+`) (원본: addr1 + addr2)",부산광역시 부산진구  중앙번영로 (6),부산광역시 부산진구 중앙번영로 (6),4,정제됨 (4/500건 변경)
+lat,"[COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: mapy)",36.4528799330,36.45288,480,정제됨 (480/500건 변경)
+lng,"[COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: mapx)",127.1216584808,127.121658,480,정제됨 (480/500건 변경)
+area_code,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),충청남도 공주시 감영길 3 (반죽동),4415010100,— (신규),"신규 생성 (484/500건에 값) · 실패 1, 보류 16"
+category,[K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: contenttypeid),38,JDT:shopping,— (신규),신규 생성 (500/500건에 값)
+tel,"[TXT] NFC 정규화, 앞뒤 공백 제거, 연속 공백을 1칸으로 (정규식 `\s+`)",052-255-****,052-255-****,0,"검증 통과, 값 변경 없음"
+name_comparison_key,[NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: title),가가상점,가가상점,— (신규),신규 생성 (500/500건에 값)
+name_parenthetical,[NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: title),가든파이브라이프(Garden5life),Garden5life,— (신규),신규 생성 (23/500건에 값)
+name_main,[NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: title),가네시 롯데백화점 본점,가네시 롯데백화점,— (신규),신규 생성 (35/500건에 값)
+name_legal_suffix,[NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: title),가가상점,(빈 값),— (신규),신규 생성 (0/500건에 값)
+name_facility_suffix,[NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: title),가네시 롯데백화점 본점,본점,— (신규),신규 생성 (12/500건에 값)
+addr_norm,[ADDR] 괄호·쉼표 앞뒤 공백 정리 (정규식). 도로명 자체는 고치지 않음 (원본: addr1 + addr2),부산광역시 부산진구  중앙번영로 (6),부산광역시 부산진구 중앙번영로 (6),5,정제됨 (5/500건 변경)
+k3_addr_type,"[ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: addr1 + addr2)",충청남도 공주시 감영길 3 (반죽동),road,— (신규),신규 생성 (500/500건에 값)
+k3_quality_flag,"[ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: addr1 + addr2)",충청남도 공주시 감영길 3 (반죽동),(빈 값),— (신규),신규 생성 (0/500건에 값)
+k3_official_validation,[CONST] 검증 상태·출처를 나타내는 고정값,(정제 전 컬럼 없음),not_validated,— (신규),고정값 기록 (500건)
+k2_status,"[COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: mapy)",36.4528799330,ok,— (신규),신규 생성 (500/500건에 값)
+k2_note,"[COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: mapy)",36.4528799330,(빈 값),— (신규),신규 생성 (0/500건에 값)
+k2_crs_status,[CRS] 원천이 WGS84를 선언했는지에 따라 declared/assumed 기록,(정제 전 컬럼 없음),declared_wgs84,— (신규),고정값 기록 (500건)
+routable,"[COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: mapy)",36.4528799330,Y,— (신규),신규 생성 (500/500건에 값)
+k1_code_level,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),충청남도 공주시 감영길 3 (반죽동),dong,— (신규),"신규 생성 (484/500건에 값) · 실패 1, 보류 16"
+k1_match_status,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),충청남도 공주시 감영길 3 (반죽동),EXACT,— (신규),"신규 생성 (500/500건에 값) · 실패 1, 보류 16"
+k1_beopjeong_code,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),충청남도 공주시 감영길 3 (반죽동),4415010100,— (신규),"신규 생성 (178/500건에 값) · 실패 1, 보류 321"
+k1_sigungu_code,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),충청남도 공주시 감영길 3 (반죽동),4415000000,— (신규),신규 생성 (484/500건에 값)
+k1_matched_name,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),충청남도 공주시 감영길 3 (반죽동),충청남도 공주시 반죽동,— (신규),신규 생성 (484/500건에 값)
+k1_evidence,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),충청남도 공주시 감영길 3 (반죽동),road_ref_paren_dong,— (신규),신규 생성 (484/500건에 값)
+k1_note,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),부산광역시 부산진구  중앙번영로 (6),주소에 법정동명 없음(도로명만 또는 시군구까지),— (신규),신규 생성 (324/500건에 값)
+k1_in_gunsan,[K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: addr1 + addr2),충청남도 공주시 감영길 3 (반죽동),N,— (신규),신규 생성 (484/500건에 값)
+category_source,[K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: contenttypeid),38,shopping,— (신규),신규 생성 (500/500건에 값)
+k5_skos_concept_id,[K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: contenttypeid),38,JDT:shopping,— (신규),신규 생성 (500/500건에 값)
+k5_skos_label_ko,[K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: contenttypeid),38,쇼핑,— (신규),신규 생성 (500/500건에 값)
+k5_parent,[K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: contenttypeid),38,JDT:place,— (신규),신규 생성 (500/500건에 값)
+tourapi_area_code,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: areacode)",38,38,0,NO_OP
+tourapi_sigungu_code,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: sigungucode)",12,12,0,NO_OP
+tourapi_ldong_regn_cd,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: lDongRegnCd)",44,44,0,NO_OP
+tourapi_ldong_signgu_cd,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: lDongSignguCd)",150,150,0,NO_OP
+k1_source_sigungu_check,[K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: lDongSignguCd),150,agree,— (신규),신규 생성 (500/500건에 값)
+k4_created_iso,[TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: createdtime),20210928012320,2021-09-28T01:23:20,500,정제됨 (500/500건 변경)
+k4_created_status,[TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: createdtime),20210928012320,ok,— (신규),신규 생성 (500/500건에 값)
+k4_modified_iso,[TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modifiedtime),20260831150117,2026-08-31T15:01:17,500,정제됨 (500/500건 변경)
+k4_modified_status,[TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modifiedtime),20260831150117,ok,— (신규),신규 생성 (500/500건에 값)
+contenttypeid,"NO_OP — 정제 불필요, 값 그대로 전달",38,38,0,NO_OP
+cat1,"NO_OP — 정제 불필요, 값 그대로 전달",A01,A01,0,NO_OP
+cat2,"NO_OP — 정제 불필요, 값 그대로 전달",A0101,A0101,0,NO_OP
+cat3,"NO_OP — 정제 불필요, 값 그대로 전달",A01011300,A01011300,0,NO_OP
+lclsSystm1,"NO_OP — 정제 불필요, 값 그대로 전달",SH,SH,0,NO_OP
+lclsSystm2,"NO_OP — 정제 불필요, 값 그대로 전달",SH05,SH05,0,NO_OP
+lclsSystm3,"NO_OP — 정제 불필요, 값 그대로 전달",SH050200,SH050200,0,NO_OP
+zipcode,"NO_OP — 정제 불필요, 값 그대로 전달",32546,32546,0,NO_OP
+first_image,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: firstimage)",https://tong.visitkorea.or.kr/cms/resource…,https://tong.visitkorea.or.kr/cms/resource…,0,NO_OP
+first_image2,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: firstimage2)",https://tong.visitkorea.or.kr/cms/resource…,https://tong.visitkorea.or.kr/cms/resource…,0,NO_OP
+copyright_type,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: cpyrhtDivCd)",Type3,Type3,0,NO_OP
+mlevel,"NO_OP — 정제 불필요, 값 그대로 전달",6,6,0,NO_OP
+registration_decision,[DEDUP] 기존 TourAPI와 contentid를 대조한 판정을 싣는다 (원본: contentid),2750144,DUPLICATE_OF_TOURAPI,— (신규),신규 생성 (500/500건에 값)
+source,[SRC] 출처 표기를 고정 식별자로 기록,한국관광공사 / TourAPI (전국_전체),TOUR_API,500,정제됨 (500/500건 변경)
+source_id,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: contentid)",2750144,2750144,0,NO_OP

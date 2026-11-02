@@ -1,0 +1,16 @@
+﻿이름,한글 컬럼명,데이터 타입/예시
+dataset_id,데이터셋 식별자,문자열/식별자 (예: TOURAPI-ALL)
+title,데이터셋 제목,문자열 (예: 한국관광공사 전국 통합 관광 정보)
+description,데이터셋 설명,"문자열 (예: 한국관광공사 TourAPI를 활용하여 수집한 전국 모든 분류(관광지, 음식점, 숙박, 레포츠 등)의 관광 데이터. 카테고리(c…)"
+provider,제공기관,문자열 (예: 한국관광공사)
+service_id,API 서비스 ID,문자열 (예: KorService2)
+source_portal,원천 포털,문자열 (예: 공공데이터포털)
+api_url,API 엔드포인트 URL,URL (예: https://apis.data.go.kr/B551011/KorService2/areaBasedList2)
+retrieved_at,수집일,날짜 (예: 2026-10-12)
+raw_file,원본 파일 경로,문자열 (경로) (예: data/raw/tourist_spots_all_raw.csv)
+instance_file,정규화 파일 경로,문자열 (경로) (예: data/normalized/tourist_spots_all_normalized.csv)
+format,파일 형식,문자열 (예: CSV)
+encoding,문자 인코딩,문자열 (예: UTF-8-SIG)
+primary_key,PK 컬럼명,문자열 (예: contentid)
+linking_keys,연결키 컬럼 목록,"배열 (문자열) (예: [K1_name, K2_address, K3_latitude, K4_longitude, K5_category])"
+notes,비고,"문자열 (예: contentTypeId를 한글 카테고리로 변환하여 K5에 매핑. K1_name(관광지명), K3_latitude(위도) 존재…)"

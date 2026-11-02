@@ -1,0 +1,10 @@
+﻿이름,한글 컬럼명,데이터 타입/예시
+left_dataset,왼쪽 데이터셋 ID,문자열/범주 (예: DS-TOURAPI)
+left_id,왼쪽 레코드 ID (TourAPI contentid),문자열/식별자 (예: 2568281)
+right_dataset,오른쪽 데이터셋 ID,문자열/범주 (예: DS-ACCESSIBILITY)
+right_id,오른쪽 레코드 ID,문자열/식별자 (예: 2568281.0)
+match_method,매칭 방법,문자열 (예: contentid_exact)
+evidence,매칭 근거,문자열 (예: contentid=2568281)
+distance_m,좌표 간 거리 (m),실수 (예: 0.0)
+confidence,신뢰도 점수 (0~100),실수 (예: 100.0)
+status,연결 상태,문자열/범주 (예: CONFIRMED)
