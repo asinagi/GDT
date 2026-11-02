@@ -12,10 +12,10 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 
 | 데이터셋 | 단계 | 원천기관 | 레코드 수 | 컬럼 수 | 파일 경로 | Notion 가져오기 CSV |
 |---|---|---|---|---|---|---|
-| 군산시 관광명소 (TourAPI, 정제) | Clean | 한국관광공사 | 115 | 54 | data/clean/tour_spots.csv | tourapi_columns.csv |
-| 군산시 무장애 관광정보 (Accessibility, 정제) | Clean | 한국관광공사 | 26 | 105 | data/clean/accessibility.csv | accessibility_columns.csv |
+| 군산시 관광명소 (TourAPI, 정제) | Clean | 한국관광공사 | 330 | 54 | data/clean/tour_spots.csv | tourapi_columns.csv |
+| 군산시 무장애 관광정보 (Accessibility, 정제) | Clean | 한국관광공사 | 72 | 105 | data/clean/accessibility.csv | accessibility_columns.csv |
 | 군산시 음식점·카페·제과점 (Foodservice, 정제) | Clean | 식품의약품안전처 | 5,975 | 48 | data/clean/foodservice.csv | foodservice_columns.csv |
-| 군산시 반려동물 동반 관광정보 (Pet Tour, 정제) | Clean | 한국관광공사 | 115 | 52 | data/clean/pet_tour.csv | pet_tour_columns.csv |
+| 군산시 반려동물 동반 관광정보 (Pet Tour, 정제) | Clean | 한국관광공사 | 114 | 52 | data/clean/pet_tour.csv | pet_tour_columns.csv |
 | 군산시 주차장 (정제) | Clean | 군산시 (공공데이터포털) | 176 | 65 | data/clean/parking.csv | parking_columns.csv |
 | 지역별 관광명소 (전국 표본 500건, 컬럼 정제 사본) | Clean | 한국관광공사 | 500 | 58 | data/clean/tourist_spots_all_sample.csv | regional_tourism_clean_columns.csv |
 
@@ -45,7 +45,7 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 | 데이터셋 | 단계 | 원천기관 | 레코드 수 | 컬럼 수 | 파일 경로 | Notion 가져오기 CSV |
 |---|---|---|---|---|---|---|
 | 장소 연결 후보 (Entity Resolution) | Linking | JDT 프로젝트 | 192 | 9 | docs/data_audit/place_match_candidates.csv | place_match_candidates_columns.csv |
-| 장소별 가까운 주차장 후보 | Linking | JDT 프로젝트 | 8,206 | 16 | data/mapped/parking_nearby_candidates.csv | parking_nearby_candidates_columns.csv |
+| 장소별 가까운 주차장 후보 | Linking | JDT 프로젝트 | 8,499 | 16 | data/mapped/parking_nearby_candidates.csv | parking_nearby_candidates_columns.csv |
 | TourAPI ↔ Foodservice 매핑 | Linking | JDT 프로젝트 | 51 | 13 | data/mapped/tourapi_foodservice_mapping.csv | tourapi_foodservice_mapping_columns.csv |
 | 통합 장소 초안 (음식 51건) | Linking | JDT 프로젝트 | 51 | 11 | data/mapped/canonical_places.csv | canonical_places_columns.csv |
 | K5 분류 SKOS 매핑표 | Metadata | JDT 프로젝트 | 34 | 8 | data/metadata/k5_category_skos_map.csv | k5_category_skos_map_columns.csv |
@@ -85,7 +85,7 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 
 ## 군산시 관광명소 (TourAPI, 정제)
 
-한국관광공사 TourAPI(KorService2 areaBasedList2)의 군산시 관광지·음식점·숙박·쇼핑 등 115건.
+한국관광공사 TourAPI(KorService2 areaBasedList2)의 군산시 관광지·음식점·숙박·쇼핑 등 330건.
 
 **데이터셋 기본정보**
 
@@ -95,8 +95,8 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 - 원본(Raw) 파일: data/raw/tourapi/tourapi_gunsan_all.json (군산), data/raw/tourapi/tourapi_all.json (전국)
 - 정규화 파일: data/normalized/tourapi_normalized.csv → data/filtered/gunsan/tourapi_gunsan.csv
 - 정제(Clean) 파일: data/clean/tour_spots.csv
-- 전체 레코드 수: 115건 (전국 정규화본은 49,613건)
-- 군산 레코드 수: 115건 (TourAPI 지역코드 37+2 기준. 주소 기준 군산은 114건)
+- 전체 레코드 수: 330건 (전국 정규화본은 49,613건)
+- 군산 레코드 수: 330건 (법정동 코드·주소·구 지역코드 판정. 근거 충돌 1건은 검토 파일로 분리)
 - 컬럼 수: 54개
 - PK: content_id (= TourAPI contentid)
 - 주요 연결키: K1 area_code · K2 lat/lng · K3 addr · K4 k4_created_iso/k4_modified_iso · K5 category; content_id로 Accessibility·Pet Tour와 직접 연결
@@ -109,10 +109,10 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 | content_id | name | addr | lat | lng | area_code | category |
 |---|---|---|---|---|---|---|
 | 2568281 | 갈비스토리 | 전북특별자치도 군산시 하나운1길 15 (나운동) | 35.967925 | 126.698206 | 5213014400 | JDT:food |
+| 4089151 | 거목아리랑 | 전북특별자치도 군산시 법원로 20 (조촌동) | 35.964073 | 126.7406 | 5213013400 | JDT:food |
 | 2569871 | 게스트하우스 소설여행 | 전북특별자치도 군산시 월명로 516-1 (신흥동) | 35.98584 | 126.704794 | 5213010200 | JDT:accommodation |
 | 2605528 | 경암동 철길마을 | 전북특별자치도 군산시 경촌4길 14 (경암동) | 35.981352 | 126.736233 | 5213013600 | JDT:tourist_attraction |
-| 133561 | 계곡가든꽃게장 | 전북특별자치도 군산시 개정면 금강로 470 | 35.983125 | 126.771377 | 5213036000 | JDT:food |
-| 2703743 | 고군산대교 | 전북특별자치도 군산시 옥도면 | 35.813089 | 126.444361 | 5213039000 | JDT:tourist_attraction |
+| 2923881 | 경원해물찜 | 전북특별자치도 군산시 칠성안1길 25 | 35.968588 | 126.677986 | 5213000000 | JDT:food |
 
 **컬럼 명세** (54개)
 
@@ -126,7 +126,7 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 | lng | 경도 | 실수 (예: 126.698206) |
 | area_code | 법정동코드 (확인된 가장 상세한 수준) | 문자열/코드 (예: 5213014400) |
 | category | JDT 분류 개념 ID | 문자열/식별자 (예: JDT:food) |
-| tel | 전화번호 | 문자열 (전체 결측 — 값 예시 없음) |
+| tel | 전화번호 | 문자열 (예: 063-454-**** · 개인정보 보호를 위해 마스킹/형식만 표기) |
 | name_comparison_key | 장소명 비교키 (공백 제거) | 문자열 (예: 갈비스토리) |
 | name_parenthetical | 장소명 괄호 안 내용 | 문자열 (예: 히로쓰 가옥) |
 | name_main | 주 명칭 | 문자열 (예: 군산 신흥동 일본식가옥) |
@@ -146,7 +146,7 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 | k1_sigungu_code | 시군구 법정동코드 | 문자열/코드 (예: 5213000000) |
 | k1_matched_name | 매칭된 법정동 전체 명칭 | 문자열 (예: 전북특별자치도 군산시 나운동) |
 | k1_evidence | 법정동 판정 근거 | 문자열/범주 (예: road_ref_paren_dong) |
-| k1_note | 법정동 판정 메모 | 문자열 (예: 읍·면까지만 확인(리 미상)) |
+| k1_note | 법정동 판정 메모 | 문자열 (예: 주소에 법정동명 없음(도로명만 또는 시군구까지)) |
 | k1_in_gunsan | 군산시 소재 여부 (주소 기준) | 문자열/범주 (Y/N) (예: Y) |
 | category_source | 원천 분류값 | 문자열/범주 (예: food) |
 | k5_skos_concept_id | JDT SKOS 개념 ID | 문자열/식별자 (예: JDT:food) |
@@ -169,7 +169,7 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 | lclsSystm2 | 신분류체계 중분류 코드 | 문자열/코드 (예: FD01) |
 | lclsSystm3 | 신분류체계 소분류 코드 | 문자열/코드 (예: FD010100) |
 | zipcode | 우편번호 | 문자열/코드 (예: 54131) |
-| first_image | 대표 이미지 URL | URL (예: http://tong.visitkorea.or.kr/cms/resource/50/3080250_image2_1.JPG) |
+| first_image | 대표 이미지 URL | URL (예: https://tong.visitkorea.or.kr/cms/resource/56/4089156_image2_1.jpg) |
 | source | 원천 시스템 식별자 | 문자열/범주 (예: TOUR_API) |
 | source_id | 원천 식별자 | 문자열/식별자 (예: 2568281) |
 
@@ -177,21 +177,21 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 
 | 이름 | 저장 타입 | 결측률 | 고유값 수 | PK | K역할 | 원본 컬럼 | 변환·정규화 | 설명 | 검증 상태 |
 |---|---|---|---|---|---|---|---|---|---|
-| content_id | CSV 텍스트 · 정수 형태 | 0.0% | 115 | PK | PK | source_id ← contentid | 앞뒤 공백 제거, 문자열 그대로 | 한국관광공사 contentid. Accessibility·Pet Tour와 같은 값으로 직접 연결된다 | 확정(코드 추적) |
-| name | CSV 텍스트 · 문자열 | 0.0% | 115 |  | 서비스 속성 · 매칭 보조 | name ← title | 값 그대로 | 표시용 이름. 정규화 값으로 덮어쓰지 않음 | 확정(코드 추적) |
-| name_norm | CSV 텍스트 · 문자열 | 0.0% | 115 |  | 매칭 보조 | name ← title | N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸 |  | 확정(코드 추적) |
-| addr | CSV 텍스트 · 문자열 | 0.0% | 111 |  | K3 주소 | address ← addr1+addr2 | NFC·공백 정리만 적용 |  | 확정(코드 추적) |
-| lat | CSV 텍스트 · 실수 형태 | 0.0% | 115 |  | K2 좌표 | latitude ← mapy | float 변환, 국내 범위(33~39) 검증, 위경도 뒤바뀜 교정, 소수 6자리 반올림. 결측이면 빈 값 | 좌표계 확인 수준은 k2_crs_status 참조 | 확정(코드 추적) |
-| lng | CSV 텍스트 · 실수 형태 | 0.0% | 115 |  | K2 좌표 | longitude ← mapx | float 변환, 국내 범위(124~132) 검증, 소수 6자리 반올림. 결측이면 빈 값 |  | 확정(코드 추적) |
-| area_code | CSV 텍스트 · 정수 형태 | 0.0% | 34 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조 | 10자리 법정동코드. EXACT면 동·리 코드, PARTIAL이면 읍·면 또는 시군구 코드(군산시 5213000000)가 들어간다. TourAPI 자체 지역코드(37)가 아니다. 숫자 모양이지만 문자열 | 확정(코드 추적) |
-| category | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | normalized_category ← contenttypeid | normalized_category 값을 그대로 사용 | k5_skos_concept_id와 같은 값. 교안 기본 스키마의 category 자리 | 확정(코드 추적) |
-| tel | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | tourapi_gunsan_all.json tel | 공백 정리 | 원본 JSON의 tel을 조회하지만 군산 115건 모두 비어 있음 | 확정(코드 추적) |
-| name_comparison_key | CSV 텍스트 · 문자열 | 0.0% | 115 |  | 매칭 보조 | name ← title | N6: name_norm에서 모든 공백 제거 | 이름 매칭 전용 | 확정(코드 추적) |
-| name_parenthetical | CSV 텍스트 · 문자열 | 88.7% | 7 |  | 매칭 보조 | name ← title | N3: 첫 번째 괄호 안 문자열 분리 (원문에서 지우지 않음) | 괄호가 없으면 빈 값 | 확정(코드 추적) |
-| name_main | CSV 텍스트 · 문자열 | 87.0% | 15 |  | 매칭 보조 | name ← title | 괄호·법인격·지점 표기를 뗀 나머지. 뗀 요소가 하나도 없으면 빈 값 |  | 확정(코드 추적) |
+| content_id | CSV 텍스트 · 정수 형태 | 0.0% | 330 | PK | PK | source_id ← contentid | 앞뒤 공백 제거, 문자열 그대로 | 한국관광공사 contentid. Accessibility·Pet Tour와 같은 값으로 직접 연결된다 | 확정(코드 추적) |
+| name | CSV 텍스트 · 문자열 | 0.0% | 330 |  | 서비스 속성 · 매칭 보조 | name ← title | 값 그대로 | 표시용 이름. 정규화 값으로 덮어쓰지 않음 | 확정(코드 추적) |
+| name_norm | CSV 텍스트 · 문자열 | 0.0% | 330 |  | 매칭 보조 | name ← title | N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸 |  | 확정(코드 추적) |
+| addr | CSV 텍스트 · 문자열 | 0.0% | 284 |  | K3 주소 | address ← addr1+addr2 | NFC·공백 정리만 적용 |  | 확정(코드 추적) |
+| lat | CSV 텍스트 · 실수 형태 | 0.0% | 297 |  | K2 좌표 | latitude ← mapy | float 변환, 국내 범위(33~39) 검증, 위경도 뒤바뀜 교정, 소수 6자리 반올림. 결측이면 빈 값 | 좌표계 확인 수준은 k2_crs_status 참조 | 확정(코드 추적) |
+| lng | CSV 텍스트 · 실수 형태 | 0.0% | 298 |  | K2 좌표 | longitude ← mapx | float 변환, 국내 범위(124~132) 검증, 소수 6자리 반올림. 결측이면 빈 값 |  | 확정(코드 추적) |
+| area_code | CSV 텍스트 · 정수 형태 | 0.3% | 53 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조 | 10자리 법정동코드. EXACT면 동·리 코드, PARTIAL이면 읍·면 또는 시군구 코드(군산시 5213000000)가 들어간다. TourAPI 자체 지역코드(37)가 아니다. 숫자 모양이지만 문자열 | 확정(코드 추적) |
+| category | CSV 텍스트 · 문자열 | 0.0% | 8 |  | K5 분류 | normalized_category ← contenttypeid | normalized_category 값을 그대로 사용 | k5_skos_concept_id와 같은 값. 교안 기본 스키마의 category 자리 | 확정(코드 추적) |
+| tel | CSV 텍스트 · 문자열 | 98.8% | 4 |  | 서비스 속성 | tourapi_gunsan_source_items.json tel | 공백 정리 | 원천 JSON의 tel을 조회한다. 군산 330건 중 326건 비어 있음(4건 값 있음) | 확정(코드 추적) |
+| name_comparison_key | CSV 텍스트 · 문자열 | 0.0% | 330 |  | 매칭 보조 | name ← title | N6: name_norm에서 모든 공백 제거 | 이름 매칭 전용 | 확정(코드 추적) |
+| name_parenthetical | CSV 텍스트 · 문자열 | 94.5% | 8 |  | 매칭 보조 | name ← title | N3: 첫 번째 괄호 안 문자열 분리 (원문에서 지우지 않음) | 괄호가 없으면 빈 값 | 확정(코드 추적) |
+| name_main | CSV 텍스트 · 문자열 | 92.7% | 24 |  | 매칭 보조 | name ← title | 괄호·법인격·지점 표기를 뗀 나머지. 뗀 요소가 하나도 없으면 빈 값 |  | 확정(코드 추적) |
 | name_legal_suffix | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 매칭 보조 | name ← title | N4: 이름 앞뒤의 (주)·주식회사·유한회사 등 분리 |  | 확정(코드 추적) |
-| name_facility_suffix | CSV 텍스트 · 문자열 | 97.4% | 2 |  | 매칭 보조 | name ← title | N5: 이름 끝의 본점·지점·N호점·주차장 등 분리 |  | 확정(코드 추적) |
-| addr_norm | CSV 텍스트 · 문자열 | 0.0% | 111 |  | K3 주소 | addr | 괄호·쉼표 앞뒤 불필요한 공백 정리. 도로명 자체는 고치지 않음 | K1 판정의 입력 | 확정(코드 추적) |
+| name_facility_suffix | CSV 텍스트 · 문자열 | 97.9% | 2 |  | 매칭 보조 | name ← title | N5: 이름 끝의 본점·지점·N호점·주차장 등 분리 |  | 확정(코드 추적) |
+| addr_norm | CSV 텍스트 · 문자열 | 0.0% | 284 |  | K3 주소 | addr | 괄호·쉼표 앞뒤 불필요한 공백 정리. 도로명 자체는 고치지 않음 | K1 판정의 입력 | 확정(코드 추적) |
 | k3_addr_type | CSV 텍스트 · 문자열 | 0.0% | 3 |  | K3 주소 (품질) | addr_norm | classify_addr_type(): 정규식과 K1 판정 결과로 분류 | jibun(지번), road(도로명), admin_only(읍면동명까지만), sigungu_only(시군구까지만), unknown, missing | 확정(코드 추적) |
 | k3_quality_flag | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | K3 주소 (품질) | addr_norm | 도로명이 띄어쓰기로 쪼개진 것으로 의심되면 road_name_split_suspected | 문제 없으면 빈 값 | 확정(코드 추적) |
 | k3_official_validation | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K3 주소 (품질) | (상수) | not_validated 고정 | 도로명주소 API 검증을 하지 않았다는 표시 | 확정(코드 추적) |
@@ -199,42 +199,42 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 | k2_note | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | K2 좌표 (품질) | (파생) | 문제 내용 기록. 정상이면 빈 값 |  | 확정(코드 추적) |
 | k2_crs_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K2 좌표 (품질) | (상수) | 좌표가 ok일 때만 기록 | declared_wgs84: 원천 명세가 WGS84로 명시 | 확정(코드 추적) |
 | routable | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K2 좌표 (품질) | k2_status | k2_status가 ok면 Y, 아니면 N | 거리·경로 계산에 쓸 수 있는 행인지 | 확정(코드 추적) |
-| k1_code_level | CSV 텍스트 · 문자열 | 0.0% | 4 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | ri, dong, eupmyeon, sigungu, sido 중 area_code가 어느 수준인지 | 확정(코드 추적) |
-| k1_match_status | CSV 텍스트 · 문자열 | 0.0% | 2 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | EXACT(동·리 확정), PARTIAL(읍·면 또는 시군구까지만), AMBIGUOUS(후보 복수), UNMATCHED(코드표에 없음), MISSING(주소 없음). EXACT도 공식 주소 API 검증은 아님 | 확정(코드 추적) |
-| k1_beopjeong_code | CSV 텍스트 · 정수 형태 | 52.2% | 24 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() — EXACT일 때만 기록 | 동·리 수준 10자리 코드. EXACT가 아니면 빈 값 | 확정(코드 추적) |
-| k1_sigungu_code | CSV 텍스트 · 정수 형태 | 0.0% | 2 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() | 시군구 수준 10자리 코드. 군산시는 5213000000 | 확정(코드 추적) |
-| k1_matched_name | CSV 텍스트 · 문자열 | 0.0% | 34 |  | K1 행정구역 | beopjeongdong_normalized.full_name | area_code에 해당하는 명칭 조회 |  | 확정(코드 추적) |
-| k1_evidence | CSV 텍스트 · 문자열 | 0.0% | 5 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | jibun_dong_token, jibun_ri_token, road_ref_paren_dong(도로명주소 괄호 안 동명), road_ref_paren_ri, eupmyeon_token, sigungu_token 등 | 확정(코드 추적) |
-| k1_note | CSV 텍스트 · 문자열 | 47.8% | 2 |  | K1 행정구역 (품질) | (파생) | scripts/clean/k1_beopjeong.py match_address() | 확정하지 못한 이유 등. EXACT면 대체로 빈 값 | 확정(코드 추적) |
-| k1_in_gunsan | CSV 텍스트 · 문자열 | 0.0% | 2 |  | K1 행정구역 | k1_sigungu_code | k1_sigungu_code가 5213000000이면 Y, 다르면 N, 없으면 빈 값 |  | 확정(코드 추적) |
-| category_source | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | normalized_category ← contenttypeid | normalized_category 값을 그대로 사용 | SKOS 매핑의 입력값 | 확정(코드 추적) |
-| k5_skos_concept_id | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회. 없으면 JDT:unmapped | JDT 자체 분류 체계. 외부 공식 표준과의 연결은 없음 | 확정(코드 추적) |
-| k5_skos_label_ko | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회 |  | 확정(코드 추적) |
+| k1_code_level | CSV 텍스트 · 문자열 | 0.3% | 4 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | ri, dong, eupmyeon, sigungu, sido 중 area_code가 어느 수준인지 | 확정(코드 추적) |
+| k1_match_status | CSV 텍스트 · 문자열 | 0.0% | 3 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | EXACT(동·리 확정), PARTIAL(읍·면 또는 시군구까지만), AMBIGUOUS(후보 복수), UNMATCHED(코드표에 없음), MISSING(주소 없음). EXACT도 공식 주소 API 검증은 아님 | 확정(코드 추적) |
+| k1_beopjeong_code | CSV 텍스트 · 정수 형태 | 44.5% | 42 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() — EXACT일 때만 기록 | 동·리 수준 10자리 코드. EXACT가 아니면 빈 값 | 확정(코드 추적) |
+| k1_sigungu_code | CSV 텍스트 · 정수 형태 | 0.3% | 1 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() | 시군구 수준 10자리 코드. 군산시는 5213000000 | 확정(코드 추적) |
+| k1_matched_name | CSV 텍스트 · 문자열 | 0.3% | 53 |  | K1 행정구역 | beopjeongdong_normalized.full_name | area_code에 해당하는 명칭 조회 |  | 확정(코드 추적) |
+| k1_evidence | CSV 텍스트 · 문자열 | 0.3% | 5 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | jibun_dong_token, jibun_ri_token, road_ref_paren_dong(도로명주소 괄호 안 동명), road_ref_paren_ri, eupmyeon_token, sigungu_token 등 | 확정(코드 추적) |
+| k1_note | CSV 텍스트 · 문자열 | 55.1% | 4 |  | K1 행정구역 (품질) | (파생) | scripts/clean/k1_beopjeong.py match_address() | 확정하지 못한 이유 등. EXACT면 대체로 빈 값 | 확정(코드 추적) |
+| k1_in_gunsan | CSV 텍스트 · 문자열 | 0.3% | 1 |  | K1 행정구역 | k1_sigungu_code | k1_sigungu_code가 5213000000이면 Y, 다르면 N, 없으면 빈 값 |  | 확정(코드 추적) |
+| category_source | CSV 텍스트 · 문자열 | 0.0% | 8 |  | K5 분류 | normalized_category ← contenttypeid | normalized_category 값을 그대로 사용 | SKOS 매핑의 입력값 | 확정(코드 추적) |
+| k5_skos_concept_id | CSV 텍스트 · 문자열 | 0.0% | 8 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회. 없으면 JDT:unmapped | JDT 자체 분류 체계. 외부 공식 표준과의 연결은 없음 | 확정(코드 추적) |
+| k5_skos_label_ko | CSV 텍스트 · 문자열 | 0.0% | 8 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회 |  | 확정(코드 추적) |
 | k5_parent | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K5 분류 (계층) | category_source | utils.K5_SKOS_MAP 조회 |  | 확정(코드 추적) |
-| tourapi_area_code | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | area_code ← areacode | 값 그대로 | TourAPI 자체 지역코드. 전북=37. 법정동코드인 area_code 컬럼과 혼동 금지 | 확정(코드 추적) |
-| tourapi_sigungu_code | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | sigungu_code ← sigungucode | 값 그대로 | 37 안에서 군산=2 | 확정(코드 추적) |
-| tourapi_ldong_regn_cd | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongRegnCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 앞 2자리. 군산은 52 | 확정(코드 추적) |
-| tourapi_ldong_signgu_cd | CSV 텍스트 · 정수 형태 | 0.0% | 2 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongSignguCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 3~5번째 자리. 군산은 130 | 확정(코드 추적) |
-| k1_source_sigungu_check | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K1 행정구역 (품질) | tourapi_ldong_regn_cd + tourapi_ldong_signgu_cd, k1_sigungu_code | 두 값의 앞 5자리 비교 | agree, disagree, not_comparable | 확정(코드 추적) |
-| k4_created_iso | CSV 텍스트 · 일시 형태 | 0.0% | 114 |  | K4 시간 | created_time ← createdtime | YYYYMMDDHHMMSS → YYYY-MM-DDTHH:MM:SS. 시간대는 붙이지 않음 |  | 확정(코드 추적) |
+| tourapi_area_code | CSV 텍스트 · 정수 형태 | 65.5% | 1 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | area_code ← areacode | 값 그대로 | TourAPI 자체 지역코드. 전북=37. 법정동코드인 area_code 컬럼과 혼동 금지 | 확정(코드 추적) |
+| tourapi_sigungu_code | CSV 텍스트 · 정수 형태 | 65.5% | 1 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | sigungu_code ← sigungucode | 값 그대로 | 37 안에서 군산=2 | 확정(코드 추적) |
+| tourapi_ldong_regn_cd | CSV 텍스트 · 정수 형태 | 0.3% | 1 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongRegnCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 앞 2자리. 군산은 52 | 확정(코드 추적) |
+| tourapi_ldong_signgu_cd | CSV 텍스트 · 정수 형태 | 0.3% | 1 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongSignguCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 3~5번째 자리. 군산은 130 | 확정(코드 추적) |
+| k1_source_sigungu_check | CSV 텍스트 · 문자열 | 0.0% | 2 |  | K1 행정구역 (품질) | tourapi_ldong_regn_cd + tourapi_ldong_signgu_cd, k1_sigungu_code | 두 값의 앞 5자리 비교 | agree, disagree, not_comparable | 확정(코드 추적) |
+| k4_created_iso | CSV 텍스트 · 일시 형태 | 0.0% | 321 |  | K4 시간 | created_time ← createdtime | YYYYMMDDHHMMSS → YYYY-MM-DDTHH:MM:SS. 시간대는 붙이지 않음 |  | 확정(코드 추적) |
 | k4_created_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K4 시간 (품질) | created_time | parse_time_to_iso() 결과 | ok, empty, parse_error | 확정(코드 추적) |
-| k4_modified_iso | CSV 텍스트 · 일시 형태 | 0.0% | 99 |  | K4 시간 | modified_time ← modifiedtime | YYYYMMDDHHMMSS → ISO-8601 |  | 확정(코드 추적) |
+| k4_modified_iso | CSV 텍스트 · 일시 형태 | 0.0% | 265 |  | K4 시간 | modified_time ← modifiedtime | YYYYMMDDHHMMSS → ISO-8601 |  | 확정(코드 추적) |
 | k4_modified_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K4 시간 (품질) | modified_time | parse_time_to_iso() 결과 | ok, empty, parse_error | 확정(코드 추적) |
-| contenttypeid | CSV 텍스트 · 정수 형태 | 0.0% | 6 |  | K5 분류 (원천 코드) | contenttypeid | 값 그대로 | 12 관광지, 14 문화시설, 15 행사/공연/축제, 25 여행코스, 28 레포츠, 32 숙박, 38 쇼핑, 39 음식점 | 확정(코드 추적) |
-| cat1 | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 (원천 코드) | cat1 | 값 그대로 |  | 확정(코드 추적) |
-| cat2 | CSV 텍스트 · 문자열 | 0.0% | 11 |  | K5 분류 (원천 코드) | cat2 | 값 그대로 |  | 확정(코드 추적) |
-| cat3 | CSV 텍스트 · 문자열 | 0.0% | 33 |  | K5 분류 (원천 코드) | cat3 | 값 그대로 |  | 확정(코드 추적) |
-| lclsSystm1 | CSV 텍스트 · 문자열 | 0.0% | 8 |  | K5 분류 (보조) | tourapi_gunsan_all.json lclsSystm1 | TourAPI 원본 JSON에서 contentid로 조회 | 한국관광공사 신분류체계 대분류 (예: FD 음식, VE 관광지). cat1~3과 별개 체계 | 확정(코드 추적) |
-| lclsSystm2 | CSV 텍스트 · 문자열 | 0.0% | 25 |  | K5 분류 (보조) | tourapi_gunsan_all.json lclsSystm2 | TourAPI 원본 JSON에서 contentid로 조회 | 신분류체계 중분류 | 확정(코드 추적) |
-| lclsSystm3 | CSV 텍스트 · 문자열 | 0.0% | 41 |  | K5 분류 (보조) | tourapi_gunsan_all.json lclsSystm3 | TourAPI 원본 JSON에서 contentid로 조회 | 신분류체계 소분류 | 확정(코드 추적) |
-| zipcode | CSV 텍스트 · 문자열 | 0.9% | 48 |  | 서비스 속성 | zipcode | 값 그대로 | 5자리. 문자열 | 확정(코드 추적) |
-| first_image | CSV 텍스트 · URL | 28.7% | 82 |  | 서비스 속성 | first_image ← firstimage | 값 그대로 | 정제본에는 저작권 유형(copyright_type)이 빠져 있으므로 이미지 사용 전 정규화본에서 확인 | 확정(코드 추적) |
+| contenttypeid | CSV 텍스트 · 정수 형태 | 0.0% | 8 |  | K5 분류 (원천 코드) | contenttypeid | 값 그대로 | 12 관광지, 14 문화시설, 15 행사/공연/축제, 25 여행코스, 28 레포츠, 32 숙박, 38 쇼핑, 39 음식점 | 확정(코드 추적) |
+| cat1 | CSV 텍스트 · 문자열 | 65.1% | 6 |  | K5 분류 (원천 코드) | cat1 | 값 그대로 |  | 확정(코드 추적) |
+| cat2 | CSV 텍스트 · 문자열 | 65.1% | 11 |  | K5 분류 (원천 코드) | cat2 | 값 그대로 |  | 확정(코드 추적) |
+| cat3 | CSV 텍스트 · 문자열 | 65.1% | 33 |  | K5 분류 (원천 코드) | cat3 | 값 그대로 |  | 확정(코드 추적) |
+| lclsSystm1 | CSV 텍스트 · 문자열 | 0.0% | 10 |  | K5 분류 (보조) | tourapi_gunsan_all.json lclsSystm1 | TourAPI 원본 JSON에서 contentid로 조회 | 한국관광공사 신분류체계 대분류 (예: FD 음식, VE 관광지). cat1~3과 별개 체계 | 확정(코드 추적) |
+| lclsSystm2 | CSV 텍스트 · 문자열 | 0.0% | 38 |  | K5 분류 (보조) | tourapi_gunsan_all.json lclsSystm2 | TourAPI 원본 JSON에서 contentid로 조회 | 신분류체계 중분류 | 확정(코드 추적) |
+| lclsSystm3 | CSV 텍스트 · 문자열 | 0.0% | 67 |  | K5 분류 (보조) | tourapi_gunsan_all.json lclsSystm3 | TourAPI 원본 JSON에서 contentid로 조회 | 신분류체계 소분류 | 확정(코드 추적) |
+| zipcode | CSV 텍스트 · 문자열 | 0.3% | 96 |  | 서비스 속성 | zipcode | 값 그대로 | 5자리. 문자열 | 확정(코드 추적) |
+| first_image | CSV 텍스트 · URL | 28.5% | 236 |  | 서비스 속성 | first_image ← firstimage | 값 그대로 | 정제본에는 저작권 유형(copyright_type)이 빠져 있으므로 이미지 사용 전 정규화본에서 확인 | 확정(코드 추적) |
 | source | CSV 텍스트 · 문자열 | 0.0% | 1 |  | 출처(Provenance) | source | 값 그대로 |  | 확정(코드 추적) |
-| source_id | CSV 텍스트 · 정수 형태 | 0.0% | 115 |  | 출처(Provenance) | source_id | 값 그대로 | content_id와 같은 값 | 확정(코드 추적) |
+| source_id | CSV 텍스트 · 정수 형태 | 0.0% | 330 |  | 출처(Provenance) | source_id | 값 그대로 | content_id와 같은 값 | 확정(코드 추적) |
 
 ## 군산시 무장애 관광정보 (Accessibility, 정제)
 
-한국관광공사 무장애 여행정보(KorWithService2)의 군산 26건. 무장애 항목 28개가 각각 원문(`_raw`)과 정보 유무(`_available`) 두 컬럼으로 들어 있다.
+한국관광공사 무장애 여행정보(KorWithService2)의 군산 72건(상세 수집 27건). 무장애 항목 28개가 각각 원문(`_raw`)과 정보 유무(`_available`) 두 컬럼으로 들어 있다.
 
 **데이터셋 기본정보**
 
@@ -244,14 +244,14 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 - 원본(Raw) 파일: data/raw/accessibility/accessibility_list.json, data/raw/accessibility/details/*.json
 - 정규화 파일: data/normalized/accessibility_normalized.csv → data/filtered/gunsan/accessibility_gunsan.csv
 - 정제(Clean) 파일: data/clean/accessibility.csv
-- 전체 레코드 수: 26건 (전국 정규화본은 9,629건)
-- 군산 레코드 수: 26건 (무장애 상세 26/26 수집)
+- 전체 레코드 수: 72건 (전국 정규화본은 9,629건)
+- 군산 레코드 수: 72건 (무장애 상세 27/72 수집)
 - 컬럼 수: 105개
 - PK: content_id (= TourAPI contentid)
 - 주요 연결키: K1 area_code · K2 lat/lng · K3 addr · K4 k4_created_iso/k4_modified_iso · K5 category; content_id로 TourAPI와 직접 연결
 - 수집·갱신일: 2026-10-13
 - 라이선스: 이용허락범위 제한 없음
-- 원천 데이터와의 관계: TourAPI와 같은 contentid 체계를 쓰는 별도 API(KorWithService2). 26건 모두 TourAPI 115건에 포함된다.
+- 원천 데이터와의 관계: TourAPI와 같은 contentid 체계를 쓰는 별도 API(KorWithService2). 72건 모두 TourAPI 군산 330건에 포함된다.
 
 > `acc_*_available`의 False는 '시설 없음'이 아니라 '원천에 설명이 없음'이다.
 
@@ -261,9 +261,9 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 |---|---|---|---|---|---|---|---|
 | 2568281 | 갈비스토리 | 전북특별자치도 군산시 하나운1길 15 (나운동) | 35.967925 | 126.698206 | JDT:food | False | False |
 | 2605528 | 경암동 철길마을 | 전북특별자치도 군산시 경촌4길 14 (경암동) | 35.981352 | 126.736233 | JDT:tourist_attraction | True | True |
-| 2649961 | 군산 시간여행마을 | 전북특별자치도 군산시 내항1길 8 (장미동) | 35.988704 | 126.718132 | JDT:tourist_attraction | True | True |
-| 913869 | 군산 신흥동 일본식가옥(히로쓰 가옥) | 전북특별자치도 군산시 구영1길 17 | 35.986301 | 126.706158 | JDT:tourist_attraction | True | False |
-| 920406 | 군산수산물종합센터 | 전북특별자치도 군산시 내항2길 216 | 35.994031 | 126.704755 | JDT:shopping | True | True |
+| 130356 | 국립군산대학교 박물관 | 전북특별자치도 군산시 대학로 558 | 35.945516 | 126.685134 | JDT:cultural_facility | True | True |
+| 2704650 | 군산 3·1운동 100주년 기념관 | 전북특별자치도 군산시 영명길 29 | 35.986937 | 126.742257 | JDT:tourist_attraction |  |  |
+| 132313 | 군산 공설시장 | 전북특별자치도 군산시 신금길 18 | 35.983203 | 126.72029 | JDT:shopping |  |  |
 
 **컬럼 명세** (105개)
 
@@ -379,22 +379,22 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 
 | 이름 | 저장 타입 | 결측률 | 고유값 수 | PK | K역할 | 원본 컬럼 | 변환·정규화 | 설명 | 검증 상태 |
 |---|---|---|---|---|---|---|---|---|---|
-| content_id | CSV 텍스트 · 정수 형태 | 0.0% | 26 | PK | PK | source_id ← contentid | 앞뒤 공백 제거, 문자열 그대로 | 한국관광공사 contentid. TourAPI·Pet Tour와 같은 값으로 직접 연결된다 | 확정(코드 추적) |
-| name | CSV 텍스트 · 문자열 | 0.0% | 26 |  | 서비스 속성 · 매칭 보조 | name ← title | 값 그대로 | 표시용 이름. 정규화 값으로 덮어쓰지 않음 | 확정(코드 추적) |
-| name_norm | CSV 텍스트 · 문자열 | 0.0% | 26 |  | 매칭 보조 | name ← title | N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸 |  | 확정(코드 추적) |
-| addr | CSV 텍스트 · 문자열 | 0.0% | 26 |  | K3 주소 | address ← addr1+addr2 | NFC·공백 정리만 적용 |  | 확정(코드 추적) |
-| lat | CSV 텍스트 · 실수 형태 | 0.0% | 26 |  | K2 좌표 | latitude ← mapy | float 변환, 국내 범위(33~39) 검증, 위경도 뒤바뀜 교정, 소수 6자리 반올림. 결측이면 빈 값 | 좌표계 확인 수준은 k2_crs_status 참조 | 확정(코드 추적) |
-| lng | CSV 텍스트 · 실수 형태 | 0.0% | 26 |  | K2 좌표 | longitude ← mapx | float 변환, 국내 범위(124~132) 검증, 소수 6자리 반올림. 결측이면 빈 값 |  | 확정(코드 추적) |
-| area_code | CSV 텍스트 · 정수 형태 | 0.0% | 15 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조 | 10자리 법정동코드. EXACT면 동·리 코드, PARTIAL이면 읍·면 또는 시군구 코드(군산시 5213000000)가 들어간다. TourAPI 자체 지역코드(37)가 아니다. 숫자 모양이지만 문자열 | 확정(코드 추적) |
-| category | CSV 텍스트 · 문자열 | 0.0% | 4 |  | K5 분류 | normalized_category ← contenttypeid | normalized_category 값을 그대로 사용 | k5_skos_concept_id와 같은 값. 교안 기본 스키마의 category 자리 | 확정(코드 추적) |
-| tel | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | tel | 공백 정리 | 군산 26건 모두 비어 있음 | 확정(코드 추적) |
-| name_comparison_key | CSV 텍스트 · 문자열 | 0.0% | 26 |  | 매칭 보조 | name ← title | N6: name_norm에서 모든 공백 제거 | 이름 매칭 전용 | 확정(코드 추적) |
-| name_parenthetical | CSV 텍스트 · 문자열 | 92.3% | 2 |  | 매칭 보조 | name ← title | N3: 첫 번째 괄호 안 문자열 분리 (원문에서 지우지 않음) | 괄호가 없으면 빈 값 | 확정(코드 추적) |
-| name_main | CSV 텍스트 · 문자열 | 92.3% | 2 |  | 매칭 보조 | name ← title | 괄호·법인격·지점 표기를 뗀 나머지. 뗀 요소가 하나도 없으면 빈 값 |  | 확정(코드 추적) |
+| content_id | CSV 텍스트 · 정수 형태 | 0.0% | 72 | PK | PK | source_id ← contentid | 앞뒤 공백 제거, 문자열 그대로 | 한국관광공사 contentid. TourAPI·Pet Tour와 같은 값으로 직접 연결된다 | 확정(코드 추적) |
+| name | CSV 텍스트 · 문자열 | 0.0% | 72 |  | 서비스 속성 · 매칭 보조 | name ← title | 값 그대로 | 표시용 이름. 정규화 값으로 덮어쓰지 않음 | 확정(코드 추적) |
+| name_norm | CSV 텍스트 · 문자열 | 0.0% | 72 |  | 매칭 보조 | name ← title | N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸 |  | 확정(코드 추적) |
+| addr | CSV 텍스트 · 문자열 | 0.0% | 69 |  | K3 주소 | address ← addr1+addr2 | NFC·공백 정리만 적용 |  | 확정(코드 추적) |
+| lat | CSV 텍스트 · 실수 형태 | 0.0% | 69 |  | K2 좌표 | latitude ← mapy | float 변환, 국내 범위(33~39) 검증, 위경도 뒤바뀜 교정, 소수 6자리 반올림. 결측이면 빈 값 | 좌표계 확인 수준은 k2_crs_status 참조 | 확정(코드 추적) |
+| lng | CSV 텍스트 · 실수 형태 | 0.0% | 69 |  | K2 좌표 | longitude ← mapx | float 변환, 국내 범위(124~132) 검증, 소수 6자리 반올림. 결측이면 빈 값 |  | 확정(코드 추적) |
+| area_code | CSV 텍스트 · 정수 형태 | 0.0% | 22 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조 | 10자리 법정동코드. EXACT면 동·리 코드, PARTIAL이면 읍·면 또는 시군구 코드(군산시 5213000000)가 들어간다. TourAPI 자체 지역코드(37)가 아니다. 숫자 모양이지만 문자열 | 확정(코드 추적) |
+| category | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | normalized_category ← contenttypeid | normalized_category 값을 그대로 사용 | k5_skos_concept_id와 같은 값. 교안 기본 스키마의 category 자리 | 확정(코드 추적) |
+| tel | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | tel | 공백 정리 | 군산 72건 모두 비어 있음 | 확정(코드 추적) |
+| name_comparison_key | CSV 텍스트 · 문자열 | 0.0% | 72 |  | 매칭 보조 | name ← title | N6: name_norm에서 모든 공백 제거 | 이름 매칭 전용 | 확정(코드 추적) |
+| name_parenthetical | CSV 텍스트 · 문자열 | 95.8% | 3 |  | 매칭 보조 | name ← title | N3: 첫 번째 괄호 안 문자열 분리 (원문에서 지우지 않음) | 괄호가 없으면 빈 값 | 확정(코드 추적) |
+| name_main | CSV 텍스트 · 문자열 | 95.8% | 3 |  | 매칭 보조 | name ← title | 괄호·법인격·지점 표기를 뗀 나머지. 뗀 요소가 하나도 없으면 빈 값 |  | 확정(코드 추적) |
 | name_legal_suffix | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 매칭 보조 | name ← title | N4: 이름 앞뒤의 (주)·주식회사·유한회사 등 분리 |  | 확정(코드 추적) |
 | name_facility_suffix | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 매칭 보조 | name ← title | N5: 이름 끝의 본점·지점·N호점·주차장 등 분리 |  | 확정(코드 추적) |
-| addr_norm | CSV 텍스트 · 문자열 | 0.0% | 26 |  | K3 주소 | addr | 괄호·쉼표 앞뒤 불필요한 공백 정리. 도로명 자체는 고치지 않음 | K1 판정의 입력 | 확정(코드 추적) |
-| k3_addr_type | CSV 텍스트 · 문자열 | 0.0% | 2 |  | K3 주소 (품질) | addr_norm | classify_addr_type(): 정규식과 K1 판정 결과로 분류 | jibun(지번), road(도로명), admin_only(읍면동명까지만), sigungu_only(시군구까지만), unknown, missing | 확정(코드 추적) |
+| addr_norm | CSV 텍스트 · 문자열 | 0.0% | 69 |  | K3 주소 | addr | 괄호·쉼표 앞뒤 불필요한 공백 정리. 도로명 자체는 고치지 않음 | K1 판정의 입력 | 확정(코드 추적) |
+| k3_addr_type | CSV 텍스트 · 문자열 | 0.0% | 3 |  | K3 주소 (품질) | addr_norm | classify_addr_type(): 정규식과 K1 판정 결과로 분류 | jibun(지번), road(도로명), admin_only(읍면동명까지만), sigungu_only(시군구까지만), unknown, missing | 확정(코드 추적) |
 | k3_quality_flag | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | K3 주소 (품질) | addr_norm | 도로명이 띄어쓰기로 쪼개진 것으로 의심되면 road_name_split_suspected | 문제 없으면 빈 값 | 확정(코드 추적) |
 | k3_official_validation | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K3 주소 (품질) | (상수) | not_validated 고정 | 도로명주소 API 검증을 하지 않았다는 표시 | 확정(코드 추적) |
 | k2_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K2 좌표 (품질) | latitude ← mapy, longitude ← mapx | validate_and_round_coords() 결과 | ok, missing, out_of_range, parse_error | 확정(코드 추적) |
@@ -403,87 +403,87 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 | routable | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K2 좌표 (품질) | k2_status | k2_status가 ok면 Y, 아니면 N | 거리·경로 계산에 쓸 수 있는 행인지 | 확정(코드 추적) |
 | k1_code_level | CSV 텍스트 · 문자열 | 0.0% | 4 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | ri, dong, eupmyeon, sigungu, sido 중 area_code가 어느 수준인지 | 확정(코드 추적) |
 | k1_match_status | CSV 텍스트 · 문자열 | 0.0% | 2 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | EXACT(동·리 확정), PARTIAL(읍·면 또는 시군구까지만), AMBIGUOUS(후보 복수), UNMATCHED(코드표에 없음), MISSING(주소 없음). EXACT도 공식 주소 API 검증은 아님 | 확정(코드 추적) |
-| k1_beopjeong_code | CSV 텍스트 · 정수 형태 | 42.3% | 12 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() — EXACT일 때만 기록 | 동·리 수준 10자리 코드. EXACT가 아니면 빈 값 | 확정(코드 추적) |
+| k1_beopjeong_code | CSV 텍스트 · 정수 형태 | 55.6% | 19 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() — EXACT일 때만 기록 | 동·리 수준 10자리 코드. EXACT가 아니면 빈 값 | 확정(코드 추적) |
 | k1_sigungu_code | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() | 시군구 수준 10자리 코드. 군산시는 5213000000 | 확정(코드 추적) |
-| k1_matched_name | CSV 텍스트 · 문자열 | 0.0% | 15 |  | K1 행정구역 | beopjeongdong_normalized.full_name | area_code에 해당하는 명칭 조회 |  | 확정(코드 추적) |
-| k1_evidence | CSV 텍스트 · 문자열 | 0.0% | 4 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | jibun_dong_token, jibun_ri_token, road_ref_paren_dong(도로명주소 괄호 안 동명), road_ref_paren_ri, eupmyeon_token, sigungu_token 등 | 확정(코드 추적) |
-| k1_note | CSV 텍스트 · 문자열 | 57.7% | 2 |  | K1 행정구역 (품질) | (파생) | scripts/clean/k1_beopjeong.py match_address() | 확정하지 못한 이유 등. EXACT면 대체로 빈 값 | 확정(코드 추적) |
+| k1_matched_name | CSV 텍스트 · 문자열 | 0.0% | 22 |  | K1 행정구역 | beopjeongdong_normalized.full_name | area_code에 해당하는 명칭 조회 |  | 확정(코드 추적) |
+| k1_evidence | CSV 텍스트 · 문자열 | 0.0% | 5 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | jibun_dong_token, jibun_ri_token, road_ref_paren_dong(도로명주소 괄호 안 동명), road_ref_paren_ri, eupmyeon_token, sigungu_token 등 | 확정(코드 추적) |
+| k1_note | CSV 텍스트 · 문자열 | 44.4% | 2 |  | K1 행정구역 (품질) | (파생) | scripts/clean/k1_beopjeong.py match_address() | 확정하지 못한 이유 등. EXACT면 대체로 빈 값 | 확정(코드 추적) |
 | k1_in_gunsan | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K1 행정구역 | k1_sigungu_code | k1_sigungu_code가 5213000000이면 Y, 다르면 N, 없으면 빈 값 |  | 확정(코드 추적) |
-| category_source | CSV 텍스트 · 문자열 | 0.0% | 4 |  | K5 분류 | normalized_category ← contenttypeid | normalized_category 값을 그대로 사용 | SKOS 매핑의 입력값 | 확정(코드 추적) |
-| k5_skos_concept_id | CSV 텍스트 · 문자열 | 0.0% | 4 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회. 없으면 JDT:unmapped | JDT 자체 분류 체계. 외부 공식 표준과의 연결은 없음 | 확정(코드 추적) |
-| k5_skos_label_ko | CSV 텍스트 · 문자열 | 0.0% | 4 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회 |  | 확정(코드 추적) |
+| category_source | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | normalized_category ← contenttypeid | normalized_category 값을 그대로 사용 | SKOS 매핑의 입력값 | 확정(코드 추적) |
+| k5_skos_concept_id | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회. 없으면 JDT:unmapped | JDT 자체 분류 체계. 외부 공식 표준과의 연결은 없음 | 확정(코드 추적) |
+| k5_skos_label_ko | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회 |  | 확정(코드 추적) |
 | k5_parent | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K5 분류 (계층) | category_source | utils.K5_SKOS_MAP 조회 |  | 확정(코드 추적) |
-| tourapi_area_code | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | area_code ← areacode | 값 그대로 | TourAPI 자체 지역코드. 전북=37. 법정동코드인 area_code 컬럼과 혼동 금지 | 확정(코드 추적) |
-| tourapi_sigungu_code | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | sigungu_code ← sigungucode | 값 그대로 | 37 안에서 군산=2 | 확정(코드 추적) |
+| tourapi_area_code | CSV 텍스트 · 정수 형태 | 63.9% | 1 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | area_code ← areacode | 값 그대로 | TourAPI 자체 지역코드. 전북=37. 법정동코드인 area_code 컬럼과 혼동 금지 | 확정(코드 추적) |
+| tourapi_sigungu_code | CSV 텍스트 · 정수 형태 | 63.9% | 1 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | sigungu_code ← sigungucode | 값 그대로 | 37 안에서 군산=2 | 확정(코드 추적) |
 | tourapi_ldong_regn_cd | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongRegnCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 앞 2자리. 군산은 52 | 확정(코드 추적) |
 | tourapi_ldong_signgu_cd | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongSignguCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 3~5번째 자리. 군산은 130 | 확정(코드 추적) |
 | k1_source_sigungu_check | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K1 행정구역 (품질) | tourapi_ldong_regn_cd + tourapi_ldong_signgu_cd, k1_sigungu_code | 두 값의 앞 5자리 비교 | agree, disagree, not_comparable | 확정(코드 추적) |
-| k4_created_iso | CSV 텍스트 · 일시 형태 | 0.0% | 26 |  | K4 시간 | created_time ← createdtime | YYYYMMDDHHMMSS → YYYY-MM-DDTHH:MM:SS. 시간대는 붙이지 않음 |  | 확정(코드 추적) |
+| k4_created_iso | CSV 텍스트 · 일시 형태 | 0.0% | 71 |  | K4 시간 | created_time ← createdtime | YYYYMMDDHHMMSS → YYYY-MM-DDTHH:MM:SS. 시간대는 붙이지 않음 |  | 확정(코드 추적) |
 | k4_created_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K4 시간 (품질) | created_time | parse_time_to_iso() 결과 | ok, empty, parse_error | 확정(코드 추적) |
-| k4_modified_iso | CSV 텍스트 · 일시 형태 | 0.0% | 23 |  | K4 시간 | modified_time ← modifiedtime | YYYYMMDDHHMMSS → ISO-8601 |  | 확정(코드 추적) |
+| k4_modified_iso | CSV 텍스트 · 일시 형태 | 0.0% | 64 |  | K4 시간 | modified_time ← modifiedtime | YYYYMMDDHHMMSS → ISO-8601 |  | 확정(코드 추적) |
 | k4_modified_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K4 시간 (품질) | modified_time | parse_time_to_iso() 결과 | ok, empty, parse_error | 확정(코드 추적) |
-| lclsSystm1 | CSV 텍스트 · 문자열 | 0.0% | 7 |  | K5 분류 (보조) | lclsSystm1 | 값 그대로 | 한국관광공사 신분류체계 대분류 (예: FD 음식, VE 관광지). cat1~3과 별개 체계 | 확정(코드 추적) |
-| lclsSystm2 | CSV 텍스트 · 문자열 | 0.0% | 15 |  | K5 분류 (보조) | lclsSystm2 | 값 그대로 | 신분류체계 중분류 | 확정(코드 추적) |
-| lclsSystm3 | CSV 텍스트 · 문자열 | 0.0% | 18 |  | K5 분류 (보조) | lclsSystm3 | 값 그대로 | 신분류체계 소분류 | 확정(코드 추적) |
-| detail_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  | 품질 플래그 | detail_status | 값 그대로 | 군산 26건은 모두 fetched | 확정(코드 추적) |
+| lclsSystm1 | CSV 텍스트 · 문자열 | 0.0% | 8 |  | K5 분류 (보조) | lclsSystm1 | 값 그대로 | 한국관광공사 신분류체계 대분류 (예: FD 음식, VE 관광지). cat1~3과 별개 체계 | 확정(코드 추적) |
+| lclsSystm2 | CSV 텍스트 · 문자열 | 0.0% | 24 |  | K5 분류 (보조) | lclsSystm2 | 값 그대로 | 신분류체계 중분류 | 확정(코드 추적) |
+| lclsSystm3 | CSV 텍스트 · 문자열 | 0.0% | 32 |  | K5 분류 (보조) | lclsSystm3 | 값 그대로 | 신분류체계 소분류 | 확정(코드 추적) |
+| detail_status | CSV 텍스트 · 문자열 | 0.0% | 2 |  | 품질 플래그 | detail_status | 값 그대로 | 군산 72건 중 fetched 27건·not_collected 45건 | 확정(코드 추적) |
 | source | CSV 텍스트 · 문자열 | 0.0% | 1 |  | 출처(Provenance) | source | 값 그대로 |  | 확정(코드 추적) |
-| source_id | CSV 텍스트 · 정수 형태 | 0.0% | 26 |  | 출처(Provenance) | source_id | 값 그대로 | content_id와 같은 값 | 확정(코드 추적) |
+| source_id | CSV 텍스트 · 정수 형태 | 0.0% | 72 |  | 출처(Provenance) | source_id | 값 그대로 | content_id와 같은 값 | 확정(코드 추적) |
 | acc_wheelchair_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_wheelchair_raw ← detailWithTour2.wheelchair | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 예: '대여가능' | 확정(원천 필드) |
-| acc_wheelchair_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_wheelchair_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_exit_raw | CSV 텍스트 · 문자열 | 30.8% | 11 |  | 서비스 속성 (무장애) | acc_exit_raw ← detailWithTour2.exit | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 주출입구 턱·출입문 유형 | 확정(원천 필드) |
-| acc_exit_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_exit_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_elevator_raw | CSV 텍스트 · 문자열 | 88.5% | 2 |  | 서비스 속성 (무장애) | acc_elevator_raw ← detailWithTour2.elevator | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_elevator_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_elevator_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_parking_raw | CSV 텍스트 · 문자열 | 57.7% | 11 |  | 서비스 속성 (무장애) | acc_parking_raw ← detailWithTour2.parking | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_parking_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_parking_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_restroom_raw | CSV 텍스트 · 문자열 | 53.8% | 10 |  | 서비스 속성 (무장애) | acc_restroom_raw ← detailWithTour2.restroom | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_restroom_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_restroom_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_route_raw | CSV 텍스트 · 문자열 | 15.4% | 10 |  | 서비스 속성 (무장애) | acc_route_raw ← detailWithTour2.route | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 출입구까지의 경사·단차 | 확정(원천 필드) |
-| acc_route_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_route_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_room_raw | CSV 텍스트 · 문자열 | 96.2% | 1 |  | 서비스 속성 (무장애) | acc_room_raw ← detailWithTour2.room | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 숙박시설 대상 | 확정(원천 필드) |
-| acc_room_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_room_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_wheelchair_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_wheelchair_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_exit_raw | CSV 텍스트 · 문자열 | 73.6% | 11 |  | 서비스 속성 (무장애) | acc_exit_raw ← detailWithTour2.exit | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 주출입구 턱·출입문 유형 | 확정(원천 필드) |
+| acc_exit_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_exit_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_elevator_raw | CSV 텍스트 · 문자열 | 95.8% | 2 |  | 서비스 속성 (무장애) | acc_elevator_raw ← detailWithTour2.elevator | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_elevator_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_elevator_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_parking_raw | CSV 텍스트 · 문자열 | 83.3% | 12 |  | 서비스 속성 (무장애) | acc_parking_raw ← detailWithTour2.parking | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_parking_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_parking_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_restroom_raw | CSV 텍스트 · 문자열 | 81.9% | 10 |  | 서비스 속성 (무장애) | acc_restroom_raw ← detailWithTour2.restroom | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_restroom_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_restroom_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_route_raw | CSV 텍스트 · 문자열 | 68.1% | 10 |  | 서비스 속성 (무장애) | acc_route_raw ← detailWithTour2.route | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 출입구까지의 경사·단차 | 확정(원천 필드) |
+| acc_route_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_route_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_room_raw | CSV 텍스트 · 문자열 | 98.6% | 1 |  | 서비스 속성 (무장애) | acc_room_raw ← detailWithTour2.room | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 숙박시설 대상 | 확정(원천 필드) |
+| acc_room_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_room_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_ticketoffice_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_ticketoffice_raw ← detailWithTour2.ticketoffice | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_ticketoffice_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_ticketoffice_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_ticketoffice_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_ticketoffice_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_promotion_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_promotion_raw ← detailWithTour2.promotion | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_promotion_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_promotion_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_braileblock_raw | CSV 텍스트 · 문자열 | 61.5% | 9 |  | 서비스 속성 (무장애) | acc_braileblock_raw ← detailWithTour2.braileblock | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_braileblock_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_braileblock_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_brailepromotion_raw | CSV 텍스트 · 문자열 | 88.5% | 2 |  | 서비스 속성 (무장애) | acc_brailepromotion_raw ← detailWithTour2.brailepromotion | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_brailepromotion_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_brailepromotion_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_audioguide_raw | CSV 텍스트 · 문자열 | 96.2% | 1 |  | 서비스 속성 (무장애) | acc_audioguide_raw ← detailWithTour2.audioguide | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_audioguide_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_audioguide_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_promotion_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_promotion_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_braileblock_raw | CSV 텍스트 · 문자열 | 86.1% | 9 |  | 서비스 속성 (무장애) | acc_braileblock_raw ← detailWithTour2.braileblock | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_braileblock_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_braileblock_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_brailepromotion_raw | CSV 텍스트 · 문자열 | 95.8% | 2 |  | 서비스 속성 (무장애) | acc_brailepromotion_raw ← detailWithTour2.brailepromotion | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_brailepromotion_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_brailepromotion_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_audioguide_raw | CSV 텍스트 · 문자열 | 98.6% | 1 |  | 서비스 속성 (무장애) | acc_audioguide_raw ← detailWithTour2.audioguide | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_audioguide_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_audioguide_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_videoguide_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_videoguide_raw ← detailWithTour2.videoguide | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 전국 1건만 값 있음 | 확정(원천 필드) |
-| acc_videoguide_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_videoguide_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_videoguide_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_videoguide_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_signguide_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_signguide_raw ← detailWithTour2.signguide | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 전국 전체 결측이라 값으로 의미를 대조하지 못함. 수집 스크립트 주석 기준 | 추정 |
-| acc_signguide_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_signguide_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 추정 |
-| acc_guidesystem_raw | CSV 텍스트 · 문자열 | 84.6% | 4 |  | 서비스 속성 (무장애) | acc_guidesystem_raw ← detailWithTour2.guidesystem | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 촉지도, 핸드레일 점자 표시 등 | 확정(원천 필드) |
-| acc_guidesystem_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_guidesystem_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_guidehuman_raw | CSV 텍스트 · 문자열 | 84.6% | 2 |  | 서비스 속성 (무장애) | acc_guidehuman_raw ← detailWithTour2.guidehuman | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_guidehuman_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_guidehuman_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_helpdog_raw | CSV 텍스트 · 문자열 | 84.6% | 3 |  | 서비스 속성 (무장애) | acc_helpdog_raw ← detailWithTour2.helpdog | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_helpdog_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_helpdog_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_signguide_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_signguide_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 추정 |
+| acc_guidesystem_raw | CSV 텍스트 · 문자열 | 94.4% | 4 |  | 서비스 속성 (무장애) | acc_guidesystem_raw ← detailWithTour2.guidesystem | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 촉지도, 핸드레일 점자 표시 등 | 확정(원천 필드) |
+| acc_guidesystem_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_guidesystem_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_guidehuman_raw | CSV 텍스트 · 문자열 | 94.4% | 2 |  | 서비스 속성 (무장애) | acc_guidehuman_raw ← detailWithTour2.guidehuman | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_guidehuman_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_guidehuman_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_helpdog_raw | CSV 텍스트 · 문자열 | 94.4% | 3 |  | 서비스 속성 (무장애) | acc_helpdog_raw ← detailWithTour2.helpdog | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_helpdog_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_helpdog_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_blindhandicapetc_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_blindhandicapetc_raw ← detailWithTour2.blindhandicapetc | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_blindhandicapetc_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_blindhandicapetc_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_blindhandicapetc_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_blindhandicapetc_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_hearinghandicapetc_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_hearinghandicapetc_raw ← detailWithTour2.hearinghandicapetc | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_hearinghandicapetc_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_hearinghandicapetc_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_hearinghandicapetc_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_hearinghandicapetc_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_hearingroom_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_hearingroom_raw ← detailWithTour2.hearingroom | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 전국 전체 결측이라 값으로 의미를 대조하지 못함. 수집 스크립트 주석 기준 | 추정 |
-| acc_hearingroom_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_hearingroom_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 추정 |
+| acc_hearingroom_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_hearingroom_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 추정 |
 | acc_auditorium_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_auditorium_raw ← detailWithTour2.auditorium | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_auditorium_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_auditorium_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_auditorium_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_auditorium_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_publictransport_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_publictransport_raw ← detailWithTour2.publictransport | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 버스·지하철 하차 지점과 도보 거리 | 확정(원천 필드) |
-| acc_publictransport_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_publictransport_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_publictransport_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_publictransport_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_stroller_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_stroller_raw ← detailWithTour2.stroller | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_stroller_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_stroller_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_stroller_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_stroller_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_lactationroom_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_lactationroom_raw ← detailWithTour2.lactationroom | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_lactationroom_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_lactationroom_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_babysparechair_raw | CSV 텍스트 · 문자열 | 96.2% | 1 |  | 서비스 속성 (무장애) | acc_babysparechair_raw ← detailWithTour2.babysparechair | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_babysparechair_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_babysparechair_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_infantsfamilyetc_raw | CSV 텍스트 · 문자열 | 76.9% | 5 |  | 서비스 속성 (무장애) | acc_infantsfamilyetc_raw ← detailWithTour2.infantsfamilyetc | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
-| acc_infantsfamilyetc_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_infantsfamilyetc_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
-| acc_handicapetc_raw | CSV 텍스트 · 문자열 | 61.5% | 5 |  | 서비스 속성 (무장애) | acc_handicapetc_raw ← detailWithTour2.handicapetc | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 의자식 테이블, 전동보장구 충전기 등 | 확정(원천 필드) |
-| acc_handicapetc_available | CSV 텍스트 · True/False | 0.0% | 2 |  | 서비스 속성 (무장애) | acc_handicapetc_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_lactationroom_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_lactationroom_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_babysparechair_raw | CSV 텍스트 · 문자열 | 98.6% | 1 |  | 서비스 속성 (무장애) | acc_babysparechair_raw ← detailWithTour2.babysparechair | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_babysparechair_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_babysparechair_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_infantsfamilyetc_raw | CSV 텍스트 · 문자열 | 91.7% | 5 |  | 서비스 속성 (무장애) | acc_infantsfamilyetc_raw ← detailWithTour2.infantsfamilyetc | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. | 확정(원천 필드) |
+| acc_infantsfamilyetc_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_infantsfamilyetc_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
+| acc_handicapetc_raw | CSV 텍스트 · 문자열 | 86.1% | 5 |  | 서비스 속성 (무장애) | acc_handicapetc_raw ← detailWithTour2.handicapetc | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 의자식 테이블, 전동보장구 충전기 등 | 확정(원천 필드) |
+| acc_handicapetc_available | CSV 텍스트 · True/False | 62.5% | 2 |  | 서비스 속성 (무장애) | acc_handicapetc_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 확정(코드 추적) |
 | acc_bigprint_raw | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 (무장애) | acc_bigprint_raw ← detailWithTour2.bigprint | 값 그대로 보존 | 무장애 여행정보 상세 API가 준 설명 원문. 전국 2건만 값 있고 내용이 위치 안내라 명칭과 값의 대응이 약함 | 추정 |
-| acc_bigprint_available | CSV 텍스트 · True/False | 0.0% | 1 |  | 서비스 속성 (무장애) | acc_bigprint_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 추정 |
+| acc_bigprint_available | CSV 텍스트 · True/False | 62.5% | 1 |  | 서비스 속성 (무장애) | acc_bigprint_available | 값 그대로 보존 | True는 원문 설명이 있다는 뜻이고, False는 '시설 없음 확정'이 아니라 '원천에 기재 없음'이다. CSV에는 True/False 문자열로 저장 | 추정 |
 
 ## 군산시 음식점·카페·제과점 (Foodservice, 정제)
 
@@ -624,7 +624,7 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 
 ## 군산시 반려동물 동반 관광정보 (Pet Tour, 정제)
 
-TourAPI 군산 115건의 반려동물 동반 정보. 실제 정보가 있는 곳은 4건(AVAILABLE)이고 111건은 NO_DATA다.
+TourAPI 군산 장소 중 2026-10-06에 조회한 곳의 반려동물 동반 정보. 군산 범위 114건 중 실제 정보가 있는 곳은 4건(AVAILABLE)이고 110건은 NO_DATA다.
 
 **데이터셋 기본정보**
 
@@ -634,14 +634,14 @@ TourAPI 군산 115건의 반려동물 동반 정보. 실제 정보가 있는 곳
 - 원본(Raw) 파일: data/raw/tourapi/pet/pet_tour_gunsan_raw.json
 - 정규화 파일: data/normalized/tourapi_gunsan_pet_normalized.json
 - 정제(Clean) 파일: data/clean/pet_tour.csv
-- 전체 레코드 수: 115건
-- 군산 레코드 수: 115건 (군산만 수집)
+- 전체 레코드 수: 114건
+- 군산 레코드 수: 114건 (2026-10-06 조회 115건 중 군산 범위)
 - 컬럼 수: 52개
 - PK: content_id (= TourAPI contentid)
 - 주요 연결키: K1 area_code · K2 lat/lng · K3 addr · K4 없음 · K5 category; content_id로 TourAPI와 직접 연결
 - 수집·갱신일: 2026-10-06
 - 라이선스: 이용허락범위 제한 없음
-- 원천 데이터와의 관계: TourAPI 군산 115건 각각에 대해 detailPetTour2를 조회한 보조 데이터. 이름·주소·좌표는 TourAPI에서 복사했다.
+- 원천 데이터와의 관계: TourAPI 군산 장소에 대해 detailPetTour2를 조회한 보조 데이터. 이름·주소·좌표는 TourAPI에서 복사했다. 범위 복구로 추가된 장소는 아직 조회하지 않았다(data/review/detail_collection_targets.csv).
 
 > NO_DATA는 동반 불가가 아니라 정보 미등록이다.
 
@@ -716,21 +716,21 @@ TourAPI 군산 115건의 반려동물 동반 정보. 실제 정보가 있는 곳
 
 | 이름 | 저장 타입 | 결측률 | 고유값 수 | PK | K역할 | 원본 컬럼 | 변환·정규화 | 설명 | 검증 상태 |
 |---|---|---|---|---|---|---|---|---|---|
-| content_id | CSV 텍스트 · 정수 형태 | 0.0% | 115 | PK | PK | contentid | 앞뒤 공백 제거, 문자열 그대로 | 한국관광공사 contentid. TourAPI·Accessibility와 같은 값으로 직접 연결된다 | 확정(코드 추적) |
-| name | CSV 텍스트 · 문자열 | 0.0% | 115 |  | 서비스 속성 · 매칭 보조 | name | 값 그대로 | 표시용 이름. 정규화 값으로 덮어쓰지 않음 | 확정(코드 추적) |
-| name_norm | CSV 텍스트 · 문자열 | 0.0% | 115 |  | 매칭 보조 | name | N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸 |  | 확정(코드 추적) |
-| addr | CSV 텍스트 · 문자열 | 0.0% | 111 |  | K3 주소 | address | NFC·공백 정리만 적용 |  | 확정(코드 추적) |
-| lat | CSV 텍스트 · 실수 형태 | 0.0% | 115 |  | K2 좌표 | latitude | float 변환, 국내 범위(33~39) 검증, 위경도 뒤바뀜 교정, 소수 6자리 반올림. 결측이면 빈 값 | 좌표계 확인 수준은 k2_crs_status 참조 | 확정(코드 추적) |
-| lng | CSV 텍스트 · 실수 형태 | 0.0% | 115 |  | K2 좌표 | longitude | float 변환, 국내 범위(124~132) 검증, 소수 6자리 반올림. 결측이면 빈 값 |  | 확정(코드 추적) |
-| area_code | CSV 텍스트 · 정수 형태 | 0.0% | 34 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조 | 10자리 법정동코드. EXACT면 동·리 코드, PARTIAL이면 읍·면 또는 시군구 코드(군산시 5213000000)가 들어간다. TourAPI 자체 지역코드(37)가 아니다. 숫자 모양이지만 문자열 | 확정(코드 추적) |
+| content_id | CSV 텍스트 · 정수 형태 | 0.0% | 114 | PK | PK | contentid | 앞뒤 공백 제거, 문자열 그대로 | 한국관광공사 contentid. TourAPI·Accessibility와 같은 값으로 직접 연결된다 | 확정(코드 추적) |
+| name | CSV 텍스트 · 문자열 | 0.0% | 114 |  | 서비스 속성 · 매칭 보조 | name | 값 그대로 | 표시용 이름. 정규화 값으로 덮어쓰지 않음 | 확정(코드 추적) |
+| name_norm | CSV 텍스트 · 문자열 | 0.0% | 114 |  | 매칭 보조 | name | N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸 |  | 확정(코드 추적) |
+| addr | CSV 텍스트 · 문자열 | 0.0% | 110 |  | K3 주소 | address | NFC·공백 정리만 적용 |  | 확정(코드 추적) |
+| lat | CSV 텍스트 · 실수 형태 | 0.0% | 114 |  | K2 좌표 | latitude | float 변환, 국내 범위(33~39) 검증, 위경도 뒤바뀜 교정, 소수 6자리 반올림. 결측이면 빈 값 | 좌표계 확인 수준은 k2_crs_status 참조 | 확정(코드 추적) |
+| lng | CSV 텍스트 · 실수 형태 | 0.0% | 114 |  | K2 좌표 | longitude | float 변환, 국내 범위(124~132) 검증, 소수 6자리 반올림. 결측이면 빈 값 |  | 확정(코드 추적) |
+| area_code | CSV 텍스트 · 정수 형태 | 0.0% | 33 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조 | 10자리 법정동코드. EXACT면 동·리 코드, PARTIAL이면 읍·면 또는 시군구 코드(군산시 5213000000)가 들어간다. TourAPI 자체 지역코드(37)가 아니다. 숫자 모양이지만 문자열 | 확정(코드 추적) |
 | category | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | normalized_category | normalized_category 값을 그대로 사용 | k5_skos_concept_id와 같은 값. 교안 기본 스키마의 category 자리 | 확정(코드 추적) |
 | tel | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | (상수) | 공백 정리 | 정제 스크립트가 빈 값으로 고정 | 확정(코드 추적) |
-| name_comparison_key | CSV 텍스트 · 문자열 | 0.0% | 115 |  | 매칭 보조 | name | N6: name_norm에서 모든 공백 제거 | 이름 매칭 전용 | 확정(코드 추적) |
-| name_parenthetical | CSV 텍스트 · 문자열 | 88.7% | 7 |  | 매칭 보조 | name | N3: 첫 번째 괄호 안 문자열 분리 (원문에서 지우지 않음) | 괄호가 없으면 빈 값 | 확정(코드 추적) |
-| name_main | CSV 텍스트 · 문자열 | 87.0% | 15 |  | 매칭 보조 | name | 괄호·법인격·지점 표기를 뗀 나머지. 뗀 요소가 하나도 없으면 빈 값 |  | 확정(코드 추적) |
+| name_comparison_key | CSV 텍스트 · 문자열 | 0.0% | 114 |  | 매칭 보조 | name | N6: name_norm에서 모든 공백 제거 | 이름 매칭 전용 | 확정(코드 추적) |
+| name_parenthetical | CSV 텍스트 · 문자열 | 88.6% | 7 |  | 매칭 보조 | name | N3: 첫 번째 괄호 안 문자열 분리 (원문에서 지우지 않음) | 괄호가 없으면 빈 값 | 확정(코드 추적) |
+| name_main | CSV 텍스트 · 문자열 | 86.8% | 15 |  | 매칭 보조 | name | 괄호·법인격·지점 표기를 뗀 나머지. 뗀 요소가 하나도 없으면 빈 값 |  | 확정(코드 추적) |
 | name_legal_suffix | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 매칭 보조 | name | N4: 이름 앞뒤의 (주)·주식회사·유한회사 등 분리 |  | 확정(코드 추적) |
 | name_facility_suffix | CSV 텍스트 · 문자열 | 97.4% | 2 |  | 매칭 보조 | name | N5: 이름 끝의 본점·지점·N호점·주차장 등 분리 |  | 확정(코드 추적) |
-| addr_norm | CSV 텍스트 · 문자열 | 0.0% | 111 |  | K3 주소 | addr | 괄호·쉼표 앞뒤 불필요한 공백 정리. 도로명 자체는 고치지 않음 | K1 판정의 입력 | 확정(코드 추적) |
+| addr_norm | CSV 텍스트 · 문자열 | 0.0% | 110 |  | K3 주소 | addr | 괄호·쉼표 앞뒤 불필요한 공백 정리. 도로명 자체는 고치지 않음 | K1 판정의 입력 | 확정(코드 추적) |
 | k3_addr_type | CSV 텍스트 · 문자열 | 0.0% | 3 |  | K3 주소 (품질) | addr_norm | classify_addr_type(): 정규식과 K1 판정 결과로 분류 | jibun(지번), road(도로명), admin_only(읍면동명까지만), sigungu_only(시군구까지만), unknown, missing | 확정(코드 추적) |
 | k3_quality_flag | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | K3 주소 (품질) | addr_norm | 도로명이 띄어쓰기로 쪼개진 것으로 의심되면 road_name_split_suspected | 문제 없으면 빈 값 | 확정(코드 추적) |
 | k3_official_validation | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K3 주소 (품질) | (상수) | not_validated 고정 | 도로명주소 API 검증을 하지 않았다는 표시 | 확정(코드 추적) |
@@ -740,34 +740,34 @@ TourAPI 군산 115건의 반려동물 동반 정보. 실제 정보가 있는 곳
 | routable | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K2 좌표 (품질) | k2_status | k2_status가 ok면 Y, 아니면 N | 거리·경로 계산에 쓸 수 있는 행인지 | 확정(코드 추적) |
 | k1_code_level | CSV 텍스트 · 문자열 | 0.0% | 4 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | ri, dong, eupmyeon, sigungu, sido 중 area_code가 어느 수준인지 | 확정(코드 추적) |
 | k1_match_status | CSV 텍스트 · 문자열 | 0.0% | 2 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | EXACT(동·리 확정), PARTIAL(읍·면 또는 시군구까지만), AMBIGUOUS(후보 복수), UNMATCHED(코드표에 없음), MISSING(주소 없음). EXACT도 공식 주소 API 검증은 아님 | 확정(코드 추적) |
-| k1_beopjeong_code | CSV 텍스트 · 정수 형태 | 52.2% | 24 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() — EXACT일 때만 기록 | 동·리 수준 10자리 코드. EXACT가 아니면 빈 값 | 확정(코드 추적) |
-| k1_sigungu_code | CSV 텍스트 · 정수 형태 | 0.0% | 2 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() | 시군구 수준 10자리 코드. 군산시는 5213000000 | 확정(코드 추적) |
-| k1_matched_name | CSV 텍스트 · 문자열 | 0.0% | 34 |  | K1 행정구역 | beopjeongdong_normalized.full_name | area_code에 해당하는 명칭 조회 |  | 확정(코드 추적) |
+| k1_beopjeong_code | CSV 텍스트 · 정수 형태 | 51.7% | 24 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() — EXACT일 때만 기록 | 동·리 수준 10자리 코드. EXACT가 아니면 빈 값 | 확정(코드 추적) |
+| k1_sigungu_code | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 행정구역 | addr_norm | scripts/clean/k1_beopjeong.py match_address() | 시군구 수준 10자리 코드. 군산시는 5213000000 | 확정(코드 추적) |
+| k1_matched_name | CSV 텍스트 · 문자열 | 0.0% | 33 |  | K1 행정구역 | beopjeongdong_normalized.full_name | area_code에 해당하는 명칭 조회 |  | 확정(코드 추적) |
 | k1_evidence | CSV 텍스트 · 문자열 | 0.0% | 5 |  | K1 행정구역 (품질) | addr_norm | scripts/clean/k1_beopjeong.py match_address() | jibun_dong_token, jibun_ri_token, road_ref_paren_dong(도로명주소 괄호 안 동명), road_ref_paren_ri, eupmyeon_token, sigungu_token 등 | 확정(코드 추적) |
-| k1_note | CSV 텍스트 · 문자열 | 47.8% | 2 |  | K1 행정구역 (품질) | (파생) | scripts/clean/k1_beopjeong.py match_address() | 확정하지 못한 이유 등. EXACT면 대체로 빈 값 | 확정(코드 추적) |
-| k1_in_gunsan | CSV 텍스트 · 문자열 | 0.0% | 2 |  | K1 행정구역 | k1_sigungu_code | k1_sigungu_code가 5213000000이면 Y, 다르면 N, 없으면 빈 값 |  | 확정(코드 추적) |
+| k1_note | CSV 텍스트 · 문자열 | 48.2% | 2 |  | K1 행정구역 (품질) | (파생) | scripts/clean/k1_beopjeong.py match_address() | 확정하지 못한 이유 등. EXACT면 대체로 빈 값 | 확정(코드 추적) |
+| k1_in_gunsan | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K1 행정구역 | k1_sigungu_code | k1_sigungu_code가 5213000000이면 Y, 다르면 N, 없으면 빈 값 |  | 확정(코드 추적) |
 | category_source | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | normalized_category | normalized_category 값을 그대로 사용 | SKOS 매핑의 입력값 | 확정(코드 추적) |
 | k5_skos_concept_id | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회. 없으면 JDT:unmapped | JDT 자체 분류 체계. 외부 공식 표준과의 연결은 없음 | 확정(코드 추적) |
 | k5_skos_label_ko | CSV 텍스트 · 문자열 | 0.0% | 6 |  | K5 분류 | category_source | utils.K5_SKOS_MAP 조회 |  | 확정(코드 추적) |
 | k5_parent | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K5 분류 (계층) | category_source | utils.K5_SKOS_MAP 조회 |  | 확정(코드 추적) |
 | tourapi_ldong_regn_cd | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongRegnCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 앞 2자리. 군산은 52 | 확정(코드 추적) |
-| tourapi_ldong_signgu_cd | CSV 텍스트 · 정수 형태 | 0.0% | 2 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongSignguCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 3~5번째 자리. 군산은 130 | 확정(코드 추적) |
+| tourapi_ldong_signgu_cd | CSV 텍스트 · 정수 형태 | 0.0% | 1 |  | K1 행정구역 (교차 확인) | tourapi_gunsan_all.json lDongSignguCd | TourAPI 원본 JSON에서 contentid로 조회 | 법정동코드 3~5번째 자리. 군산은 130 | 확정(코드 추적) |
 | k1_source_sigungu_check | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K1 행정구역 (품질) | tourapi_ldong_regn_cd + tourapi_ldong_signgu_cd, k1_sigungu_code | 두 값의 앞 5자리 비교 | agree, disagree, not_comparable | 확정(코드 추적) |
 | k4_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K4 시간 (품질) | (상수) | no_time_field 고정 | Pet Tour 원천에 시간 속성이 없다는 표시 | 확정(코드 추적) |
 | pet_data_status | CSV 텍스트 · 문자열 | 0.0% | 2 |  | 품질 플래그 | pet_data_status | 값 그대로 | AVAILABLE 4건, NO_DATA 111건 | 확정(코드 추적) |
 | pet_data_note | CSV 텍스트 · 문자열 | 3.5% | 1 |  | 품질 플래그 | pet_data_status | NO_DATA면 고정 문구 기록 | NO_DATA는 동반 불가 확정이 아니라 미확인 | 확정(코드 추적) |
 | pet_allowed | CSV 텍스트 · True/False | 96.5% | 1 |  | 서비스 속성 | pet_allowed ← acmpyTypeCd 외 | JSON 값을 문자열로 기록 (null은 빈 값) | null은 확정 불가 | 확정(코드 추적) |
 | acmpy_type | CSV 텍스트 · 문자열 | 96.5% | 2 |  | 서비스 속성 | acmpy_type ← acmpyTypeCd | JSON 값을 문자열로 기록 (null은 빈 값) | 예: 전구역 동반가능, 일부구역 동반가능 | 확정(코드 추적) |
-| acmpy_psbl_cpam | CSV 텍스트 · 문자열 | 98.3% | 2 |  | 서비스 속성 | acmpy_psbl_cpam ← acmpyPsblCpam | JSON 값을 문자열로 기록 (null은 빈 값) |  | 확정(코드 추적) |
-| acmpy_need_mtr | CSV 텍스트 · 문자열 | 98.3% | 2 |  | 서비스 속성 | acmpy_need_mtr ← acmpyNeedMtr | JSON 값을 문자열로 기록 (null은 빈 값) | 목줄, 입마개 등 | 확정(코드 추적) |
-| etc_acmpy_info | CSV 텍스트 · 문자열 | 98.3% | 1 |  | 서비스 속성 | etc_acmpy_info ← etcAcmpyInfo | JSON 값을 문자열로 기록 (null은 빈 값) |  | 확정(코드 추적) |
+| acmpy_psbl_cpam | CSV 텍스트 · 문자열 | 98.2% | 2 |  | 서비스 속성 | acmpy_psbl_cpam ← acmpyPsblCpam | JSON 값을 문자열로 기록 (null은 빈 값) |  | 확정(코드 추적) |
+| acmpy_need_mtr | CSV 텍스트 · 문자열 | 98.2% | 2 |  | 서비스 속성 | acmpy_need_mtr ← acmpyNeedMtr | JSON 값을 문자열로 기록 (null은 빈 값) | 목줄, 입마개 등 | 확정(코드 추적) |
+| etc_acmpy_info | CSV 텍스트 · 문자열 | 98.2% | 1 |  | 서비스 속성 | etc_acmpy_info ← etcAcmpyInfo | JSON 값을 문자열로 기록 (null은 빈 값) |  | 확정(코드 추적) |
 | rela_poses_fclty | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | rela_poses_fclty ← relaPosesFclty | JSON 값을 문자열로 기록 (null은 빈 값) | 군산 전체 결측이라 값으로 대조하지 못함 | 추정 |
 | rela_purc_prdlst | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | rela_purc_prdlst ← relaPurcPrdlst | JSON 값을 문자열로 기록 (null은 빈 값) | 군산 전체 결측이라 값으로 대조하지 못함 | 추정 |
 | rela_rntl_prdlst | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | rela_rntl_prdlst ← relaRntlPrdlst | JSON 값을 문자열로 기록 (null은 빈 값) | 군산 전체 결측이라 값으로 대조하지 못함 | 추정 |
 | rela_frnsh_prdlst | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | rela_frnsh_prdlst ← relaFrnshPrdlst | JSON 값을 문자열로 기록 (null은 빈 값) | 군산 전체 결측이라 값으로 대조하지 못함 | 추정 |
 | rela_acdnt_risk_mtr | 전체 결측 (타입 판별 불가) | 100.0% | 0 |  | 서비스 속성 | rela_acdnt_risk_mtr ← relaAcdntRiskMtr | JSON 값을 문자열로 기록 (null은 빈 값) | 군산 전체 결측이라 값으로 대조하지 못함 | 추정 |
 | source | CSV 텍스트 · 문자열 | 0.0% | 1 |  | 출처(Provenance) | source | 값 그대로 |  | 확정(코드 추적) |
-| source_id | CSV 텍스트 · 정수 형태 | 0.0% | 115 |  | 출처(Provenance) | contentid | 값 그대로 | content_id와 같은 값 | 확정(코드 추적) |
+| source_id | CSV 텍스트 · 정수 형태 | 0.0% | 114 |  | 출처(Provenance) | contentid | 값 그대로 | content_id와 같은 값 | 확정(코드 추적) |
 
 ## 군산시 주차장 (정제)
 
@@ -1913,7 +1913,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 - 정규화 파일: data/normalized/tourapi_gunsan_pet_normalized.json
 - 정제(Clean) 파일: data/clean/pet_tour.csv
 - 전체 레코드 수: 115건
-- 군산 레코드 수: 115건
+- 군산 레코드 수: 115건 (조회 결과 원본. 군산 범위 밖 1건 포함)
 - 컬럼 수: 28개
 - PK: source_id (= contentid)
 - 주요 연결키: 원천 단계
@@ -2240,7 +2240,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 - 원본(Raw) 파일: —
 - 정규화 파일: —
 - 정제(Clean) 파일: —
-- 전체 레코드 수: 8,206건
+- 전체 레코드 수: 8,499건
 - 군산 레코드 수: 전 건 군산
 - 컬럼 수: 16개
 - PK: place_dataset + place_id + parking_id
@@ -2285,16 +2285,16 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 | 이름 | 저장 타입 | 결측률 | 고유값 수 | PK | K역할 | 원본 컬럼 | 변환·정규화 | 설명 | 검증 상태 |
 |---|---|---|---|---|---|---|---|---|---|
 | place_dataset | CSV 텍스트 · 문자열 | 0.0% | 2 |  | FK · 복합 PK 일부 |  |  | DS-TOURAPI 또는 DS-FOODSERVICE | 확정(코드 추적) |
-| place_id | CSV 텍스트 · 정수 형태 | 0.0% | 3779 |  | FK · 복합 PK 일부 | tour_spots/foodservice.content_id |  |  | 확정(코드 추적) |
-| place_name | CSV 텍스트 · 문자열 | 0.0% | 3633 |  |  | name |  |  | 확정(코드 추적) |
+| place_id | CSV 텍스트 · 정수 형태 | 0.0% | 3913 |  | FK · 복합 PK 일부 | tour_spots/foodservice.content_id |  |  | 확정(코드 추적) |
+| place_name | CSV 텍스트 · 문자열 | 0.0% | 3736 |  |  | name |  |  | 확정(코드 추적) |
 | parking_id | CSV 텍스트 · 문자열 | 0.0% | 165 |  | FK · 복합 PK 일부 | parking.content_id |  |  | 확정(코드 추적) |
 | parking_name | CSV 텍스트 · 문자열 | 0.0% | 129 |  |  | parking.name |  |  | 확정(코드 추적) |
-| distance_m | CSV 텍스트 · 실수 형태 | 0.0% | 2437 |  | K2 좌표 기반 | lat, lng | haversine 거리, 소수 1자리 | 반경 300m 이내만 수록 | 확정(코드 추적) |
+| distance_m | CSV 텍스트 · 실수 형태 | 0.0% | 2461 |  | K2 좌표 기반 | lat, lng | haversine 거리, 소수 1자리 | 반경 300m 이내만 수록 | 확정(코드 추적) |
 | rank | CSV 텍스트 · 정수 형태 | 0.0% | 3 |  |  | (파생) | 장소별 거리순 1~3 |  | 확정(코드 추적) |
 | relation_type | CSV 텍스트 · 문자열 | 0.0% | 1 |  |  | (상수) | NEARBY_PARKING 고정 |  | 확정(코드 추적) |
 | relation_status | CSV 텍스트 · 문자열 | 0.0% | 1 |  |  | (상수) | CANDIDATE 고정 | 확정 관계가 아니라 후보 | 확정(코드 추적) |
 | distance_confidence | CSV 텍스트 · 문자열 | 0.0% | 1 |  | K2 좌표 (품질) | k2_crs_status | 양쪽 좌표계가 모두 선언된 WGS84면 crs_declared_both, 아니면 crs_unverified | 주차장 좌표계가 미확인이라 전 건 crs_unverified | 확정(코드 추적) |
-| same_k1_code | CSV 텍스트 · 문자열 | 99.3% | 1 |  | K1 행정구역 | k1_beopjeong_code | 양쪽 동·리 코드가 있고 같으면 Y, 아니면 빈 값 |  | 확정(코드 추적) |
+| same_k1_code | CSV 텍스트 · 문자열 | 97.4% | 1 |  | K1 행정구역 | k1_beopjeong_code | 양쪽 동·리 코드가 있고 같으면 Y, 아니면 빈 값 |  | 확정(코드 추적) |
 | parking_type | CSV 텍스트 · 문자열 | 0.0% | 2 |  |  | parking.parking_type |  |  | 확정(코드 추적) |
 | parking_capacity | CSV 텍스트 · 정수 형태 | 0.0% | 92 |  |  | parking.capacity |  |  | 확정(코드 추적) |
 | parking_fee_type | CSV 텍스트 · 문자열 | 0.0% | 2 |  |  | parking.fee_type |  |  | 확정(코드 추적) |
@@ -2525,7 +2525,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 | row_count | 레코드 수 | 정수 (예: 49613) |
 | key_columns | PK 컬럼명 | 문자열 (예: source_id) |
 | linking_keys | 보유 연결키 (K1~K5) | 문자열 (세미콜론 구분) (예: K1;K2;K3;K4;K5) |
-| notes | 비고 | 문자열 (예: 전국 데이터. 군산시 115건 포함. source_id=contentid 고유 49613건. Accessibility/Pet와…) |
+| notes | 비고 | 문자열 (예: 전국 데이터. 군산시 330건 포함(법정동·주소 판정, 근거 충돌 검토 1건). source_id=contentid 고유 49…) |
 
 **기술 상세** (원본 대응·변환·결측)
 

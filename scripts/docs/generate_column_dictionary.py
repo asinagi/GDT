@@ -44,6 +44,9 @@ CFG_DIR = OUT_DIR / "config"
 REGISTRY = CFG_DIR / "dataset_registry.json"
 MEANINGS = CFG_DIR / "column_meanings.csv"
 SNAPSHOT = CFG_DIR / "schema_snapshot.json"
+# schema_same_as로 선언한 파일의 헤더 기록. 원본(대용량·Git 제외 파일 등)이 없을 때 스키마 대조에만 쓴다.
+SAME_AS_HEADERS = CFG_DIR / "schema_same_as_headers.json"
+SAME_AS_STATE = {}
 CATALOG = ROOT / "data" / "metadata" / "datasets.csv"
 
 NOTION_HEADER = ["이름", "한글 컬럼명", "데이터 타입/예시"]
@@ -763,15 +766,32 @@ def validate(reg, datasets, outputs, meanings) -> tuple:
            if sensitive.search(r["column_name"]) and r["_raw_example"] is not None]
     check("전화번호·대표자명 컬럼의 실제 값 비노출 (마스킹 또는 전체 결측)", not bad, ", ".join(bad))
 
-    bad = []
+    bad, by_file, by_snapshot = [], [], []
+    stored = json.loads(SAME_AS_HEADERS.read_text(encoding="utf-8")) if SAME_AS_HEADERS.exists() else {}
+    recorded = dict(stored)
     for ds, prof, _ in datasets:
         for other in ds.get("schema_same_as", []):
             op = ROOT / other
-            if not op.exists():
-                bad.append(f"{other} 없음")
-            elif read_header(op) != prof["columns"]:
-                bad.append(f"{other} 헤더가 {ds['path']}와 다름")
-    check("동일 스키마로 선언한 파일의 헤더 일치", not bad, "; ".join(bad))
+            if op.exists():
+                header = read_header(op)
+                recorded[other] = header
+                by_file.append(other)
+            elif other in stored:
+                header = stored[other]
+                by_snapshot.append(other)
+            else:
+                bad.append(f"{other} 없음(헤더 스냅샷도 없음)")
+                continue
+            if header != prof["columns"]:
+                bad.append(f"{other} 헤더가 {ds['path']}와 다름" + (" (스냅샷 기준)" if other in by_snapshot else ""))
+    SAME_AS_STATE.update(recorded=recorded, by_file=by_file, by_snapshot=by_snapshot)
+    detail = f"원본 파일로 대조 {len(by_file)}개; 헤더 스냅샷으로 대조 {len(by_snapshot)}개"
+    if by_snapshot:
+        detail += (" — 스냅샷 대조는 컬럼 이름·순서만 확인한다. 원본이 없어 내용·결측률·중복은 검증하지 않음: "
+                   + ", ".join(by_snapshot))
+    if bad:
+        detail = "; ".join(bad) + " | " + detail
+    check("동일 스키마로 선언한 파일의 헤더 일치", not bad, detail)
 
     orphans = sorted(f"{d}.{c}" for (d, c) in meanings
                      if d in have and c not in next(p["columns"] for s, p, _ in datasets if s["dataset_id"] == d))
@@ -891,7 +911,7 @@ def main() -> int:
           f"(확정 {totals['verified']} · 추정 {totals['inferred']} · 확인 필요 {totals['unverified']})")
     print("스키마 변경: " + ("; ".join(changes) if changes else "없음"))
     for name, ok, detail in checks:
-        print(f"  [{'통과' if ok else '실패'}] {name}" + (f" — {detail}" if not ok else ""))
+        print(f"  [{'통과' if ok else '실패'}] {name}" + (f" — {detail}" if not ok or name.startswith("동일 스키마") else ""))
 
     if args.check:
         stale = [n for n, text in outputs.items()
@@ -905,6 +925,9 @@ def main() -> int:
     for name, text in outputs.items():
         (OUT_DIR / name).write_bytes(text.encode("utf-8"))
     SNAPSHOT.write_bytes(snapshot.encode("utf-8"))
+    if SAME_AS_STATE.get("by_file"):
+        SAME_AS_HEADERS.write_bytes((json.dumps(SAME_AS_STATE["recorded"], ensure_ascii=False, indent=1,
+                                                sort_keys=True) + "\n").encode("utf-8"))
     print(f"\n산출물 {len(outputs)}개 저장: {OUT_DIR.relative_to(ROOT).as_posix()}/")
     if problems:
         print(f"[실패] 검증 실패 {len(problems)}건")

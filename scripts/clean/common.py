@@ -23,7 +23,8 @@ from scripts.clean.utils import (
 
 _SPLIT_ROAD = re.compile(r"(?:^| )동 [가-힣0-9]|[가-힣]동 (?:로|안길|\d+길)")
 
-TOURAPI_GUNSAN_RAW = ROOT / "data" / "raw" / "tourapi" / "tourapi_gunsan_all.json"
+# 군산 범위(필터 결과)의 TourAPI 원천 항목. scripts/filter/filter_gunsan.py가 전국 원천에서 그대로 복사한다.
+TOURAPI_GUNSAN_RAW = ROOT / "data" / "filtered" / "gunsan" / "tourapi_gunsan_source_items.json"
 
 
 def place_head(content_id, name, addr, lat, lng, category_key, tel, crs_status) -> dict:
@@ -82,7 +83,7 @@ def place_head(content_id, name, addr, lat, lng, category_key, tel, crs_status) 
 
 @lru_cache(maxsize=1)
 def tourapi_raw_by_id() -> dict:
-    """TourAPI 군산 원본(JSON) — 정규화 과정에서 빠진 원천 속성을 읽기 전용으로 참조."""
+    """군산 범위 TourAPI 원천 항목(JSON) — 정규화 과정에서 빠진 원천 속성을 읽기 전용으로 참조."""
     with open(TOURAPI_GUNSAN_RAW, encoding="utf-8") as f:
         return {str(i["contentid"]): i for i in json.load(f)["items"]}
 

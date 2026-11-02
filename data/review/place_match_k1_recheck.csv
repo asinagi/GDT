@@ -79,7 +79,7 @@ DS-TOURAPI,2568757,DS-PET,2568757.0,contentid_exact,contentid=2568757; pet_data_
 DS-TOURAPI,2571945,DS-PET,2571945.0,contentid_exact,contentid=2571945; pet_data_status=NO_DATA,0.0,100.0,CONFIRMED,5213010400,dong,5213010400,dong,same_code,id_match_no_distance,N
 DS-TOURAPI,1985787,DS-PET,1985787.0,contentid_exact,contentid=1985787; pet_data_status=NO_DATA,0.0,100.0,CONFIRMED,5213037000,eupmyeon,5213037000,eupmyeon,same_code,id_match_no_distance,N
 DS-TOURAPI,128832,DS-PET,128832.0,contentid_exact,contentid=128832; pet_data_status=NO_DATA,0.0,100.0,CONFIRMED,5213034000,eupmyeon,5213034000,eupmyeon,same_code,id_match_no_distance,N
-DS-TOURAPI,2743296,DS-PET,2743296.0,contentid_exact,contentid=2743296; pet_data_status=NO_DATA,0.0,100.0,CONFIRMED,5221041000,eupmyeon,5221041000,eupmyeon,same_code,id_match_no_distance,N
+DS-TOURAPI,2743296,DS-PET,2743296.0,contentid_exact,contentid=2743296; pet_data_status=NO_DATA,0.0,100.0,CONFIRMED,,,,,not_comparable,id_match_no_distance,N
 DS-TOURAPI,2568786,DS-PET,2568786.0,contentid_exact,contentid=2568786; pet_data_status=NO_DATA,0.0,100.0,CONFIRMED,5213000000,sigungu,5213000000,sigungu,same_sigungu_only,id_match_no_distance,N
 DS-TOURAPI,2743290,DS-PET,2743290.0,contentid_exact,contentid=2743290; pet_data_status=NO_DATA,0.0,100.0,CONFIRMED,5213014700,dong,5213014700,dong,same_code,id_match_no_distance,N
 DS-TOURAPI,2866882,DS-PET,2866882.0,contentid_exact,contentid=2866882; pet_data_status=NO_DATA,0.0,100.0,CONFIRMED,5213000000,sigungu,5213000000,sigungu,same_sigungu_only,id_match_no_distance,N

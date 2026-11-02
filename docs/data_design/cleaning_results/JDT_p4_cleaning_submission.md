@@ -1,10 +1,10 @@
 # JDT 데이터셋별 컬럼 명세 및 정제·전처리 결과
 
-군산시 당일여행 추천 시스템(JDT)의 수집원 7종, 정제 컬럼 401개에 대한 컬럼 명세와 정제·전처리 수행 결과다. 정제 파이프라인 2.0.0 실행분(2026-10-13T18:25:07)의 산출물을 그대로 읽어 집계했다.
+군산시 당일여행 추천 시스템(JDT)의 수집원 7종, 정제 컬럼 401개에 대한 컬럼 명세와 정제·전처리 수행 결과다. 정제 파이프라인 2.0.0 실행분(2026-11-02T15:04:15)의 산출물을 그대로 읽어 집계했다.
 
-- 컬럼 401개 중 값이 바뀐 컬럼 **25개**, 새로 만든 컬럼(파생·표시) **197개**, 검증만 한 컬럼 **71개**, NO_OP **108개**
-- 정제 전 컬럼과 1:1로 비교할 수 있는 값 287,089개 중 **32,261개(11.24%)** 가 바뀌었다
-- 파이프라인 검증 결과: PASS 15 / FAIL 0 / BLOCKED 5 (`logs/wk05_validation.csv`)
+- 컬럼 401개 중 값이 바뀐 컬럼 **27개**, 새로 만든 컬럼(파생·표시) **197개**, 검증만 한 컬럼 **71개**, NO_OP **106개**
+- 정제 전 컬럼과 1:1로 비교할 수 있는 값 294,818개 중 **33,371개(11.32%)** 가 바뀌었다
+- 파이프라인 검증 결과: PASS 20 / FAIL 0 / BLOCKED 5 (`logs/wk05_validation.csv`)
 - 원본·정규화 파일은 수정하지 않았다. 정제 결과는 모두 별도 파일(`data/clean/` 등)이다
 
 **집계 기준**
@@ -21,10 +21,10 @@
 
 | 수집원 | 정제 데이터셋 | 레코드 수 | 컬럼 수 | Notion용 CSV |
 |---|---|---:|---:|---|
-| TourAPI 관광명소 | data/clean/tour_spots.csv | 115 | 54 | tourapi_columns.csv |
-| Accessibility 무장애 관광정보 | data/clean/accessibility.csv | 26 | 105 | accessibility_columns.csv |
+| TourAPI 관광명소 | data/clean/tour_spots.csv | 330 | 54 | tourapi_columns.csv |
+| Accessibility 무장애 관광정보 | data/clean/accessibility.csv | 72 | 105 | accessibility_columns.csv |
 | Foodservice 음식점·카페·제과점 | data/clean/foodservice.csv | 5,975 | 48 | foodservice_columns.csv |
-| Pet Tour 반려동물 동반 관광정보 | data/clean/pet_tour.csv | 115 | 52 | pet_tour_columns.csv |
+| Pet Tour 반려동물 동반 관광정보 | data/clean/pet_tour.csv | 114 | 52 | pet_tour_columns.csv |
 | 군산시 주차장 | data/clean/parking.csv | 176 | 65 | parking_columns.csv |
 | 법정동코드 | data/normalized/beopjeongdong_normalized.csv | 20,561 | 19 | legal_dong_columns.csv |
 | 지역별 관광명소 | data/clean/tourist_spots_all_sample.csv | 500 | 58 | regional_tourism_clean_columns.csv |
@@ -41,7 +41,7 @@
 | lng | 경도 | 실수 (예: 126.698206) |
 | area_code | 법정동코드 (확인된 가장 상세한 수준) | 문자열/코드 (예: 5213014400) |
 | category | JDT 분류 개념 ID | 문자열/식별자 (예: JDT:food) |
-| tel | 전화번호 | 문자열 (전체 결측 — 값 예시 없음) |
+| tel | 전화번호 | 문자열 (예: 063-454-**** · 개인정보 보호를 위해 마스킹/형식만 표기) |
 | name_comparison_key | 장소명 비교키 (공백 제거) | 문자열 (예: 갈비스토리) |
 | name_parenthetical | 장소명 괄호 안 내용 | 문자열 (예: 히로쓰 가옥) |
 | name_main | 주 명칭 | 문자열 (예: 군산 신흥동 일본식가옥) |
@@ -61,7 +61,7 @@
 | k1_sigungu_code | 시군구 법정동코드 | 문자열/코드 (예: 5213000000) |
 | k1_matched_name | 매칭된 법정동 전체 명칭 | 문자열 (예: 전북특별자치도 군산시 나운동) |
 | k1_evidence | 법정동 판정 근거 | 문자열/범주 (예: road_ref_paren_dong) |
-| k1_note | 법정동 판정 메모 | 문자열 (예: 읍·면까지만 확인(리 미상)) |
+| k1_note | 법정동 판정 메모 | 문자열 (예: 주소에 법정동명 없음(도로명만 또는 시군구까지)) |
 | k1_in_gunsan | 군산시 소재 여부 (주소 기준) | 문자열/범주 (Y/N) (예: Y) |
 | category_source | 원천 분류값 | 문자열/범주 (예: food) |
 | k5_skos_concept_id | JDT SKOS 개념 ID | 문자열/식별자 (예: JDT:food) |
@@ -84,7 +84,7 @@
 | lclsSystm2 | 신분류체계 중분류 코드 | 문자열/코드 (예: FD01) |
 | lclsSystm3 | 신분류체계 소분류 코드 | 문자열/코드 (예: FD010100) |
 | zipcode | 우편번호 | 문자열/코드 (예: 54131) |
-| first_image | 대표 이미지 URL | URL (예: http://tong.visitkorea.or.kr/cms/resource/50/3080250_image2_1.JPG) |
+| first_image | 대표 이미지 URL | URL (예: https://tong.visitkorea.or.kr/cms/resource/56/4089156_image2_1.jpg) |
 | source | 원천 시스템 식별자 | 문자열/범주 (예: TOUR_API) |
 | source_id | 원천 식별자 | 문자열/식별자 (예: 2568281) |
 
@@ -471,7 +471,7 @@
 
 | Skill/Agent | 유형 | 역할 | 적용 데이터셋·컬럼 | 실행 여부 |
 |---|---|---|---|---|
-| `jdt-p4-clean` | Skill (`.claude/skills/jdt-p4-clean/SKILL.md`) | 정제 파이프라인(00~08 단계) 실행, 검증(09), 규칙서·보고서 생성(10) | TourAPI 관광명소 54개, Accessibility 무장애 관광정보 105개, Foodservice 음식점·카페·제과점 48개, Pet Tour 반려동물 동반 관광정보 52개, 군산시 주차장 65개, 법정동코드 19개 — 합계 343개 컬럼. 규칙 ID·TXT·NAME·ADDR·COORD·K1·TIME·K5·FLAG 등 | 파이프라인은 실행됨 (로그 2026-10-13T18:25:07, v2.0.0). 이 문서를 만든 세션에서는 Skill 도구로 호출하지 않았고 그 실행 결과를 재사용했다. 당시 실행이 Skill 도구 호출이었는지 직접 Python 실행이었는지는 로그로 구분할 수 없다 |
+| `jdt-p4-clean` | Skill (`.claude/skills/jdt-p4-clean/SKILL.md`) | 정제 파이프라인(00~08 단계) 실행, 검증(09), 규칙서·보고서 생성(10) | TourAPI 관광명소 54개, Accessibility 무장애 관광정보 105개, Foodservice 음식점·카페·제과점 48개, Pet Tour 반려동물 동반 관광정보 52개, 군산시 주차장 65개, 법정동코드 19개 — 합계 343개 컬럼. 규칙 ID·TXT·NAME·ADDR·COORD·K1·TIME·K5·FLAG 등 | 파이프라인은 실행됨 (로그 2026-11-02T15:04:15, v2.0.0). 이 문서를 만든 세션에서는 Skill 도구로 호출하지 않았고 그 실행 결과를 재사용했다. 당시 실행이 Skill 도구 호출이었는지 직접 Python 실행이었는지는 로그로 구분할 수 없다 |
 | `jdt-column-cleaning-report` | Skill (`.claude/skills/jdt-column-cleaning-report/SKILL.md`) | 지역별 관광명소 컬럼 정제 사본 생성(11), 컬럼 명세 재생성, 컬럼별 정제 결과표·통계·차트·제출 문서 생성 | 지역별 관광명소 58개 컬럼의 정제, 그리고 전 수집원의 결과 집계 | 파일 작성함. 스크립트 3개(`11_clean_tourist_spots_sample.py`, `generate_column_dictionary.py`, `build_cleaning_results.py`)는 직접 Python 명령으로 실행했다. Skill 도구 호출로 실행한 것이 아니다 |
 | Agent | — | 사용하지 않음 | — | 하위 Agent를 만들거나 실행하지 않았다. 모든 처리는 위 Skill이 가리키는 Python 스크립트가 수행한다 |
 
@@ -498,7 +498,8 @@
 | BJ | 법정동 계층 파생 | 코드 자릿수와 명칭 유무로 계층·전체 명칭·상위 코드를 파생. 원본 값은 바꾸지 않음 | 00_normalize_beopjeongdong.py | R04 | 6 |
 | VERIFY | 값 검증 (변경 없음) | 형식·공백 검사만 하고 값은 그대로 둠 | 00_normalize_beopjeongdong.py | — | 4 |
 | CONST | 고정값 기록 | 검증 상태·출처를 나타내는 고정값 | 각 단계 스크립트 | — | 11 |
-| NO_OP | NO_OP | 정제 불필요. 값 그대로 전달 | — | — | 108 |
+| LEGACY | 구 지역코드 복원 | 정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값) | 02_clean_accessibility.raw_by_id | — | 2 |
+| NO_OP | NO_OP | 정제 불필요. 값 그대로 전달 | — | — | 106 |
 
 ## ③ 컬럼별 정제 수행 결과
 
@@ -506,7 +507,7 @@
 
 ### TourAPI 관광명소 — 54개 컬럼
 
-정제 전 `data/filtered/gunsan/tourapi_gunsan.csv` → 정제 후 `data/clean/tour_spots.csv` · 비교 레코드 115건 · 값 변경 4 / 신규 34 / 검증만 4 / NO_OP 12 · Skill `jdt-p4-clean` · 단계 `scripts/clean/01_clean_tourapi.py`
+정제 전 `data/filtered/gunsan/tourapi_gunsan.csv` → 정제 후 `data/clean/tour_spots.csv` · 비교 레코드 330건 · 값 변경 4 / 신규 34 / 검증만 4 / NO_OP 12 · Skill `jdt-p4-clean` · 단계 `scripts/clean/01_clean_tourapi.py`
 
 | 컬럼명 | 정제·전처리 내용 | 정제 전 예시 | 정제 후 예시 | 변경 건수 | 결과 |
 |---|---|---|---|---:|---|
@@ -514,60 +515,60 @@
 | name | NO_OP — 정제 불필요, 값 그대로 전달 | 갈비스토리 | 갈비스토리 | 0 | NO_OP |
 | name_norm | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | 0 | 검증 통과, 값 변경 없음 |
 | addr | [TXT] NFC 정규화, 앞뒤 공백 제거, 연속 공백을 1칸으로 (정규식 `\\s+`) (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 0 | 검증 통과, 값 변경 없음 |
-| lat | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | 35.967925 | 115 | 정제됨 (115/115건 변경) |
-| lng | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: longitude) | 126.6982062510 | 126.698206 | 115 | 정제됨 (115/115건 변경) |
-| area_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (115/115건에 값) |
-| category | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (115/115건에 값) |
-| tel | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.tel) | (빈 값) | (빈 값) | — (신규) | 신규 생성 (0/115건에 값) |
-| name_comparison_key | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | — (신규) | 신규 생성 (115/115건에 값) |
-| name_parenthetical | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 히로쓰 가옥 | — (신규) | 신규 생성 (13/115건에 값) |
-| name_main | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 군산 신흥동 일본식가옥 | — (신규) | 신규 생성 (15/115건에 값) |
-| name_legal_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | (빈 값) | — (신규) | 신규 생성 (0/115건에 값) |
-| name_facility_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 근대건축관 (구)조선은행군산지점 | 지점 | — (신규) | 신규 생성 (3/115건에 값) |
+| lat | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | 35.967925 | 318 | 정제됨 (318/330건 변경) |
+| lng | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: longitude) | 126.6982062510 | 126.698206 | 318 | 정제됨 (318/330건 변경) |
+| area_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (329/330건에 값) · 실패 1 |
+| category | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (330/330건에 값) |
+| tel | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.tel) | 063-454-**** | 063-454-**** | — (신규) | 신규 생성 (4/330건에 값) |
+| name_comparison_key | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | — (신규) | 신규 생성 (330/330건에 값) |
+| name_parenthetical | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 히로쓰 가옥 | — (신규) | 신규 생성 (18/330건에 값) |
+| name_main | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 군산 신흥동 일본식가옥 | — (신규) | 신규 생성 (24/330건에 값) |
+| name_legal_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | (빈 값) | — (신규) | 신규 생성 (0/330건에 값) |
+| name_facility_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 근대건축관 (구)조선은행군산지점 | 지점 | — (신규) | 신규 생성 (7/330건에 값) |
 | addr_norm | [ADDR] 괄호·쉼표 앞뒤 공백 정리 (정규식). 도로명 자체는 고치지 않음 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 0 | 검증 통과, 값 변경 없음 |
-| k3_addr_type | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road | — (신규) | 신규 생성 (115/115건에 값) |
-| k3_quality_flag | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | (빈 값) | — (신규) | 신규 생성 (0/115건에 값) |
-| k3_official_validation | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | not_validated | — (신규) | 고정값 기록 (115건) |
-| k2_status | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | ok | — (신규) | 신규 생성 (115/115건에 값) |
-| k2_note | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | (빈 값) | — (신규) | 신규 생성 (0/115건에 값) |
-| k2_crs_status | [CRS] 원천이 WGS84를 선언했는지에 따라 declared/assumed 기록 | (정제 전 컬럼 없음) | declared_wgs84 | — (신규) | 고정값 기록 (115건) |
-| routable | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | Y | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_code_level | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | dong | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_match_status | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | EXACT | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_beopjeong_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (55/115건에 값) · 보류 60 |
-| k1_sigungu_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213000000 | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_matched_name | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 나운동 | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_evidence | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road_ref_paren_dong | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_note | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 개정면 금강로 470 | 읍·면까지만 확인(리 미상) | — (신규) | 신규 생성 (60/115건에 값) |
-| k1_in_gunsan | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | Y | — (신규) | 신규 생성 (115/115건에 값) |
+| k3_addr_type | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road | — (신규) | 신규 생성 (330/330건에 값) |
+| k3_quality_flag | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | (빈 값) | — (신규) | 신규 생성 (0/330건에 값) |
+| k3_official_validation | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | not_validated | — (신규) | 고정값 기록 (330건) |
+| k2_status | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | ok | — (신규) | 신규 생성 (330/330건에 값) |
+| k2_note | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | (빈 값) | — (신규) | 신규 생성 (0/330건에 값) |
+| k2_crs_status | [CRS] 원천이 WGS84를 선언했는지에 따라 declared/assumed 기록 | (정제 전 컬럼 없음) | declared_wgs84 | — (신규) | 고정값 기록 (330건) |
+| routable | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | Y | — (신규) | 신규 생성 (330/330건에 값) |
+| k1_code_level | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | dong | — (신규) | 신규 생성 (329/330건에 값) · 실패 1 |
+| k1_match_status | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | EXACT | — (신규) | 신규 생성 (330/330건에 값) · 실패 1 |
+| k1_beopjeong_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (183/330건에 값) · 실패 1, 보류 146 |
+| k1_sigungu_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213000000 | — (신규) | 신규 생성 (329/330건에 값) |
+| k1_matched_name | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 나운동 | — (신규) | 신규 생성 (329/330건에 값) |
+| k1_evidence | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road_ref_paren_dong | — (신규) | 신규 생성 (329/330건에 값) |
+| k1_note | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 칠성안1길 25 | 주소에 법정동명 없음(도로명만 또는 시군구까지) | — (신규) | 신규 생성 (148/330건에 값) |
+| k1_in_gunsan | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | Y | — (신규) | 신규 생성 (329/330건에 값) |
 | category_source | NO_OP — 정제 불필요, 값 그대로 전달 (원본: normalized_category) | food | food | 0 | NO_OP |
-| k5_skos_concept_id | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (115/115건에 값) |
-| k5_skos_label_ko | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | 음식점 | — (신규) | 신규 생성 (115/115건에 값) |
-| k5_parent | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:place | — (신규) | 신규 생성 (115/115건에 값) |
+| k5_skos_concept_id | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (330/330건에 값) |
+| k5_skos_label_ko | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | 음식점 | — (신규) | 신규 생성 (330/330건에 값) |
+| k5_parent | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:place | — (신규) | 신규 생성 (330/330건에 값) |
 | tourapi_area_code | NO_OP — 정제 불필요, 값 그대로 전달 (원본: area_code) | 37 | 37 | 0 | NO_OP |
 | tourapi_sigungu_code | NO_OP — 정제 불필요, 값 그대로 전달 (원본: sigungu_code) | 2 | 2 | 0 | NO_OP |
-| tourapi_ldong_regn_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongRegnCd) | 52 | 52 | — (신규) | 신규 생성 (115/115건에 값) |
-| tourapi_ldong_signgu_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongSignguCd) | 130 | 130 | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_source_sigungu_check | [K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: raw.lDongSignguCd) | 130 | agree | — (신규) | 신규 생성 (115/115건에 값) |
-| k4_created_iso | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: created_time) | 20181121202811 | 2018-11-21T20:28:11 | 115 | 정제됨 (115/115건 변경) |
-| k4_created_status | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: created_time) | 20181121202811 | ok | — (신규) | 신규 생성 (115/115건에 값) |
-| k4_modified_iso | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modified_time) | 20250311140711 | 2025-03-11T14:07:11 | 115 | 정제됨 (115/115건 변경) |
-| k4_modified_status | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modified_time) | 20250311140711 | ok | — (신규) | 신규 생성 (115/115건에 값) |
+| tourapi_ldong_regn_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongRegnCd) | 52 | 52 | — (신규) | 신규 생성 (329/330건에 값) |
+| tourapi_ldong_signgu_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongSignguCd) | 130 | 130 | — (신규) | 신규 생성 (329/330건에 값) |
+| k1_source_sigungu_check | [K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: raw.lDongSignguCd) | 130 | agree | — (신규) | 신규 생성 (330/330건에 값) |
+| k4_created_iso | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: created_time) | 20181121202811 | 2018-11-21T20:28:11 | 330 | 정제됨 (330/330건 변경) |
+| k4_created_status | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: created_time) | 20181121202811 | ok | — (신규) | 신규 생성 (330/330건에 값) |
+| k4_modified_iso | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modified_time) | 20250311140711 | 2025-03-11T14:07:11 | 330 | 정제됨 (330/330건 변경) |
+| k4_modified_status | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modified_time) | 20250311140711 | ok | — (신규) | 신규 생성 (330/330건에 값) |
 | contenttypeid | NO_OP — 정제 불필요, 값 그대로 전달 | 39 | 39 | 0 | NO_OP |
 | cat1 | NO_OP — 정제 불필요, 값 그대로 전달 | A05 | A05 | 0 | NO_OP |
 | cat2 | NO_OP — 정제 불필요, 값 그대로 전달 | A0502 | A0502 | 0 | NO_OP |
 | cat3 | NO_OP — 정제 불필요, 값 그대로 전달 | A05020100 | A05020100 | 0 | NO_OP |
-| lclsSystm1 | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lclsSystm1) | FD | FD | — (신규) | 신규 생성 (115/115건에 값) |
-| lclsSystm2 | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lclsSystm2) | FD01 | FD01 | — (신규) | 신규 생성 (115/115건에 값) |
-| lclsSystm3 | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lclsSystm3) | FD010100 | FD010100 | — (신규) | 신규 생성 (115/115건에 값) |
+| lclsSystm1 | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lclsSystm1) | FD | FD | — (신규) | 신규 생성 (330/330건에 값) |
+| lclsSystm2 | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lclsSystm2) | FD01 | FD01 | — (신규) | 신규 생성 (330/330건에 값) |
+| lclsSystm3 | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lclsSystm3) | FD010100 | FD010100 | — (신규) | 신규 생성 (330/330건에 값) |
 | zipcode | NO_OP — 정제 불필요, 값 그대로 전달 | 54131 | 54131 | 0 | NO_OP |
-| first_image | NO_OP — 정제 불필요, 값 그대로 전달 | http://tong.visitkorea.or.kr/cms/resource/… | http://tong.visitkorea.or.kr/cms/resource/… | 0 | NO_OP |
+| first_image | NO_OP — 정제 불필요, 값 그대로 전달 | https://tong.visitkorea.or.kr/cms/resource… | https://tong.visitkorea.or.kr/cms/resource… | 0 | NO_OP |
 | source | NO_OP — 정제 불필요, 값 그대로 전달 | TOUR_API | TOUR_API | 0 | NO_OP |
 | source_id | NO_OP — 정제 불필요, 값 그대로 전달 | 2568281 | 2568281 | 0 | NO_OP |
 
 ### Accessibility 무장애 관광정보 — 105개 컬럼
 
-정제 전 `data/filtered/gunsan/accessibility_gunsan.csv` → 정제 후 `data/clean/accessibility.csv` · 비교 레코드 26건 · 값 변경 4 / 신규 30 / 검증만 5 / NO_OP 66 · Skill `jdt-p4-clean` · 단계 `scripts/clean/02_clean_accessibility.py`
+정제 전 `data/filtered/gunsan/accessibility_gunsan.csv` → 정제 후 `data/clean/accessibility.csv` · 비교 레코드 72건 · 값 변경 6 / 신규 30 / 검증만 5 / NO_OP 64 · Skill `jdt-p4-clean` · 단계 `scripts/clean/02_clean_accessibility.py`
 
 | 컬럼명 | 정제·전처리 내용 | 정제 전 예시 | 정제 후 예시 | 변경 건수 | 결과 |
 |---|---|---|---|---:|---|
@@ -575,45 +576,45 @@
 | name | NO_OP — 정제 불필요, 값 그대로 전달 | 갈비스토리 | 갈비스토리 | 0 | NO_OP |
 | name_norm | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | 0 | 검증 통과, 값 변경 없음 |
 | addr | [TXT] NFC 정규화, 앞뒤 공백 제거, 연속 공백을 1칸으로 (정규식 `\\s+`) (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 0 | 검증 통과, 값 변경 없음 |
-| lat | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | 35.967925 | 26 | 정제됨 (26/26건 변경) |
-| lng | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: longitude) | 126.698206251 | 126.698206 | 26 | 정제됨 (26/26건 변경) |
-| area_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (26/26건에 값) |
-| category | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (26/26건에 값) |
+| lat | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | 35.967925 | 72 | 정제됨 (72/72건 변경) |
+| lng | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: longitude) | 126.698206251 | 126.698206 | 72 | 정제됨 (72/72건 변경) |
+| area_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (72/72건에 값) |
+| category | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (72/72건에 값) |
 | tel | [TXT] NFC 정규화, 앞뒤 공백 제거, 연속 공백을 1칸으로 (정규식 `\\s+`) | (빈 값) | (빈 값) | 0 | 검증 통과, 값 변경 없음 |
-| name_comparison_key | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | — (신규) | 신규 생성 (26/26건에 값) |
-| name_parenthetical | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 히로쓰 가옥 | — (신규) | 신규 생성 (2/26건에 값) |
-| name_main | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 군산 신흥동 일본식가옥 | — (신규) | 신규 생성 (2/26건에 값) |
-| name_legal_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | (빈 값) | — (신규) | 신규 생성 (0/26건에 값) |
-| name_facility_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | (빈 값) | — (신규) | 신규 생성 (0/26건에 값) |
+| name_comparison_key | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | — (신규) | 신규 생성 (72/72건에 값) |
+| name_parenthetical | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 히로쓰 가옥 | — (신규) | 신규 생성 (3/72건에 값) |
+| name_main | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 군산 신흥동 일본식가옥 | — (신규) | 신규 생성 (3/72건에 값) |
+| name_legal_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | (빈 값) | — (신규) | 신규 생성 (0/72건에 값) |
+| name_facility_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | (빈 값) | — (신규) | 신규 생성 (0/72건에 값) |
 | addr_norm | [ADDR] 괄호·쉼표 앞뒤 공백 정리 (정규식). 도로명 자체는 고치지 않음 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 0 | 검증 통과, 값 변경 없음 |
-| k3_addr_type | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road | — (신규) | 신규 생성 (26/26건에 값) |
-| k3_quality_flag | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | (빈 값) | — (신규) | 신규 생성 (0/26건에 값) |
-| k3_official_validation | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | not_validated | — (신규) | 고정값 기록 (26건) |
-| k2_status | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | ok | — (신규) | 신규 생성 (26/26건에 값) |
-| k2_note | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | (빈 값) | — (신규) | 신규 생성 (0/26건에 값) |
-| k2_crs_status | [CRS] 원천이 WGS84를 선언했는지에 따라 declared/assumed 기록 | (정제 전 컬럼 없음) | declared_wgs84 | — (신규) | 고정값 기록 (26건) |
-| routable | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | Y | — (신규) | 신규 생성 (26/26건에 값) |
-| k1_code_level | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | dong | — (신규) | 신규 생성 (26/26건에 값) |
-| k1_match_status | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | EXACT | — (신규) | 신규 생성 (26/26건에 값) |
-| k1_beopjeong_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (15/26건에 값) · 보류 11 |
-| k1_sigungu_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213000000 | — (신규) | 신규 생성 (26/26건에 값) |
-| k1_matched_name | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 나운동 | — (신규) | 신규 생성 (26/26건에 값) |
-| k1_evidence | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road_ref_paren_dong | — (신규) | 신규 생성 (26/26건에 값) |
-| k1_note | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 구영1길 17 | 주소에 법정동명 없음(도로명만 또는 시군구까지) | — (신규) | 신규 생성 (11/26건에 값) |
-| k1_in_gunsan | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | Y | — (신규) | 신규 생성 (26/26건에 값) |
+| k3_addr_type | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road | — (신규) | 신규 생성 (72/72건에 값) |
+| k3_quality_flag | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | (빈 값) | — (신규) | 신규 생성 (0/72건에 값) |
+| k3_official_validation | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | not_validated | — (신규) | 고정값 기록 (72건) |
+| k2_status | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | ok | — (신규) | 신규 생성 (72/72건에 값) |
+| k2_note | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | (빈 값) | — (신규) | 신규 생성 (0/72건에 값) |
+| k2_crs_status | [CRS] 원천이 WGS84를 선언했는지에 따라 declared/assumed 기록 | (정제 전 컬럼 없음) | declared_wgs84 | — (신규) | 고정값 기록 (72건) |
+| routable | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | Y | — (신규) | 신규 생성 (72/72건에 값) |
+| k1_code_level | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | dong | — (신규) | 신규 생성 (72/72건에 값) |
+| k1_match_status | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | EXACT | — (신규) | 신규 생성 (72/72건에 값) |
+| k1_beopjeong_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (32/72건에 값) · 보류 40 |
+| k1_sigungu_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213000000 | — (신규) | 신규 생성 (72/72건에 값) |
+| k1_matched_name | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 나운동 | — (신규) | 신규 생성 (72/72건에 값) |
+| k1_evidence | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road_ref_paren_dong | — (신규) | 신규 생성 (72/72건에 값) |
+| k1_note | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 대학로 558 | 주소에 법정동명 없음(도로명만 또는 시군구까지) | — (신규) | 신규 생성 (40/72건에 값) |
+| k1_in_gunsan | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | Y | — (신규) | 신규 생성 (72/72건에 값) |
 | category_source | NO_OP — 정제 불필요, 값 그대로 전달 (원본: normalized_category) | food | food | 0 | NO_OP |
-| k5_skos_concept_id | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (26/26건에 값) |
-| k5_skos_label_ko | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | 음식점 | — (신규) | 신규 생성 (26/26건에 값) |
-| k5_parent | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:place | — (신규) | 신규 생성 (26/26건에 값) |
-| tourapi_area_code | NO_OP — 정제 불필요, 값 그대로 전달 (원본: area_code) | 37 | 37 | 0 | NO_OP |
-| tourapi_sigungu_code | NO_OP — 정제 불필요, 값 그대로 전달 (원본: sigungu_code) | 2 | 2 | 0 | NO_OP |
-| tourapi_ldong_regn_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongRegnCd) | 52 | 52 | — (신규) | 신규 생성 (26/26건에 값) |
-| tourapi_ldong_signgu_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongSignguCd) | 130 | 130 | — (신규) | 신규 생성 (26/26건에 값) |
-| k1_source_sigungu_check | [K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: raw.lDongSignguCd) | 130 | agree | — (신규) | 신규 생성 (26/26건에 값) |
-| k4_created_iso | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: created_time) | 20181121202811 | 2018-11-21T20:28:11 | 26 | 정제됨 (26/26건 변경) |
-| k4_created_status | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: created_time) | 20181121202811 | ok | — (신규) | 신규 생성 (26/26건에 값) |
-| k4_modified_iso | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modified_time) | 20250311140711 | 2025-03-11T14:07:11 | 26 | 정제됨 (26/26건 변경) |
-| k4_modified_status | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modified_time) | 20250311140711 | ok | — (신규) | 신규 생성 (26/26건에 값) |
+| k5_skos_concept_id | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (72/72건에 값) |
+| k5_skos_label_ko | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | 음식점 | — (신규) | 신규 생성 (72/72건에 값) |
+| k5_parent | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:place | — (신규) | 신규 생성 (72/72건에 값) |
+| tourapi_area_code | [LEGACY] 정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값) (원본: area_code) | 52 | (빈 값) | 46 | 정제됨 (46/72건 변경) |
+| tourapi_sigungu_code | [LEGACY] 정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값) (원본: sigungu_code) | 130 | (빈 값) | 46 | 정제됨 (46/72건 변경) |
+| tourapi_ldong_regn_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongRegnCd) | 52 | 52 | — (신규) | 신규 생성 (72/72건에 값) |
+| tourapi_ldong_signgu_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongSignguCd) | 130 | 130 | — (신규) | 신규 생성 (72/72건에 값) |
+| k1_source_sigungu_check | [K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: raw.lDongSignguCd) | 130 | agree | — (신규) | 신규 생성 (72/72건에 값) |
+| k4_created_iso | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: created_time) | 20181121202811 | 2018-11-21T20:28:11 | 72 | 정제됨 (72/72건 변경) |
+| k4_created_status | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: created_time) | 20181121202811 | ok | — (신규) | 신규 생성 (72/72건에 값) |
+| k4_modified_iso | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modified_time) | 20250311140711 | 2025-03-11T14:07:11 | 72 | 정제됨 (72/72건 변경) |
+| k4_modified_status | [TIME] 14자리·8자리·공백 구분·소수 초 형식을 ISO-8601로 변환. 시간대는 붙이지 않음 (원본: modified_time) | 20250311140711 | ok | — (신규) | 신규 생성 (72/72건에 값) |
 | lclsSystm1 | NO_OP — 정제 불필요, 값 그대로 전달 | FD | FD | 0 | NO_OP |
 | lclsSystm2 | NO_OP — 정제 불필요, 값 그대로 전달 | FD01 | FD01 | 0 | NO_OP |
 | lclsSystm3 | NO_OP — 정제 불필요, 값 그대로 전달 | FD010100 | FD010100 | 0 | NO_OP |
@@ -734,7 +735,7 @@
 
 ### Pet Tour 반려동물 동반 관광정보 — 52개 컬럼
 
-정제 전 `data/normalized/tourapi_gunsan_pet_normalized.json` → 정제 후 `data/clean/pet_tour.csv` · 비교 레코드 115건 · 값 변경 2 / 신규 31 / 검증만 14 / NO_OP 5 · Skill `jdt-p4-clean` · 단계 `scripts/clean/04_clean_pet_tour.py`
+정제 전 `data/normalized/tourapi_gunsan_pet_normalized.json` → 정제 후 `data/clean/pet_tour.csv` · 비교 레코드 114건 · 값 변경 2 / 신규 31 / 검증만 14 / NO_OP 5 · Skill `jdt-p4-clean` · 단계 `scripts/clean/04_clean_pet_tour.py`
 
 | 컬럼명 | 정제·전처리 내용 | 정제 전 예시 | 정제 후 예시 | 변경 건수 | 결과 |
 |---|---|---|---|---:|---|
@@ -742,42 +743,42 @@
 | name | NO_OP — 정제 불필요, 값 그대로 전달 | 갈비스토리 | 갈비스토리 | 0 | NO_OP |
 | name_norm | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | 0 | 검증 통과, 값 변경 없음 |
 | addr | [TXT] NFC 정규화, 앞뒤 공백 제거, 연속 공백을 1칸으로 (정규식 `\\s+`) (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 0 | 검증 통과, 값 변경 없음 |
-| lat | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | 35.967925 | 115 | 정제됨 (115/115건 변경) |
-| lng | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: longitude) | 126.6982062510 | 126.698206 | 115 | 정제됨 (115/115건 변경) |
-| area_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (115/115건에 값) |
-| category | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (115/115건에 값) |
+| lat | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | 35.967925 | 114 | 정제됨 (114/114건 변경) |
+| lng | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: longitude) | 126.6982062510 | 126.698206 | 114 | 정제됨 (114/114건 변경) |
+| area_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (114/114건에 값) |
+| category | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (114/114건에 값) |
 | tel | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | (빈 값) | — (신규) | 고정값 기록 (0건) |
-| name_comparison_key | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | — (신규) | 신규 생성 (115/115건에 값) |
-| name_parenthetical | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 히로쓰 가옥 | — (신규) | 신규 생성 (13/115건에 값) |
-| name_main | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 군산 신흥동 일본식가옥 | — (신규) | 신규 생성 (15/115건에 값) |
-| name_legal_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | (빈 값) | — (신규) | 신규 생성 (0/115건에 값) |
-| name_facility_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 근대건축관 (구)조선은행군산지점 | 지점 | — (신규) | 신규 생성 (3/115건에 값) |
+| name_comparison_key | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | 갈비스토리 | — (신규) | 신규 생성 (114/114건에 값) |
+| name_parenthetical | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 히로쓰 가옥 | — (신규) | 신규 생성 (13/114건에 값) |
+| name_main | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 군산 신흥동 일본식가옥(히로쓰 가옥) | 군산 신흥동 일본식가옥 | — (신규) | 신규 생성 (15/114건에 값) |
+| name_legal_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 갈비스토리 | (빈 값) | — (신규) | 신규 생성 (0/114건에 값) |
+| name_facility_suffix | [NAME] N1 공백·N2 NFC·N3 괄호 분리·N4 법인격 분리·N5 지점 표기 분리·N6 비교키 (정규식) (원본: name) | 근대건축관 (구)조선은행군산지점 | 지점 | — (신규) | 신규 생성 (3/114건에 값) |
 | addr_norm | [ADDR] 괄호·쉼표 앞뒤 공백 정리 (정규식). 도로명 자체는 고치지 않음 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 0 | 검증 통과, 값 변경 없음 |
-| k3_addr_type | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road | — (신규) | 신규 생성 (115/115건에 값) |
-| k3_quality_flag | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | (빈 값) | — (신규) | 신규 생성 (0/115건에 값) |
-| k3_official_validation | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | not_validated | — (신규) | 고정값 기록 (115건) |
-| k2_status | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | ok | — (신규) | 신규 생성 (115/115건에 값) |
-| k2_note | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | (빈 값) | — (신규) | 신규 생성 (0/115건에 값) |
-| k2_crs_status | [CRS] 원천이 WGS84를 선언했는지에 따라 declared/assumed 기록 | (정제 전 컬럼 없음) | declared_wgs84 | — (신규) | 고정값 기록 (115건) |
-| routable | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | Y | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_code_level | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | dong | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_match_status | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | EXACT | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_beopjeong_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (55/115건에 값) · 보류 60 |
-| k1_sigungu_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213000000 | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_matched_name | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 나운동 | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_evidence | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road_ref_paren_dong | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_note | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 개정면 금강로 470 | 읍·면까지만 확인(리 미상) | — (신규) | 신규 생성 (60/115건에 값) |
-| k1_in_gunsan | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | Y | — (신규) | 신규 생성 (115/115건에 값) |
+| k3_addr_type | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road | — (신규) | 신규 생성 (114/114건에 값) |
+| k3_quality_flag | [ADDRTYPE] 정규식과 K1 판정으로 jibun/road/admin_only/sigungu_only 분류, 도로명 분절 의심 표시 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | (빈 값) | — (신규) | 신규 생성 (0/114건에 값) |
+| k3_official_validation | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | not_validated | — (신규) | 고정값 기록 (114건) |
+| k2_status | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | ok | — (신규) | 신규 생성 (114/114건에 값) |
+| k2_note | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | (빈 값) | — (신규) | 신규 생성 (0/114건에 값) |
+| k2_crs_status | [CRS] 원천이 WGS84를 선언했는지에 따라 declared/assumed 기록 | (정제 전 컬럼 없음) | declared_wgs84 | — (신규) | 고정값 기록 (114건) |
+| routable | [COORD] 문자열→실수, 국내 범위(위도 33~39, 경도 124~132) 검증, 축 뒤바뀜 교정, 소수 6자리 반올림 (원본: latitude) | 35.9679251522 | Y | — (신규) | 신규 생성 (114/114건에 값) |
+| k1_code_level | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | dong | — (신규) | 신규 생성 (114/114건에 값) |
+| k1_match_status | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | EXACT | — (신규) | 신규 생성 (114/114건에 값) |
+| k1_beopjeong_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213014400 | — (신규) | 신규 생성 (55/114건에 값) · 보류 59 |
+| k1_sigungu_code | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 5213000000 | — (신규) | 신규 생성 (114/114건에 값) |
+| k1_matched_name | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | 전북특별자치도 군산시 나운동 | — (신규) | 신규 생성 (114/114건에 값) |
+| k1_evidence | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | road_ref_paren_dong | — (신규) | 신규 생성 (114/114건에 값) |
+| k1_note | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 개정면 금강로 470 | 읍·면까지만 확인(리 미상) | — (신규) | 신규 생성 (59/114건에 값) |
+| k1_in_gunsan | [K1] 주소에 적힌 법정동명을 법정동코드표와 대조해 10자리 코드와 매칭 수준 기록 (원본: address) | 전북특별자치도 군산시 하나운1길 15 (나운동) | Y | — (신규) | 신규 생성 (114/114건에 값) |
 | category_source | NO_OP — 정제 불필요, 값 그대로 전달 (원본: normalized_category) | food | food | 0 | NO_OP |
-| k5_skos_concept_id | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (115/115건에 값) |
-| k5_skos_label_ko | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | 음식점 | — (신규) | 신규 생성 (115/115건에 값) |
-| k5_parent | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:place | — (신규) | 신규 생성 (115/115건에 값) |
-| tourapi_ldong_regn_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongRegnCd) | 52 | 52 | — (신규) | 신규 생성 (115/115건에 값) |
-| tourapi_ldong_signgu_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongSignguCd) | 130 | 130 | — (신규) | 신규 생성 (115/115건에 값) |
-| k1_source_sigungu_check | [K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: raw.lDongSignguCd) | 130 | agree | — (신규) | 신규 생성 (115/115건에 값) |
-| k4_status | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | no_time_field | — (신규) | 고정값 기록 (115건) |
+| k5_skos_concept_id | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (114/114건에 값) |
+| k5_skos_label_ko | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | 음식점 | — (신규) | 신규 생성 (114/114건에 값) |
+| k5_parent | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:place | — (신규) | 신규 생성 (114/114건에 값) |
+| tourapi_ldong_regn_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongRegnCd) | 52 | 52 | — (신규) | 신규 생성 (114/114건에 값) |
+| tourapi_ldong_signgu_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongSignguCd) | 130 | 130 | — (신규) | 신규 생성 (114/114건에 값) |
+| k1_source_sigungu_check | [K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: raw.lDongSignguCd) | 130 | agree | — (신규) | 신규 생성 (114/114건에 값) |
+| k4_status | [CONST] 검증 상태·출처를 나타내는 고정값 | (정제 전 컬럼 없음) | no_time_field | — (신규) | 고정값 기록 (114건) |
 | pet_data_status | NO_OP — 정제 불필요, 값 그대로 전달 | NO_DATA | NO_DATA | 0 | NO_OP |
-| pet_data_note | [FLAG] 결측·중복·이상 조건을 지우지 않고 표시 컬럼으로 기록 (원본: pet_data_status) | NO_DATA | NO_DATA는 동반 불가 확정이 아님; 미확인 상태 | — (신규) | 신규 생성 (111/115건에 값) |
+| pet_data_note | [FLAG] 결측·중복·이상 조건을 지우지 않고 표시 컬럼으로 기록 (원본: pet_data_status) | NO_DATA | NO_DATA는 동반 불가 확정이 아님; 미확인 상태 | — (신규) | 신규 생성 (110/114건에 값) |
 | pet_allowed | [TYPE] JSON 값(null·boolean)을 CSV 문자열로 기록, null은 빈 값 | True | True | 0 | 검증 통과, 값 변경 없음 |
 | acmpy_type | [TYPE] JSON 값(null·boolean)을 CSV 문자열로 기록, null은 빈 값 | 전구역 동반가능 | 전구역 동반가능 | 0 | 검증 통과, 값 변경 없음 |
 | acmpy_psbl_cpam | [TYPE] JSON 값(null·boolean)을 CSV 문자열로 기록, null은 빈 값 | 전 견종 동반 가능 | 전 견종 동반 가능 | 0 | 검증 통과, 값 변경 없음 |
@@ -960,10 +961,10 @@
 
 | 수집원 | 정제 전 파일 | 정제 전 행 수 | 정제된 사본 | 정제 후 행 수 | 차이 |
 |---|---|---:|---|---:|---|
-| TourAPI 관광명소 | data/filtered/gunsan/tourapi_gunsan.csv | 115 | data/clean/tour_spots.csv | 115 | 없음 |
-| Accessibility 무장애 관광정보 | data/filtered/gunsan/accessibility_gunsan.csv | 26 | data/clean/accessibility.csv | 26 | 없음 |
+| TourAPI 관광명소 | data/filtered/gunsan/tourapi_gunsan.csv | 330 | data/clean/tour_spots.csv | 330 | 없음 |
+| Accessibility 무장애 관광정보 | data/filtered/gunsan/accessibility_gunsan.csv | 72 | data/clean/accessibility.csv | 72 | 없음 |
 | Foodservice 음식점·카페·제과점 | data/raw/foodservice/foodservice_gunsan_raw.csv | 18,404 | data/clean/foodservice.csv | 5,975 | 12,429행은 서비스 범위 밖 (data/review/foodservice_excluded.csv). 폐업제외=12051; 업종스코프밖=378; 중복=0 |
-| Pet Tour 반려동물 동반 관광정보 | data/normalized/tourapi_gunsan_pet_normalized.json | 115 | data/clean/pet_tour.csv | 115 | 없음 |
+| Pet Tour 반려동물 동반 관광정보 | data/normalized/tourapi_gunsan_pet_normalized.json | 115 | data/clean/pet_tour.csv | 114 | 1행은 서비스 범위 밖 (data/review/foodservice_excluded.csv). 원천에 시간 속성 없음; 군산 범위 밖 조회 결과 1건은 review |
 | 군산시 주차장 | data/normalized/parking_gunsan_normalized.csv | 176 | data/clean/parking.csv | 176 | 없음 |
 | 법정동코드 | data/raw/beopjeongdong/국토교통부_전국 법정동_20260630.csv | 20,561 | data/normalized/beopjeongdong_normalized.csv | 20,561 | 없음 |
 | 지역별 관광명소 | data/normalized/tourist_spots_all_normalized.csv | 500 | data/clean/tourist_spots_all_sample.csv | 500 | 없음 |
@@ -982,7 +983,7 @@
 | 수집원 | 전체 컬럼 | 값이 바뀐 컬럼 | 새로 만든 컬럼 | 검증만 | NO_OP | 정제 수행 컬럼 (NO_OP 제외) |
 |---|---:|---:|---:|---:|---:|---:|
 | TourAPI 관광명소 | 54 | 4 | 34 | 4 | 12 | 42 |
-| Accessibility 무장애 관광정보 | 105 | 4 | 30 | 5 | 66 | 39 |
+| Accessibility 무장애 관광정보 | 105 | 6 | 30 | 5 | 64 | 41 |
 | Foodservice 음식점·카페·제과점 | 48 | 5 | 32 | 10 | 1 | 47 |
 | Pet Tour 반려동물 동반 관광정보 | 52 | 2 | 31 | 14 | 5 | 47 |
 | 군산시 주차장 | 65 | 3 | 29 | 30 | 3 | 62 |
@@ -997,10 +998,10 @@
 
 | 수집원 | 정제 전 행 | 정제 후 행 | 비교 가능한 값 | 변경된 값 | 변경률 | 정제 전 유효값 | 정제 후 유효값 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| TourAPI 관광명소 | 115 | 115 | 2,300 | 460 | 20.0% | 50.0% | 100.0% |
-| Accessibility 무장애 관광정보 | 26 | 26 | 1,950 | 104 | 5.33% | 50.0% | 100.0% |
+| TourAPI 관광명소 | 330 | 330 | 6,600 | 1,296 | 19.64% | 50.0% | 99.96% |
+| Accessibility 무장애 관광정보 | 72 | 72 | 5,400 | 380 | 7.04% | 50.0% | 100.0% |
 | Foodservice 음식점·카페·제과점 | 18,404 | 5,975 | 95,600 | 28,715 | 30.04% | 44.43% | 99.99% |
-| Pet Tour 반려동물 동반 관광정보 | 115 | 115 | 2,415 | 230 | 9.52% | 66.67% | 100.0% |
+| Pet Tour 반려동물 동반 관광정보 | 115 | 114 | 2,394 | 228 | 9.52% | 66.67% | 100.0% |
 | 군산시 주차장 | 176 | 176 | 6,336 | 283 | 4.47% | 60.96% | 99.92% |
 | 법정동코드 | 20,561 | 20,561 | 164,488 | 0 | 0.0% | 100.0% | 100.0% |
 | 지역별 관광명소 | 500 | 500 | 14,000 | 2,469 | 17.64% | 49.48% | 99.2% |
@@ -1043,7 +1044,7 @@
 
 | 수집원 | PK | NAME | K1 | K2 | K3 | K4 | K5 | 전체 (전 → 후) | 개선 폭 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| TourAPI 관광명소 | 100.0 → 100.0 | 100.0 → 100.0 | 0.0 → 100.0 | 100.0 → 100.0 | 100.0 → 100.0 | 0.0 → 100.0 | 0.0 → 100.0 | 50.0% → 100.0% | +50.00%p |
+| TourAPI 관광명소 | 100.0 → 100.0 | 100.0 → 100.0 | 0.0 → 99.7 | 100.0 → 100.0 | 100.0 → 100.0 | 0.0 → 100.0 | 0.0 → 100.0 | 50.0% → 99.96% | +49.96%p |
 | Accessibility 무장애 관광정보 | 100.0 → 100.0 | 100.0 → 100.0 | 0.0 → 100.0 | 100.0 → 100.0 | 100.0 → 100.0 | 0.0 → 100.0 | 0.0 → 100.0 | 50.0% → 100.0% | +50.00%p |
 | Foodservice 음식점·카페·제과점 | 100.0 → 100.0 | 100.0 → 100.0 | 0.0 → 100.0 | 99.9 → 99.9 | 100.0 → 100.0 | 0.0 → 100.0 | 0.0 → 100.0 | 44.43% → 99.99% | +55.56%p |
 | Pet Tour 반려동물 동반 관광정보 | 100.0 → 100.0 | 100.0 → 100.0 | 0.0 → 100.0 | 100.0 → 100.0 | 100.0 → 100.0 | N/A | 0.0 → 100.0 | 66.67% → 100.0% | +33.33%p |

@@ -6,6 +6,7 @@ P4 정제 파이프라인 전체 실행.
 순서
   00 법정동코드 참조 데이터 정규화 (K1 기준표)
   01 TourAPI   02 Accessibility   03 Foodservice   04 Pet Tour   05 Parking
+  05a 군산 범위 상세정보 미수집 목록(API 호출 없음)
   06 추가 관광명소 500건 중복 대조 (장소 추가 없음)
   07 연결 후보 생성 (주차장 근접, 기존 매칭 후보 K1 재확인)
   08 K1~K5 지표·K1 실패 로그
@@ -13,11 +14,14 @@ P4 정제 파이프라인 전체 실행.
 산출물
   data/normalized/beopjeongdong_normalized.csv, data/filtered/gunsan/beopjeongdong_gunsan.csv
   data/clean/{tour_spots,accessibility,foodservice,foodservice_routable,pet_tour,parking}.csv
-  data/review/*, data/mapped/parking_nearby_candidates.csv
+  data/review/* (detail_collection_targets.csv 포함), data/mapped/parking_nearby_candidates.csv
   logs/wk05_clean_log.csv, wk05_input_sha256.csv, wk05_k_metrics.csv,
        wk05_k1_summary.csv, wk05_areacode_fail.csv
 
 사용: py -I -X utf8 scripts/clean/run_all.py
+
+군산 범위(data/filtered/gunsan/)는 이 파이프라인의 입력이다. 범위를 바꿀 때는 먼저
+scripts/filter/filter_gunsan.py --only tourapi,accessibility 를 실행하고 결과를 커밋한 뒤 이 파이프라인을 돌린다.
 """
 
 import csv
@@ -43,6 +47,10 @@ IMMUTABLE_INPUTS = [
     "data/raw/tourapi/tourapi_gunsan_all.json",
     "data/filtered/gunsan/tourapi_gunsan.csv",
     "data/filtered/gunsan/accessibility_gunsan.csv",
+    "data/raw/accessibility/accessibility_list.json",
+    "data/filtered/gunsan/tourapi_gunsan_source_items.json",
+    "data/filtered/gunsan/gunsan_scope_tourapi.csv",
+    "data/filtered/gunsan/gunsan_scope_accessibility.csv",
     "data/normalized/tourapi_gunsan_pet_normalized.json",
     "data/normalized/tourapi_normalized.csv",
     "data/normalized/parking_gunsan_normalized.csv",
@@ -61,6 +69,7 @@ STAGES = [
     "03_clean_foodservice",
     "04_clean_pet_tour",
     "05_clean_parking",
+    "05a_detail_collection_targets",
     "06_check_tourist_spots",
     "07_link_candidates",
 ]

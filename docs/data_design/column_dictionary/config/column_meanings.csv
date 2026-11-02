@@ -7,7 +7,7 @@ tourapi,lat,위도,실수,,K2 좌표,latitude ← mapy,"float 변환, 국내 범
 tourapi,lng,경도,실수,,K2 좌표,longitude ← mapx,"float 변환, 국내 범위(124~132) 검증, 소수 6자리 반올림. 결측이면 빈 값",,확정(코드 추적),
 tourapi,area_code,법정동코드 (확인된 가장 상세한 수준),문자열/코드,,K1 행정구역,addr_norm,scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조,"10자리 법정동코드. EXACT면 동·리 코드, PARTIAL이면 읍·면 또는 시군구 코드(군산시 5213000000)가 들어간다. TourAPI 자체 지역코드(37)가 아니다. 숫자 모양이지만 문자열",확정(코드 추적),
 tourapi,category,JDT 분류 개념 ID,문자열/식별자,,K5 분류,normalized_category ← contenttypeid,normalized_category 값을 그대로 사용,k5_skos_concept_id와 같은 값. 교안 기본 스키마의 category 자리,확정(코드 추적),
-tourapi,tel,전화번호,문자열,,서비스 속성,tourapi_gunsan_all.json tel,공백 정리,원본 JSON의 tel을 조회하지만 군산 115건 모두 비어 있음,확정(코드 추적),mask_phone
+tourapi,tel,전화번호,문자열,,서비스 속성,tourapi_gunsan_source_items.json tel,공백 정리,원천 JSON의 tel을 조회한다. 군산 330건 중 326건 비어 있음(4건 값 있음),확정(코드 추적),mask_phone
 tourapi,name_comparison_key,장소명 비교키 (공백 제거),문자열,,매칭 보조,name ← title,N6: name_norm에서 모든 공백 제거,이름 매칭 전용,확정(코드 추적),
 tourapi,name_parenthetical,장소명 괄호 안 내용,문자열,,매칭 보조,name ← title,N3: 첫 번째 괄호 안 문자열 분리 (원문에서 지우지 않음),괄호가 없으면 빈 값,확정(코드 추적),
 tourapi,name_main,주 명칭,문자열,,매칭 보조,name ← title,괄호·법인격·지점 표기를 뗀 나머지. 뗀 요소가 하나도 없으면 빈 값,,확정(코드 추적),
@@ -61,7 +61,7 @@ accessibility,lat,위도,실수,,K2 좌표,latitude ← mapy,"float 변환, 국�
 accessibility,lng,경도,실수,,K2 좌표,longitude ← mapx,"float 변환, 국내 범위(124~132) 검증, 소수 6자리 반올림. 결측이면 빈 값",,확정(코드 추적),
 accessibility,area_code,법정동코드 (확인된 가장 상세한 수준),문자열/코드,,K1 행정구역,addr_norm,scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조,"10자리 법정동코드. EXACT면 동·리 코드, PARTIAL이면 읍·면 또는 시군구 코드(군산시 5213000000)가 들어간다. TourAPI 자체 지역코드(37)가 아니다. 숫자 모양이지만 문자열",확정(코드 추적),
 accessibility,category,JDT 분류 개념 ID,문자열/식별자,,K5 분류,normalized_category ← contenttypeid,normalized_category 값을 그대로 사용,k5_skos_concept_id와 같은 값. 교안 기본 스키마의 category 자리,확정(코드 추적),
-accessibility,tel,전화번호,문자열,,서비스 속성,tel,공백 정리,군산 26건 모두 비어 있음,확정(코드 추적),mask_phone
+accessibility,tel,전화번호,문자열,,서비스 속성,tel,공백 정리,군산 72건 모두 비어 있음,확정(코드 추적),mask_phone
 accessibility,name_comparison_key,장소명 비교키 (공백 제거),문자열,,매칭 보조,name ← title,N6: name_norm에서 모든 공백 제거,이름 매칭 전용,확정(코드 추적),
 accessibility,name_parenthetical,장소명 괄호 안 내용,문자열,,매칭 보조,name ← title,N3: 첫 번째 괄호 안 문자열 분리 (원문에서 지우지 않음),괄호가 없으면 빈 값,확정(코드 추적),
 accessibility,name_main,주 명칭,문자열,,매칭 보조,name ← title,괄호·법인격·지점 표기를 뗀 나머지. 뗀 요소가 하나도 없으면 빈 값,,확정(코드 추적),
@@ -99,7 +99,7 @@ accessibility,k4_modified_status,수정일시 변환 상태,문자열/범주,,K4
 accessibility,lclsSystm1,신분류체계 대분류 코드,문자열/코드,,K5 분류 (보조),lclsSystm1,값 그대로,"한국관광공사 신분류체계 대분류 (예: FD 음식, VE 관광지). cat1~3과 별개 체계",확정(코드 추적),
 accessibility,lclsSystm2,신분류체계 중분류 코드,문자열/코드,,K5 분류 (보조),lclsSystm2,값 그대로,신분류체계 중분류,확정(코드 추적),
 accessibility,lclsSystm3,신분류체계 소분류 코드,문자열/코드,,K5 분류 (보조),lclsSystm3,값 그대로,신분류체계 소분류,확정(코드 추적),
-accessibility,detail_status,무장애 상세 수집 상태,문자열/범주,,품질 플래그,detail_status,값 그대로,군산 26건은 모두 fetched,확정(코드 추적),
+accessibility,detail_status,무장애 상세 수집 상태,문자열/범주,,품질 플래그,detail_status,값 그대로,군산 72건 중 fetched 27건·not_collected 45건,확정(코드 추적),
 accessibility,source,원천 시스템 식별자,문자열/범주,,출처(Provenance),source,값 그대로,,확정(코드 추적),
 accessibility,source_id,원천 식별자,문자열/식별자,,출처(Provenance),source_id,값 그대로,content_id와 같은 값,확정(코드 추적),
 accessibility,acc_wheelchair_raw,휠체어 대여 — 원문,문자열,,서비스 속성 (무장애),acc_wheelchair_raw ← detailWithTour2.wheelchair,값 그대로 보존,무장애 여행정보 상세 API가 준 설명 원문. 예: '대여가능',확정(원천 필드),

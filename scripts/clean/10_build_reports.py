@@ -15,6 +15,7 @@ logs/wk05_*.csv 의 실측값으로 문서와 카탈로그를 만든다. 수치�
 
 import csv
 import html
+import json
 import re
 import sys
 from collections import Counter
@@ -31,6 +32,12 @@ REPORT_MD = ROOT / "docs" / "data_audit" / "p4_remediation_report_2026-10-13.md"
 NOTION_MD = ROOT / "docs" / "data_design" / "12_notion_submission_summary.md"
 NOTION_HTML = ROOT / "docs" / "data_design" / "12_notion_submission_summary.html"
 CATALOG = ROOT / "data" / "metadata" / "datasets.csv"
+CLEAN = ROOT / "data" / "clean"
+FILTER_MANIFEST = ROOT / "data" / "filtered" / "gunsan" / "filter_manifest.json"
+SCOPE_REVIEW = ROOT / "data" / "review" / "gunsan_scope_review.csv"
+DETAIL_TARGETS = ROOT / "data" / "review" / "detail_collection_targets.csv"
+CANDIDATES = ROOT / "docs" / "data_audit" / "place_match_candidates.csv"
+NEARBY = ROOT / "data" / "mapped" / "parking_nearby_candidates.csv"
 
 PLACES = ["TourAPI", "Accessibility", "Foodservice", "PetTour", "Parking"]
 TOURIST = "TouristSpotsAll(검증용·장소 미포함)"
@@ -49,6 +56,16 @@ class Facts:
         self.log = {r["dataset"]: r for r in read_csv(LOGS / "wk05_clean_log.csv")}
         self.validation = read_csv(LOGS / "wk05_validation.csv")
         self.run_at = next(iter(self.log.values()))["run_at"]
+        with open(FILTER_MANIFEST, encoding="utf-8") as f:
+            self.scope = json.load(f)["datasets"]
+        self.clean = {f: read_csv(CLEAN / f) for f in ("tour_spots.csv", "accessibility.csv", "pet_tour.csv",
+                                                       "foodservice.csv", "parking.csv")}
+        self.scope_review = read_csv(SCOPE_REVIEW) if SCOPE_REVIEW.exists() else []
+        self.targets = read_csv(DETAIL_TARGETS) if DETAIL_TARGETS.exists() else []
+        self.input_hashes = read_csv(LOGS / "wk05_input_sha256.csv")
+        self.candidates = read_csv(CANDIDATES)
+        self.pet_status = Counter(r["pet_data_status"] for r in self.clean["pet_tour.csv"])
+        self.acc_fetched = sum(r["detail_status"] == "fetched" for r in self.clean["accessibility.csv"])
 
     def n(self, ds, key, metric) -> int:
         return int(self.metrics[(ds, key, metric)]["numerator"])
@@ -123,18 +140,72 @@ def k5_table(F: Facts) -> str:
 
 def count_table(F: Facts) -> str:
     fs = F.note("Foodservice")
+    sc_t, sc_a = F.scope["tourapi"], F.scope["accessibility"]
     rows = [
-        ["TourAPI", "49,613 (전국 정규화)", 115, F.rows("TourAPI"), 0, F.n("TourAPI", "K2", "routable")],
-        ["Accessibility", "9,629 (전국 정규화)", 26, F.rows("Accessibility"), 0, F.n("Accessibility", "K2", "routable")],
+        ["TourAPI", f"{sc_t['total_rows']:,} (전국 정규화)", f"{sc_t['gunsan_rows']:,} (근거 충돌 검토 {sc_t['review_rows']})",
+         F.rows("TourAPI"), F.log["TourAPI"]["review_rows"], F.n("TourAPI", "K2", "routable")],
+        ["Accessibility", f"{sc_a['total_rows']:,} (전국 정규화)", f"{sc_a['gunsan_rows']:,} (상세 수집 {F.acc_fetched})",
+         F.rows("Accessibility"), F.log["Accessibility"]["review_rows"], F.n("Accessibility", "K2", "routable")],
         ["Foodservice", f"{int(F.log['Foodservice']['input_rows']):,} (군산 원시)",
          f"{F.rows('Foodservice'):,} (영업 중·서비스 업종)", f"{F.rows('Foodservice'):,}",
          f"{int(F.log['Foodservice']['review_rows']):,} (폐업 {int(fs['폐업제외']):,} + 업종 밖 {fs['업종스코프밖']})",
          f"{F.n('Foodservice', 'K2', 'routable'):,} (좌표 없는 {fs['좌표결측(보존·보류)']}건은 정제 결과에 남기고 위치 계산에서만 보류)"],
-        ["Pet Tour", "115 (군산만 수집)", 115, F.rows("PetTour"), 0, F.n("PetTour", "K2", "routable")],
-        ["Parking", "176 (제공된 정규화 파일; 원시 파일 없음)", 176, F.rows("Parking"), 0,
+        ["Pet Tour", f"{int(F.log['PetTour']['input_rows']):,} (2026-10-06 군산 조회분)",
+         f"{F.rows('PetTour')} (정보 있음 {F.pet_status['AVAILABLE']})", F.rows("PetTour"),
+         f"{F.log['PetTour']['review_rows']} (군산 범위 밖)", F.n("PetTour", "K2", "routable")],
+        ["Parking", f"{int(F.log['Parking']['input_rows'])} (제공된 정규화 파일; 원시 파일 없음)", F.rows("Parking"),
+         F.rows("Parking"), F.log["Parking"]["review_rows"],
          f"{F.n('Parking', 'K2', 'routable')} (좌표 없는 1건 보존)"],
     ]
-    return table(["데이터셋", "원본·정규화", "군산 대상", "정제(Clean)", "서비스 범위 밖(Review)", "위치 계산 가능"], rows)
+    return table(["데이터셋", "원본·정규화", "군산 대상", "정제(Clean)", "범위 밖·제외(Review)", "위치 계산 가능"], rows)
+
+
+def scope_table(F: Facts) -> str:
+    """군산 범위 판정 결과(scripts/filter/filter_gunsan.py 매니페스트)."""
+    rows = []
+    for key, label in (("tourapi", "TourAPI"), ("accessibility", "Accessibility")):
+        s = F.scope[key]
+        conf = s.get("confidence", {})
+        rows.append([label, f"{s['total_rows']:,}", f"{s['legacy_rule_rows']:,}", f"{s['gunsan_rows']:,}",
+                     f"높음 {conf.get('high', 0)} · 중간 {conf.get('medium', 0)} · 낮음 {conf.get('low', 0)}",
+                     s["recovered_vs_legacy_rule"], s["review_rows"]])
+    out = table(["원천", "전국 레코드", "구 지역코드(37·2) 레코드", "군산 범위", "판정 신뢰 수준",
+                 "구 규칙 대비 복구", "근거 충돌 → 검토"], rows)
+    if F.scope_review:
+        out += "\n\n" + table(["데이터셋", "contentid", "이름", "주소", "판정 근거"],
+                              [[r["dataset"], r["contentid"], r["title"], r["address"], r["reason"]]
+                               for r in F.scope_review])
+    return out
+
+
+def distinct_table(F: Facts) -> str:
+    """전국·군산·고유 장소·연결 관계·정제·제외 건수를 구분한다."""
+    tour = {r["content_id"] for r in F.clean["tour_spots.csv"]}
+    acc = {r["content_id"] for r in F.clean["accessibility.csv"]}
+    pet = {r["content_id"] for r in F.clean["pet_tour.csv"]}
+    contentid_places = tour | acc | pet
+    fs, pk = F.rows("Foodservice"), F.rows("Parking")
+    cand = Counter(r["status"] for r in F.candidates)
+    heur = sum(v for k, v in cand.items() if k != "CONFIRMED")
+    t_acc = sum(r["dataset"] == "Accessibility" for r in F.targets)
+    t_pet = sum(r["dataset"] == "PetTour" for r in F.targets)
+    rows = [
+        ["전국 레코드", f"TourAPI {F.scope['tourapi']['total_rows']:,} · 무장애 {F.scope['accessibility']['total_rows']:,}",
+         "전국 정규화본. 군산 판정의 모집단"],
+        ["군산 범위 레코드", f"TourAPI {len(tour):,} · 무장애 {len(acc):,} · 반려동물 조회 {len(pet):,} · Foodservice {fs:,} · 주차장 {pk:,}",
+         f"합계 {F.total_places():,}건은 같은 장소를 여러 원천에서 센 값이다"],
+        ["고유 장소(병합 전)", f"{len(contentid_places) + fs + pk:,}",
+         f"contentid 장소 {len(contentid_places):,} + Foodservice {fs:,} + 주차장 {pk:,}. TourAPI와 Foodservice 사이 중복은 아직 확정하지 않았다"],
+        ["contentid 동일 연결", f"TourAPI↔무장애 {len(tour & acc):,} · TourAPI↔반려동물 조회 {len(tour & pet):,}(정보 있음 {F.pet_status['AVAILABLE']})",
+         "같은 식별자이므로 확정 연결"],
+        ["기존 매칭 후보 파일", f"{len(F.candidates)}건(CONFIRMED {cand['CONFIRMED']} · 휴리스틱 {heur})",
+         "2026-10-12 생성. 당시 군산 115곳 기준이며 상태는 바꾸지 않았다. 신규 장소는 매칭하지 않았다"],
+        ["주차장 근접 후보", f"{int(F.log['LinkCandidates']['review_rows']):,}", "반경 300m·최대 3곳, 전부 CANDIDATE"],
+        ["정제에서 제외·보류", f"Foodservice {int(F.log['Foodservice']['review_rows']):,} · 반려동물 범위 밖 {F.log['PetTour']['review_rows']} · 지역 근거 충돌 {len(F.scope_review)}",
+         "원본에서 지우지 않고 data/review/에 남김"],
+        ["상세정보 수집 대상", f"무장애 {t_acc} · 반려동물 {t_pet}", "API 호출이 필요해 수집하지 않음(data/review/detail_collection_targets.csv)"],
+    ]
+    return table(["구분", "건수", "설명"], rows)
 
 
 def validation_table(F: Facts) -> str:
@@ -212,24 +283,27 @@ def build_rules(F: Facts) -> str:
     ]
     outputs = [
         ["`data/normalized/beopjeongdong_normalized.csv`", "법정동코드 참조(전국)", f"{F.rows('Beopjeongdong(reference)'):,}"],
-        ["`data/filtered/gunsan/beopjeongdong_gunsan.csv`", "법정동코드 참조(군산)", 140],
+        ["`data/filtered/gunsan/beopjeongdong_gunsan.csv`", "법정동코드 참조(군산)", F.note("Beopjeongdong(reference)").get("군산", "로그 참조")],
         ["`data/clean/tour_spots.csv`", "TourAPI 군산", F.rows("TourAPI")],
         ["`data/clean/accessibility.csv`", "Accessibility 군산", F.rows("Accessibility")],
         ["`data/clean/foodservice.csv`", "Foodservice 영업 중·서비스 업종 전체", f"{F.rows('Foodservice'):,}"],
         ["`data/clean/foodservice_routable.csv`", "위 중 좌표가 유효한 업소", f"{F.n('Foodservice', 'K2', 'routable'):,}"],
-        ["`data/clean/pet_tour.csv`", "Pet Tour 군산", F.rows("PetTour")],
+        ["`data/clean/pet_tour.csv`", "Pet Tour 군산 범위 조회분", F.rows("PetTour")],
+        ["`data/review/pet_tour_review.csv`", "군산 범위 밖 반려동물 조회분(삭제하지 않음)", F.log["PetTour"]["review_rows"]],
+        ["`data/review/gunsan_scope_review.csv`", "지역 근거가 충돌해 군산 범위에서 뺀 장소", len(F.scope_review)],
+        ["`data/review/detail_collection_targets.csv`", "API로 받아야 할 상세정보 목록(호출 안 함)", len(F.targets)],
         ["`data/clean/parking.csv`", "군산 공영주차장", F.rows("Parking")],
         ["`data/review/foodservice_excluded.csv`", "Foodservice 서비스 범위 밖", f"{int(F.log['Foodservice']['review_rows']):,}"],
         ["`data/review/foodservice_coord_hold.csv`", "좌표 없어 위치 계산 보류(정제 결과에는 존재)", fs["좌표결측(보존·보류)"]],
         ["`data/review/parking_review.csv`", "품질 표시가 붙은 주차장(정제 결과에는 존재)", "로그 참조"],
-        ["`data/review/tourist_spots_all_dedup.csv`", "추가 관광명소 500건 판정", 500],
-        ["`data/review/place_match_k1_recheck.csv`", "기존 연결 후보 192건 + K1·거리 신뢰 수준(상태 불변)", 192],
+        ["`data/review/tourist_spots_all_dedup.csv`", "추가 관광명소 판정", F.log["TouristSpotsAll(check)"]["input_rows"]],
+        ["`data/review/place_match_k1_recheck.csv`", "기존 연결 후보 + K1·거리 신뢰 수준(상태 불변)", F.log["LinkCandidates"]["input_rows"]],
         ["`data/mapped/parking_nearby_candidates.csv`", "장소별 반경 300m 주차장 후보(전부 CANDIDATE)",
          f"{int(F.log['LinkCandidates']['review_rows']):,}"],
         ["`logs/wk05_clean_log.csv`", "단계별 건수 로그", len(F.log)],
         ["`logs/wk05_k_metrics.csv`", "K1~K5·N 지표(이 문서 수치의 출처)", len(F.metrics)],
         ["`logs/wk05_areacode_fail.csv`", "상세 법정동을 얻지 못한 레코드", "로그 참조"],
-        ["`logs/wk05_input_sha256.csv`", "입력 파일 실행 전후 해시", "14"],
+        ["`logs/wk05_input_sha256.csv`", "입력 파일 실행 전후 해시", len(F.input_hashes)],
         ["`logs/wk05_validation.csv`", "검증 결과", len(F.validation)],
     ]
     return f"""# JDT 데이터 정제 규칙서 (P4)
@@ -320,7 +394,8 @@ def build_report(F: Facts) -> str:
         ["이름 정규화 N4", "`(유)금강장례예식장`의 `(유)`가 괄호 내용(N3)으로 분리됨", "법인격을 먼저 분리하도록 순서 수정",
          f"N4 {sum(F.n(ds, 'N', 'N4_legal_suffix_split') for ds in PLACES)}건"],
         ["TourAPI 군산 필터", "TourAPI 지역코드로는 군산(37·2)이나 주소·원천 법정동 코드는 김제시 진봉면인 레코드 존재(2743296 새만금무궁화공원)",
-         "삭제하지 않고 `k1_in_gunsan=N`으로 표시", f"주소가 군산인 레코드 {F.f('TourAPI', 'K1', 'address_in_gunsan')}"],
+         "2026-10-13에는 `k1_in_gunsan=N`으로 표시. 2026-11-02 S1-A부터 지역 근거 충돌로 군산 범위에서 빼고 `data/review/gunsan_scope_review.csv`에 둠(원본 유지)",
+         f"주소가 군산인 레코드 {F.f('TourAPI', 'K1', 'address_in_gunsan')}; 근거 충돌 {len(F.scope_review)}건"],
         ["K1 매처", "`인사동10길`을 '인사동 + 지번'으로 오인", "지번 판정을 숫자·하이픈만 허용하도록 수정", "단위시험 포함"],
         ["정제 결과의 `run_at` 컬럼", "실행할 때마다 값이 달라져 재실행 결과가 바이트 단위로 같지 않음", "행에서 제거하고 로그에만 기록", "V15"],
         ["기존 후보 파일의 `right_id`", "`2568281.0`처럼 소수점이 붙은 식별자(타입 불일치)", "원본은 수정하지 않음. 재확인 사본에서만 정수부로 조인", "후속 수정 권고"],
@@ -439,6 +514,14 @@ def build_report(F: Facts) -> str:
 
 {count_table(F)}
 
+### 군산 범위 판정
+
+{scope_table(F)}
+
+### 건수 구분
+
+{distinct_table(F)}
+
 - 장소형 정제 레코드 합계: **{F.total_places():,}건**(원천 간 중복 포함, 고유 장소 수 아님).
 - 법정동코드 {F.rows('Beopjeongdong(reference)'):,}건과 관광명소 500건은 장소 건수에 넣지 않는다.
 
@@ -483,12 +566,12 @@ def build_notion_tail(F: Facts) -> str:
     fs, pk, ts = F.note("Foodservice"), F.note("Parking"), F.note("TouristSpotsAll(check)")
     vs = F.vsummary()
     quality = [
-        ["결측", "tel 100%", "tel 100%", f"TELNO 100%, 상세주소 100%, 좌표 {fs['좌표결측(보존·보류)']}건", "pet_allowed 등(NO_DATA 111건)",
+        ["결측", "tel 100%", "tel 100%", f"TELNO 100%, 상세주소 100%, 좌표 {fs['좌표결측(보존·보류)']}건", f"pet_allowed 등(NO_DATA {F.pet_status['NO_DATA']}건)",
          f"좌표 {pk.get('coord_missing', 0)}건, 장애인 구역 여부 {pk.get('disabled_parking_unknown', 0)}건, 요금 8개 컬럼 100%"],
         ["중복", "0건", "0건", f"PK 중복 {fs['중복']}건", "0건", f"관리번호 중복 {pk.get('source_id_collision', 0)}행(서로 다른 주차장)"],
         ["타입 불일치", "좌표 문자열→숫자", "동일", "좌표 문자열→숫자, 소수 초 시각", "JSON→CSV", "구획수 문자열(전부 정수로 유효)"],
         ["표기 불일치", "이름 공백·괄호", "동일", "법인격 표기 `(유)`·`(주)`", "동일", f"도로명 분절 의심 {pk.get('road_name_split_suspected', 0)}건, 괄호 안 공백"],
-        ["이상치", "좌표 범위 밖 0건. 주소가 김제시인 레코드 1건", "0건", f"좌표 범위 밖 {fs['좌표이상(보존·보류)']}건", "TourAPI와 동일", "좌표 범위 밖 0건"],
+        ["이상치", f"좌표 범위 밖 0건. 지역 근거 충돌 {len(F.scope_review)}건은 군산 범위에서 제외(review)", "0건", f"좌표 범위 밖 {fs['좌표이상(보존·보류)']}건", "TourAPI와 동일", "좌표 범위 밖 0건"],
         ["인코딩", "UTF-8-SIG 정상", "정상", "정상", "UTF-8 정상", "UTF-8-SIG 정상"],
         ["구조 불일치", "없음", "없음", "SITE_X/Y → lng/lat", "JSON → 표", "한글 컬럼명 → 영문 컬럼명"],
     ]
@@ -539,6 +622,16 @@ def build_notion_tail(F: Facts) -> str:
 ### 데이터셋별 정제 전후 건수
 
 {count_table(F)}
+
+### 군산 범위 판정
+
+판정 규칙: 법정동 코드(lDongRegnCd·lDongSignguCd), 주소의 시군구, 구 지역코드(37·2)를 각각 판정한다. 군산 근거가 있고 다른 지역 근거가 없으면 포함하고, 근거가 충돌하면 원본은 두고 검토 대상으로 뺀다. 행별 근거는 `data/filtered/gunsan/gunsan_scope_*.csv`에 있다.
+
+{scope_table(F)}
+
+### 건수 구분
+
+{distinct_table(F)}
 
 - 장소형 정제 레코드 합계 **{F.total_places():,}건**(원천 간 중복 포함, 고유 장소 수 아님).
 - Foodservice의 좌표 없는 {fs['좌표결측(보존·보류)']}건은 지우지 않았다. 전체는 `foodservice.csv`, 좌표가 유효한 업소만 `foodservice_routable.csv`에 있다.
@@ -721,6 +814,22 @@ def upsert_catalog(F: Facts) -> int:
                   "원본 메타데이터 dataset_id=TOURAPI-ALL(raw_file 부재 등 불일치 있음). 판정 data/review/tourist_spots_all_dedup.csv"},
     ]
     by_id = {r["dataset_id"]: r for r in rows}
+    sc_t, sc_a = F.scope["tourapi"], F.scope["accessibility"]
+    acc_n = F.rows("Accessibility")
+    stale = {
+        "TOURAPI-KR-20261006": (r"군산시 \d+건 포함(\([^)]*\))?",
+                                f"군산시 {sc_t['gunsan_rows']}건 포함(법정동·주소 판정, 근거 충돌 검토 {sc_t['review_rows']}건)"),
+        "ACCESSIBILITY-KR-20261007": (r"군산 \d+/\d+ (완료 \([^)]*\)|수집\([^)]*\))",
+                                      f"군산 {F.acc_fetched}/{acc_n} 수집(군산 범위 {sc_a['gunsan_rows']}건 중 미수집 {acc_n - F.acc_fetched}건)"),
+        "TOURAPI-GUNSAN-PET-20261006": (r"군산시 \d+건(\([^)]*\))?\.",
+                                        f"군산시 {F.log['PetTour']['input_rows']}건(군산 범위 {F.rows('PetTour')}, 범위 밖 {F.log['PetTour']['review_rows']})."),
+    }
+    for did, (pat, rep) in stale.items():
+        if did in by_id:
+            notes, k = re.subn(pat, rep, by_id[did]["notes"], count=1)
+            if k != 1:
+                raise SystemExit(f"카탈로그 {did} notes에서 군산 건수 문구를 찾지 못함")
+            by_id[did]["notes"] = notes
     for n in new:
         if n["dataset_id"] in by_id:
             by_id[n["dataset_id"]].update({k: str(v) for k, v in n.items()})
@@ -733,16 +842,78 @@ def upsert_catalog(F: Facts) -> int:
     return len(rows)
 
 
+HUMAN_FOOTER = re.compile(r"\A\s*---\s*\n(\s*\*\*(제출 파일 경로|근거 파일)\*\*:[^\n]*\n?)+\s*\Z")
+
+
+def human_part(notion: str) -> str:
+    """제출 문서에서 사람이 쓴 1~14절을 돌려준다. 15절 이후는 이 스크립트가 다시 만든다.
+
+    15절이 있으면 그 앞까지다. 15절이 없으면 14절이 마지막 절이어야 하고, 14절 뒤에는 구분선과
+    '제출 파일 경로·근거 파일' 꼬리말만 허용한다(생성 부분이 같은 꼬리말을 다시 쓴다). 다른 구조면 멈춘다.
+    """
+    cut = notion.find("\n## 15. ")
+    if cut >= 0:
+        return notion[:cut + 1]
+    headings = re.findall(r"^## (\d+)\. ", notion, flags=re.M)
+    if not headings or headings[-1] != "14" or [int(h) for h in headings] != list(range(1, 15)):
+        raise SystemExit(f"제출 문서 구조가 예상과 다름: 15절이 없고 1~14절 순서도 아님(찾은 절 번호: {headings}). "
+                         "사람이 쓴 1~14절을 확인한 뒤 다시 실행한다.")
+    start14 = notion.index("\n## 14. ")
+    sep = notion.find("\n---", start14)
+    if sep < 0:
+        return notion.rstrip() + "\n\n---\n\n"
+    if not HUMAN_FOOTER.match(notion[sep:]):
+        raise SystemExit("제출 문서 14절 뒤에 알 수 없는 내용이 있어 생성하지 않는다: " + notion[sep:sep + 120].strip())
+    return notion[:sep].rstrip() + "\n\n---\n\n"
+
+
+def check_human_counts(notion: str, F: Facts) -> None:
+    """1절 '데이터 규모' 표의 정제(Clean) 건수가 이번 실행 결과와 같은지 확인한다(옛 수치 혼입 방지)."""
+    sec = re.search(r"^## 1\. .*?(?=^## 2\. )", notion, flags=re.M | re.S)
+    if not sec:
+        raise SystemExit("제출 문서 1절을 찾지 못함")
+    lines = [l for l in sec.group(0).splitlines() if l.startswith("|")]
+    if len(lines) < 3:
+        raise SystemExit("제출 문서 1절에 데이터 규모 표가 없음")
+    cells = lambda l: [c.strip().strip("*").strip() for c in l.strip().strip("|").split("|")]
+    header = cells(lines[0])
+    if "정제(Clean)" not in header:
+        raise SystemExit("제출 문서 1절 표에 '정제(Clean)' 열이 없음")
+    col = header.index("정제(Clean)")
+    names = {"TourAPI": "TourAPI", "Accessibility": "Accessibility", "Foodservice": "Foodservice",
+             "Pet Tour": "PetTour", "주차장": "Parking"}
+    bad, seen = [], set()
+    for l in lines[2:]:
+        c = cells(l)
+        ds = names.get(c[0])
+        if not ds:
+            continue
+        seen.add(ds)
+        m = re.search(r"[\d,]+", c[col])
+        if not m or int(m.group(0).replace(",", "")) != F.rows(ds):
+            bad.append(f"{c[0]} 문서 {c[col]} / 실행 {F.rows(ds)}")
+    if bad or seen != set(names.values()):
+        raise SystemExit(f"제출 문서 1절 건수가 이번 실행 결과와 다름: {bad} (확인한 데이터셋 {sorted(seen)})")
+
+
+def numbers_of_md(md: str) -> Counter:
+    return Counter(re.findall(r"\d[\d,.]*\d|\d", md))
+
+
+def numbers_of_html(doc: str) -> Counter:
+    body = re.search(r"<body>(.*)</body>", doc, flags=re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body.group(1) if body else doc))
+    return Counter(re.findall(r"\d[\d,.]*\d|\d", text))
+
+
 def main():
     F = Facts()
     RULES_MD.write_text(build_rules(F), encoding="utf-8", newline="\n")
     REPORT_MD.write_text(build_report(F), encoding="utf-8", newline="\n")
 
-    notion = NOTION_MD.read_text(encoding="utf-8")
-    cut = notion.find("## 15. ")
-    if cut < 0:
-        raise SystemExit("제출 문서에서 '## 15. ' 절을 찾지 못함")
-    notion = notion[:cut] + build_notion_tail(F)
+    notion = human_part(NOTION_MD.read_text(encoding="utf-8"))
+    check_human_counts(notion, F)
+    notion = notion + build_notion_tail(F)
     NOTION_MD.write_text(notion, encoding="utf-8", newline="\n")
     NOTION_HTML.write_text(md_to_html(notion, "JDT 데이터 통합 및 연결키 검수"), encoding="utf-8", newline="\n")
 
@@ -753,6 +924,11 @@ def main():
           f"제출문서 표 md {md_tables} = html {html_tables}")
     if md_tables != html_tables:
         raise SystemExit("제출 문서의 md와 html 표 개수가 다름")
+    md_nums, html_nums = numbers_of_md(notion), numbers_of_html(NOTION_HTML.read_text(encoding="utf-8"))
+    if md_nums != html_nums:
+        diff = (md_nums - html_nums) + (html_nums - md_nums)
+        raise SystemExit(f"제출 문서의 md와 html 수치가 다름: {dict(list(diff.items())[:10])}")
+    print(f"[Reports] 제출 문서 md·html 수치 토큰 {sum(md_nums.values())}개 일치")
 
 
 if __name__ == "__main__":

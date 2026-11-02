@@ -1,14 +1,15 @@
 """
 scripts/clean/01_clean_tourapi.py
 ----------------------------------
-TourAPI 군산 115건 정제 → data/clean/tour_spots.csv
+TourAPI 군산 범위 정제 → data/clean/tour_spots.csv
 
 입력:  data/filtered/gunsan/tourapi_gunsan.csv
-       data/raw/tourapi/tourapi_gunsan_all.json (원천 법정동 시군구 코드·전화 참조, 읽기 전용)
+       data/filtered/gunsan/tourapi_gunsan_source_items.json (원천 법정동 시군구 코드·전화·분류체계 참조, 읽기 전용)
 출력:  data/clean/tour_spots.csv
        data/review/tour_spots_review.csv
 
-tourapi_area_code / tourapi_sigungu_code 는 TourAPI 자체 지역코드(37, 2)이며 법정동코드가 아니다.
+tourapi_area_code / tourapi_sigungu_code 는 TourAPI 구 지역코드(군산=37, 2)이며 법정동코드가 아니다.
+신규 레코드는 구 지역코드가 비어 있을 수 있다. 군산 범위 판정 근거는 data/filtered/gunsan/gunsan_scope_tourapi.csv에 있다.
 
 사용: py -I scripts/clean/01_clean_tourapi.py
 """

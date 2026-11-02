@@ -27,10 +27,10 @@
 
 | dataset_id | 파일 | 레코드 수 | 컬럼 수 | 확정 | 추정 | 확인 필요 |
 |---|---|---|---|---|---|---|
-| tourapi | data/clean/tour_spots.csv | 115 | 54 | 54 | 0 | 0 |
-| accessibility | data/clean/accessibility.csv | 26 | 105 | 99 | 6 | 0 |
+| tourapi | data/clean/tour_spots.csv | 330 | 54 | 54 | 0 | 0 |
+| accessibility | data/clean/accessibility.csv | 72 | 105 | 99 | 6 | 0 |
 | foodservice | data/clean/foodservice.csv | 5,975 | 48 | 46 | 2 | 0 |
-| pet_tour | data/clean/pet_tour.csv | 115 | 52 | 47 | 5 | 0 |
+| pet_tour | data/clean/pet_tour.csv | 114 | 52 | 47 | 5 | 0 |
 | parking | data/clean/parking.csv | 176 | 65 | 65 | 0 | 0 |
 | regional_tourism_clean | data/clean/tourist_spots_all_sample.csv | 500 | 58 | 58 | 0 | 0 |
 | legal_dong | data/normalized/beopjeongdong_normalized.csv | 20,561 | 19 | 18 | 1 | 0 |
@@ -45,7 +45,7 @@
 | legal_dong_raw | data/raw/beopjeongdong/국토교통부_전국 법정동_20260630.csv | 20,561 | 7 | 6 | 1 | 0 |
 | parking_normalized | data/normalized/parking_gunsan_normalized.csv | 176 | 41 | 26 | 15 | 0 |
 | place_match_candidates | docs/data_audit/place_match_candidates.csv | 192 | 9 | 9 | 0 | 0 |
-| parking_nearby_candidates | data/mapped/parking_nearby_candidates.csv | 8,206 | 16 | 16 | 0 | 0 |
+| parking_nearby_candidates | data/mapped/parking_nearby_candidates.csv | 8,499 | 16 | 16 | 0 | 0 |
 | tourapi_foodservice_mapping | data/mapped/tourapi_foodservice_mapping.csv | 51 | 13 | 13 | 0 | 0 |
 | canonical_places | data/mapped/canonical_places.csv | 51 | 11 | 11 | 0 | 0 |
 | k5_category_skos_map | data/metadata/k5_category_skos_map.csv | 34 | 8 | 8 | 0 | 0 |
