@@ -24,3 +24,7 @@ data/normalized/foodservice_normalized.csv
 # Accessibility raw pages (large, regeneratable)
 data/raw/accessibility/pages/
 data/raw/accessibility/details/
+
+# 강의자료: 수강생 전용 교안 PDF는 공개 저장소에 올리지 않는다.
+# 공개해도 되는 PDF만 git add -f 로 추가하고, Git 훅은 JDT_ALLOW_PDF=1일 때만 허용한다.
+*.pdf

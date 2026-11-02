@@ -1,0 +1,10 @@
+#!/bin/sh
+# JDT pre-commit: .env 파일, 로컬 .env의 실제 키 값, 교안 PDF가 커밋되지 않도록 막는다.
+# 설치(클론마다 한 번): git config core.hooksPath .githooks
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+. "$ROOT/.githooks/_python.sh"
+if [ -z "$JDT_PY" ]; then
+  echo "[차단] 비밀정보 검사에 필요한 Python을 찾지 못해 커밋을 멈췄습니다." >&2
+  exit 1
+fi
+exec $JDT_PY -I -X utf8 "$ROOT/scripts/security/check_secrets.py" --staged
