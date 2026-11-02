@@ -10,3 +10,4 @@ data/metadata/tourist_spots_all_metadata.json -text
 data/normalized/parking_gunsan_normalized.csv -text
 data/normalized/tourist_spots_all_normalized.csv -text
 data/raw/beopjeongdong/*.csv -text
+data/filtered/gunsan/tourapi_gunsan_source_items.json -text

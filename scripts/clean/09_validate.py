@@ -340,7 +340,7 @@ def main():
         outside = sorted(set(cl) & exp_review)
         record(cid_, f"{label} 군산 범위 완전성(원천→필터→정제 ID 대응)",
                bool(regn) and not missing and not extra and dup == 0 and consistent and not outside,
-               f"독립 도출 군산 {len(exp_in)}건(법정동 근거: {legal_src}; 주소·구 지역코드는 정규화본), "
+               f"독립 도출 군산 {len(exp_in)}건(법정동 근거: {legal_src}; 주소는 정규화본; 구 지역코드는 원천, 원천이 없으면 정규화본), "
                f"필터본 {len(set(filt))}건, 정제본 {len(set(cl))}건; 누락 {len(missing)} {missing[:5]}, "
                f"범위 밖 포함 {len(extra)} {extra[:5]}, 중복 {dup}; 근거 충돌 {len(exp_review)}건 "
                f"{sorted(exp_review)[:5]}은 review와 {'일치' if rev == exp_review else '불일치'}; "

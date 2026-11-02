@@ -2,9 +2,9 @@
 
 군산시 공공데이터(관광정보, 무장애 정보, 식품접객업, 반려동물 동반 정보, 공영주차장, 법정동코드)를 모아 정제하고, 조건(무장애·반려동물·주차)에 맞는 당일치기 코스를 추천하는 팀 프로젝트다.
 
-- 현재 단계: P4 정제까지 동작한다. 데이터 현황과 알려진 결함은 [2026-11-02 감사 보고서](docs/data_audit/project_full_audit_2026-11-02.md)에 있다.
-- 다음 단계: [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)의 S1(군산 범위 복구)부터 진행한다.
-- 알려진 결함: 군산 추출이 구 지역코드 기준이라 TourAPI 330곳 중 114곳, 무장애 72곳 중 26곳만 들어 있다(로드맵 S1에서 보정).
+- 현재 단계: P4 정제까지 동작한다. 2026-11-02 S1-A에서 군산 범위를 복구했다(TourAPI 330곳, 무장애 72곳). 결과는 [S1-A 완료 보고서](docs/data_audit/s1a_gunsan_scope_report_2026-11-02.md)에 있다.
+- 다음 단계: [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)의 S1-B(상세정보 수집, API 키 재발급 후)와 S2(데이터 계약)다.
+- 남은 데이터 공백: 무장애 상세 45곳, 반려동물 상세 216곳은 API로 받아야 한다(`data/review/detail_collection_targets.csv`).
 
 ---
 
@@ -88,6 +88,7 @@ Git에서 제외한 파일과 다시 얻는 방법은 다음과 같다.
 
 - `scripts/tourapi/03_normalize.py`는 입력 경로가 `D:\JDT\...` 절대경로로 적혀 있다. 다른 위치에 클론했다면 실행 전에 경로를 확인한다.
 - `data/raw/foodservice/foodservice_gunsan_raw.csv`(군산 원천)는 Git에 있다. 지금 수집 스크립트는 전국을 받으므로 이 파일은 커밋 `950a547` 시점의 스크립트로 만든 고정 입력이다.
+- 군산 범위 재추출(`scripts/filter/filter_gunsan.py`)은 전국 TourAPI 원천 `tourapi_all.json`이 있어야 한다. 그 결과(`data/filtered/gunsan/`의 군산본, 판정 근거 `gunsan_scope_*.csv`, TourAPI 원천 항목 `tourapi_gunsan_source_items.json`)는 Git에 있으므로 정제에는 전국 원천이 필요 없다.
 - 주차장(`data/normalized/parking_gunsan_normalized.csv`), 지역별 관광명소 500건, 법정동코드 원본은 제공받은 파일이라 수집 스크립트가 없다. 주차장과 법정동코드는 출처 URL·라이선스가 파일에 적혀 있지 않다.
 
 ---
@@ -95,6 +96,12 @@ Git에서 제외한 파일과 다시 얻는 방법은 다음과 같다.
 ## 5. P4 정제 실행
 
 가상환경을 켠 상태에서 프로젝트 루트에서 실행한다. `-I`(격리 모드)에서는 환경변수가 무시되므로 한글 출력을 위해 `-X utf8`을 붙인다.
+
+군산 범위를 바꿀 때(전국 원천을 새로 받았을 때 등)만 먼저 범위를 다시 추출하고 그 결과를 커밋한다. 검증 V01은 커밋된 입력이 정제 중에 바뀌지 않았는지를 Git으로 확인한다.
+
+```powershell
+python -I -X utf8 scripts/filter/filter_gunsan.py --only tourapi,accessibility   # 0. 군산 범위 판정(필요할 때만)
+```
 
 ```powershell
 python -I -X utf8 scripts/clean/run_all.py                    # 1. 정제(00~08 단계)
@@ -112,19 +119,19 @@ python -I -X utf8 scripts/docs/build_cleaning_results.py           # 7. 컬럼�
 
 ## 6. 검증과 기대 결과
 
-2026-11-02에 새로 클론한 저장소와 `requirements.txt`로 만든 새 가상환경에서 위 7개 명령을 실행해 확인한 결과다.
+2026-11-02 S1-A 이후, 새로 클론한 저장소와 `requirements.txt`로 만든 새 가상환경에서 위 7개 명령을 실행해 확인한 결과다. 7개 모두 종료코드 0이다.
 
 | 명령 | 기대 결과 |
 |---|---|
-| 1. `run_all.py` | 종료코드 0. "입력 14개 파일 해시 불변 확인" |
-| 2. `09_validate.py` | 종료코드 0. PASS 15, BLOCKED 5, FAIL 0 |
-| 3. `10_build_reports.py` | **현재 종료코드 1**(알려진 결함). 제출 문서 md에 15절이 없어 멈춘다. 규칙서와 조치 보고서는 그 전에 다시 쓴다. 로드맵 S1-4에서 고친다 |
+| 1. `run_all.py` | 종료코드 0. "입력 18개 파일 해시 불변 확인". TourAPI 330, 무장애 72, Foodservice 5,975, 반려동물 114, 주차장 176 |
+| 2. `09_validate.py` | 종료코드 0. PASS 20, BLOCKED 5, FAIL 0. V17·V18이 군산 범위를 원천에서 다시 도출해 필터본·정제본과 ID 단위로 대조한다 |
+| 3. `10_build_reports.py` | 종료코드 0. 제출 문서 1절 건수가 실행 결과와 다르거나 md·html 수치가 다르면 멈춘다 |
 | 4. `summary.py` | 종료코드 0 |
 | 5. `11_clean_tourist_spots_sample.py` | 종료코드 0 |
-| 6. `generate_column_dictionary.py` | 전국 Foodservice 파일 2개(4장)와 루트의 `tourist_spots_all_normalized.csv`, `parking_gunsan_normalized.csv`, `국토교통부_전국 법정동_20260630.csv`가 없으면 "헤더 일치" 검사 1건이 실패하고 종료코드 1. 산출물은 그대로 만든다 |
+| 6. `generate_column_dictionary.py` | 종료코드 0. 동일 스키마로 선언한 파일이 없으면(전국 Foodservice 파일, 루트 사본) 커밋된 헤더 스냅샷으로 컬럼 이름·순서만 대조하고, 내용·결측률·중복은 검증하지 않았다고 결과에 적는다 |
 | 7. `build_cleaning_results.py` | 종료코드 0 |
 
-**회귀 확인**: 실행 후 `git status`에서 `data/` 아래 파일은 바뀌지 않아야 한다. 바뀌어도 되는 것은 `logs/wk05_*`와 생성 문서의 실행 시각, 스크립트 수가 들어가는 V16 문구, 다시 그린 차트 PNG(픽셀은 같음), 6번 검사 결과 문구뿐이다. 그 밖의 변경은 회귀로 본다.
+**회귀 확인**: 실행 후 `git status`에서 `data/` 아래 파일은 바뀌지 않아야 한다. 바뀌어도 되는 것은 `logs/wk05_*`와 생성 문서의 실행 시각, 다시 그린 차트 PNG(픽셀은 같음), 전국 원천 유무에 따라 달라지는 V17 근거 출처 문구와 6번 검사의 대조 방식 문구뿐이다. 그 밖의 변경은 회귀로 본다.
 
 ---
 
@@ -137,8 +144,8 @@ python -I -X utf8 scripts/docs/build_cleaning_results.py           # 7. 컬럼�
 | P0 | 실행 환경 | `requirements.txt`, 이 README, 보안 훅 마련. 새 클론·새 가상환경 재현 확인 |
 | P1 | 저장소 | 작업 브랜치 `s0-stabilization`에 보존. 원격 푸시는 키 교체 후 |
 | P2 | 기획서 | 저장소에 없음(확인 필요) |
-| P3 | 수집·카탈로그 | 수집 완료, 카탈로그 `data/metadata/datasets.csv`. 군산 범위 결함 |
-| P4 | 정제 | 정제 로직 검증 완료. 보고서 생성 단계 결함 |
+| P3 | 수집·카탈로그 | 수집 완료, 카탈로그 `data/metadata/datasets.csv`. 군산 범위 복구 완료(S1-A). 상세정보 261건 수집 대기 |
+| P4 | 정제 | 군산 범위 복구 후 재정제·검증 완료(PASS 20, BLOCKED 5). 보고서 생성 정상 |
 | P5 | EDA·개체 관계 후보 | 관계 후보 있음(정확 매칭 141, 휴리스틱 51, 주차장 근접 8,206). EDA는 정제 품질 차트뿐 |
 | P6 | 대시보드 | 미구현 |
 | P7 | XML·HTML·JSON-LD | JSON·생성 HTML만 있음. XML·JSON-LD 미구현 |
@@ -156,6 +163,7 @@ python -I -X utf8 scripts/docs/build_cleaning_results.py           # 7. 컬럼�
 | 문서 | 경로 |
 |---|---|
 | 전수 감사 보고서(2026-11-02) | `docs/data_audit/project_full_audit_2026-11-02.md` |
+| S1-A 군산 범위 복구 보고서 | `docs/data_audit/s1a_gunsan_scope_report_2026-11-02.md` |
 | 개발 로드맵 | `docs/planning/development_roadmap_2026-11-02.md` |
 | UI 설계 초안 | `docs/ui_design/ui_design_draft_2026-11-02.md` |
 | 정제 규칙서 | `docs/cleaning_rules.md` |

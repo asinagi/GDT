@@ -8,6 +8,17 @@ description: JDT(군산 당일여행) P4 데이터 정제·전처리 파이프�
 데이터 파일을 직접 열어 읽지 말고 아래 명령을 순서대로 실행한 뒤 **요약 출력만** 읽는다.
 모든 수치는 스크립트가 `logs/`에 기록하고, 문서는 그 로그에서 생성된다. 수치를 손으로 옮겨 적지 않는다.
 
+## 군산 범위를 바꿀 때만: 범위 재추출
+
+전국 원천을 새로 받았거나 판정 규칙을 바꿨을 때만 먼저 실행하고, 결과를 커밋한 뒤 아래 순서로 넘어간다.
+검증 V01은 커밋된 입력이 정제 중에 바뀌지 않았는지 Git으로 확인하므로, 커밋 전에 정제를 돌리면 V01이 실패한다.
+
+```
+py -I -X utf8 scripts/filter/filter_gunsan.py --only tourapi,accessibility
+```
+
+판정 규칙(법정동 코드·주소·구 지역코드, 충돌 시 검토)은 `scripts/filter/filter_gunsan.py` 머리말에 있다. 근거가 충돌한 장소는 `data/review/gunsan_scope_review.csv`로 빠지며 원본에서 지우지 않는다.
+
 ## 실행 순서
 
 프로젝트 루트(`D:\JDT`)에서 실행한다. `-I`(격리 모드)에서는 환경변수가 무시되므로 한글 출력을 위해 `-X utf8`을 붙인다.
@@ -33,11 +44,12 @@ py -I -X utf8 scripts/clean/summary.py          # 4. 요약 출력 — 이것만
 |---|---|---|
 | 00 | `00_normalize_beopjeongdong.py` | `data/normalized/beopjeongdong_normalized.csv`, `data/filtered/gunsan/beopjeongdong_gunsan.csv` |
 | 01~05 | `01_clean_tourapi` ~ `05_clean_parking` | `data/clean/*.csv`, `data/review/*` |
+| 05a | `05a_detail_collection_targets.py` | `data/review/detail_collection_targets.csv` (API 호출 없음, 수집 대상 목록) |
 | 06 | `06_check_tourist_spots.py` | `data/review/tourist_spots_all_dedup.csv` (장소 추가 없음) |
 | 07 | `07_link_candidates.py` | `data/mapped/parking_nearby_candidates.csv`, `data/review/place_match_k1_recheck.csv` |
 | 08 | `08_metrics.py` | `logs/wk05_k_metrics.csv`, `wk05_k1_summary.csv`, `wk05_areacode_fail.csv` |
 | 09 | `09_validate.py` | `logs/wk05_validation.csv` |
-| 10 | `10_build_reports.py` | `docs/cleaning_rules.md`, `docs/data_audit/p4_remediation_report_2026-10-13.md`, `docs/data_design/12_notion_submission_summary.md`(15절 이후)·`.html`, `data/metadata/datasets.csv` |
+| 10 | `10_build_reports.py`(제출 문서 15절이 없으면 14절 뒤에 생성, 1절 건수·md/html 수치 불일치 시 중단) | `docs/cleaning_rules.md`, `docs/data_audit/p4_remediation_report_2026-10-13.md`, `docs/data_design/12_notion_submission_summary.md`(15절 이후)·`.html`, `data/metadata/datasets.csv` |
 
 공통 모듈: `utils.py`(이름·좌표·시간 정규화), `k1_beopjeong.py`(주소 → 법정동코드), `common.py`(공통 행 스키마).
 
@@ -46,7 +58,9 @@ py -I -X utf8 scripts/clean/summary.py          # 4. 요약 출력 — 이것만
 - `data/raw/`, `data/filtered/`, `data/normalized/`의 기존 파일과 `docs/data_audit/place_match_candidates.csv`는 읽기만 한다. `run_all.py`가 실행 전후 해시를 비교한다.
 - 근거 없는 값을 채우지 않는다. 특히 법정동코드: 주소에 법정동명이 없으면 상세 코드를 주지 않는다. `5213000000`은 군산시 시군구 코드이지 장소별 코드가 아니다.
 - 좌표·주소·전화가 없다는 이유로 레코드를 지우지 않는다. `routable=N` 같은 표시로 남긴다.
-- HIGH_CONFIDENCE·REVIEW·AMBIGUOUS 매칭을 자동으로 승격하지 않는다. 새 관계는 전부 `CANDIDATE`다.
+- HIGH_CONFIDENCE·REVIEW·AMBIGUOUS 매칭을 자동으로 승격하지 않는다. 새 관계는 전부 `CANDIDATE`다. V20이 이번 실행의 신규 병합 0건을 확인한다.
+- API가 필요한 상세정보는 수집하지 않고 `05a` 목록에만 올린다. 이미 받은 무장애 상세·반려동물 조회 결과는 그대로 둔다(V19).
+- 제출 문서 1~14절의 건수를 바꾸면 1절 표의 `정제(Clean)` 열을 실행 결과와 맞춘다. 맞지 않으면 10단계가 멈춘다.
 - 검증 기준을 낮춰서 통과시키지 않는다. 외부 근거가 없으면 `BLOCKED`로 둔다.
 - 커밋·푸시는 사용자가 따로 지시할 때만 한다.
 

@@ -422,8 +422,8 @@ py -I -X utf8 scripts/clean/10_build_reports.py
 | V14 | 전체 건수 정합(입력=정제+제외) | PASS | TourAPI 330=330+0; Accessibility 72=72+0; Foodservice 18404=5975+12429; PetTour 115=114+1; Parking 176=176+0 |
 | V15 | 동일 입력 재실행 결정론 | PASS | 산출물 23개 재실행 후 해시 동일 23개 [] |
 | V16 | 기존 수집·정규화·매핑 회귀 | PASS | 스크립트 46개 컴파일 실패 []; 기존 검증기 종료코드 {'scripts/mapping/03_validate_mapping.py': 0, 'scripts/accessibility/04_validate_accessibility.py': 0}; 기존 산출물 변경 0건 |
-| V17 | TourAPI 군산 범위 완전성(원천→필터→정제 ID 대응) | PASS | 독립 도출 군산 330건(법정동 근거: data/raw/tourapi/tourapi_all.json(전국 원천); 주소·구 지역코드는 정규화본), 필터본 330건, 정제본 330건; 누락 0 [], 범위 밖 포함 0 [], 중복 0; 근거 충돌 1건 ['2743296']은 review와 일치; 판정 파일·필터본·정제본 집합 일치 |
-| V18 | Accessibility 군산 범위 완전성(원천→필터→정제 ID 대응) | PASS | 독립 도출 군산 72건(법정동 근거: data/raw/accessibility/accessibility_list.json(전국 원천); 주소·구 지역코드는 정규화본), 필터본 72건, 정제본 72건; 누락 0 [], 범위 밖 포함 0 [], 중복 0; 근거 충돌 0건 []은 review와 일치; 판정 파일·필터본·정제본 집합 일치 |
+| V17 | TourAPI 군산 범위 완전성(원천→필터→정제 ID 대응) | PASS | 독립 도출 군산 330건(법정동 근거: data/raw/tourapi/tourapi_all.json(전국 원천); 주소는 정규화본; 구 지역코드는 원천, 원천이 없으면 정규화본), 필터본 330건, 정제본 330건; 누락 0 [], 범위 밖 포함 0 [], 중복 0; 근거 충돌 1건 ['2743296']은 review와 일치; 판정 파일·필터본·정제본 집합 일치 |
+| V18 | Accessibility 군산 범위 완전성(원천→필터→정제 ID 대응) | PASS | 독립 도출 군산 72건(법정동 근거: data/raw/accessibility/accessibility_list.json(전국 원천); 주소는 정규화본; 구 지역코드는 원천, 원천이 없으면 정규화본), 필터본 72건, 정제본 72건; 누락 0 [], 범위 밖 포함 0 [], 중복 0; 근거 충돌 0건 []은 review와 일치; 판정 파일·필터본·정제본 집합 일치 |
 | V19 | 상세정보 미수집 상태 보존·수집 대상 목록 | PASS | 반려동물 조회 115건 = 정제 114 + 범위 밖 review 1(정보 있음 4); 무장애 상세 받은 곳 27/72, 정규화본과 값 일치 예; 수집 대상 무장애 45·반려동물 216(기대 45·216) |
 | V20 | 미검증 장소 자동 병합 0건 | PASS | 이번 실행의 신규 병합 0건(신규 TourAPI 216곳 중 병합 파일 등장 0); 기존 매칭 상태 변경 0건; 병합 파일 변경 없음; 참고: 기존 canonical_places.csv의 휴리스틱 병합 47건(그중 REVIEW·AMBIGUOUS 7건)은 사람 검토 전 상태로 남아 있으며 P4가 읽지 않음(S2 이관) |
 | V21 | 정제본 기본키 중복·결측 0건 | PASS | tour_spots.csv 330행 중복·결측 0; accessibility.csv 72행 중복·결측 0; foodservice.csv 5975행 중복·결측 0; pet_tour.csv 114행 중복·결측 0; parking.csv 176행 중복·결측 0; foodservice_routable.csv -행 중복·결측 0 |
