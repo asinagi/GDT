@@ -17,9 +17,18 @@ JDT 데이터 계약 v1. 연결키(K1~K5), 식별자, 매칭 상태, 조건 상�
 import hashlib
 import re
 import unicodedata
+from collections import Counter, defaultdict
 from urllib.parse import quote
 
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.0.1"
+
+# 개정 기록. v1.0.1은 v1.0.0과 하위 호환이다(기존 필드·상태·함수의 의미를 바꾸지 않고 추가만 한다).
+CONTRACT_CHANGELOG = [
+    ("1.0.0", "2026-11-02", "최초 정의(S2-A)"),
+    ("1.0.1", "2026-11-03", "S2-B1 실제 적용 중 보완: 조건 적용 대상(분모) 명시, 원천별 관측과 장소 판정 분리·충돌 해소 규칙, "
+                            "반려동물 요구 수준(ANY_AREA·ALL_AREAS), 매칭 평가 이력 분리, 사람 검토 기록 검증, "
+                            "주차장 ID 등록부(파일 순서로 만든 parking_id 고정), 사유 코드 CONFLICTING_OBSERVATIONS 추가"),
+]
 
 # ───────────────────────── 공통: NULL·불리언 ─────────────────────────
 # 값으로 쓰면 안 되는 문자열. "NA"는 넣지 않는다: TourAPI 분류체계 lclsSystm1의 정상 코드(자연)다.
@@ -344,13 +353,14 @@ REASON_CODES = {
     "PET_NOT_QUERIED": "반려동물 상세를 조회하지 않음",
     "PET_SOURCE_MEANING_UNVERIFIED": "Foodservice PET_OUTIN_YN 값의 공식 의미 미검증",
     "PET_FIELD_EMPTY": "Foodservice PET_OUTIN_YN 값 없음",
-    "PET_NO_SOURCE": "이 장소 유형에 반려동물 원천 없음",
+    "PET_NO_SOURCE": "이 장소 유형에 반려동물 원천 없음(v1.0.1부터 쓰지 않음: 주차장은 반려동물 조건의 적용 대상이 아님)",
     "PARKING_CANDIDATE_CRS_DECLARED": "300m 안 공영주차장 후보가 있고 양쪽 좌표계 선언이 확인됨(전용 주차장 아님)",
     "PARKING_CANDIDATE_CRS_UNVERIFIED": "300m 안 공영주차장 후보가 있으나 좌표계 미확인 거리",
     "PARKING_NO_CANDIDATE": "알려진 공영주차장 중 300m 안 후보 없음(민영·건물 주차는 모름)",
     "PARKING_NOT_ROUTABLE": "좌표가 없어 거리 계산 불가",
     "HOURS_NO_SOURCE_FIELD": "운영시간 원천 필드 없음(콘텐츠 수정 시각은 운영시간이 아님)",
     "HOURS_SOURCE_UNIFORM_UNVERIFIED": "원천 운영시각이 있으나 전 행 동일 값으로 검증되지 않음",
+    "CONFLICTING_OBSERVATIONS": "원천별 관측이 서로 MET·NOT_MET으로 충돌해 장소 단위로 판정하지 않음(v1.0.1)",
 }
 PET_ALLOWED_PATTERNS = (re.compile(r"(전\s*구역|일부\s*구역)\s*동반\s*가능"), re.compile(r"동반\s*가능"))
 PET_NOT_ALLOWED_PATTERN = re.compile(r"동반\s*불가")
@@ -464,3 +474,251 @@ KG_RULES = [
     "주차장 근접은 jdt:SpatialRelation이다. 동일성·소유 관계로 표현하지 않는다",
     "조건은 jdt:ConditionAssertion으로 상태와 근거를 함께 둔다. 불리언 속성 하나로 줄이지 않는다",
 ]
+
+
+# ───────────────────────── 6. v1.0.1: 조건 적용 대상·원천별 관측·장소 판정 ─────────────────────────
+# 조건별 적용 대상(기준 원천 = 장소 유형). 적용 대상이 아닌 장소에는 조건 단언을 만들지 않는다.
+# 적용 대상이 아닌 것을 NOT_COLLECTED나 NOT_MET으로 바꾸지 않는다.
+CONDITION_APPLICABILITY = {
+    "ACCESSIBILITY": {"applies_to": ["tourapi", "foodservice"],
+                      "excluded": {"parking": "주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다"}},
+    "PET_ACCOMPANY": {"applies_to": ["tourapi", "foodservice"],
+                      "excluded": {"parking": "반려동물 동반은 방문 목적지의 조건이다"}},
+    "PUBLIC_PARKING_WITHIN_300M": {"applies_to": ["tourapi", "foodservice"],
+                                   "excluded": {"parking": "주차장 자신에게 근접 주차장 조건을 적용하지 않는다"}},
+    "OPERATING_HOURS": {"applies_to": ["tourapi", "foodservice", "parking"], "excluded": {}},
+}
+# 관측이 하나도 없는 적용 대상 장소의 판정 사유(조건 종류, 장소 유형). 목록에 없는 조합에서 관측이 없으면 오류다.
+NO_OBSERVATION_REASON = {
+    ("ACCESSIBILITY", "tourapi"): "ACC_NOT_IN_SOURCE",
+    ("ACCESSIBILITY", "foodservice"): "ACC_NOT_IN_SOURCE",
+    ("PET_ACCOMPANY", "tourapi"): "PET_NOT_QUERIED",
+    ("PUBLIC_PARKING_WITHIN_300M", "tourapi"): "PARKING_NOT_ROUTABLE",
+    ("PUBLIC_PARKING_WITHIN_300M", "foodservice"): "PARKING_NOT_ROUTABLE",
+    ("OPERATING_HOURS", "tourapi"): "HOURS_NO_SOURCE_FIELD",
+    ("OPERATING_HOURS", "foodservice"): "HOURS_NO_SOURCE_FIELD",
+    ("OPERATING_HOURS", "parking"): "HOURS_NO_SOURCE_FIELD",
+}
+NON_DECISIVE_PRECEDENCE = ["INDETERMINATE", "NO_INFORMATION", "NOT_COLLECTED"]  # 앞쪽이 더 많은 정보를 담은 상태
+QUALIFIER_RESTRICTIVENESS = {"PET_ACCOMPANY": ["PARTIAL_AREAS", "ALL_AREAS"]}  # 앞쪽이 더 제한적
+CONFLICT_TYPES = ["NONE", "STATUS", "QUALIFIER"]
+RESOLUTION_RULES = {
+    "NO_OBSERVATION": "관측 없음 → NOT_COLLECTED(조건·장소 유형별 사유)",
+    "SINGLE_OBSERVATION": "관측 하나 → 그 관측의 상태",
+    "AGREEING_OBSERVATIONS": "여러 관측이 같은 결정 상태(MET 또는 NOT_MET) → 그 상태",
+    "MOST_RESTRICTIVE_QUALIFIER": "MET 관측끼리 qualifier가 다름 → 가장 제한적인 qualifier(충돌 종류 QUALIFIER)",
+    "CONFLICT_MET_VS_NOT_MET": "MET과 NOT_MET이 함께 있음 → INDETERMINATE·CONFLICTING_OBSERVATIONS(충돌 종류 STATUS)",
+    "MOST_INFORMATIVE_NON_DECISIVE": "결정 상태가 없음 → INDETERMINATE > NO_INFORMATION > NOT_COLLECTED 순",
+}
+# 요구 수준: 반려동물은 '일부 구역이라도 동반 가능'과 '전 구역 동반 가능'을 구분한다.
+REQUIREMENT_LEVELS = {"PET_ACCOMPANY": {"ANY_AREA": {"ALL_AREAS", "PARTIAL_AREAS"}, "ALL_AREAS": {"ALL_AREAS"}}}
+
+
+def condition_group(condition_name: str) -> str:
+    return condition_name.split(".")[0]
+
+
+def is_applicable(condition_name: str, place_source: str) -> bool:
+    return place_source in CONDITION_APPLICABILITY[condition_group(condition_name)]["applies_to"]
+
+
+def observation_id(place_id: str, condition_name: str, source_key: str) -> str:
+    """관측 ID: 장소·조건·원천 레코드의 SHA-1 앞 16자리(결정적)."""
+    return hashlib.sha1(f"OBS|{place_id}|{condition_name}|{source_key}".encode("utf-8")).hexdigest()[:16]
+
+
+def resolve_condition(observations: list, no_observation_reason: str) -> dict:
+    """원천별 관측을 장소 단위 판정으로 모은다. 관측 순서와 무관하며 마지막 값으로 덮어쓰지 않는다."""
+    obs = sorted(observations, key=lambda o: o["observation_id"])
+    if not obs:
+        if no_observation_reason not in REASON_CODES:
+            raise ValueError(f"관측 없음 사유 코드 위반: {no_observation_reason}")
+        return {"status": "NOT_COLLECTED", "reason": no_observation_reason, "qualifier": "", "conflict": "NONE",
+                "resolution_rule": "NO_OBSERVATION", "observation_ids": "", "observation_count": 0}
+    base = {"observation_ids": ";".join(o["observation_id"] for o in obs), "observation_count": len(obs)}
+    statuses = {o["status"] for o in obs}
+    if "MET" in statuses and "NOT_MET" in statuses:
+        return {**base, "status": "INDETERMINATE", "reason": "CONFLICTING_OBSERVATIONS", "qualifier": "",
+                "conflict": "STATUS", "resolution_rule": "CONFLICT_MET_VS_NOT_MET"}
+    for decisive in ("MET", "NOT_MET"):
+        chosen = [o for o in obs if o["status"] == decisive]
+        if not chosen:
+            continue
+        quals = sorted({o["qualifier"] for o in chosen})
+        if len(quals) > 1:
+            order = QUALIFIER_RESTRICTIVENESS.get(condition_group(chosen[0]["condition"]), [])
+            q = min(quals, key=lambda x: (order.index(x) if x in order else len(order), x))
+            pick = next(o for o in chosen if o["qualifier"] == q)
+            return {**base, "status": decisive, "reason": pick["reason"], "qualifier": q,
+                    "conflict": "QUALIFIER", "resolution_rule": "MOST_RESTRICTIVE_QUALIFIER"}
+        return {**base, "status": decisive, "reason": chosen[0]["reason"], "qualifier": quals[0], "conflict": "NONE",
+                "resolution_rule": "SINGLE_OBSERVATION" if len(obs) == 1 else "AGREEING_OBSERVATIONS"}
+    for s in NON_DECISIVE_PRECEDENCE:
+        chosen = [o for o in obs if o["status"] == s]
+        if chosen:
+            return {**base, "status": s, "reason": chosen[0]["reason"], "qualifier": chosen[0]["qualifier"],
+                    "conflict": "NONE",
+                    "resolution_rule": "SINGLE_OBSERVATION" if len(obs) == 1 else "MOST_INFORMATIVE_NON_DECISIVE"}
+    raise ValueError(f"알 수 없는 관측 상태: {statuses}")
+
+
+def satisfies_requirement(assertion: dict, condition_name: str, level: str = "") -> bool:
+    """요구 수준까지 본 필수 조건 판정. 반려동물은 수준(ANY_AREA·ALL_AREAS)을 반드시 지정한다."""
+    if not satisfies_required(assertion["status"]):
+        return False
+    levels = REQUIREMENT_LEVELS.get(condition_group(condition_name))
+    if not levels:
+        return True
+    if level not in levels:
+        raise ValueError(f"{condition_name}는 요구 수준을 지정해야 함: {sorted(levels)}")
+    return assertion["qualifier"] in levels[level]
+
+
+# ───────────────────────── 7. v1.0.1: 매칭 평가 이력·사람 검토 ─────────────────────────
+EVALUATION_STATES = ["EVALUATED", "NOT_EVALUATED"]
+EVALUATION_OUTCOMES = ["CANDIDATE_FOUND", "NO_CANDIDATE"]  # NOT_EVALUATED는 결과 없음(빈 값)
+# 구형 매칭 산출물의 출처(첫 커밋 기준). 평가 이력의 근거로 쓴다.
+LEGACY_ARTIFACTS = {
+    "data/mapped/tourapi_foodservice_mapping.csv": {"producer": "scripts/mapping/01_map_tourapi_foodservice.py",
+                                                    "first_commit": "3a6af78", "date": "2026-10-06"},
+    "docs/data_audit/place_match_candidates.csv": {"producer": "scripts/audit/generate_candidates.py",
+                                                   "first_commit": "073d893", "date": "2026-10-12"},
+    "data/mapped/canonical_places.csv": {"producer": "scripts/mapping/02_build_canonical_places.py",
+                                         "first_commit": "3a6af78", "date": "2026-10-06"},
+    "data/mapped/parking_nearby_candidates.csv": {"producer": "scripts/clean/07_link_candidates.py",
+                                                  "first_commit": "a031a3d", "date": "2026-10-13"},
+}
+REVIEW_FIELDS = ["review_id", "candidate_id", "left_record", "right_record", "decision", "reviewer", "reviewed_at",
+                 "rationale", "contract_version"]
+REVIEW_DECISION_EFFECT = {"APPROVED": "SAME", "REJECTED": "DIFFERENT", "ON_HOLD": "UNDECIDED"}
+NON_HUMAN_REVIEWERS = {"auto", "automatic", "system", "rule", "script", "pipeline", "claude", "bot", "ai"}
+
+
+def evaluation_id(subject_key: str, target_source: str) -> str:
+    return hashlib.sha1(f"EVAL|{subject_key}|{target_source}".encode("utf-8")).hexdigest()[:16]
+
+
+def validate_review(row: dict, candidates_by_id: dict) -> list:
+    """사람 검토 기록 한 행의 오류 목록(빈 목록이면 통과). 검토 결과를 만들지 않고 검사만 한다."""
+    errs = []
+    missing = [f for f in REVIEW_FIELDS if f not in row]
+    if missing:
+        return [f"필드 없음: {missing}"]
+    if not row["review_id"].strip():
+        errs.append("review_id 비어 있음")
+    cand = candidates_by_id.get(row["candidate_id"])
+    if cand is None:
+        errs.append(f"후보 없음: {row['candidate_id']}")
+    elif (row["left_record"], row["right_record"]) != (cand["left_record"], cand["right_record"]):
+        errs.append("원천 레코드 키가 후보와 다름")
+    if row["decision"] not in REVIEW_DECISION_EFFECT:
+        errs.append(f"결정 값 위반: {row['decision']}")
+    reviewer = row["reviewer"].strip()
+    if not reviewer or reviewer.lower() in NON_HUMAN_REVIEWERS:
+        errs.append("검토자가 비어 있거나 사람이 아님")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?", row["reviewed_at"].strip()):
+        errs.append("검토 시각 형식 위반(ISO-8601)")
+    if len(row["rationale"].strip()) < 5:
+        errs.append("판단 근거가 비어 있거나 너무 짧음")
+    if row["contract_version"] != CONTRACT_VERSION:
+        errs.append(f"계약 버전 불일치: {row['contract_version']}")
+    return errs
+
+
+def apply_reviews(candidates: list, reviews: list) -> list:
+    """검증된 검토 기록을 후보에 반영한 새 목록. 후보마다 가장 늦은 검토(검토 시각, review_id 순)를 쓴다."""
+    by_id = {c["candidate_id"]: c for c in candidates}
+    dup = sorted(k for k, n in Counter(r.get("review_id") for r in reviews).items() if n > 1)
+    if dup:
+        raise ValueError(f"review_id 중복: {dup[:5]}")
+    latest = {}
+    for r in reviews:
+        errs = validate_review(r, by_id)
+        if errs:
+            raise ValueError(f"검토 기록 {r.get('review_id')} 오류: {errs}")
+        k = r["candidate_id"]
+        if k not in latest or (r["reviewed_at"], r["review_id"]) > (latest[k]["reviewed_at"], latest[k]["review_id"]):
+            latest[k] = r
+    out = []
+    for c in candidates:
+        r = latest.get(c["candidate_id"])
+        if r is None:
+            out.append(dict(c))
+            continue
+        out.append({**c, "identity_decision": REVIEW_DECISION_EFFECT[r["decision"]], "decision_source": "HUMAN_REVIEW",
+                    "review_state": r["decision"], "reviewer": r["reviewer"], "reviewed_at": r["reviewed_at"]})
+    return out
+
+
+# ───────────────────────── 8. v1.0.1: 주차장 ID 등록부 ─────────────────────────
+# 제공된 정규화 파일의 parking_id(PARK-0001…)는 파일 행 순서로 붙은 번호다(2026-11-03 확인).
+# 다시 받은 파일의 순서가 바뀌거나 행이 추가돼도 기존 장소 ID가 바뀌지 않도록, 현재 ID를 자연키에 고정한 등록부를 쓴다.
+PARKING_REGISTRY_FIELDS = ["parking_id", "source_natural_id", "name_key", "address_key", "name", "address",
+                           "registry_status", "registered_from", "registration_rule"]
+PARKING_MATCH_RULES = ["PRIMARY_NUMBER_NAME", "FALLBACK_UNIQUE_NUMBER", "FALLBACK_NUMBER_ADDRESS"]
+PARKING_RESOLUTION = ["MATCHED", "NEW", "AMBIGUOUS"]
+REGISTRY_STATUSES = ["ACTIVE", "RETIRED"]
+
+
+def text_key(value: str) -> str:
+    """자연키 비교용 문자열: NFC, 공백 전부 제거, 소문자."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFC", value or "")).lower()
+
+
+def resolve_parking_ids(incoming: list, registry: list) -> list:
+    """입력 행(source_natural_id·name·address)을 등록부 ID에 대응시킨다. 행 순서와 무관하다.
+    반환: 입력과 같은 순서의 {parking_id, resolution, rule}. NEW는 parking_id가 빈 값(번호는 next_parking_ids로 정한다)."""
+    by_primary = defaultdict(list)
+    by_number = defaultdict(list)
+    by_number_addr = defaultdict(list)
+    for r in registry:
+        by_primary[(r["source_natural_id"], r["name_key"])].append(r["parking_id"])
+        by_number[r["source_natural_id"]].append(r["parking_id"])
+        by_number_addr[(r["source_natural_id"], r["address_key"])].append(r["parking_id"])
+    incoming_numbers = Counter(normalize_source_id(x["source_natural_id"]) for x in incoming)
+    out = []
+    for x in incoming:
+        num, nk, ak = normalize_source_id(x["source_natural_id"]), text_key(x["name"]), text_key(x["address"])
+        if len(by_primary.get((num, nk), [])) == 1:
+            out.append({"parking_id": by_primary[(num, nk)][0], "resolution": "MATCHED", "rule": "PRIMARY_NUMBER_NAME"})
+        elif len(by_number.get(num, [])) == 1 and incoming_numbers[num] == 1:
+            out.append({"parking_id": by_number[num][0], "resolution": "MATCHED", "rule": "FALLBACK_UNIQUE_NUMBER"})
+        elif len(by_number_addr.get((num, ak), [])) == 1:
+            out.append({"parking_id": by_number_addr[(num, ak)][0], "resolution": "MATCHED", "rule": "FALLBACK_NUMBER_ADDRESS"})
+        elif by_number.get(num):
+            out.append({"parking_id": "", "resolution": "AMBIGUOUS", "rule": ""})
+        else:
+            out.append({"parking_id": "", "resolution": "NEW", "rule": ""})
+    claimed = Counter(o["parking_id"] for o in out if o["parking_id"])
+    for o in out:  # 두 입력 행이 같은 등록 ID를 가리키면 둘 다 확정하지 않는다
+        if o["parking_id"] and claimed[o["parking_id"]] > 1:
+            o.update(parking_id="", resolution="AMBIGUOUS", rule="")
+    return out
+
+
+def next_parking_ids(registry: list, count: int) -> list:
+    """새 주차장 번호. 등록부의 최댓값 다음부터 쓰며 RETIRED 번호도 재사용하지 않는다."""
+    nums = [int(r["parking_id"].split("-")[1]) for r in registry]
+    start = max(nums, default=0) + 1
+    return [f"PARK-{n:04d}" for n in range(start, start + count)]
+
+
+def register_parking_rows(incoming: list, registry: list, registered_from: str) -> tuple:
+    """등록부 갱신. 기존 등록 행은 바꾸지 않고 NEW 행에만 다음 번호를 준다. 번호는 자연키 순서로 매겨 입력 순서와 무관하다.
+    AMBIGUOUS가 있거나 NEW 행끼리 자연키가 겹치면 사람이 확인할 때까지 멈춘다. 반환: (새 등록부, 추가된 행)."""
+    res = resolve_parking_ids(incoming, registry)
+    ambiguous = sorted(normalize_source_id(x["source_natural_id"]) for x, r in zip(incoming, res)
+                       if r["resolution"] == "AMBIGUOUS")
+    if ambiguous:
+        raise ValueError(f"등록부와 모호하게 대응하는 주차장 행: {ambiguous[:5]}")
+    new = [x for x, r in zip(incoming, res) if r["resolution"] == "NEW"]
+    keys = [(normalize_source_id(x["source_natural_id"]), text_key(x["name"]), text_key(x["address"])) for x in new]
+    if len(set(k[:2] for k in keys)) != len(keys):
+        raise ValueError("새 주차장 행끼리 관리번호·이름이 같다")
+    ordered = [x for _, x in sorted(zip(keys, new), key=lambda kx: kx[0])]
+    added = [{"parking_id": pid, "source_natural_id": normalize_source_id(x["source_natural_id"]),
+              "name_key": text_key(x["name"]), "address_key": text_key(x["address"]), "name": x["name"],
+              "address": x["address"], "registry_status": "ACTIVE", "registered_from": registered_from,
+              "registration_rule": "NEW_ROW: 등록부에 없는 자연키에 다음 번호를 준다"}
+             for pid, x in zip(next_parking_ids(registry, len(ordered)), ordered)]
+    return [dict(r) for r in registry] + added, added

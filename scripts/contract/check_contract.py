@@ -273,9 +273,12 @@ def c05_ids():
     write_csv(OUT / "place_source_link_preview.csv", links,
               ["place_id", "source_record_key", "link_basis", "place_iri", "source_record_iri"])
     legacy_ids = Counter(re.sub(r"\d+$", "N", r["canonical_place_id"]) for r in canonical)
+    shared = Counter(l["source_record_key"].split(":")[0] for l in links if l["link_basis"] == "SHARED_CONTENT_ID")
     ok = links == shuffled and not orphans and dup_keys == 0 and all(v == 1 for v in anchors.values()) and iri_ok
     record("C05", "원천 레코드 키·장소 ID 결정론·고유성", "PASS" if ok else "FAIL",
            f"원천 레코드 {len(links):,}개 → 장소 {len(places):,}개(기준 원천 {dict(sorted(Counter(p.split('-')[1] for p in places).items()))}); "
+           f"현재 원천 기준 공유 contentid 연결 {sum(shared.values())}쌍 {dict(sorted(shared.items()))}"
+           f"(S2-A 문서의 141쌍은 2026-10-12 구형 후보 파일 기준); "
            f"보조 원천(무장애·반려동물) 연결 중 기준 장소 없음 {len(orphans)}; 키 중복 {dup_keys}; 입력 순서 섞어도 동일 "
            f"{'예' if links == shuffled else '아니오'}; IRI 고유·공백 없음 {'예' if iri_ok else '아니오'}; "
            f"기존 canonical_place_id {dict(legacy_ids)}는 순번이라 재사용하지 않음(호환 열로만 보존)")
@@ -393,13 +396,12 @@ def derive_conditions(order_seed=None):
                 conds.append(("PET_ACCOMPANY", C.tourapi_pet_condition(pet.get(r["content_id"]))))
             elif src == "foodservice":
                 conds.append(("PET_ACCOMPANY", C.foodservice_pet_condition(r)))
-            else:
-                conds.append(("PET_ACCOMPANY", C.condition("NOT_COLLECTED", "PET_NO_SOURCE")))
             if src != "parking":
                 conds.append(("PUBLIC_PARKING_WITHIN_300M", C.parking_condition(r, src, near.get((src, r["content_id"]), []))))
             conds.append(("OPERATING_HOURS", C.hours_condition(src, r)))
             for ctype, c in conds:
-                rows.append({"place_id": pid, "source": src, "condition": ctype, **c})
+                if C.is_applicable(ctype, src):  # v1.0.1: 적용 대상이 아닌 장소에는 판정을 만들지 않는다
+                    rows.append({"place_id": pid, "source": src, "condition": ctype, **c})
     return sorted(rows, key=lambda x: (x["place_id"], x["condition"]))
 
 
@@ -449,15 +451,22 @@ def c08_c09_conditions():
     per_place = Counter((r["place_id"], r["condition"]) for r in rows)
     dup = sum(1 for v in per_place.values() if v != 1)
     places = {r["place_id"] for r in rows}
-    expected = len(ACC_FEATURES) + 3
-    incomplete = [p for p in places if sum(1 for (pp, _) in per_place if pp == p) not in (expected, expected - 1)]
+    names = [f"ACCESSIBILITY.{f}" for f in ACC_FEATURES] + ["PET_ACCOMPANY", "PUBLIC_PARKING_WITHIN_300M", "OPERATING_HOURS"]
+    expected = {src: sum(C.is_applicable(n, src) for n in names) for src in C.ANCHOR_PRECEDENCE}
+    n_conds = Counter(r["place_id"] for r in rows)
+    src_of = {r["place_id"]: r["source"] for r in rows}
+    incomplete = [p for p, n in n_conds.items() if n != expected[src_of[p]]]
+    missing_places = sum(len(clean[s]) for s in C.ANCHOR_PRECEDENCE) - len(places)
+    denominators = {g: sum(len(clean[s]) for s in rule["applies_to"]) for g, rule in C.CONDITION_APPLICABILITY.items()}
     no_evidence = [r for r in rows if r["status"] != "NOT_COLLECTED" and not r["source_record_key"]]
     summary = Counter((r["source"], r["condition"].split(".")[0], r["status"], r["reason"]) for r in rows)
     write_csv(OUT / "condition_summary.csv",
               [{"source": s, "condition": c, "status": st, "reason": rs, "count": n} for (s, c, st, rs), n in sorted(summary.items())],
               ["source", "condition", "status", "reason", "count"])
-    record("C09", "조건 상태 완전성·근거 기록", "PASS" if not dup and not incomplete and not no_evidence else "FAIL",
-           f"장소 {len(places):,}곳 × 조건(무장애 {len(ACC_FEATURES)}항목·반려동물·근접 주차·운영시간); 중복 {dup}; 누락 {len(incomplete)}; "
+    ok = not dup and not incomplete and not no_evidence and missing_places == 0
+    record("C09", "조건 상태 완전성·근거 기록(적용 대상 기준)", "PASS" if ok else "FAIL",
+           f"장소 {len(places):,}곳 × 적용 조건(장소 유형별 {expected}); 조건 묶음별 적용 대상 {denominators}; "
+           f"적용 대상이 아닌 장소는 판정하지 않음(v1.0.1); 중복 {dup}; 누락 {len(incomplete)}; 판정 없는 장소 {missing_places}; "
            f"미수집이 아닌데 근거 원천 레코드 없음 {len(no_evidence)}")
     return rows
 
@@ -491,11 +500,19 @@ def c11_doc():
              + C.IDENTITY_DECISIONS + C.DECISION_SOURCES + C.REVIEW_STATES + list(C.LEGACY_STATUS_MAP)
              + list(C.LEGACY_K_COLUMNS) + list(C.K4_TIME_SEMANTICS) + list(C.SOURCES) + C.PLACE_LIFECYCLE
              + list(C.KG_CLASSES) + list(C.KG_PROPERTIES) + C.CONFIDENCE_GRADES + C.ID_DAMAGE
-             + [f for f, *_ in C.STANDARD_FIELDS])
+             + [f for f, *_ in C.STANDARD_FIELDS]
+             # v1.0.1
+             + list(C.CONDITION_APPLICABILITY) + list(C.RESOLUTION_RULES) + C.CONFLICT_TYPES
+             + [lvl for levels in C.REQUIREMENT_LEVELS.values() for lvl in levels]
+             + [q for qs in C.QUALIFIER_RESTRICTIVENESS.values() for q in qs]
+             + C.EVALUATION_STATES + C.EVALUATION_OUTCOMES + C.REVIEW_FIELDS + C.PARKING_REGISTRY_FIELDS
+             + C.PARKING_MATCH_RULES + C.PARKING_RESOLUTION + C.REGISTRY_STATUSES + C.SOURCE_RECORD_LIFECYCLE)
     missing = sorted({n for n in names if f"`{n}`" not in text})
-    ver = f"v{C.CONTRACT_VERSION}" in text
+    versions = [f"v{v}" for v, *_ in C.CONTRACT_CHANGELOG]
+    ver = f"v{C.CONTRACT_VERSION}" in text and all(v in text for v in versions)
     record("C11", "계약 문서와 코드 일치", "PASS" if not missing and ver else "FAIL",
-           f"코드 정의 {len(set(names))}개 중 문서에 없는 것 {len(missing)} {missing[:8]}; 버전 표기 {'있음' if ver else '없음'}")
+           f"코드 정의 {len(set(names))}개 중 문서에 없는 것 {len(missing)} {missing[:8]}; 버전 표기 {'있음' if ver else '없음'}"
+           f"(변경 이력 {versions})")
 
 
 # ───────────────────────── C12 호환 계층 ─────────────────────────

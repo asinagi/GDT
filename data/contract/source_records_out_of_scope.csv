@@ -1,0 +1,3 @@
+﻿source_record_key,source,source_id,dataset_id,lifecycle,name,exclusion_reason,evidence_file,evidence_detail
+pettour:2743296,pettour,2743296,TOURAPI-GUNSAN-PET-20261006,OUT_OF_SCOPE,새만금무궁화공원,SCOPE_out_of_gunsan,data/review/pet_tour_review.csv,조회 결과 pet_data_status=NO_DATA; 연결 대상 TourAPI 장소가 군산 범위 밖
+tourapi:2743296,tourapi,2743296,TOURAPI-KR-20261006,OUT_OF_SCOPE,새만금무궁화공원,GUNSAN_SCOPE_CONFLICT,data/review/gunsan_scope_review.csv,"근거 충돌: 군산=legacy, 다른 지역=legal+address"

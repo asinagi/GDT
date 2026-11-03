@@ -1,9 +1,32 @@
-# 13 JDT 데이터 계약 v1.0.0
+# 13 JDT 데이터 계약 v1.0.1
 
-**작성일**: 2026-11-02 (S2-A)  
+**작성일**: 2026-11-02 (S2-A, v1.0.0)  
+**개정일**: 2026-11-03 (S2-B1, v1.0.1)  
 **정의 원본**: `scripts/contract/jdt_contract.py` — 이 문서와 코드가 다르면 코드가 기준이며, `scripts/contract/check_contract.py`의 C11 검사가 불일치를 잡는다.  
-**검사 실행**: `py -I -X utf8 scripts/contract/check_contract.py` → `logs/s2a_contract/`  
-**범위**: 연결키(K1~K5), 식별자, 매칭 상태, 조건 상태, 지식그래프 관계의 정의. 기존 데이터는 바꾸지 않는다. 적용(마이그레이션)은 S2-B에서 한다.
+**계약 검사**: `py -I -X utf8 scripts/contract/check_contract.py` → `logs/s2a_contract/`  
+**계약 산출물**: `py -I -X utf8 scripts/contract/materialize_contract.py` → `data/contract/` (9장)  
+**산출물 검사**: `py -I -X utf8 scripts/contract/check_materialization.py` → `logs/s2b1_contract/`  
+**범위**: 연결키(K1~K5), 식별자, 매칭 상태, 조건 상태, 지식그래프 관계의 정의. 원본·정규화·정제·매핑 파일은 바꾸지 않는다. 계획 M1~M7은 S2-B1에서 `data/contract/`에 적용했고 M8~M10은 S2-B2에서 한다.
+
+## 0. 변경 이력
+
+| 버전 | 날짜 | 내용 |
+|---|---|---|
+| v1.0.0 | 2026-11-02 | 최초 정의(S2-A) |
+| v1.0.1 | 2026-11-03 | S2-B1 적용 중 보완. 하위 호환(기존 이름·상태·ID 규칙을 바꾸지 않고 더함) |
+
+v1.0.1에서 더하거나 고친 것
+
+| 항목 | 이유 | 절 |
+|---|---|---|
+| 조건별 적용 대상(분모) | v1.0.0은 주차장에도 무장애·반려동물 조건을 `NOT_COLLECTED`로 만들어 분모가 부풀었다 | 5.4 |
+| 원천별 관측과 장소 판정 분리, 충돌 해소 규칙 | 한 장소에 원천이 여럿일 때 마지막 값으로 덮어쓰지 않기 위해 | 5.2 |
+| 요구 수준 `ANY_AREA`·`ALL_AREAS` | 일부구역 동반가능이 전 구역 요구를 만족하지 않게 하기 위해 | 5.5 |
+| 매칭 평가 이력 | 평가하지 않은 음식점 74곳을 가상 후보 없이 기록하기 위해 | 4.5 |
+| 사람 검토 기록 검증 | 승인 기록 없이는 `SAME`이 생기지 않게 하기 위해 | 4.6 |
+| 주차장 ID 등록부 | `parking_id`가 파일 행 순서 번호라 다시 받으면 바뀔 수 있다 | 3.7 |
+| 사유 코드 `CONFLICTING_OBSERVATIONS` | 원천끼리 MET·NOT_MET이 엇갈릴 때 | 5.2 |
+| 4.4절 건수 정정 | v1.0.0의 contentid 연결 141은 2026-10-12 구형 후보 파일 기준이었다. 현재 원천 기준은 186 | 4.4 |
 
 ---
 
@@ -139,7 +162,7 @@
 | `accessibility` | ACCESSIBILITY-KR-20261007 | 숫자 문자열(contentid) |
 | `pettour` | TOURAPI-GUNSAN-PET-20261006 | 숫자 문자열(contentid) |
 | `foodservice` | FOODSERVICE-KR-20261006 | 16자리 숫자 문자열(BSN_LCNS_LEDG_NO) |
-| `parking` | PARKING-GUNSAN-20260417 | `PARK-0001` 형식(parking_id). 주차장관리번호는 중복이 있어 식별자로 쓰지 않는다 |
+| `parking` | PARKING-GUNSAN-20260417 | `PARK-0001` 형식(parking_id). 정규화 파일의 행 순서로 붙은 번호라 v1.0.1부터 주차장 ID 등록부(3.7절)로 고정한다. 주차장관리번호는 4개 번호가 8행에 겹쳐 단독 식별자로 쓰지 않는다 |
 
 - 식별자는 문자열이다. NFC 정리와 앞뒤 공백 제거만 하고 숫자로 바꾸지 않는다.
 - 같은 contentid라도 원천(서비스)이 다르면 다른 원천 레코드다. `tourapi:2605528`, `accessibility:2605528`, `pettour:2605528`은 세 레코드다.
@@ -161,7 +184,7 @@
 | `RETIRED` | 원천에서 사라짐. ID는 재사용하지 않는다 |
 
 - 병합에서 남는 ID는 기준 원천 우선순위가 높은 쪽이다(`surviving_place_id`).
-- 원천 레코드 상태: PRESENT, WITHDRAWN_AT_SOURCE, OUT_OF_SCOPE(예: 군산 범위 밖으로 판정된 레코드).
+- 원천 레코드 상태: `PRESENT`, `WITHDRAWN_AT_SOURCE`, `OUT_OF_SCOPE`(예: 군산 범위 밖으로 판정된 레코드). `OUT_OF_SCOPE` 레코드는 활성 장소에 연결하지 않고 제외 근거와 함께 따로 보존한다(`source_records_out_of_scope.csv`).
 
 ### 3.5 IRI
 
@@ -189,6 +212,42 @@
 | `WHITESPACE` | 앞뒤 공백 | 공백 제거 |
 | `PATTERN_MISMATCH` | 원천 형식과 다름 | 사람 확인 |
 | `EMPTY` | 빈 값 | NO_MATCH 행이면 정상 |
+
+- 복구는 정수부가 원천 식별자 집합에 정확히 있을 때만 한다. 원본 파일은 고치지 않고 사본(`data/contract/repaired/`)에 쓰며, 칸마다 원래 값·복구 값·판정·근거를 `id_repair_log.csv`에 남긴다.
+
+### 3.7 주차장 ID 등록부 (v1.0.1)
+
+정규화 파일의 `parking_id`는 행 순서 번호다. 같은 원천을 다시 받아 순서가 바뀌거나 행이 끼면 번호가 밀린다. 그래서 현재 번호를 자연키에 고정한 등록부 `data/contract/parking_id_registry.csv`를 둔다. 주차장의 원천 레코드 키와 장소 ID는 등록부 ID를 쓴다.
+
+| 필드 | 의미 |
+|---|---|
+| `parking_id` | 등록 ID. 한 번 준 번호는 바꾸거나 재사용하지 않는다 |
+| `source_natural_id` | 주차장관리번호 |
+| `name_key` | 이름 비교 키(NFC, 공백 제거, 소문자) |
+| `address_key` | 주소 비교 키(같은 정리) |
+| `name` | 등록 때의 이름 |
+| `address` | 등록 때의 주소 |
+| `registry_status` | `ACTIVE`, `RETIRED` |
+| `registered_from` | 등록 근거 파일 |
+| `registration_rule` | 등록 방법(최초 고정 또는 새 행) |
+
+새로 받은 행을 등록 ID에 대응시키는 규칙(`resolve_parking_ids`). 행 순서와 무관하다.
+
+| 순서 | 규칙 | 조건 |
+|---|---|---|
+| 1 | `PRIMARY_NUMBER_NAME` | 관리번호+이름 키가 등록부에서 하나 |
+| 2 | `FALLBACK_UNIQUE_NUMBER` | 관리번호가 등록부와 입력 양쪽에서 하나(이름이 바뀐 경우) |
+| 3 | `FALLBACK_NUMBER_ADDRESS` | 관리번호+주소 키가 등록부에서 하나 |
+
+| 결과 | 의미 | 처리 |
+|---|---|---|
+| `MATCHED` | 등록 ID에 대응 | 그 ID를 쓴다 |
+| `NEW` | 관리번호가 등록부에 없음 | `--register-new-parking`으로 등록할 때만 다음 번호(현재 `PARK-0177`부터)를 준다 |
+| `AMBIGUOUS` | 관리번호는 있으나 하나로 정해지지 않거나, 두 입력 행이 같은 ID를 가리킴 | 사람이 확인할 때까지 산출물 생성을 멈춘다 |
+
+- 등록부에 대응하지 않는 행이 있으면 산출물을 만들지 않는다. 번호를 조용히 다시 매기지 않는다.
+- 새 번호는 등록부 최댓값 다음부터 쓰며 `RETIRED` 번호도 재사용하지 않는다. 새 행끼리는 자연키 순서로 번호를 매겨 입력 순서와 무관하다.
+- 원천에서 사라진 주차장의 ID는 등록부에 남는다. `RETIRED` 전환은 사람이 근거와 함께 한다.
 
 ---
 
@@ -240,10 +299,46 @@
 
 | 대상 | 건수 | 새 모델 |
 |---|---|---|
-| contentid 연결(무장애 26, 반려동물 115) | 141 | SHARED_CONTENT_ID / SAME / ID_RULE |
+| contentid 연결(현재 원천 기준: 무장애 72, 반려동물 114) | 186 | SHARED_CONTENT_ID / SAME / ID_RULE |
 | 휴리스틱 후보(군산 기존 음식점 51곳) | 51 | IDENTITY_CANDIDATE 47(HIGH 40, MEDIUM 6, 모호 1) + NO_CANDIDATE 4 |
-| 범위 복구로 추가된 TourAPI 음식점 | 74 | 후보 없음, match_evaluation = NOT_EVALUATED |
+| 범위 복구로 추가된 TourAPI 음식점 | 74 | 후보 없음, 평가 상태 `NOT_EVALUATED` |
 | 주차장 근접 후보 | 8,499 | SPATIAL_NEARBY |
+
+- 정정(v1.0.1): v1.0.0의 "contentid 연결 141(무장애 26, 반려동물 115)"은 2026-10-12에 만든 구형 후보 파일(`docs/data_audit/place_match_candidates.csv`)의 `CONFIRMED` 행 수다. 군산 범위를 복구하기 전 기록이라 최신 전체 연결이 아니다.
+- 현재 원천(정제본) 기준 연결은 186이다. 무장애 72건과 반려동물 114건이 모두 같은 contentid의 TourAPI 장소에 붙고, 두 원천이 함께 붙은 TourAPI 장소는 26곳이다.
+- 구형 141쌍 중 140쌍은 현재 연결에 그대로 있다. 나머지 1쌍(반려동물 2743296)은 TourAPI 쪽이 군산 범위 밖으로 판정돼 범위 밖 레코드로 분리했다.
+
+### 4.5 매칭 평가 이력 (v1.0.1)
+
+후보가 없다는 사실과 평가하지 않았다는 사실을 구분한다. 평가 이력은 `match_evaluations.csv`, 후보는 `match_candidates.csv`에 둔다.
+
+| 평가 상태 | 결과 | 의미 |
+|---|---|---|
+| `EVALUATED` | `CANDIDATE_FOUND` | 휴리스틱을 실행했고 후보 하나를 기록함. 후보는 `UNDECIDED`로 시작 |
+| `EVALUATED` | `NO_CANDIDATE` | 실행했으나 기준을 넘는 후보 없음. 다르다는 판정이 아님 |
+| `NOT_EVALUATED` | 빈 값 | 실행하지 않음. 가상 후보를 만들지 않는다 |
+
+- `evaluation_id`는 대상 원천 레코드 키와 상대 원천의 SHA-1 앞 16자리다.
+- 평가 이력에는 방법, 구형 상태, 근거 파일, 기록 날짜를 남긴다. 구형 상태 이름 `EXACT_MATCH`는 식별자 일치가 아니므로 후보 행에 설명(`legacy_status_note`)을 붙인다.
+
+### 4.6 사람 검토 기록 (v1.0.1)
+
+`match_reviews.csv`는 사람만 쓴다. 지금은 빈 양식이다.
+
+| 필드 | 규칙 |
+|---|---|
+| `review_id` | 검토 기록 ID. 비어 있거나 겹치면 거부 |
+| `candidate_id` | `match_candidates.csv`에 있는 후보 |
+| `left_record` | 후보의 왼쪽 원천 레코드 키와 같아야 함 |
+| `right_record` | 후보의 오른쪽 원천 레코드 키와 같아야 함 |
+| `decision` | `APPROVED`, `REJECTED`, `ON_HOLD` |
+| `reviewer` | 사람 이름. auto·system·script·claude 같은 자동 주체는 거부 |
+| `reviewed_at` | ISO 날짜·시각 |
+| `rationale` | 판단 근거(5자 이상) |
+| `contract_version` | 검토 당시 계약 버전. 현재 버전과 같아야 함 |
+
+- 결정의 효과: `APPROVED` → `SAME`, `REJECTED` → `DIFFERENT`, `ON_HOLD` → `UNDECIDED`. 후보마다 검증을 통과한 가장 늦은 기록 하나만 적용한다(`apply_reviews`).
+- 검증을 통과하지 못한 기록이 하나라도 있으면 적용을 멈춘다(`validate_review`, `apply_reviews`). 승인 기록이 없으면 후보는 `UNDECIDED`로 남고 장소를 합치지 않는다.
 
 ---
 
@@ -259,9 +354,35 @@
 | `NO_INFORMATION` | 조회·대조는 했으나 해당 정보가 없음(미확인) | 아니오 |
 | `NOT_COLLECTED` | 상세 자료를 수집하지 않았거나 이 장소에 대한 원천이 없음(미수집) | 아니오 |
 
-### 5.2 저장 모델
+### 5.2 저장 모델: 원천별 관측과 장소 판정 (v1.0.1)
 
-조건 단언 하나 = (`place_id`, condition, status, reason, `source_record_key`, source_field, raw_value, qualifier). 상태와 근거를 따로 저장하고, 불리언 하나로 줄이지 않는다.
+상태와 근거를 따로 저장하고, 불리언 하나로 줄이지 않는다. v1.0.1부터 두 층으로 나눈다.
+
+| 층 | 파일 | 한 행 | 필드 |
+|---|---|---|---|
+| 관측 | `condition_observations.csv` | 원천 레코드 하나가 한 장소·조건에 대해 말한 것 | `observation_id`, `place_id`, condition, `source_record_key`, source_field, raw_value, status, reason, qualifier |
+| 판정 | `condition_assertions.csv` | 적용 대상 장소 하나의 조건 하나 | `place_id`, condition, status, reason, qualifier, conflict, resolution_rule, observation_count, observation_ids |
+
+- 관측은 지우거나 덮어쓰지 않는다. 판정은 관측을 모은 결과이며 근거 관측 ID를 모두 남긴다.
+- `observation_id`는 장소·조건·원천 레코드 키의 SHA-1 앞 16자리다.
+- 판정은 관측 순서와 무관하다(`resolve_condition`). 마지막 값이 이기는 방식을 쓰지 않는다.
+
+| 해소 규칙 | 조건 | 판정 |
+|---|---|---|
+| `NO_OBSERVATION` | 관측 없음 | `NOT_COLLECTED`. 사유는 조건·장소 유형별로 정해 둔 코드 |
+| `SINGLE_OBSERVATION` | 관측 하나 | 그 관측 |
+| `AGREEING_OBSERVATIONS` | 여러 관측이 같은 결정 상태(MET 또는 NOT_MET) | 그 상태 |
+| `MOST_RESTRICTIVE_QUALIFIER` | 같은 결정 상태인데 qualifier가 다름 | 가장 제한적인 qualifier(`PARTIAL_AREAS`가 `ALL_AREAS`보다 제한적) |
+| `CONFLICT_MET_VS_NOT_MET` | MET과 NOT_MET이 함께 있음 | `INDETERMINATE`, 사유 `CONFLICTING_OBSERVATIONS` |
+| `MOST_INFORMATIVE_NON_DECISIVE` | 결정 상태가 없음 | `INDETERMINATE` > `NO_INFORMATION` > `NOT_COLLECTED` 순 |
+
+| 충돌 종류 | 의미 |
+|---|---|
+| `NONE` | 충돌 없음 |
+| `STATUS` | MET과 NOT_MET이 엇갈림. 어느 쪽도 채택하지 않는다 |
+| `QUALIFIER` | 같은 상태에서 범위 한정어가 다름 |
+
+- 현재 데이터에서는 한 장소·조건에 관측이 둘 이상인 경우가 없다(관측 0개 181,053건, 1개 14,578건). 규칙은 S1-B 상세 수집과 S2-B2 병합 뒤를 위해 정해 둔다.
 
 ### 5.3 조건 종류와 판정 규칙
 
@@ -270,7 +391,7 @@
 | ACCESSIBILITY.<항목> (28개) | 상세 받음 + 원문 있음(`acc_*_available=True`) | INDETERMINATE | `ACC_TEXT_PRESENT` |
 | | 상세 받음 + 원문 없음(`False`) | NO_INFORMATION | `ACC_FIELD_EMPTY_AFTER_FETCH` |
 | | 상세 안 받음 | NOT_COLLECTED | `ACC_DETAIL_NOT_COLLECTED` |
-| | 무장애 원천 목록에 없음(음식점·주차장 포함) | NOT_COLLECTED | `ACC_NOT_IN_SOURCE` |
+| | 무장애 원천 목록에 없음(관광지 일부·음식점) | NOT_COLLECTED | `ACC_NOT_IN_SOURCE` |
 | PET_ACCOMPANY (TourAPI) | AVAILABLE + "전구역/일부구역 동반가능" | MET (qualifier ALL_AREAS / PARTIAL_AREAS) | `PET_EXPLICIT_ALLOWED` |
 | | AVAILABLE + "동반불가" | NOT_MET | `PET_EXPLICIT_NOT_ALLOWED` |
 | | AVAILABLE + 분류되지 않는 문구 | INDETERMINATE | `PET_TEXT_UNCLASSIFIED` |
@@ -278,7 +399,7 @@
 | | 조회 안 함 | NOT_COLLECTED | `PET_NOT_QUERIED` |
 | PET_ACCOMPANY (Foodservice) | PET_OUTIN_YN Y 또는 N | INDETERMINATE | `PET_SOURCE_MEANING_UNVERIFIED` |
 | | 값 없음 | NO_INFORMATION | `PET_FIELD_EMPTY` |
-| PET_ACCOMPANY (주차장) | 원천 없음 | NOT_COLLECTED | `PET_NO_SOURCE` |
+| PET_ACCOMPANY (주차장) | v1.0.1부터 적용 대상 아님(5.4절) | 판정 없음 | `PET_NO_SOURCE`는 v1.0.0 기록 호환용으로만 남김 |
 | PUBLIC_PARKING_WITHIN_300M | 후보 있음, 양쪽 좌표계 선언 확인 | MET(전용 주차장 아님) | `PARKING_CANDIDATE_CRS_DECLARED` |
 | | 후보 있음, 좌표계 미확인 | INDETERMINATE | `PARKING_CANDIDATE_CRS_UNVERIFIED` |
 | | 후보 없음 | NO_INFORMATION | `PARKING_NO_CANDIDATE` |
@@ -292,6 +413,33 @@
 - 근접 공영주차장은 전용 주차장이 아니다. 현재 모든 주차장 좌표계가 미확인이라 근접 후보는 INDETERMINATE다.
 - 콘텐츠 수정 시각(`k4_modified_iso`)은 운영시간이 아니다.
 - 필수 조건은 `MET`만 만족한다(`satisfies_required`). 선호 조건은 MET을 앞에 두고 나머지를 상태와 함께 보여준다.
+
+### 5.4 조건별 적용 대상 (v1.0.1)
+
+조건마다 판정할 장소 유형을 정한다. 적용 대상이 아닌 장소에는 판정 행을 만들지 않는다. `NOT_MET`이나 `NOT_COLLECTED`로 채우지 않는다. 분모는 적용 대상 장소 수다.
+
+| 조건 | 적용 대상 | 제외 | 제외 이유 | 현재 분모 |
+|---|---|---|---|---|
+| `ACCESSIBILITY` (28항목 각각) | `tourapi`, `foodservice` | `parking` | 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성이다 | 6,305 |
+| `PET_ACCOMPANY` | `tourapi`, `foodservice` | `parking` | 반려동물 동반은 방문 목적지의 조건이다 | 6,305 |
+| `PUBLIC_PARKING_WITHIN_300M` | `tourapi`, `foodservice` | `parking` | 주차장 자신에게 근접 주차장 조건을 적용하지 않는다 | 6,305 |
+| `OPERATING_HOURS` | `tourapi`, `foodservice`, `parking` | 없음 | | 6,481 |
+
+- 분모 6,305 = 관광지 330 + 음식점 5,975. 제외는 주차장 176곳이다.
+- 조건마다 상태별 건수의 합이 분모와 같아야 한다. `condition_coverage.csv`에 조건별 적용 대상·제외·상태 합계를 남긴다.
+- 적용 대상인데 관측이 없으면 정해 둔 사유로 `NOT_COLLECTED`가 된다. 관측도 사유도 없는 조합은 오류로 멈춘다.
+
+### 5.5 요구 수준 (v1.0.1)
+
+반려동물 조건은 범위 한정어(qualifier)가 있어 요구 수준을 함께 지정해야 판정한다(`satisfies_requirement`). 지정하지 않으면 오류다.
+
+| 요구 수준 | 만족하는 판정 |
+|---|---|
+| `ANY_AREA` | `MET` + `ALL_AREAS` 또는 `MET` + `PARTIAL_AREAS` |
+| `ALL_AREAS` | `MET` + `ALL_AREAS`만 |
+
+- 일부구역 동반가능(`PARTIAL_AREAS`)은 전 구역 요구를 만족하지 않는다.
+- 현재 반려동물 `MET` 4곳 중 `ALL_AREAS` 1곳, `PARTIAL_AREAS` 3곳이다.
 
 ---
 
@@ -325,11 +473,13 @@ RDF는 이번 단계에서 만들지 않는다. 아래는 S5에서 변환할 때
 - `owl:sameAs`는 원천 레코드 사이에 쓰지 않는다. 같은 장소는 같은 `jdt:Place`에 `jdt:hasSourceRecord`로 묶는다.
 - 휴리스틱 후보는 `jdt:MatchCandidate` 노드로만 표현한다. 승인 전에는 장소를 합치지 않는다.
 - 주차장 근접은 `jdt:SpatialRelation`이다. 동일성·소유 관계로 표현하지 않는다.
-- 조건은 `jdt:ConditionAssertion`으로 상태와 근거를 함께 둔다.
+- 조건은 `jdt:ConditionAssertion`으로 상태와 근거를 함께 둔다. v1.0.1부터 판정 층(`condition_assertions.csv`)에서 만들고, 근거 관측의 원천 레코드를 `prov:wasDerivedFrom`으로 가리킨다. 적용 대상이 아닌 장소에는 만들지 않는다.
 
 ---
 
 ## 7. 검사
+
+### 7.1 계약 검사
 
 `scripts/contract/check_contract.py`가 다음을 검사한다. 결과는 PASS·FAIL·LEGACY다. LEGACY는 기존 산출물의 계약 위반을 숨기지 않고 기록하는 것이며, 고치는 일은 S2-B에서 한다.
 
@@ -345,11 +495,34 @@ RDF는 이번 단계에서 만들지 않는다. 아래는 S5에서 변환할 때
 | C07 | 승인 없는 확정 금지(실데이터 + 합성 시험) |
 | C07L | 기존 `canonical_places.csv`의 미승인 병합 건수(LEGACY) |
 | C08 | 미확인 조건의 MET·NOT_MET 승격 금지(실데이터 + 합성 시험) |
-| C09 | 장소마다 조건 상태가 하나씩, 근거 원천 레코드 기록 |
+| C09 | 적용 대상 장소마다 조건 상태가 하나씩, 적용 대상이 아닌 장소에는 판정 없음, 근거 원천 레코드 기록 |
 | C10 | 입력 순서를 섞어 다시 계산해도 같은 결과 |
-| C11 | 이 문서가 코드의 정의를 모두 담는지 |
+| C11 | 이 문서가 코드의 정의를 모두 담는지, 변경 이력의 모든 버전 표기 |
 | C12 | 구형 컬럼 → 표준 필드 호환 계층 |
 | C13 | 정제본의 시간 필드 의미 등록, 콘텐츠 시각을 운영시간으로 쓰지 않음 |
+
+### 7.2 계약 산출물 검사 (v1.0.1)
+
+`scripts/contract/check_materialization.py`가 `data/contract/`를 검사한다. 결과는 PASS·FAIL이며 FAIL이 있으면 종료코드 1이다.
+
+| 검사 | 내용 |
+|---|---|
+| M01 | 원천 레코드 6,667건: 원천별 건수, 정제본 행·값·행 해시 대조, 식별자 형식, 범위 밖 레코드 분리와 근거 |
+| M02 | 장소 6,481곳: ID 규칙, 장소마다 기준 원천 하나, 기준 레코드 값과 일치 |
+| M03 | 정확 ID 연결: 정제본 contentid를 직접 조인한 결과와 공유 contentid 연결이 같은지, 구형 141쌍과 구분 |
+| M04 | 승인 없는 병합 0, 평가 이력과 후보의 대응, 검토 양식, 검토 검증 합성 시험 |
+| M05 | 조건별 적용 대상·제외·상태 합계, 적용 대상이 아닌 장소에 판정 없음 |
+| M06 | 주차장 등록부: 기존 ID 재발급 0, 순서 섞기·재번호·행 추가·행 삭제 시험 |
+| M07 | 공간 관계: 건수, 참조, 300m 이내, 순위, 좌표로 다시 잰 거리 |
+| M08 | 관측·판정·연결·후보·평가·복구·공간 관계의 근거 누락 0 |
+| M09 | 장소·원천 레코드·관측·평가·후보 사이 참조 위반 0 |
+| M10 | 같은 입력으로 다시 만들면 파일과 매니페스트가 바이트 단위로 같음 |
+| M11 | 입력 행 순서를 섞어 다시 만들어도 같음 |
+| M12 | 원본·정규화·필터·정제·검토·매핑·P4 로그 변경 0, 매니페스트 입력 해시 일치 |
+| M13 | 계약 검사(7.1절) FAIL 0 |
+| M14 | 산출물에 로컬 `.env` 값과 키 형태 문자열 없음 |
+| M15 | 승격 금지, 요구 수준, 충돌 해소의 순서 무관성 |
+| M16 | 관측→판정 경로와 장소별 직접 유도(`check_contract`)의 판정이 같음 |
 
 ---
 
@@ -359,9 +532,36 @@ RDF는 이번 단계에서 만들지 않는다. 아래는 S5에서 변환할 때
 |---|---|---|---|
 | Foodservice `PET_OUTIN_YN` | Y·N의 공식 정의 | INDETERMINATE | 식품안전나라 I1200 명세 |
 | 무장애 원문 | "있음" 문구를 충족으로 볼 기준 | INDETERMINATE | 원문 분류 규칙과 사람 검토 |
-| 반려동물 "일부구역 동반가능" | 필수 조건 만족으로 볼지 | MET + PARTIAL_AREAS | 화면에서 구분 표시, 팀 결정 |
+| 반려동물 "일부구역 동반가능" | 필수 조건 만족으로 볼지 | MET + PARTIAL_AREAS. 요구 수준 `ANY_AREA`에서만 만족(v1.0.1) | 화면에서 구분 표시, 팀이 기본 요구 수준 결정 |
 | `RECORD_CREATED` | Foodservice `CRET_DTM`의 의미 | 의미 미검증 표기 | 원천 명세 |
 | 주차장 운영시각 | 전 행 00:00~23:59가 실제 값인지 자리값인지 | INDETERMINATE | 원천 확인 |
 | 좌표계 | Foodservice·주차장 WGS84 여부 | assumed_wgs84_unverified | 원천 명세(BLOCKED B01·B02) |
 | 동반 contentid의 동일성 | 무장애·반려동물 레코드를 같은 장소로 보는 규칙 | 같은 contentid → 같은 장소(ID_RULE) | 한국관광공사 서비스 간 contentid 공유 명세 확인 |
 | 관광명소 500건 `K5_category` | 숫자 코드가 contenttypeid인지 다른 체계인지 | contenttypeid로 판정(값 일치) | 제공자 확인 |
+
+---
+
+## 9. 계약 산출물 (S2-B1 적용)
+
+`scripts/contract/materialize_contract.py`가 마이그레이션 계획 M1~M7을 적용해 `data/contract/`에 만든다. 원본·정규화·정제·매핑 파일은 읽기만 한다. 출력은 UTF-8(BOM)·LF이고 실행 시각을 담지 않아, 같은 입력이면 바이트 단위로 같은 파일이 나온다.
+
+| 단계 | 파일 | 행 | 키 | 내용 |
+|---|---|---|---|---|
+| M1 | `source_records.csv` | 6,667 | `source_record_key` | 활성 원천 레코드. 정제본 행 ID와 행 해시로 정제본에 되짚는다 |
+| M1 | `source_records_out_of_scope.csv` | 2 | `source_record_key` | 군산 범위 밖 레코드와 제외 근거. 활성 장소에 연결하지 않는다 |
+| M2 | `places.csv` | 6,481 | `place_id` | 병합 전 장소. 기준 원천 레코드 하나당 한 곳 |
+| M2 | `place_source_links.csv` | 6,667 | (`place_id`, `source_record_key`) | 기준 연결 6,481 + 공유 contentid 연결 186 |
+| M2 | `parking_id_registry.csv` | 176 | `parking_id` | 주차장 ID 등록부(3.7절) |
+| M3 | `id_repair_log.csv` | 376 | (file, row, column) | 손상 식별자 칸별 원래 값·복구 값·판정·근거 |
+| M3 | `repaired/*.repaired.csv` | 192씩 | | 구형 후보 파일·재확인 사본의 복구 사본. 원본은 그대로 둔다 |
+| M4 | `match_evaluations.csv` | 125 | `evaluation_id` | TourAPI 음식점 125곳의 평가 이력(4.5절) |
+| M4 | `match_candidates.csv` | 47 | `candidate_id` | 동일성 후보. 모두 `UNDECIDED` |
+| M5 | `match_reviews.csv` | 0 | `review_id` | 사람 검토 기록 빈 양식(4.6절) |
+| M6 | `condition_observations.csv` | 14,578 | `observation_id` | 원천별 조건 관측 |
+| M6 | `condition_assertions.csv` | 195,631 | (`place_id`, condition) | 적용 대상 장소의 조건 판정 |
+| M6 | `condition_coverage.csv` | 31 | condition | 조건별 적용 대상·제외·상태 합계 |
+| M7 | `spatial_relations.csv` | 8,499 | `relation_id` | 300m 안 공영주차장 근접 관계. 동일성 아님 |
+| | `manifest.json` | | | 계약 버전, 입력 파일 LF 정규화 해시와 행 수, 출력 해시와 행 수, 생성 명령 |
+
+- 구형 파일(`canonical_places.csv`, `tourapi_foodservice_mapping.csv`, 구형 후보 파일)은 지우거나 덮어쓰지 않는다. 출처는 `LEGACY_ARTIFACTS`에 둔다.
+- 계약 산출물을 읽는 쪽은 `place_id`·`source_record_key`로만 잇는다. 정제본의 주차장 `content_id`는 행 순서 번호라 계약 산출물 밖에서 키로 쓰지 않는다.

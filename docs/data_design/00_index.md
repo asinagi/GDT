@@ -33,7 +33,7 @@
 | 파일 | 내용 |
 |------|------|
 | [12_notion_submission_summary.md](12_notion_submission_summary.md) | **Notion 복붙용 최종 요약** (교수님 제출용) |
-| [13_data_contract_v1.md](13_data_contract_v1.md) | 데이터 계약 v1.0.0: 연결키·식별자·매칭 상태·조건 상태·지식그래프 관계 (2026-11-02) |
+| [13_data_contract_v1.md](13_data_contract_v1.md) | 데이터 계약 v1.0.1: 연결키·식별자·매칭 상태·조건 상태·지식그래프 관계, 계약 산출물 `data/contract/` (2026-11-02, 개정 2026-11-03) |
 
 ## CSV 컬럼 명세
 

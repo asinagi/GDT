@@ -1,0 +1,175 @@
+{
+ "contract_version": "1.0.1",
+ "contract_definition": "scripts/contract/jdt_contract.py",
+ "contract_document": "docs/data_design/13_data_contract_v1.md",
+ "generated_by": "scripts/contract/materialize_contract.py",
+ "command": "py -I -X utf8 scripts/contract/materialize_contract.py",
+ "migration_steps": [
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "M7"
+ ],
+ "notes": [
+  "입력 해시는 줄바꿈을 LF로 맞춘 내용 해시(sha256_lf)다.",
+  "출력은 LF·UTF-8(BOM)로 쓰며 .gitattributes에서 줄바꿈 변환을 끈다.",
+  "실행 시각은 기록하지 않는다(같은 입력이면 같은 매니페스트)."
+ ],
+ "inputs": [
+  {
+   "path": "data/clean/accessibility.csv",
+   "sha256_lf": "5ebb8aa34c2b1d5a006dc6382677ff4d1e09e5ff2a27265041ba89836909c8e8",
+   "rows": 72
+  },
+  {
+   "path": "data/clean/foodservice.csv",
+   "sha256_lf": "56c5fb30e18642ce2620ee0d8146794419cca7f8fa7c7b7ad624ea10adb1b518",
+   "rows": 5975
+  },
+  {
+   "path": "data/clean/parking.csv",
+   "sha256_lf": "c732bb287b567b5aa463a0bdaab75afe48965ae1621af107011526014e204009",
+   "rows": 176
+  },
+  {
+   "path": "data/clean/pet_tour.csv",
+   "sha256_lf": "f987ebaad4d8b7897ee2a0ef26421afaa945763c6d11a9d945eb4c12dd772bee",
+   "rows": 114
+  },
+  {
+   "path": "data/clean/tour_spots.csv",
+   "sha256_lf": "135f971345eb0e1659c9fef114aaa5c9e8144e50a204f77ded08979fb575a393",
+   "rows": 330
+  },
+  {
+   "path": "data/mapped/canonical_places.csv",
+   "sha256_lf": "cf085f36c507a96c7c361700ad9015ab66e5fb288e8010c5e783d50508b6dcb0",
+   "rows": 51
+  },
+  {
+   "path": "data/mapped/parking_nearby_candidates.csv",
+   "sha256_lf": "ef4f36bb959b60931f96d4b200a25d5efcb7acb3e80176263cee376019caa94b",
+   "rows": 8499
+  },
+  {
+   "path": "data/mapped/tourapi_foodservice_mapping.csv",
+   "sha256_lf": "5e7dca8a1e2a519fcabb30bb142e627c99622f7a1cfbdd3dfd0ba23cca582538",
+   "rows": 51
+  },
+  {
+   "path": "data/normalized/tourapi_gunsan_normalized.csv",
+   "sha256_lf": "441f25fa9bd171df048c05f48ea17dfbe67da6d930047a70cf0f3c2c3e47ca2f",
+   "rows": 115
+  },
+  {
+   "path": "data/normalized/tourapi_gunsan_pet_normalized.json",
+   "sha256_lf": "dff9caa3a6596cf973530fe3e02167ef15db3a4dcff54fb9a205ef40cf515731",
+   "rows": null
+  },
+  {
+   "path": "data/raw/foodservice/foodservice_gunsan_raw.csv",
+   "sha256_lf": "794c5376ef51622edd554cba52b4a78c691ba78d71be14098409b8024cabbd08",
+   "rows": 18404
+  },
+  {
+   "path": "data/review/gunsan_scope_review.csv",
+   "sha256_lf": "c80cd77e5ea7fc300895ae0e7af2beab9f7eeddec1315a21ac9dba79d26ff991",
+   "rows": 1
+  },
+  {
+   "path": "data/review/pet_tour_review.csv",
+   "sha256_lf": "b56ef79d52372334736a3ff6cea7f2194559bfadafcdac39bfc5afc2c1453979",
+   "rows": 1
+  },
+  {
+   "path": "data/review/place_match_k1_recheck.csv",
+   "sha256_lf": "a5f6cf2cc3b0f915d8d3e805ec68be872659dc21a2d6b3cd6a0f8fa0e8534c98",
+   "rows": 192
+  },
+  {
+   "path": "docs/data_audit/place_match_candidates.csv",
+   "sha256_lf": "a0952e59f5c3a543457fce17674f701c6f9034ad54f1990592b2a96344fe45c5",
+   "rows": 192
+  }
+ ],
+ "outputs": [
+  {
+   "path": "data/contract/condition_assertions.csv",
+   "sha256": "8dae44c5ac021943f4b7a1b8903dea90f1561e619aedf4c07a40b866f2930a40",
+   "rows": 195631
+  },
+  {
+   "path": "data/contract/condition_coverage.csv",
+   "sha256": "66669158f4bb1134ab6cba58810f7c50f6ccf0ec1ab1d421394a1cd2a94dd981",
+   "rows": 31
+  },
+  {
+   "path": "data/contract/condition_observations.csv",
+   "sha256": "f3631ffd6dab6a0805208e41b536f322db9d13df9d73f7344781e33e4393ce35",
+   "rows": 14578
+  },
+  {
+   "path": "data/contract/id_repair_log.csv",
+   "sha256": "e3b5223a2f1e29353e6d36652daa0f8ecffc2f5900e535cc7cd46b96623462d9",
+   "rows": 376
+  },
+  {
+   "path": "data/contract/match_candidates.csv",
+   "sha256": "36e2ed0c77f0577b38ab403f058d2d2981c69a1fff4ac704e961b6436404c004",
+   "rows": 47
+  },
+  {
+   "path": "data/contract/match_evaluations.csv",
+   "sha256": "f2669779b2f9208a9aacb714dc9bb187d24b37382cd20081aec531a75817bd9d",
+   "rows": 125
+  },
+  {
+   "path": "data/contract/match_reviews.csv",
+   "sha256": "e4fa38af07ab8cb28c2ccc4cf2632931df3e4bfd12187a12cf394f317cbf5456",
+   "rows": 0
+  },
+  {
+   "path": "data/contract/parking_id_registry.csv",
+   "sha256": "1699fe2f71b36b0df41e42ef2a6c4f8ce9cf3e2e767af06bb1d5f0780ec969e9",
+   "rows": 176
+  },
+  {
+   "path": "data/contract/place_source_links.csv",
+   "sha256": "26208aabe2d3cdf8bfaee8483c9ff727f4ea1ad30926e9a00158f1fa4200470a",
+   "rows": 6667
+  },
+  {
+   "path": "data/contract/places.csv",
+   "sha256": "709f48349683a6d5822eb2ba886edea7c4559603e584d8a368ce23a61029cf82",
+   "rows": 6481
+  },
+  {
+   "path": "data/contract/repaired/place_match_candidates.repaired.csv",
+   "sha256": "d3a36fd54eb215f7354348e4c472f7f66fe91fcc128700990c49dfc3c69416b7",
+   "rows": 192
+  },
+  {
+   "path": "data/contract/repaired/place_match_k1_recheck.repaired.csv",
+   "sha256": "bec32672474ed375270899f527daf4a651cc3b292ae4dc35af4dd2d4c7d70a7e",
+   "rows": 192
+  },
+  {
+   "path": "data/contract/source_records.csv",
+   "sha256": "092e52fdd96291f6224b81876be444e228cfb90d5eccebf3e244487f6a130588",
+   "rows": 6667
+  },
+  {
+   "path": "data/contract/source_records_out_of_scope.csv",
+   "sha256": "9628acc199c743b192e8969ef606b6b2898937748196ffd8942067e4e7dd54f7",
+   "rows": 2
+  },
+  {
+   "path": "data/contract/spatial_relations.csv",
+   "sha256": "7a9eea32413d809e90f75e4e807722300534f8a881abcbc0fc9c4effd961d2e4",
+   "rows": 8499
+  }
+ ]
+}

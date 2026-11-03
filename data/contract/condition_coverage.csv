@@ -1,0 +1,32 @@
+﻿condition,applies_to,applicable_places,applicable_tourapi,applicable_foodservice,applicable_parking,excluded_places,excluded_reason,MET,NOT_MET,INDETERMINATE,NO_INFORMATION,NOT_COLLECTED,status_sum,sum_matches_applicable
+ACCESSIBILITY.audioguide,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,1,26,6278,6305,Y
+ACCESSIBILITY.auditorium,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.babysparechair,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,1,26,6278,6305,Y
+ACCESSIBILITY.bigprint,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.blindhandicapetc,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.braileblock,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,10,17,6278,6305,Y
+ACCESSIBILITY.brailepromotion,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,3,24,6278,6305,Y
+ACCESSIBILITY.elevator,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,3,24,6278,6305,Y
+ACCESSIBILITY.exit,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,19,8,6278,6305,Y
+ACCESSIBILITY.guidehuman,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,4,23,6278,6305,Y
+ACCESSIBILITY.guidesystem,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,4,23,6278,6305,Y
+ACCESSIBILITY.handicapetc,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,10,17,6278,6305,Y
+ACCESSIBILITY.hearinghandicapetc,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.hearingroom,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.helpdog,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,4,23,6278,6305,Y
+ACCESSIBILITY.infantsfamilyetc,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,6,21,6278,6305,Y
+ACCESSIBILITY.lactationroom,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.parking,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,12,15,6278,6305,Y
+ACCESSIBILITY.promotion,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.publictransport,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.restroom,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,13,14,6278,6305,Y
+ACCESSIBILITY.room,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,1,26,6278,6305,Y
+ACCESSIBILITY.route,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,23,4,6278,6305,Y
+ACCESSIBILITY.signguide,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.stroller,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.ticketoffice,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.videoguide,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+ACCESSIBILITY.wheelchair,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다,0,0,0,27,6278,6305,Y
+PET_ACCOMPANY,tourapi;foodservice,6305,330,5975,0,176,parking: 반려동물 동반은 방문 목적지의 조건이다,4,0,409,5676,216,6305,Y
+PUBLIC_PARKING_WITHIN_300M,tourapi;foodservice,6305,330,5975,0,176,parking: 주차장 자신에게 근접 주차장 조건을 적용하지 않는다,0,0,3913,2384,8,6305,Y
+OPERATING_HOURS,tourapi;foodservice;parking,6481,330,5975,176,0,,0,0,176,0,6305,6481,Y
