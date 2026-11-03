@@ -1,0 +1,46 @@
+﻿file,column,standard_field,official_key,observed_meaning,rows,resolved
+data/filtered/gunsan/accessibility_gunsan.csv,K1_name,name_norm,(연결키 아님),= normalized_name,72,Y
+data/filtered/gunsan/accessibility_gunsan.csv,K2_address,addr,K3,= address,72,Y
+data/filtered/gunsan/accessibility_gunsan.csv,K3_latitude,lat,K2,= latitude(수치),72,Y
+data/filtered/gunsan/accessibility_gunsan.csv,K4_longitude,lng,K2,= longitude(수치),72,Y
+data/filtered/gunsan/accessibility_gunsan.csv,K5_category,category_source,K5,normalized_category_label,72,Y
+data/filtered/gunsan/foodservice_gunsan.csv,K1_name,name_norm,(연결키 아님),= normalized_name,18402,Y
+data/filtered/gunsan/foodservice_gunsan.csv,K2_address,addr,K3,= address,18402,Y
+data/filtered/gunsan/foodservice_gunsan.csv,K3_latitude,lat,K2,= latitude(수치),18402,Y
+data/filtered/gunsan/foodservice_gunsan.csv,K4_longitude,lng,K2,= longitude(수치),18402,Y
+data/filtered/gunsan/foodservice_gunsan.csv,K5_category,category_source,K5,coarse_food_only,18402,Y
+data/filtered/gunsan/tourapi_gunsan.csv,K1_name,name_norm,(연결키 아님),= normalized_name,330,Y
+data/filtered/gunsan/tourapi_gunsan.csv,K2_address,addr,K3,= address,330,Y
+data/filtered/gunsan/tourapi_gunsan.csv,K3_latitude,lat,K2,= latitude(수치),330,Y
+data/filtered/gunsan/tourapi_gunsan.csv,K4_longitude,lng,K2,= longitude(수치),330,Y
+data/filtered/gunsan/tourapi_gunsan.csv,K5_category,category_source,K5,normalized_category_label,330,Y
+data/normalized/accessibility_normalized.csv,K1_name,name_norm,(연결키 아님),= normalized_name,9629,Y
+data/normalized/accessibility_normalized.csv,K2_address,addr,K3,= address,9629,Y
+data/normalized/accessibility_normalized.csv,K3_latitude,lat,K2,= latitude(수치),9629,Y
+data/normalized/accessibility_normalized.csv,K4_longitude,lng,K2,= longitude(수치),9629,Y
+data/normalized/accessibility_normalized.csv,K5_category,category_source,K5,normalized_category_label,9629,Y
+data/normalized/foodservice_gunsan_normalized.csv,K1_name,name_norm,(연결키 아님),= normalized_name,5975,Y
+data/normalized/foodservice_gunsan_normalized.csv,K2_address,addr,K3,= address,5975,Y
+data/normalized/foodservice_gunsan_normalized.csv,K3_latitude,lat,K2,= latitude(수치),5975,Y
+data/normalized/foodservice_gunsan_normalized.csv,K4_longitude,lng,K2,= longitude(수치),5975,Y
+data/normalized/foodservice_gunsan_normalized.csv,K5_category,category_source,K5,coarse_food_only,5975,Y
+data/normalized/parking_gunsan_normalized.csv,K1_name,name_norm,(연결키 아님),= normalized_name,176,Y
+data/normalized/parking_gunsan_normalized.csv,K2_address,addr,K3,= address,176,Y
+data/normalized/parking_gunsan_normalized.csv,K3_latitude,lat,K2,= latitude(수치),176,Y
+data/normalized/parking_gunsan_normalized.csv,K4_longitude,lng,K2,= longitude(수치),176,Y
+data/normalized/parking_gunsan_normalized.csv,K5_category,category_source,K5,normalized_category_label,176,Y
+data/normalized/tourapi_gunsan_normalized.csv,K1_name,name_norm,(연결키 아님),= normalized_name,115,Y
+data/normalized/tourapi_gunsan_normalized.csv,K2_address,addr,K3,= address,115,Y
+data/normalized/tourapi_gunsan_normalized.csv,K3_latitude,lat,K2,= latitude(수치),115,Y
+data/normalized/tourapi_gunsan_normalized.csv,K4_longitude,lng,K2,= longitude(수치),115,Y
+data/normalized/tourapi_gunsan_normalized.csv,K5_category,category_source,K5,normalized_category_label,115,Y
+data/normalized/tourapi_normalized.csv,K1_name,name_norm,(연결키 아님),= normalized_name,49613,Y
+data/normalized/tourapi_normalized.csv,K2_address,addr,K3,= address,49613,Y
+data/normalized/tourapi_normalized.csv,K3_latitude,lat,K2,= latitude(수치),49613,Y
+data/normalized/tourapi_normalized.csv,K4_longitude,lng,K2,= longitude(수치),49613,Y
+data/normalized/tourapi_normalized.csv,K5_category,category_source,K5,normalized_category_label,49613,Y
+data/normalized/tourist_spots_all_normalized.csv,K1_name,name_norm,(연결키 아님),= title,500,Y
+data/normalized/tourist_spots_all_normalized.csv,K2_address,addr,K3,= addr1 + addr2,500,Y
+data/normalized/tourist_spots_all_normalized.csv,K3_latitude,lat,K2,= mapy(수치),500,Y
+data/normalized/tourist_spots_all_normalized.csv,K4_longitude,lng,K2,= mapx(수치),500,Y
+data/normalized/tourist_spots_all_normalized.csv,K5_category,category_source,K5,contenttypeid_code,500,Y

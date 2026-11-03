@@ -133,6 +133,14 @@ python -I -X utf8 scripts/docs/build_cleaning_results.py           # 7. 컬럼�
 
 **회귀 확인**: 실행 후 `git status`에서 `data/` 아래 파일은 바뀌지 않아야 한다. 바뀌어도 되는 것은 `logs/wk05_*`와 생성 문서의 실행 시각, 다시 그린 차트 PNG(픽셀은 같음), 전국 원천 유무에 따라 달라지는 V17 근거 출처 문구와 6번 검사의 대조 방식 문구뿐이다. 그 밖의 변경은 회귀로 본다.
 
+**데이터 계약 검사**: 연결키·식별자·매칭 상태·조건 상태 계약(v1.0.0, `docs/data_design/13_data_contract_v1.md`)을 확인한다. 기존 파일은 바꾸지 않고 결과를 `logs/s2a_contract/`에 쓴다.
+
+```powershell
+python -I -X utf8 scripts/contract/check_contract.py
+```
+
+기대 결과는 종료코드 0, PASS 13·LEGACY 2·FAIL 0이다. LEGACY는 기존 산출물의 계약 위반(정규화 지역코드 혼용, `canonical_places.csv`의 미승인 병합)을 기록한 것이며 S2-B에서 고친다.
+
 ---
 
 ## 7. 강의 마일스톤
@@ -164,6 +172,9 @@ python -I -X utf8 scripts/docs/build_cleaning_results.py           # 7. 컬럼�
 |---|---|
 | 전수 감사 보고서(2026-11-02) | `docs/data_audit/project_full_audit_2026-11-02.md` |
 | S1-A 군산 범위 복구 보고서 | `docs/data_audit/s1a_gunsan_scope_report_2026-11-02.md` |
+| 데이터 계약 v1.0.0 | `docs/data_design/13_data_contract_v1.md` |
+| S2-A 데이터 계약 보고서 | `docs/data_audit/s2a_data_contract_report_2026-11-02.md` |
+| S2-B 마이그레이션 계획 | `docs/planning/s2b_migration_plan_2026-11-02.md` |
 | 개발 로드맵 | `docs/planning/development_roadmap_2026-11-02.md` |
 | UI 설계 초안 | `docs/ui_design/ui_design_draft_2026-11-02.md` |
 | 정제 규칙서 | `docs/cleaning_rules.md` |

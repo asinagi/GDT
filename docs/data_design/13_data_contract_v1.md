@@ -1,0 +1,367 @@
+# 13 JDT 데이터 계약 v1.0.0
+
+**작성일**: 2026-11-02 (S2-A)  
+**정의 원본**: `scripts/contract/jdt_contract.py` — 이 문서와 코드가 다르면 코드가 기준이며, `scripts/contract/check_contract.py`의 C11 검사가 불일치를 잡는다.  
+**검사 실행**: `py -I -X utf8 scripts/contract/check_contract.py` → `logs/s2a_contract/`  
+**범위**: 연결키(K1~K5), 식별자, 매칭 상태, 조건 상태, 지식그래프 관계의 정의. 기존 데이터는 바꾸지 않는다. 적용(마이그레이션)은 S2-B에서 한다.
+
+---
+
+## 1. 기존 계약의 충돌
+
+| 번호 | 충돌 | 실제 확인 | 이 계약의 처리 |
+|---|---|---|---|
+| 1 | 연결키 번호 두 벌 | 정규화·필터 계층 9개 파일과 메타데이터 JSON 8개는 `K1_name`~`K5_category`, 정제 계층은 `k1_`~`k5_` 필드 | 공식 정의(K1 행정구역 … K5 분류)만 쓴다. 구형 이름은 2.4절 대응표로 읽는다 |
+| 2 | `K5_category` 한 이름에 세 의미 | 정규화 라벨 6개 파일, Foodservice 전부 `food` 2개 파일, 관광명소 숫자 코드 1개 파일 | 공식 K5는 `k5_skos_concept_id`. 구형 값은 원천 분류(`category_source`)로만 본다 |
+| 3 | 구 지역코드와 법정동코드 혼용 | 무장애 정규화본 5,637행이 구 지역코드 칸에 법정동 시도 코드 | 원천 지역코드 필드와 법정동코드 필드를 분리(2.3절). 정규화 수정은 S2-B |
+| 4 | 매칭 상태 이름 두 벌 | 후보 파일 `HIGH_CONFIDENCE` 40건 = 매핑 파일 `EXACT_MATCH` 38 + `HIGH_CONFIDENCE_MATCH` 2 | 4장의 새 모델로 통일. 이름이 달라도 같은 모델 값으로 바뀐다(C06) |
+| 5 | `EXACT_MATCH`라는 이름 | 이름 완전 일치 + 거리 휴리스틱이며 식별자 일치가 아님 | 동일성 확정으로 쓰지 않는다 |
+| 6 | 미승인 병합 | `canonical_places.csv` 47건이 출처 2개로 병합(REVIEW 6, AMBIGUOUS 1 포함) | 새 계약에서는 후보(`UNDECIDED`)로만 옮긴다 |
+| 7 | 순번 장소 ID | `canonical_place_id`가 `PLACE_000001` 형식 순번 | 기준 원천 레코드에서 결정적으로 정하는 `place_id`(3.3절) |
+| 8 | 손상 식별자 | 후보 파일·재확인 사본의 `right_id` 376칸이 `2568281.0` 형식 | 원천 대조로 복구 가능 판정(3.6절). 파일 수정은 S2-B |
+| 9 | 불리언 표기 세 가지 | `routable` Y/N, `acc_*_available` True/False, 반려동물 `pet_allowed` True | 계약 불리언은 Y/N/빈 값. 구형 표기는 `to_bool`로 읽는다 |
+| 10 | "정보 없음"과 "불가" 혼동 위험 | `acc_*_available=False`, `pet_data_status=NO_DATA`, Foodservice `PET_OUTIN_YN=N` | 5장의 조건 상태 5종 |
+
+---
+
+## 2. 연결키 K1~K5
+
+### 2.1 공식 정의
+
+| 키 | 의미 | 표준 필드 |
+|---|---|---|
+| K1 | 행정구역·법정동코드 | `area_code`, `k1_code_level`, `k1_match_status`, `k1_beopjeong_code`, `k1_sigungu_code` |
+| K2 | 좌표 및 좌표계 | `lat`, `lng`, `k2_status`, `k2_crs_status`, `routable` |
+| K3 | 주소 | `addr`, `addr_norm`, `k3_addr_type`, `k3_official_validation` |
+| K4 | 시간 | `k4_*_iso`, `k4_*_status` (의미는 2.5절) |
+| K5 | 분류 | `k5_skos_concept_id`, `k5_skos_label_ko`, `k5_parent` |
+
+표준 필드명은 P4 정제 계층(`data/clean/*.csv`)의 이름이다. 기존 파일을 개명하지 않는다.
+
+### 2.2 자료형과 NULL 정책
+
+| 자료형 | 규칙 |
+|---|---|
+| code10 | 10자리 숫자 문자열. 숫자로 바꾸지 않는다 |
+| lat / lng | 십진 도 문자열, 소수 6자리. 위도 33~39, 경도 124~132 |
+| 좌표계 | EPSG:4326으로 가정. 근거 수준은 `k2_crs_status` |
+| iso8601_local | `YYYY-MM-DD` 또는 `YYYY-MM-DDTHH:MM:SS[.ffffff]`. 시간대를 붙이지 않는다 |
+| bool | `Y` / `N`. 빈 값은 모름 |
+| concept | `JDT:` + 소문자·밑줄 |
+| enum | 아래 표의 값만 |
+
+- CSV의 NULL은 빈 문자열이다. `None`, `nan`, `NaN`, `NULL`, `null`, `N/A`를 값으로 쓰지 않는다.
+- `NA`는 NULL 표기로 보지 않는다. TourAPI 분류체계 `lclsSystm1`의 정상 코드(자연)다.
+- 열거형: `k1_code_level` = ri·dong·eupmyeon·sigungu·sido·빈 값, `k1_match_status` = EXACT·PARTIAL·AMBIGUOUS·UNMATCHED·MISSING, `k2_status` = ok·missing·out_of_range·parse_error, `k2_crs_status` = declared_wgs84·assumed_wgs84_unverified·빈 값, `k3_addr_type` = road·jibun·admin_only·sigungu_only·unknown·missing, `k3_official_validation` = not_validated·validated·failed, `k4_*_status` = ok·parse_error·missing·no_time_field.
+
+| 표준 필드 | 키 | 자료형 | NULL 정책 |
+|---|---|---|---|
+| `area_code` | K1 | code10 | 빈 값=코드 미확정 |
+| `k1_code_level` | K1 | enum | 빈 값=판정 불가 |
+| `k1_match_status` | K1 | enum | 필수 |
+| `k1_beopjeong_code` | K1 | code10 | EXACT일 때만 값 |
+| `k1_sigungu_code` | K1 | code10 | 빈 값=시군구 미확정 |
+| `tourapi_area_code` | K1 원천 | 1~2자리 | 원천 구 지역코드. 법정동코드 아님 |
+| `tourapi_sigungu_code` | K1 원천 | 1~2자리 | 원천 구 시군구코드. 법정동코드 아님 |
+| `tourapi_ldong_regn_cd` | K1 원천 | 2자리 | 원천 법정동 시도 코드 |
+| `tourapi_ldong_signgu_cd` | K1 원천 | 3자리 | 원천 법정동 시군구 코드 |
+| `lat` | K2 | lat | 빈 값=좌표 없음(routable=N) |
+| `lng` | K2 | lng | 빈 값=좌표 없음(routable=N) |
+| `k2_status` | K2 | enum | 필수 |
+| `k2_crs_status` | K2 | enum | 빈 값=좌표 없음 |
+| `routable` | K2 | bool | 필수 |
+| `addr` | K3 | text | 빈 값=주소 없음 |
+| `addr_norm` | K3 | text | 빈 값=주소 없음 |
+| `k3_addr_type` | K3 | enum | 필수 |
+| `k3_official_validation` | K3 | enum | 필수 |
+| `k4_*_iso` | K4 | iso8601_local | 빈 값=값 없음 또는 변환 실패 |
+| `k4_*_status` | K4 | enum | 필수 |
+| `k5_skos_concept_id` | K5 | concept | 필수 |
+| `k5_skos_label_ko` | K5 | text | 필수 |
+| `k5_parent` | K5 | concept 또는 빈 값 | 빈 값=최상위 |
+
+### 2.3 원천 지역코드와 법정동코드
+
+- `area_code`·`k1_*`는 법정동 코드표에서 확인한 10자리 코드다.
+- `tourapi_area_code`·`tourapi_sigungu_code`는 TourAPI 구 지역코드(군산 37·2)다. 법정동코드가 아니다.
+- `tourapi_ldong_regn_cd`·`tourapi_ldong_signgu_cd`는 원천이 준 법정동 앞자리(군산 52·130)다. 10자리 코드가 아니다.
+- 정규화 계층의 `area_code`·`sigungu_code`는 원천마다 의미가 다를 수 있다(무장애는 법정동 코드로 대체된 행이 있다). 정제 계층은 원천 JSON의 값을 직접 읽는다.
+
+### 2.4 구형 이름 대응표(호환 계층)
+
+| 구형 컬럼 | 실제 값 | 표준 필드 | 공식 키 |
+|---|---|---|---|
+| `K1_name` | 정규화 장소명(`normalized_name`, 관광명소 파일은 `title`) | `name_norm` | 연결키 아님 |
+| `K2_address` | 주소(`address`, 관광명소 파일은 `addr1 + addr2`) | `addr` | K3 |
+| `K3_latitude` | 위도(`latitude`, 관광명소 파일은 `mapy`) | `lat` | K2 |
+| `K4_longitude` | 경도(`longitude`, 관광명소 파일은 `mapx`) | `lng` | K2 |
+| `K5_category` | 파일마다 다름(아래) | `category_source` | K5 원천값 |
+
+| `K5_category` 의미 | 파일 |
+|---|---|
+| 정규화 영문 라벨(food, tourist_attraction 등) | TourAPI·무장애·주차장 정규화본과 필터본, 반려동물 정규화 JSON |
+| 모든 업소가 food(업종 구분 소실) | Foodservice 정규화본·필터본 |
+| TourAPI contenttypeid 숫자 코드 | 지역별 관광명소 500건 |
+
+- 구형 컬럼은 지우지 않는다. 구형 이름을 읽는 스크립트 13개(수집·정규화·매핑·메타데이터)는 이번 단계에서 고치지 않는다.
+- 새 코드는 구형 이름을 쓰지 않는다. 구형 파일을 읽을 때는 이 대응표로 표준 필드로 바꾼다.
+
+### 2.5 K4 시간 속성의 의미
+
+| 의미 | 설명 | 필드 |
+|---|---|---|
+| `CONTENT_CREATED` | 원천 콘텐츠 등록 시각 | TourAPI·무장애 `k4_created_iso` |
+| `CONTENT_MODIFIED` | 원천 콘텐츠 수정 시각. 영업시간이 아니다 | TourAPI·무장애 `k4_modified_iso` |
+| `LICENSE_DATE` | 인허가일 | Foodservice `k4_license_date_iso` |
+| `RECORD_CREATED` | 원천 레코드 생성 시각(의미 미검증) | Foodservice `k4_created_iso` |
+| `BATCH_UPDATED` | 일괄 갱신 시각. 업소별 최신성이 아니다 | Foodservice `k4_last_updated_iso` |
+| `DATA_REFERENCE_DATE` | 데이터 기준일 | 주차장 `k4_data_ref_date_iso` |
+| `OPERATING_HOURS` | 운영시간 | 주차장 `weekday_open`~`holiday_close`만 |
+
+---
+
+## 3. 식별자 모델
+
+### 3.1 개념
+
+| 개념 | 정의 | 키 |
+|---|---|---|
+| SOURCE RECORD | 원천 시스템의 개별 레코드 | `source_record_key` = `원천코드:source_id` |
+| PLACE | 여러 원천 레코드가 가리킬 수 있는 실제 장소 | `place_id` |
+| PLACE SOURCE LINK | 장소와 원천 레코드의 연결 | (`place_id`, `source_record_key`) |
+| MATCH CANDIDATE | 동일성이 확정되지 않은 두 원천 레코드의 후보 관계 | `candidate_id` |
+
+### 3.2 원천 코드와 원천 식별자
+
+| 원천 코드 | 데이터셋 | source_id 형식 |
+|---|---|---|
+| `tourapi` | TOURAPI-KR-20261006 | 숫자 문자열(contentid) |
+| `accessibility` | ACCESSIBILITY-KR-20261007 | 숫자 문자열(contentid) |
+| `pettour` | TOURAPI-GUNSAN-PET-20261006 | 숫자 문자열(contentid) |
+| `foodservice` | FOODSERVICE-KR-20261006 | 16자리 숫자 문자열(BSN_LCNS_LEDG_NO) |
+| `parking` | PARKING-GUNSAN-20260417 | `PARK-0001` 형식(parking_id). 주차장관리번호는 중복이 있어 식별자로 쓰지 않는다 |
+
+- 식별자는 문자열이다. NFC 정리와 앞뒤 공백 제거만 하고 숫자로 바꾸지 않는다.
+- 같은 contentid라도 원천(서비스)이 다르면 다른 원천 레코드다. `tourapi:2605528`, `accessibility:2605528`, `pettour:2605528`은 세 레코드다.
+
+### 3.3 장소 ID
+
+- `place_id` = `P-{기준 원천 코드}-{source_id}`. 예: `P-tourapi-2605528`, `P-foodservice-2008001002180781`, `P-parking-PARK-0001`.
+- 기준 원천 우선순위: `tourapi` > `foodservice` > `parking`. `accessibility`·`pettour`는 같은 contentid의 TourAPI 장소에 붙는 보조 원천이라 기준이 되지 않는다.
+- 순번·해시·임의값을 쓰지 않는다. 같은 원천 레코드는 언제 다시 실행해도 같은 `place_id`가 된다.
+- 기존 `canonical_place_id`(`PLACE_000001` 형식)는 재사용하지 않는다. S2-B에서 호환 열로만 남긴다.
+
+### 3.4 생명주기와 병합·분리
+
+| 장소 상태 | 의미 |
+|---|---|
+| `ACTIVE` | 사용 중 |
+| `MERGED` | 승인된 병합으로 다른 장소에 합쳐짐. ID는 지우지 않고 `jdt:mergedInto`로 남은 장소를 가리킨다 |
+| `SPLIT` | 잘못된 병합을 되돌림. 떨어져 나간 원천 레코드는 자기 기준 원천의 ID를 다시 쓴다 |
+| `RETIRED` | 원천에서 사라짐. ID는 재사용하지 않는다 |
+
+- 병합에서 남는 ID는 기준 원천 우선순위가 높은 쪽이다(`surviving_place_id`).
+- 원천 레코드 상태: PRESENT, WITHDRAWN_AT_SOURCE, OUT_OF_SCOPE(예: 군산 범위 밖으로 판정된 레코드).
+
+### 3.5 IRI
+
+| 대상 | IRI 형식 |
+|---|---|
+| 장소 | `{BASE}/place/{source}/{source_id}` |
+| 원천 레코드 | `{BASE}/source/{source}/{source_id}` |
+| 행정구역 | `{BASE}/admin/{code10}` |
+| 분류 개념 | `{BASE}/concept/{concept_name}` |
+| 조건 단언 | `{BASE}/place/{source}/{source_id}/condition/{condition}` |
+| 매칭 후보 | `{BASE}/candidate/{candidate_id}` |
+| 공간 관계 | `{BASE}/relation/{relation_id}` |
+
+- 경로 조각은 퍼센트 인코딩한다. `{BASE}`는 배포 도메인이 정해지면 한 곳에서 바꾼다.
+- `candidate_id`·`relation_id`는 두 원천 레코드 키와 관계 종류의 SHA-1 앞 16자리다(순서 무관).
+
+### 3.6 손상 식별자
+
+| 판정 | 의미 | 처리 |
+|---|---|---|
+| `OK` | 형식 정상 | — |
+| `FLOAT_SUFFIX_REPAIRABLE` | `2568281.0`처럼 `.0`이 붙었고 정수부가 원천 식별자 집합에 있음 | 정수부로 복구 제안 |
+| `FLOAT_SUFFIX_UNRESOLVED` | `.0`이 붙었는데 정수부가 원천에 없음 | 사람 확인 |
+| `SCIENTIFIC_NOTATION` | 지수 표기 | 자릿수 손실 가능, 자동 복구 금지 |
+| `WHITESPACE` | 앞뒤 공백 | 공백 제거 |
+| `PATTERN_MISMATCH` | 원천 형식과 다름 | 사람 확인 |
+| `EMPTY` | 빈 값 | NO_MATCH 행이면 정상 |
+
+---
+
+## 4. 매칭 상태 모델
+
+### 4.1 필드
+
+| 필드 | 값 |
+|---|---|
+| relation_kind | `SHARED_CONTENT_ID`, `IDENTITY_CANDIDATE`, `NO_CANDIDATE`, `SPATIAL_NEARBY` |
+| basis | `ID_EXACT`, `NAME_DISTANCE_HEURISTIC`, `NAME_PROXIMITY_HEURISTIC`, `DISTANCE_ONLY`, `NONE` |
+| confidence_grade | `HIGH`, `MEDIUM`, `LOW`, `NONE` (원래 점수는 `legacy_confidence`로 보존) |
+| ambiguous | Y/N (복수 후보) |
+| identity_decision | `SAME`, `DIFFERENT`, `UNDECIDED` |
+| decision_source | `ID_RULE`, `HUMAN_REVIEW`, `NONE` |
+| review_state | `NOT_REVIEWED`, `APPROVED`, `REJECTED`, `ON_HOLD` |
+| reviewer, reviewed_at | 사람 검토 기록 |
+| evidence, match_method | 근거와 방법(원문 보존) |
+| legacy_status | 구형 상태 이름 |
+
+- `SHARED_CONTENT_ID`: 같은 원천 체계의 같은 식별자를 쓰는 원천 레코드 연결.
+- `IDENTITY_CANDIDATE`: 서로 다른 원천 레코드가 같은 장소일 수 있다는 후보.
+- `NO_CANDIDATE`: 기준을 넘는 후보가 없음. 다르다는 판정이 아니다.
+- `SPATIAL_NEARBY`: 공간 근접 관계. 동일성과 무관하다.
+
+### 4.2 확정 규칙
+
+- `SAME`은 둘 중 하나일 때만 허용한다. 식별자 규칙(`ID_RULE` + `ID_EXACT` + `SHARED_CONTENT_ID`), 또는 사람 승인(`HUMAN_REVIEW` + `APPROVED` + 검토자 + 검토 시각).
+- REVIEW·AMBIGUOUS·휴리스틱 출신은 승인 전까지 `UNDECIDED`다. 장소에 병합하지 않는다.
+- `DIFFERENT`는 사람 거절(`REJECTED`)로만 생긴다.
+
+### 4.3 구형 상태 변환표
+
+| 구형 상태 | relation_kind | basis | confidence_grade | ambiguous | identity_decision | decision_source |
+|---|---|---|---|---|---|---|
+| `CONFIRMED` | SHARED_CONTENT_ID | ID_EXACT | HIGH | N | SAME | ID_RULE |
+| `HIGH_CONFIDENCE` | IDENTITY_CANDIDATE | NAME_DISTANCE_HEURISTIC | HIGH | N | UNDECIDED | NONE |
+| `EXACT_MATCH` | IDENTITY_CANDIDATE | NAME_DISTANCE_HEURISTIC | HIGH | N | UNDECIDED | NONE |
+| `HIGH_CONFIDENCE_MATCH` | IDENTITY_CANDIDATE | NAME_DISTANCE_HEURISTIC | HIGH | N | UNDECIDED | NONE |
+| `REVIEW` | IDENTITY_CANDIDATE | NAME_DISTANCE_HEURISTIC | MEDIUM | N | UNDECIDED | NONE |
+| `AMBIGUOUS` | IDENTITY_CANDIDATE | NAME_DISTANCE_HEURISTIC | MEDIUM | Y | UNDECIDED | NONE |
+| `NO_MATCH` | NO_CANDIDATE | NONE | NONE | N | UNDECIDED | NONE |
+| `CANDIDATE` | SPATIAL_NEARBY | DISTANCE_ONLY | NONE | N | UNDECIDED | NONE |
+
+- 음역 근접(`proximity_latin_name`) 방법은 basis를 `NAME_PROXIMITY_HEURISTIC`으로 둔다.
+- 모든 행은 review_state `NOT_REVIEWED`로 시작한다.
+
+### 4.4 적용 범위
+
+| 대상 | 건수 | 새 모델 |
+|---|---|---|
+| contentid 연결(무장애 26, 반려동물 115) | 141 | SHARED_CONTENT_ID / SAME / ID_RULE |
+| 휴리스틱 후보(군산 기존 음식점 51곳) | 51 | IDENTITY_CANDIDATE 47(HIGH 40, MEDIUM 6, 모호 1) + NO_CANDIDATE 4 |
+| 범위 복구로 추가된 TourAPI 음식점 | 74 | 후보 없음, match_evaluation = NOT_EVALUATED |
+| 주차장 근접 후보 | 8,499 | SPATIAL_NEARBY |
+
+---
+
+## 5. 조건 상태 모델
+
+### 5.1 상태
+
+| 상태 | 의미 | 필수 조건 만족 |
+|---|---|---|
+| `MET` | 조건 충족이 원천에 명시적으로 있음 | 예 |
+| `NOT_MET` | 조건 미충족이 원천에 명시적으로 있음 | 아니오 |
+| `INDETERMINATE` | 자료는 있으나 충족 여부를 판정할 수 없음 | 아니오 |
+| `NO_INFORMATION` | 조회·대조는 했으나 해당 정보가 없음(미확인) | 아니오 |
+| `NOT_COLLECTED` | 상세 자료를 수집하지 않았거나 이 장소에 대한 원천이 없음(미수집) | 아니오 |
+
+### 5.2 저장 모델
+
+조건 단언 하나 = (`place_id`, condition, status, reason, `source_record_key`, source_field, raw_value, qualifier). 상태와 근거를 따로 저장하고, 불리언 하나로 줄이지 않는다.
+
+### 5.3 조건 종류와 판정 규칙
+
+| 조건 | 원천 값 | 상태 | 사유 코드 |
+|---|---|---|---|
+| ACCESSIBILITY.<항목> (28개) | 상세 받음 + 원문 있음(`acc_*_available=True`) | INDETERMINATE | `ACC_TEXT_PRESENT` |
+| | 상세 받음 + 원문 없음(`False`) | NO_INFORMATION | `ACC_FIELD_EMPTY_AFTER_FETCH` |
+| | 상세 안 받음 | NOT_COLLECTED | `ACC_DETAIL_NOT_COLLECTED` |
+| | 무장애 원천 목록에 없음(음식점·주차장 포함) | NOT_COLLECTED | `ACC_NOT_IN_SOURCE` |
+| PET_ACCOMPANY (TourAPI) | AVAILABLE + "전구역/일부구역 동반가능" | MET (qualifier ALL_AREAS / PARTIAL_AREAS) | `PET_EXPLICIT_ALLOWED` |
+| | AVAILABLE + "동반불가" | NOT_MET | `PET_EXPLICIT_NOT_ALLOWED` |
+| | AVAILABLE + 분류되지 않는 문구 | INDETERMINATE | `PET_TEXT_UNCLASSIFIED` |
+| | NO_DATA | NO_INFORMATION | `PET_NO_DATA` |
+| | 조회 안 함 | NOT_COLLECTED | `PET_NOT_QUERIED` |
+| PET_ACCOMPANY (Foodservice) | PET_OUTIN_YN Y 또는 N | INDETERMINATE | `PET_SOURCE_MEANING_UNVERIFIED` |
+| | 값 없음 | NO_INFORMATION | `PET_FIELD_EMPTY` |
+| PET_ACCOMPANY (주차장) | 원천 없음 | NOT_COLLECTED | `PET_NO_SOURCE` |
+| PUBLIC_PARKING_WITHIN_300M | 후보 있음, 양쪽 좌표계 선언 확인 | MET(전용 주차장 아님) | `PARKING_CANDIDATE_CRS_DECLARED` |
+| | 후보 있음, 좌표계 미확인 | INDETERMINATE | `PARKING_CANDIDATE_CRS_UNVERIFIED` |
+| | 후보 없음 | NO_INFORMATION | `PARKING_NO_CANDIDATE` |
+| | 좌표 없음 | NOT_COLLECTED | `PARKING_NOT_ROUTABLE` |
+| OPERATING_HOURS | 관광지·음식점 | NOT_COLLECTED | `HOURS_NO_SOURCE_FIELD` |
+| | 주차장(전 행 00:00~23:59) | INDETERMINATE | `HOURS_SOURCE_UNIFORM_UNVERIFIED` |
+
+- `acc_*_available=True`는 원문이 있다는 뜻일 뿐 편의시설 존재가 아니다. 원문 해석 규칙과 사람 검토가 생기기 전까지 MET로 올리지 않는다.
+- `pet_data_status=NO_DATA`는 동반 불가가 아니다.
+- Foodservice `PET_OUTIN_YN=N`은 공식 의미를 확인하기 전까지 NOT_MET이 아니다. Y도 MET이 아니다.
+- 근접 공영주차장은 전용 주차장이 아니다. 현재 모든 주차장 좌표계가 미확인이라 근접 후보는 INDETERMINATE다.
+- 콘텐츠 수정 시각(`k4_modified_iso`)은 운영시간이 아니다.
+- 필수 조건은 `MET`만 만족한다(`satisfies_required`). 선호 조건은 MET을 앞에 두고 나머지를 상태와 함께 보여준다.
+
+---
+
+## 6. 지식그래프 관계 모델
+
+RDF는 이번 단계에서 만들지 않는다. 아래는 S5에서 변환할 때 따를 계약이다.
+
+| 클래스 | 의미 |
+|---|---|
+| `jdt:Place` | 실제 장소. IRI는 기준 원천 레코드에서 정한다 |
+| `jdt:SourceRecord` | 원천 레코드. 장소와 구분한다 |
+| `jdt:AdminArea` | 법정동(시군구·읍면동·리). IRI는 10자리 코드 |
+| `skos:Concept` | K5 분류 개념 |
+| `jdt:ConditionAssertion` | 장소의 조건 상태 단언(상태·사유·근거 원천 레코드) |
+| `jdt:MatchCandidate` | 동일성 후보(확정 아님). 상태·근거·검토 이력 |
+| `jdt:SpatialRelation` | 공간 관계(근접 공영주차장 등). 동일성 아님 |
+
+| 속성 | 정의역 → 치역 | 의미 |
+|---|---|---|
+| `jdt:hasSourceRecord` | Place → SourceRecord | 장소–원천 레코드 연결 |
+| `prov:wasDerivedFrom` | 모든 단언 → SourceRecord | 값·단언의 출처 |
+| `jdt:inAdminArea` | Place → AdminArea | 장소–행정구역. 수준은 jdt:adminLevel |
+| `jdt:category` | Place → skos:Concept | 장소–분류 |
+| `jdt:hasCondition` | Place → ConditionAssertion | 장소–조건 |
+| `jdt:candidateLeft` | MatchCandidate → SourceRecord | 후보의 한쪽 |
+| `jdt:candidateRight` | MatchCandidate → SourceRecord | 후보의 다른 쪽 |
+| `jdt:relationSubject` | SpatialRelation → Place | 공간 관계의 기준 장소 |
+| `jdt:relationObject` | SpatialRelation → Place | 공간 관계의 대상(주차장 장소) |
+| `jdt:mergedInto` | Place → Place | 승인된 병합의 이력 |
+
+- `owl:sameAs`는 원천 레코드 사이에 쓰지 않는다. 같은 장소는 같은 `jdt:Place`에 `jdt:hasSourceRecord`로 묶는다.
+- 휴리스틱 후보는 `jdt:MatchCandidate` 노드로만 표현한다. 승인 전에는 장소를 합치지 않는다.
+- 주차장 근접은 `jdt:SpatialRelation`이다. 동일성·소유 관계로 표현하지 않는다.
+- 조건은 `jdt:ConditionAssertion`으로 상태와 근거를 함께 둔다.
+
+---
+
+## 7. 검사
+
+`scripts/contract/check_contract.py`가 다음을 검사한다. 결과는 PASS·FAIL·LEGACY다. LEGACY는 기존 산출물의 계약 위반을 숨기지 않고 기록하는 것이며, 고치는 일은 S2-B에서 한다.
+
+| 검사 | 내용 |
+|---|---|
+| C01 | 구형 K 컬럼의 실제 의미를 파일마다 확인하고 대응표로 해석되는지 |
+| C02 | 정제본 표준 필드의 자료형·열거형·NULL 문자열, 구형 불리언 해석 |
+| C03 | 정제본의 구 지역코드 칸에 법정동 코드가 섞이지 않았는지 |
+| C03L | 정규화 계층의 지역코드 혼용 건수(LEGACY) |
+| C04 | 식별자 손상 판정과 원천 대조 복구 제안 |
+| C05 | 원천 레코드 키·장소 ID의 고유성, 입력 순서와 무관한 결정성, IRI 안전성 |
+| C06 | 구형 매칭 상태 전부 변환, 두 파일의 같은 쌍이 같은 모델 값으로 바뀌는지 |
+| C07 | 승인 없는 확정 금지(실데이터 + 합성 시험) |
+| C07L | 기존 `canonical_places.csv`의 미승인 병합 건수(LEGACY) |
+| C08 | 미확인 조건의 MET·NOT_MET 승격 금지(실데이터 + 합성 시험) |
+| C09 | 장소마다 조건 상태가 하나씩, 근거 원천 레코드 기록 |
+| C10 | 입력 순서를 섞어 다시 계산해도 같은 결과 |
+| C11 | 이 문서가 코드의 정의를 모두 담는지 |
+| C12 | 구형 컬럼 → 표준 필드 호환 계층 |
+| C13 | 정제본의 시간 필드 의미 등록, 콘텐츠 시각을 운영시간으로 쓰지 않음 |
+
+---
+
+## 8. 해결되지 않은 의미적 모호성
+
+| 항목 | 모호한 점 | 현재 처리 | 해소에 필요한 것 |
+|---|---|---|---|
+| Foodservice `PET_OUTIN_YN` | Y·N의 공식 정의 | INDETERMINATE | 식품안전나라 I1200 명세 |
+| 무장애 원문 | "있음" 문구를 충족으로 볼 기준 | INDETERMINATE | 원문 분류 규칙과 사람 검토 |
+| 반려동물 "일부구역 동반가능" | 필수 조건 만족으로 볼지 | MET + PARTIAL_AREAS | 화면에서 구분 표시, 팀 결정 |
+| `RECORD_CREATED` | Foodservice `CRET_DTM`의 의미 | 의미 미검증 표기 | 원천 명세 |
+| 주차장 운영시각 | 전 행 00:00~23:59가 실제 값인지 자리값인지 | INDETERMINATE | 원천 확인 |
+| 좌표계 | Foodservice·주차장 WGS84 여부 | assumed_wgs84_unverified | 원천 명세(BLOCKED B01·B02) |
+| 동반 contentid의 동일성 | 무장애·반려동물 레코드를 같은 장소로 보는 규칙 | 같은 contentid → 같은 장소(ID_RULE) | 한국관광공사 서비스 간 contentid 공유 명세 확인 |
+| 관광명소 500건 `K5_category` | 숫자 코드가 contenttypeid인지 다른 체계인지 | contenttypeid로 판정(값 일치) | 제공자 확인 |

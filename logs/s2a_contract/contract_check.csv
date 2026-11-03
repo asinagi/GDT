@@ -1,0 +1,16 @@
+﻿check_id,item,result,detail
+C01,K1~K5 의미 충돌 탐지(구형 컬럼의 실제 의미 확인),PASS,"구형 컬럼 사용 45건(9개 파일) 모두 표준 필드에 대응 확인; 정제 계층의 구형 이름 0개; 충돌: 같은 이름 K5_category가 3가지 의미 {'coarse_food_only': 2, 'contenttypeid_code': 1, 'normalized_category_label': 6}, 구형 K2·K3·K4 번호가 공식 K3·K2·K2와 어긋남; 구형 이름을 읽는 스크립트 13개(호환 계층 LEGACY_K_COLUMNS로 대응, 이번 단계에서 수정 안 함)"
+C02,표준 필드 자료형·NULL 정책,PASS,"정제본 5개 × 표준 필드 23종 위반 0 []; NULL 문자열 0; 구형 불리언 표기(호환 계층 to_bool로 읽음) ['accessibility.acc_*_available=False', 'accessibility.acc_*_available=True', 'pettour.pet_allowed=True']"
+C03,원천 지역코드와 법정동코드 구분(정제 계층),PASS,정제본에서 구 지역코드 칸에 법정동 코드가 든 행 0 []; area_code는 C02에서 10자리 검사
+C03L,정규화 계층의 지역코드 혼용(기존 산출물),LEGACY,accessibility_normalized.csv에서 구 지역코드가 없어 area_code에 법정동 시도 코드가 들어간 행 5637건 (정제 단계는 원천 구 지역코드를 읽어 영향 없음; 정규화 스크립트 수정은 S2-B)
+C04,원천 식별자 손상 검사,PASS,"검사한 식별자 24,629개: {'EMPTY_NO_MATCH': 8, 'FLOAT_SUFFIX_REPAIRABLE': 376, 'OK': 24245}; 복구 가능('x.0' → 원천에 있는 정수부) 376건은 id_repair_plan.csv에 기록(기존 파일은 수정 안 함); 복구 불가 0 []"
+C05,원천 레코드 키·장소 ID 결정론·고유성,PASS,"원천 레코드 6,667개 → 장소 6,481개(기준 원천 {'foodservice': 5975, 'parking': 176, 'tourapi': 330}); 보조 원천(무장애·반려동물) 연결 중 기준 장소 없음 0; 키 중복 0; 입력 순서 섞어도 동일 예; IRI 고유·공백 없음 예; 기존 canonical_place_id {'PLACE_N': 51}는 순번이라 재사용하지 않음(호환 열로만 보존)"
+C06,매칭 상태 매핑(구형 → 새 모델),PASS,"매핑 오류 0 []; 변환 {'AMBIGUOUS': 2, 'CONFIRMED': 141, 'EXACT_MATCH': 38, 'HIGH_CONFIDENCE': 40, 'HIGH_CONFIDENCE_MATCH': 2, 'NOT_EVALUATED': 74, 'NO_MATCH': 8, 'REVIEW': 12}; 주차장 근접 8,499행은 SPATIAL_NEARBY; 같은 51개 음식점에서 후보 파일(HIGH_CONFIDENCE 등)과 매핑 파일(EXACT_MATCH 등)의 새 모델 불일치 0 []; 신규 음식점 74곳은 NOT_EVALUATED"
+C07,REVIEW·AMBIGUOUS·휴리스틱의 승인 없는 확정 금지,PASS,"새 모델에서 규칙 위반 0; 휴리스틱 출신 확정 0; 시험: 승인 없는 SAME 거부 True, 검토자 없는 승인 거부 True, 검토자·시각 있는 승인 허용 True, EXACT_MATCH를 식별자 규칙으로 확정 거부 True"
+C07L,기존 canonical_places.csv의 미승인 병합(기존 산출물),LEGACY,"출처 2개로 병합된 47건 {'AMBIGUOUS': 1, 'EXACT_MATCH': 38, 'HIGH_CONFIDENCE_MATCH': 2, 'REVIEW': 6} 모두 사람 승인 기록 없음 → 새 계약에서는 MatchCandidate(UNDECIDED)로만 옮긴다. 파일은 수정하지 않았고 P4는 이 파일을 읽지 않음(S2-B에서 장소 마스터로 대체)"
+C08,미확인 조건의 TRUE 승격 금지,PASS,"장소×조건 200,735건 위반 0 []; 합성 시험 14/14 통과 []; 상태 분포 {'INDETERMINATE': 4612, 'MET': 4, 'NOT_COLLECTED': 187417, 'NO_INFORMATION': 8702}"
+C09,조건 상태 완전성·근거 기록,PASS,"장소 6,481곳 × 조건(무장애 28항목·반려동물·근접 주차·운영시간); 중복 0; 누락 0; 미수집이 아닌데 근거 원천 레코드 없음 0"
+C10,동일 입력 결정론(입력 순서 섞어 재계산),PASS,"장소 연결·매칭 상태·조건 상태 해시 동일 [True, True, True]"
+C11,계약 문서와 코드 일치,PASS,코드 정의 120개 중 문서에 없는 것 0 []; 버전 표기 있음
+C12,구형 계약 호환 계층,PASS,구형 K2_address·K3_latitude·K4_longitude → 표준 addr·lat·lng 대응 330행 불일치 0 []; 구형 불리언 True/False → Y/N True; 해석 불가 값 거부 True
+C13,K4 시간 속성 의미 등록,PASS,의미 미등록 시간 필드 []; 운영시간으로 등록된 콘텐츠 시각 []; 의미 종류 7개
