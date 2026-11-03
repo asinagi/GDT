@@ -32,6 +32,15 @@ py -I -X utf8 scripts/clean/summary.py          # 4. 요약 출력 — 이것만
 
 `py`가 없으면 `python`으로 바꾼다. 2번이 실패하면 3번으로 넘어가지 말고 원인을 고친다.
 
+정제 결과(`data/clean/`, `data/review/`, `data/mapped/`)가 바뀌었으면 그 결과를 먼저 커밋한 뒤 데이터 계약 산출물을 다시 만들고 검사한다. `check_materialization.py`의 M12는 P4 산출물이 커밋된 상태와 다르거나 매니페스트 입력 해시와 다르면 FAIL이다.
+
+```
+py -I -X utf8 scripts/contract/materialize_contract.py     # data/contract/ 재생성
+py -I -X utf8 scripts/contract/check_materialization.py    # M01~M16, FAIL이 있으면 종료코드 1
+```
+
+주차장 등록부에 없는 주차장이 생기면 재생성이 멈춘다. 새 주차장이면 `--register-new-parking`을 붙여 다시 실행하고, 모호하다고 나오면 `data/contract/parking_id_registry.csv`를 사람이 확인한다.
+
 ## 결과 확인 방법
 
 1. `summary.py` 출력으로 건수·K1~K5·검증 결과를 본다.
