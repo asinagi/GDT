@@ -2,8 +2,8 @@
 
 `scripts/docs/generate_column_dictionary.py` 실행 시 자동 작성된다.
 
-- 데이터셋 23개 / 컬럼 767개
-- 의미 확정 706개 / 추정 57개 / 의미 확인 필요 4개
+- 데이터셋 23개 / 컬럼 769개
+- 의미 확정 708개 / 추정 57개 / 의미 확인 필요 4개
 
 ## 검증 항목
 
@@ -37,7 +37,7 @@
 | regional_tourism | data/normalized/tourist_spots_all_normalized.csv | 500 | 31 | 26 | 5 | 0 |
 | regional_tourism_metadata | data/metadata/tourist_spots_all_metadata.json | 1 | 15 | 15 | 0 | 0 |
 | tourapi_normalized | data/normalized/tourapi_normalized.csv | 49,613 | 25 | 25 | 0 | 0 |
-| accessibility_normalized | data/normalized/accessibility_normalized.csv | 9,629 | 85 | 79 | 6 | 0 |
+| accessibility_normalized | data/normalized/accessibility_normalized.csv | 9,629 | 87 | 81 | 6 | 0 |
 | foodservice_raw | data/raw/foodservice/foodservice_gunsan_raw.csv | 18,404 | 22 | 11 | 7 | 4 |
 | foodservice_normalized | data/filtered/gunsan/foodservice_gunsan.csv | 18,402 | 23 | 21 | 2 | 0 |
 | foodservice_gunsan_normalized | data/normalized/foodservice_gunsan_normalized.csv | 5,975 | 21 | 19 | 2 | 0 |
@@ -53,7 +53,7 @@
 
 ## 직전 실행 대비 스키마 변경
 
-- 변경 없음
+- accessibility_normalized 추가: ldong_regn_cd, ldong_signgu_cd
 
 ## 의미 확인 필요 컬럼
 

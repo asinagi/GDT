@@ -68,6 +68,8 @@
   "normalized_category",
   "area_code",
   "sigungu_code",
+  "ldong_regn_cd",
+  "ldong_signgu_cd",
   "zipcode",
   "tel",
   "first_image",

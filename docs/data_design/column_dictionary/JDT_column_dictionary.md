@@ -2,8 +2,8 @@
 
 JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데이터셋의 모든 컬럼을 실제 파일 기준으로 정리한 데이터 사전이다. 서비스와 지식그래프에 투입할 최신 정제(Clean) 스키마를 주 명세로 삼고, 원천 단계(Raw/Normalized) 스키마와 연결 테이블은 따로 구분해 실었다. 예시값·결측·고유값 수는 모두 데이터 파일에서 읽은 값이다.
 
-- 문서화 데이터셋: **23개** / 문서화 컬럼: **767개**
-- 의미 확정: **706개** / 추정: **57개** / 의미 확인 필요: **4개**
+- 문서화 데이터셋: **23개** / 문서화 컬럼: **769개**
+- 의미 확정: **708개** / 추정: **57개** / 의미 확인 필요: **4개**
 - 이 문서는 `scripts/docs/generate_column_dictionary.py`가 데이터 파일을 직접 읽어 생성한다. 손으로 고치지 말고 `config/column_meanings.csv`를 고친 뒤 재생성한다.
 
 ## 전체 데이터셋 목록
@@ -32,7 +32,7 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 | 데이터셋 | 단계 | 원천기관 | 레코드 수 | 컬럼 수 | 파일 경로 | Notion 가져오기 CSV |
 |---|---|---|---|---|---|---|
 | TourAPI 전국 정규화본 | Normalized | 한국관광공사 | 49,613 | 25 | data/normalized/tourapi_normalized.csv | tourapi_normalized_columns.csv |
-| Accessibility 전국 정규화본 | Normalized | 한국관광공사 | 9,629 | 85 | data/normalized/accessibility_normalized.csv | accessibility_normalized_columns.csv |
+| Accessibility 전국 정규화본 | Normalized | 한국관광공사 | 9,629 | 87 | data/normalized/accessibility_normalized.csv | accessibility_normalized_columns.csv |
 | Foodservice 군산 원시 (식품안전나라 I1200) | Raw | 식품의약품안전처 | 18,404 | 22 | data/raw/foodservice/foodservice_gunsan_raw.csv | foodservice_raw_columns.csv |
 | Foodservice 정규화본 (군산 필터) | Normalized/Filtered | 식품의약품안전처 | 18,402 | 23 | data/filtered/gunsan/foodservice_gunsan.csv | foodservice_normalized_columns.csv |
 | Foodservice 군산 정규화본 (초기 버전) | Normalized | 식품의약품안전처 | 5,975 | 21 | data/normalized/foodservice_gunsan_normalized.csv | foodservice_gunsan_normalized_columns.csv |
@@ -46,8 +46,8 @@ JDT(군산시 당일여행 추천 시스템)가 수집·정규화·정제한 데
 |---|---|---|---|---|---|---|
 | 장소 연결 후보 (Entity Resolution) | Linking | JDT 프로젝트 | 192 | 9 | docs/data_audit/place_match_candidates.csv | place_match_candidates_columns.csv |
 | 장소별 가까운 주차장 후보 | Linking | JDT 프로젝트 | 8,499 | 16 | data/mapped/parking_nearby_candidates.csv | parking_nearby_candidates_columns.csv |
-| TourAPI ↔ Foodservice 매핑 | Linking | JDT 프로젝트 | 51 | 13 | data/mapped/tourapi_foodservice_mapping.csv | tourapi_foodservice_mapping_columns.csv |
-| 통합 장소 초안 (음식 51건) | Linking | JDT 프로젝트 | 51 | 11 | data/mapped/canonical_places.csv | canonical_places_columns.csv |
+| (LEGACY) TourAPI ↔ Foodservice 매핑 (감사·호환용) | Linking | JDT 프로젝트 | 51 | 13 | data/mapped/tourapi_foodservice_mapping.csv | tourapi_foodservice_mapping_columns.csv |
+| (LEGACY) 통합 장소 초안 (음식 51건, 감사·호환용) | Linking | JDT 프로젝트 | 51 | 11 | data/mapped/canonical_places.csv | canonical_places_columns.csv |
 | K5 분류 SKOS 매핑표 | Metadata | JDT 프로젝트 | 34 | 8 | data/metadata/k5_category_skos_map.csv | k5_category_skos_map_columns.csv |
 | 데이터셋 카탈로그 | Metadata | JDT 프로젝트 | 7 | 11 | data/metadata/datasets.csv | dataset_catalog_columns.csv |
 
@@ -1431,8 +1431,8 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 | cat2 | CSV 텍스트 · 문자열 | 62.2% | 22 |  | K5 분류 (원천 코드) | cat2 | 값 그대로 | TourAPI 구 분류체계 중분류 | 확정(원천 필드) |
 | cat3 | CSV 텍스트 · 문자열 | 62.2% | 135 |  | K5 분류 (원천 코드) | cat3 | 값 그대로 | TourAPI 구 분류체계 소분류 | 확정(원천 필드) |
 | normalized_category | CSV 텍스트 · 문자열 | 0.0% | 8 |  | K5 분류 | contenttypeid | contenttypeid를 CONTENT_TYPE_MAP으로 변환, 미정의 값은 other | tourist_attraction, cultural_facility, event, travel_course, leisure_sports, accommodation, shopping, food, other | 확정(코드 추적) |
-| area_code | CSV 텍스트 · 정수 형태 | 62.5% | 17 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | areacode | 값 그대로 (Accessibility는 areacode가 비면 lDongRegnCd로 대체) | TourAPI 자체 지역코드. 군산이 속한 전북은 37. 교안 K1(10자리 법정동코드)과 다른 체계 | 확정(코드 추적) |
-| sigungu_code | CSV 텍스트 · 정수 형태 | 62.5% | 31 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | sigungucode | 값 그대로 (Accessibility는 sigungucode가 비면 lDongSignguCd로 대체) | area_code 안에서만 유일한 시군구 번호. 군산은 37 안의 2 | 확정(코드 추적) |
+| area_code | CSV 텍스트 · 정수 형태 | 62.5% | 17 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | areacode | 값 그대로. 원천에 없으면 빈 값(다른 체계 값으로 채우지 않음) | TourAPI 자체 지역코드. 군산이 속한 전북은 37. 교안 K1(10자리 법정동코드)과 다른 체계 | 확정(코드 추적) |
+| sigungu_code | CSV 텍스트 · 정수 형태 | 62.5% | 31 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | sigungucode | 값 그대로. 원천에 없으면 빈 값(다른 체계 값으로 채우지 않음) | area_code 안에서만 유일한 시군구 번호. 군산은 37 안의 2 | 확정(코드 추적) |
 | zipcode | CSV 텍스트 · 문자열 | 2.4% | 14425 |  | 서비스 속성 | zipcode | 값 그대로 | 5자리 우편번호. 앞자리 0이 있을 수 있어 문자열 | 확정(원천 필드) |
 | created_time | CSV 텍스트 · 정수 형태 | 0.0% | 44876 |  | K4 시간 | createdtime | 값 그대로 (ISO 변환 전) | 콘텐츠 최초 등록 시각. 14자리 숫자열로 저장되며 시간대 표기는 없음 | 확정(원천 필드) |
 | modified_time | CSV 텍스트 · 정수 형태 | 0.0% | 31093 |  | K4 시간 | modifiedtime | 값 그대로 (ISO 변환 전) | 콘텐츠 최종 수정 시각 | 확정(원천 필드) |
@@ -1456,7 +1456,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 - 정제(Clean) 파일: data/clean/accessibility.csv (군산)
 - 전체 레코드 수: 9,629건
 - 군산 레코드 수: 26건
-- 컬럼 수: 85개
+- 컬럼 수: 87개
 - PK: source_id
 - 주요 연결키: 원천 단계
 - 수집·갱신일: 2026-10-13
@@ -1473,7 +1473,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 | 129194 | 가나아트파크 | 경기도 양주시 장흥면 권율로 117 | 37.7250130611 | 126.9491636401 | tourist_attraction | fetched |
 | 2777865 | 가남체육공원 | 경기도 여주시 가남읍 대명산길 98 | 37.2017093544 | 127.5349142281 | tourist_attraction | fetched |
 
-**컬럼 명세** (85개)
+**컬럼 명세** (87개)
 
 | 이름 | 한글 컬럼명 | 데이터 타입/예시 |
 |---|---|---|
@@ -1493,8 +1493,10 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 | lclsSystm2 | 신분류체계 중분류 코드 | 문자열/코드 (예: SH06) |
 | lclsSystm3 | 신분류체계 소분류 코드 | 문자열/코드 (예: SH060200) |
 | normalized_category | 정규화 분류 (JDT 영문 범주) | 문자열/범주 (예: shopping) |
-| area_code | TourAPI 지역(시도) 코드 | 문자열/코드 (예: 43) |
-| sigungu_code | TourAPI 시군구 코드 | 문자열/코드 (예: 113) |
+| area_code | TourAPI 지역(시도) 코드 | 문자열/코드 (예: 38) |
+| sigungu_code | TourAPI 시군구 코드 | 문자열/코드 (예: 21) |
+| ldong_regn_cd | 법정동 시도 코드 | 문자열/코드 (예: 43) |
+| ldong_signgu_cd | 법정동 시군구 코드 | 문자열/코드 (예: 113) |
 | zipcode | 우편번호 | 문자열/코드 (예: 28398) |
 | tel | 전화번호 | 문자열 (예: 062-515-**** · 개인정보 보호를 위해 마스킹/형식만 표기) |
 | first_image | 대표 이미지 URL | URL (예: https://tong.visitkorea.or.kr/cms/resource/50/3492550_image2_1.jpg) |
@@ -1583,8 +1585,10 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 | lclsSystm2 | CSV 텍스트 · 문자열 | 0.0% | 51 |  | K5 분류 (보조) | lclsSystm2 | 값 그대로 | 신분류체계 중분류 | 확정(원천 필드) |
 | lclsSystm3 | CSV 텍스트 · 문자열 | 0.0% | 182 |  | K5 분류 (보조) | lclsSystm3 | 값 그대로 | 신분류체계 소분류 | 확정(원천 필드) |
 | normalized_category | CSV 텍스트 · 문자열 | 0.0% | 7 |  | K5 분류 | contenttypeid | contenttypeid를 CONTENT_TYPE_MAP으로 변환, 미정의 값은 other | tourist_attraction, cultural_facility, event, travel_course, leisure_sports, accommodation, shopping, food, other | 확정(코드 추적) |
-| area_code | CSV 텍스트 · 정수 형태 | 0.0% | 32 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | areacode | 값 그대로 (Accessibility는 areacode가 비면 lDongRegnCd로 대체) | TourAPI 자체 지역코드. 군산이 속한 전북은 37. 교안 K1(10자리 법정동코드)과 다른 체계 | 확정(코드 추적) |
-| sigungu_code | CSV 텍스트 · 정수 형태 | 0.0% | 141 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | sigungucode | 값 그대로 (Accessibility는 sigungucode가 비면 lDongSignguCd로 대체) | area_code 안에서만 유일한 시군구 번호. 군산은 37 안의 2 | 확정(코드 추적) |
+| area_code | CSV 텍스트 · 정수 형태 | 58.5% | 17 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | areacode | 값 그대로. 원천에 없으면 빈 값(다른 체계 값으로 채우지 않음) | TourAPI 자체 지역코드. 군산이 속한 전북은 37. 교안 K1(10자리 법정동코드)과 다른 체계 | 확정(코드 추적) |
+| sigungu_code | CSV 텍스트 · 정수 형태 | 58.5% | 31 |  | K1 관련 (TourAPI 자체 코드, 법정동코드 아님) | sigungucode | 값 그대로. 원천에 없으면 빈 값(다른 체계 값으로 채우지 않음) | area_code 안에서만 유일한 시군구 번호. 군산은 37 안의 2 | 확정(코드 추적) |
+| ldong_regn_cd | CSV 텍스트 · 정수 형태 | 0.0% | 16 |  | K1 관련 (법정동 체계, 구 지역코드와 별도 열) | lDongRegnCd | 값 그대로. 원천에 없으면 빈 값 | 원천 법정동 시도 코드. 대부분 2자리이며 원천 값을 바꾸지 않는다(세종은 36110, 전남광주통합은 12). 군산은 52 | 확정(코드 추적) |
+| ldong_signgu_cd | CSV 텍스트 · 정수 형태 | 0.0% | 110 |  | K1 관련 (법정동 체계, 구 지역코드와 별도 열) | lDongSignguCd | 값 그대로. 원천에 없으면 빈 값 | ldong_regn_cd 안의 시군구 번호. 군산은 52 안의 130 | 확정(코드 추적) |
 | zipcode | CSV 텍스트 · 문자열 | 0.4% | 5204 |  | 서비스 속성 | zipcode | 값 그대로 | 5자리 우편번호. 앞자리 0이 있을 수 있어 문자열 | 확정(원천 필드) |
 | tel | CSV 텍스트 · 문자열 | 100.0% | 2 |  | 서비스 속성 | tel | 값 그대로 | 업소·시설 대표 전화. 전국 9,629건 중 2건만 값 있음 | 확정(원천 필드) |
 | first_image | CSV 텍스트 · URL | 17.1% | 7983 |  | 서비스 속성 | firstimage | 값 그대로 | 원본 대표 이미지 주소. 이미지별 저작권 유형 확인 필요 | 확정(원천 필드) |
@@ -2301,7 +2305,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 | parking_disabled | CSV 텍스트 · 문자열 | 0.4% | 2 |  |  | parking.disabled_parking |  |  | 확정(코드 추적) |
 | note | CSV 텍스트 · 문자열 | 0.0% | 1 |  |  | (상수) | 고정 문구 | 직선거리 기준 후보이며 전용·이용 가능 여부는 미확인 | 확정(코드 추적) |
 
-## TourAPI ↔ Foodservice 매핑
+## (LEGACY) TourAPI ↔ Foodservice 매핑 (감사·호환용)
 
 **데이터셋 기본정보**
 
@@ -2318,7 +2322,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 - 주요 연결키: 이름 유사도 + 좌표 거리
 - 수집·갱신일: 미기록
 - 라이선스: 해당 없음
-- 원천 데이터와의 관계: place_match_candidates의 Foodservice 51건의 바탕이 된 초기 매칭 결과.
+- 원천 데이터와의 관계: LEGACY(S2-B2). place_match_candidates의 Foodservice 51건의 바탕이 된 초기 매칭 결과. 매칭 평가 이력(data/contract/match_evaluations.csv)의 근거로만 쓰며 공식 후보는 data/contract/match_candidates.csv다.
 
 **데이터 미리보기** (실제 상위 5행, 대표 컬럼)
 
@@ -2366,7 +2370,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 | match_reason | CSV 텍스트 · 문자열 | 0.0% | 25 |  |  |  |  |  | 확정(코드 추적) |
 | canonical_place_id | CSV 텍스트 · 문자열 | 0.0% | 51 |  | FK | canonical_places.canonical_place_id |  |  | 확정(코드 추적) |
 
-## 통합 장소 초안 (음식 51건)
+## (LEGACY) 통합 장소 초안 (음식 51건, 감사·호환용)
 
 **데이터셋 기본정보**
 
@@ -2383,7 +2387,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 - 주요 연결키: tourapi_source_id, foodservice_source_id
 - 수집·갱신일: 미기록
 - 라이선스: 해당 없음
-- 원천 데이터와의 관계: 음식 분류만 다룬 초기 산출물. 전체 Place Master는 아직 없다.
+- 원천 데이터와의 관계: LEGACY(S2-B2). 사람 승인 없이 47건을 병합한 초기 산출물(REVIEW 6·AMBIGUOUS 1 포함)로 감사·호환용으로만 보존한다. 공식 장소 마스터는 data/contract/places.csv, 원천 연결은 place_source_links.csv, 동일성 후보는 match_candidates.csv(모두 UNDECIDED)이며 구형 ID 대응은 data/contract/legacy/canonical_place_id_map.csv다.
 
 **데이터 미리보기** (실제 상위 5행, 대표 컬럼)
 

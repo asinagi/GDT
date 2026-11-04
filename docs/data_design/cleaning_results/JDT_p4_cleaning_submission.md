@@ -1,9 +1,9 @@
 # JDT 데이터셋별 컬럼 명세 및 정제·전처리 결과
 
-군산시 당일여행 추천 시스템(JDT)의 수집원 7종, 정제 컬럼 401개에 대한 컬럼 명세와 정제·전처리 수행 결과다. 정제 파이프라인 2.0.0 실행분(2026-11-02T15:04:15)의 산출물을 그대로 읽어 집계했다.
+군산시 당일여행 추천 시스템(JDT)의 수집원 7종, 정제 컬럼 401개에 대한 컬럼 명세와 정제·전처리 수행 결과다. 정제 파이프라인 2.0.0 실행분(2026-11-04T10:18:06)의 산출물을 그대로 읽어 집계했다.
 
-- 컬럼 401개 중 값이 바뀐 컬럼 **27개**, 새로 만든 컬럼(파생·표시) **197개**, 검증만 한 컬럼 **71개**, NO_OP **106개**
-- 정제 전 컬럼과 1:1로 비교할 수 있는 값 294,818개 중 **33,371개(11.32%)** 가 바뀌었다
+- 컬럼 401개 중 값이 바뀐 컬럼 **25개**, 새로 만든 컬럼(파생·표시) **197개**, 검증만 한 컬럼 **71개**, NO_OP **108개**
+- 정제 전 컬럼과 1:1로 비교할 수 있는 값 294,818개 중 **33,279개(11.29%)** 가 바뀌었다
 - 파이프라인 검증 결과: PASS 20 / FAIL 0 / BLOCKED 5 (`logs/wk05_validation.csv`)
 - 원본·정규화 파일은 수정하지 않았다. 정제 결과는 모두 별도 파일(`data/clean/` 등)이다
 
@@ -471,7 +471,7 @@
 
 | Skill/Agent | 유형 | 역할 | 적용 데이터셋·컬럼 | 실행 여부 |
 |---|---|---|---|---|
-| `jdt-p4-clean` | Skill (`.claude/skills/jdt-p4-clean/SKILL.md`) | 정제 파이프라인(00~08 단계) 실행, 검증(09), 규칙서·보고서 생성(10) | TourAPI 관광명소 54개, Accessibility 무장애 관광정보 105개, Foodservice 음식점·카페·제과점 48개, Pet Tour 반려동물 동반 관광정보 52개, 군산시 주차장 65개, 법정동코드 19개 — 합계 343개 컬럼. 규칙 ID·TXT·NAME·ADDR·COORD·K1·TIME·K5·FLAG 등 | 파이프라인은 실행됨 (로그 2026-11-02T15:04:15, v2.0.0). 이 문서를 만든 세션에서는 Skill 도구로 호출하지 않았고 그 실행 결과를 재사용했다. 당시 실행이 Skill 도구 호출이었는지 직접 Python 실행이었는지는 로그로 구분할 수 없다 |
+| `jdt-p4-clean` | Skill (`.claude/skills/jdt-p4-clean/SKILL.md`) | 정제 파이프라인(00~08 단계) 실행, 검증(09), 규칙서·보고서 생성(10) | TourAPI 관광명소 54개, Accessibility 무장애 관광정보 105개, Foodservice 음식점·카페·제과점 48개, Pet Tour 반려동물 동반 관광정보 52개, 군산시 주차장 65개, 법정동코드 19개 — 합계 343개 컬럼. 규칙 ID·TXT·NAME·ADDR·COORD·K1·TIME·K5·FLAG 등 | 파이프라인은 실행됨 (로그 2026-11-04T10:18:06, v2.0.0). 이 문서를 만든 세션에서는 Skill 도구로 호출하지 않았고 그 실행 결과를 재사용했다. 당시 실행이 Skill 도구 호출이었는지 직접 Python 실행이었는지는 로그로 구분할 수 없다 |
 | `jdt-column-cleaning-report` | Skill (`.claude/skills/jdt-column-cleaning-report/SKILL.md`) | 지역별 관광명소 컬럼 정제 사본 생성(11), 컬럼 명세 재생성, 컬럼별 정제 결과표·통계·차트·제출 문서 생성 | 지역별 관광명소 58개 컬럼의 정제, 그리고 전 수집원의 결과 집계 | 파일 작성함. 스크립트 3개(`11_clean_tourist_spots_sample.py`, `generate_column_dictionary.py`, `build_cleaning_results.py`)는 직접 Python 명령으로 실행했다. Skill 도구 호출로 실행한 것이 아니다 |
 | Agent | — | 사용하지 않음 | — | 하위 Agent를 만들거나 실행하지 않았다. 모든 처리는 위 Skill이 가리키는 Python 스크립트가 수행한다 |
 
@@ -498,8 +498,7 @@
 | BJ | 법정동 계층 파생 | 코드 자릿수와 명칭 유무로 계층·전체 명칭·상위 코드를 파생. 원본 값은 바꾸지 않음 | 00_normalize_beopjeongdong.py | R04 | 6 |
 | VERIFY | 값 검증 (변경 없음) | 형식·공백 검사만 하고 값은 그대로 둠 | 00_normalize_beopjeongdong.py | — | 4 |
 | CONST | 고정값 기록 | 검증 상태·출처를 나타내는 고정값 | 각 단계 스크립트 | — | 11 |
-| LEGACY | 구 지역코드 복원 | 정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값) | 02_clean_accessibility.raw_by_id | — | 2 |
-| NO_OP | NO_OP | 정제 불필요. 값 그대로 전달 | — | — | 106 |
+| NO_OP | NO_OP | 정제 불필요. 값 그대로 전달 | — | — | 108 |
 
 ## ③ 컬럼별 정제 수행 결과
 
@@ -568,7 +567,7 @@
 
 ### Accessibility 무장애 관광정보 — 105개 컬럼
 
-정제 전 `data/filtered/gunsan/accessibility_gunsan.csv` → 정제 후 `data/clean/accessibility.csv` · 비교 레코드 72건 · 값 변경 6 / 신규 30 / 검증만 5 / NO_OP 64 · Skill `jdt-p4-clean` · 단계 `scripts/clean/02_clean_accessibility.py`
+정제 전 `data/filtered/gunsan/accessibility_gunsan.csv` → 정제 후 `data/clean/accessibility.csv` · 비교 레코드 72건 · 값 변경 4 / 신규 30 / 검증만 5 / NO_OP 66 · Skill `jdt-p4-clean` · 단계 `scripts/clean/02_clean_accessibility.py`
 
 | 컬럼명 | 정제·전처리 내용 | 정제 전 예시 | 정제 후 예시 | 변경 건수 | 결과 |
 |---|---|---|---|---:|---|
@@ -606,8 +605,8 @@
 | k5_skos_concept_id | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:food | — (신규) | 신규 생성 (72/72건에 값) |
 | k5_skos_label_ko | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | 음식점 | — (신규) | 신규 생성 (72/72건에 값) |
 | k5_parent | [K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category) | food | JDT:place | — (신규) | 신규 생성 (72/72건에 값) |
-| tourapi_area_code | [LEGACY] 정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값) (원본: area_code) | 52 | (빈 값) | 46 | 정제됨 (46/72건 변경) |
-| tourapi_sigungu_code | [LEGACY] 정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값) (원본: sigungu_code) | 130 | (빈 값) | 46 | 정제됨 (46/72건 변경) |
+| tourapi_area_code | NO_OP — 정제 불필요, 값 그대로 전달 (원본: area_code) | 37 | 37 | 0 | NO_OP |
+| tourapi_sigungu_code | NO_OP — 정제 불필요, 값 그대로 전달 (원본: sigungu_code) | 2 | 2 | 0 | NO_OP |
 | tourapi_ldong_regn_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongRegnCd) | 52 | 52 | — (신규) | 신규 생성 (72/72건에 값) |
 | tourapi_ldong_signgu_cd | [ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongSignguCd) | 130 | 130 | — (신규) | 신규 생성 (72/72건에 값) |
 | k1_source_sigungu_check | [K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: raw.lDongSignguCd) | 130 | agree | — (신규) | 신규 생성 (72/72건에 값) |
@@ -983,7 +982,7 @@
 | 수집원 | 전체 컬럼 | 값이 바뀐 컬럼 | 새로 만든 컬럼 | 검증만 | NO_OP | 정제 수행 컬럼 (NO_OP 제외) |
 |---|---:|---:|---:|---:|---:|---:|
 | TourAPI 관광명소 | 54 | 4 | 34 | 4 | 12 | 42 |
-| Accessibility 무장애 관광정보 | 105 | 6 | 30 | 5 | 64 | 41 |
+| Accessibility 무장애 관광정보 | 105 | 4 | 30 | 5 | 66 | 39 |
 | Foodservice 음식점·카페·제과점 | 48 | 5 | 32 | 10 | 1 | 47 |
 | Pet Tour 반려동물 동반 관광정보 | 52 | 2 | 31 | 14 | 5 | 47 |
 | 군산시 주차장 | 65 | 3 | 29 | 30 | 3 | 62 |
@@ -999,7 +998,7 @@
 | 수집원 | 정제 전 행 | 정제 후 행 | 비교 가능한 값 | 변경된 값 | 변경률 | 정제 전 유효값 | 정제 후 유효값 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | TourAPI 관광명소 | 330 | 330 | 6,600 | 1,296 | 19.64% | 50.0% | 99.96% |
-| Accessibility 무장애 관광정보 | 72 | 72 | 5,400 | 380 | 7.04% | 50.0% | 100.0% |
+| Accessibility 무장애 관광정보 | 72 | 72 | 5,400 | 288 | 5.33% | 50.0% | 100.0% |
 | Foodservice 음식점·카페·제과점 | 18,404 | 5,975 | 95,600 | 28,715 | 30.04% | 44.43% | 99.99% |
 | Pet Tour 반려동물 동반 관광정보 | 115 | 114 | 2,394 | 228 | 9.52% | 66.67% | 100.0% |
 | 군산시 주차장 | 176 | 176 | 6,336 | 283 | 4.47% | 60.96% | 99.92% |

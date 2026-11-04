@@ -1,7 +1,7 @@
 # JDT 데이터 정제 규칙서 (P4)
 
 **프로젝트**: JDT (군산시 당일여행 추천 시스템)
-**파이프라인 버전**: 2.0.0 · **실행 시각**: 2026-11-03T14:20:55
+**파이프라인 버전**: 2.0.0 · **실행 시각**: 2026-11-04T10:18:06
 **실행**: `py -I -X utf8 scripts/clean/run_all.py` → `py -I -X utf8 scripts/clean/09_validate.py`
 
 > 이 문서는 `scripts/clean/10_build_reports.py`가 `logs/wk05_*.csv`에서 생성한다. 영향 건수는 모두 실제 실행 결과다.

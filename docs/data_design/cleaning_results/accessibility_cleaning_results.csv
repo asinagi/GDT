@@ -33,8 +33,8 @@ category_source,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: norma
 k5_skos_concept_id,[K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category),food,JDT:food,— (신규),신규 생성 (72/72건에 값)
 k5_skos_label_ko,[K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category),food,음식점,— (신규),신규 생성 (72/72건에 값)
 k5_parent,[K5] 원천 분류값을 JDT SKOS 개념(ID·라벨·상위 개념)으로 매핑 (원본: normalized_category),food,JDT:place,— (신규),신규 생성 (72/72건에 값)
-tourapi_area_code,"[LEGACY] 정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값) (원본: area_code)",52,(빈 값),46,정제됨 (46/72건 변경)
-tourapi_sigungu_code,"[LEGACY] 정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값) (원본: sigungu_code)",130,(빈 값),46,정제됨 (46/72건 변경)
+tourapi_area_code,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: area_code)",37,37,0,NO_OP
+tourapi_sigungu_code,"NO_OP — 정제 불필요, 값 그대로 전달 (원본: sigungu_code)",2,2,0,NO_OP
 tourapi_ldong_regn_cd,[ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongRegnCd),52,52,— (신규),신규 생성 (72/72건에 값)
 tourapi_ldong_signgu_cd,[ENRICH] 정규화 과정에서 빠진 원천 속성을 TourAPI 원본 JSON에서 contentid로 조회 (원본: raw.lDongSignguCd),130,130,— (신규),신규 생성 (72/72건에 값)
 k1_source_sigungu_check,[K1X] TourAPI 원천의 법정동 시도·시군구 코드를 가져와 주소 기반 K1과 비교 (원본: raw.lDongSignguCd),130,agree,— (신규),신규 생성 (72/72건에 값)
