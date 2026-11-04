@@ -1,18 +1,45 @@
 """
 무장애 여행 정보 데이터 검증 스크립트.
 집계치 + 샘플(정상 5건 + 결측 많은 3건)만 출력.
+
+좌표 검사: 위도와 경도를 각각 값 유무와 범위(계약 FIELD_CHECKERS: 위도 33~39, 경도 124~132)로 본다.
+S2-B2 전에는 정상 샘플 조건이 없는 구형 경도 열 이름을 잘못 적은 오타로 위도만 봤고, 결측 샘플 조건은 경도를 보지 않았다.
+
+사용: py -I -X utf8 scripts/accessibility/04_validate_accessibility.py [--input 정규화본 CSV]
 """
 
+import argparse
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.contract import jdt_contract as C  # noqa: E402
 
 NORMALIZED_FILE = ROOT / "data" / "normalized" / "accessibility_normalized.csv"
 MANIFEST_FILE = ROOT / "data" / "raw" / "accessibility" / "accessibility_manifest.json"
 CACHE_FILE = ROOT / "data" / "raw" / "accessibility" / "detail_cache.json"
+
+
+def coordinate_problem(lat: str, lng: str) -> str:
+    """좌표 문제 하나(없으면 빈 값). 위도와 경도를 따로 본다."""
+    if lat == "" and lng == "":
+        return "좌표 없음"
+    for label, value, check in (("위도", lat, C.FIELD_CHECKERS["lat"]), ("경도", lng, C.FIELD_CHECKERS["lng"])):
+        if value == "":
+            return f"{label} 없음"
+        if not check(value):
+            return f"{label} 범위 밖"
+    return ""
+
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--input", default=str(NORMALIZED_FILE), help="검사할 무장애 정규화본(기본: data/normalized)")
+NORMALIZED_FILE = Path(ap.parse_args().input)
 
 if not NORMALIZED_FILE.exists():
     raise FileNotFoundError(
@@ -80,18 +107,24 @@ sample_cols = ["source_id", "name", "address", "latitude", "longitude",
                "normalized_category", "area_code", "detail_status"]
 sample_cols = [c for c in sample_cols if c in df.columns]
 
+coord_problem = pd.Series([coordinate_problem(a, b) for a, b in zip(df["latitude"], df["longitude"])], index=df.index)
 complete_mask = (
     (df["normalized_name"] != "") &
     (df["normalized_address"] != "") &
-    (df["latitude"] != "") &
-    (df["longitude"] != "")
+    (coord_problem == "")
 )
 complete = df[complete_mask][sample_cols].head(5)
 print(complete.to_string(index=False))
 
+print(f"\n[좌표 검사] 정상 {(coord_problem == '').sum()}건, 문제 " +
+      ", ".join(f"{k} {v}건" for k, v in coord_problem[coord_problem != ""].value_counts().sort_index().items()))
+bad_coords = df[coord_problem != ""]
+if len(bad_coords) > 0:
+    print("  문제 행: " + ", ".join(f"{s}({p})" for s, p in zip(bad_coords["source_id"].head(10), coord_problem[coord_problem != ""].head(10))))
+
 print(f"\n[결측 많은 샘플 3건] — 주소 또는 좌표 없는 레코드")
 incomplete_mask = (
-    (df["normalized_address"] == "") | (df["latitude"] == "")
+    (df["normalized_address"] == "") | (coord_problem != "")
 )
 incomplete = df[incomplete_mask][sample_cols].head(3)
 if len(incomplete) > 0:

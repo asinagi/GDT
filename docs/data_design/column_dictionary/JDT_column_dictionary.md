@@ -1364,7 +1364,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 - 정규화 파일: data/normalized/tourapi_normalized.csv
 - 정제(Clean) 파일: data/clean/tour_spots.csv (군산)
 - 전체 레코드 수: 49,613건
-- 군산 레코드 수: 115건
+- 군산 레코드 수: 330건 (S1-A 군산 범위 판정 IN 기준(법정동 코드·주소·구 지역코드). 전체 49,613건은 전국 집계)
 - 컬럼 수: 25개
 - PK: source_id
 - 주요 연결키: 원천 단계. area_code/sigungu_code는 TourAPI 자체 코드
@@ -1455,7 +1455,7 @@ TourAPI 원본 필드명을 그대로 둔 500건. 기존 정규화본에 없는 
 - 정규화 파일: data/normalized/accessibility_normalized.csv
 - 정제(Clean) 파일: data/clean/accessibility.csv (군산)
 - 전체 레코드 수: 9,629건
-- 군산 레코드 수: 26건
+- 군산 레코드 수: 72건 (S1-A 군산 범위 판정 IN 기준(법정동 코드·주소·구 지역코드). 전체 9,629건은 전국 집계)
 - 컬럼 수: 87개
 - PK: source_id
 - 주요 연결키: 원천 단계

@@ -343,16 +343,12 @@
       "clean_path": "data/clean/tour_spots.csv (군산)",
       "gunsan_filter": [
         {
-          "column": "area_code",
-          "op": "eq",
-          "value": "37"
-        },
-        {
-          "column": "sigungu_code",
-          "op": "eq",
-          "value": "2"
+          "column": "source_id",
+          "op": "in_scope",
+          "value": "data/filtered/gunsan/gunsan_scope_tourapi.csv"
         }
       ],
+      "gunsan_rows_basis": "S1-A 군산 범위 판정 IN 기준(법정동 코드·주소·구 지역코드). 전체 49,613건은 전국 집계",
       "pk": "source_id",
       "linking_keys": "원천 단계. area_code/sigungu_code는 TourAPI 자체 코드",
       "relation": "정제 입력의 상위 파일. 군산 필터본(data/filtered/gunsan/tourapi_gunsan.csv)과 스키마가 같다.",
@@ -393,16 +389,12 @@
       "clean_path": "data/clean/accessibility.csv (군산)",
       "gunsan_filter": [
         {
-          "column": "area_code",
-          "op": "eq",
-          "value": "37"
-        },
-        {
-          "column": "sigungu_code",
-          "op": "eq",
-          "value": "2"
+          "column": "source_id",
+          "op": "in_scope",
+          "value": "data/filtered/gunsan/gunsan_scope_accessibility.csv"
         }
       ],
+      "gunsan_rows_basis": "S1-A 군산 범위 판정 IN 기준(법정동 코드·주소·구 지역코드). 전체 9,629건은 전국 집계",
       "pk": "source_id",
       "linking_keys": "원천 단계",
       "relation": "전국 9,629건 중 무장애 상세를 수집한 것은 약 1천 건이고 나머지는 acc_* 값이 비어 있다.",

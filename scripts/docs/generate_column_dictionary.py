@@ -182,6 +182,17 @@ class ColStat:
         self.jtypes.add(type(value).__name__)
 
 
+_SCOPE_IDS = {}
+
+
+def _scope_ids(path: str) -> frozenset:
+    """S1-A 군산 범위 판정 파일(gunsan_scope_*.csv)에서 IN으로 판정된 contentid."""
+    if path not in _SCOPE_IDS:
+        with open(ROOT / path, encoding="utf-8-sig", newline="") as f:
+            _SCOPE_IDS[path] = frozenset(r["contentid"] for r in csv.DictReader(f) if r["decision"] == "IN")
+    return _SCOPE_IDS[path]
+
+
 def _match_filter(row: dict, conds: list) -> bool:
     for c in conds:
         v = row.get(c["column"])
@@ -189,6 +200,8 @@ def _match_filter(row: dict, conds: list) -> bool:
         if c["op"] == "eq" and v != c["value"]:
             return False
         if c["op"] == "contains" and c["value"] not in v:
+            return False
+        if c["op"] == "in_scope" and v not in _scope_ids(c["value"]):
             return False
     return True
 
@@ -438,6 +451,8 @@ def dataset_info(ds: dict, prof: dict, catalog: dict) -> list:
     if ds.get("rows_note") and prof["rows"] is not None:
         rows_txt += f" ({ds['rows_note']})"
     gunsan = ds.get("gunsan_rows_note") or (fmt_int(prof["gunsan_rows"]) + "건" if prof["gunsan_rows"] is not None else "해당 없음")
+    if ds.get("gunsan_rows_basis") and prof["gunsan_rows"] is not None:
+        gunsan += f" ({ds['gunsan_rows_basis']})"
     return [
         ("제공기관", ds.get("provider") or cat.get("provider", "미확인")),
         ("단계", ds.get("stage", "")),
