@@ -1,0 +1,27 @@
+﻿case,mutation,expected,dtd,xsd,semantic,first_error,result
+N01,필수 속성 누락(place@anchorRecord),FF-,차단,차단,차단,410: Element place does not carry attribute anchorRecord,PASS
+N02,요소 순서 위반(category를 name 앞으로),FF-,차단,차단,통과,"410: Element place content does not follow the DTD, expecting (name , category , address? , region? , location? , sourceLinks , conditions?), got (category name",PASS
+N03,선언되지 않은 요소(place 안 extra),FF-,차단,차단,통과,"410: Element place content does not follow the DTD, expecting (name , category , address? , region? , location? , sourceLinks , conditions?), got (name category",PASS
+N04,조건 상태 열거형 위반(SATISFIED),FF-,차단,차단,차단,"288: Value ""SATISFIED"" for attribute status of assertion is not among the enumerated set",PASS
+N05,장소 ID 중복,FF-,차단,차단,차단,293: ID P-foodservice-1973001002173391 already defined,PASS
+N06,없는 원천 레코드를 가리키는 연결,FF-,차단,차단,차단,"285: IDREF attribute record references an unknown ID ""tourapi:999999999""",PASS
+N07,필수 요소 누락(sourceLinks),FF-,차단,차단,차단,"410: Element place content does not follow the DTD, expecting (name , category , address? , region? , location? , sourceLinks , conditions?), got (name category",PASS
+N08,위도 범위 밖(40.5),PF-,통과,차단,차단,"298: Element '{urn:jdt:place-data:1.0}location', attribute 'lat': [facet 'maxInclusive'] The value '40.5' is greater than the maximum value allowed ('39').",PASS
+N09,경도 범위 밖(140.5),PF-,통과,차단,차단,"298: Element '{urn:jdt:place-data:1.0}location', attribute 'lng': [facet 'maxInclusive'] The value '140.5' is greater than the maximum value allowed ('132').",PASS
+N10,날짜 형식 오류(recordedOn 2026-13-45),PF-,통과,차단,차단,"989: Element '{urn:jdt:place-data:1.0}matchEvaluation', attribute 'recordedOn': '2026-13-45' is not a valid value of the atomic type 'xs:date'.",PASS
+N11,장소 ID 패턴 위반(P-tourapi-ABC),PF-,통과,차단,차단,"21: Element '{urn:jdt:place-data:1.0}selected', attribute 'place': [facet 'pattern'] The value 'P-tourapi-ABC' is not accepted by the pattern 'P-tourapi-[0-9]+|",PASS
+N12,공간 관계 ID 중복(16진수 ID라 DTD ID 형을 못 씀),PF-,통과,차단,차단,982: Element '{urn:jdt:place-data:1.0}spatialRelation': Duplicate key-sequence ['dfa8695395e5a2b0'] in key identity-constraint '{urn:jdt:place-data:1.0}relation,PASS
+N13,없는 평가 이력을 가리키는 후보,PF-,통과,차단,차단,995: Element '{urn:jdt:place-data:1.0}matchCandidate': No match found for key-sequence ['ffffffffffffffff'] of keyref '{urn:jdt:place-data:1.0}candidateEvaluati,PASS
+N14,근접 거리 300m 초과(350),PF-,통과,차단,차단,"981: Element '{urn:jdt:place-data:1.0}spatialRelation', attribute 'distanceM': [facet 'maxInclusive'] The value '350' is greater than the maximum value allowed ",PASS
+N15,근접 순위 범위 밖(4),PF-,통과,차단,차단,"981: Element '{urn:jdt:place-data:1.0}spatialRelation', attribute 'rank': [facet 'maxInclusive'] The value '4' is greater than the maximum value allowed ('3').",PASS
+N16,검토 시각 형식 오류(어제),PF-,통과,차단,차단,"995: Element '{urn:jdt:place-data:1.0}matchCandidate', attribute 'reviewedAt': '어제' is not a valid value of the union type '{urn:jdt:place-data:1.0}ReviewTime'.",PASS
+N17,한 장소에 같은 조건 판정 두 번,PF-,통과,차단,차단,292: Element '{urn:jdt:place-data:1.0}observation': Duplicate key-sequence ['660df43b6ecfa2c1'] in key identity-constraint '{urn:jdt:place-data:1.0}observationK,PASS
+N18,건수 속성 불일치(places count=999),PPF,통과,통과,차단,places count 속성 999 ≠ 실제 16,PASS
+N19,공간 관계 대상이 주차장이 아님,PPF,통과,통과,차단,공간 관계의 기준·대상 장소 종류 dfa8695395e5a2b0,PASS
+N20,장소 유형과 기준 레코드 원천 불일치,PPF,통과,통과,차단,장소와 기준 레코드 불일치 P-tourapi-1034132,PASS
+N21,승인 기록 없는 동일성 확정(SAME),PPF,통과,통과,차단,승인 근거 없는 동일성 결정 02cabbc568bad817,PASS
+N22,좌표계 미확인 근접 주차를 MET으로 승격,PPF,통과,통과,차단,관측으로 다시 판정한 결과와 다름 P-foodservice-1989001002173857·PUBLIC_PARKING_WITHIN_300M,PASS
+N23,무장애 원문을 MET으로 승격,PPF,통과,통과,차단,관측으로 다시 판정한 결과와 다름 P-tourapi-1305903·ACCESSIBILITY.audioguide,PASS
+N24,범위 밖 원천 레코드를 장소에 연결,PPF,통과,통과,차단,범위 밖 레코드가 장소에 연결됨 pettour:2743296,PASS
+N25,공식 계약과 다른 값(장소 이름 변경),PPF,통과,통과,차단,"places: 값이 다른 행 1 예 ('P-foodservice-1973001002173391',) 열 ['name']",PASS
+N26,관측이 반드시 있어야 하는 판정 삭제(음식점 반려동물),PPF,통과,통과,차단,관측이 반드시 있어야 하는 조건의 판정이 없음 P-foodservice-1989001002173857·PET_ACCOMPANY,PASS

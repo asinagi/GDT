@@ -164,6 +164,16 @@ python -I -X utf8 scripts/audit/s2b2_change_audit.py   # S2-B1 기준 대비 dat
 
 공식 표와 구형 파일 격리 규칙은 `docs/data_design/13_data_contract_v1.md` 10장에 있다. 구형 산출물 생성기(`scripts/mapping/01`·`02`, `scripts/audit/generate_candidates.py`)는 `--allow-legacy-rebuild` 없이 실행하면 멈춘다.
 
+**XML 구조화·검증(S3-A)**: 공식 계약을 XML로 직렬화하고 DTD·XSD·의미 검사로 검증한 뒤 CSV·HTML로 변환한다. 설계와 검증 범위는 `docs/structure_validation.md`에 있다.
+
+```powershell
+python -I -X utf8 scripts/xml/build_xml.py       # data/xml/jdt_places_sample.xml, jdt_places_full.xml, manifest.json
+python -I -X utf8 scripts/xml/transform_xml.py   # data/xml/export/ CSV 2개·HTML 2개
+python -I -X utf8 scripts/xml/check_xml.py       # X01~X20 → logs/s3a_xml/
+```
+
+기대 결과는 세 명령 모두 종료코드 0이다. 다시 만든 XML·CSV·HTML은 커밋된 파일과 바이트 단위로 같고, 내보낸 CSV 2개는 `data/contract/`의 같은 이름 파일과 바이트가 같다. 검사는 PASS 20·FAIL 0이며, 일부러 망가뜨린 XML 26가지를 DTD·XSD·의미 검사가 설계대로 막는지도 본다. DTD·XSD 검증에는 `lxml`이 필요하다(`requirements.txt`).
+
 ---
 
 ## 7. 강의 마일스톤
@@ -173,13 +183,13 @@ python -I -X utf8 scripts/audit/s2b2_change_audit.py   # S2-B1 기준 대비 dat
 | 산출물 | 내용 | 상태(2026-11-04) |
 |---|---|---|
 | P0 | 실행 환경 | `requirements.txt`, 이 README, 보안 훅 마련. 새 클론·새 가상환경 재현 확인 |
-| P1 | 저장소 | 작업 브랜치(`s0-stabilization` → `s1a-gunsan-scope` → `s2a-data-contract` → `s2b1-contract-materialization` → `s2b2-legacy-migration`)에 보존. 원격 푸시는 키 교체 후 |
+| P1 | 저장소 | 작업 브랜치(`s0-stabilization` → `s1a-gunsan-scope` → `s2a-data-contract` → `s2b1-contract-materialization` → `s2b2-legacy-migration` → `s3a-xml-structure`)에 보존. 원격 푸시는 키 교체 후 |
 | P2 | 기획서 | 저장소에 없음(확인 필요) |
 | P3 | 수집·카탈로그 | 수집 완료, 카탈로그 `data/metadata/datasets.csv`. 군산 범위 복구 완료(S1-A). 상세정보 261건 수집 대기 |
 | P4 | 정제 | 군산 범위 복구 후 재정제·검증 완료(PASS 20, BLOCKED 5). 보고서 생성 정상 |
 | P5 | EDA·개체 관계 후보 | 공식 장소 마스터 `data/contract/places.csv`(미승인 병합 0)와 계약 산출물: 정확 ID 연결 186(현재 원천 기준), 동일성 후보 47(모두 미확정)·후보 없음 4·평가 안 함 74, 주차장 근접 8,499. 구형 `canonical_places.csv`는 감사용 LEGACY. EDA는 정제 품질 차트뿐 |
 | P6 | 대시보드 | 미구현 |
-| P7 | XML·HTML·JSON-LD | JSON·생성 HTML만 있음. XML·JSON-LD 미구현 |
+| P7 | XML·HTML·JSON-LD | XML·DTD·XSD 구현과 검증, XML → CSV·HTML 변환(S3-A). JSON-LD 미구현 |
 | P8 | 온톨로지 | 미구현 |
 | P9 | RDF 그래프·중간발표 | 미구현 |
 | P10 | SPARQL | 미구현 |
@@ -200,6 +210,8 @@ python -I -X utf8 scripts/audit/s2b2_change_audit.py   # S2-B1 기준 대비 dat
 | S2-B 마이그레이션 계획 | `docs/planning/s2b_migration_plan_2026-11-02.md` |
 | S2-B1 계약 적용 보고서 | `docs/data_audit/s2b1_migration_report_2026-11-03.md` |
 | S2-B2 구형 계약 정리 보고서 | `docs/data_audit/s2b2_legacy_migration_report_2026-11-03.md` |
+| XML 구조 검증 | `docs/structure_validation.md` |
+| S3-A XML 보고서 | `docs/data_audit/s3a_xml_report_2026-11-04.md` |
 | 개발 로드맵 | `docs/planning/development_roadmap_2026-11-02.md` |
 | UI 설계 초안 | `docs/ui_design/ui_design_draft_2026-11-02.md` |
 | 정제 규칙서 | `docs/cleaning_rules.md` |
