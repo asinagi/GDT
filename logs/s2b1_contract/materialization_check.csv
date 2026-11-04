@@ -8,10 +8,12 @@ M06,주차장 식별자 안정성(등록부),PASS,"parking_id는 파일 행 순�
 M07,공간 관계 정합성,PASS,"관계 8,499건(근접 후보 파일 8,499행과 같음), 대상은 모두 주차장 장소, SPATIAL_NEARBY·CANDIDATE; 300m 이내; 장소당 순위 1~3; 좌표로 다시 잰 거리와 최대 차이 0.050m(소수 1자리 반올림 범위); 동일성·전용 주차장 관계 0; 문제 []"
 M08,원천별 근거 누락 0,PASS,"관측 14,578건·판정 195,631건·연결·후보·평가·복구·공간 관계 근거 누락 0 []"
 M09,고아 참조·잘못된 외래키 0,PASS,장소·원천 레코드·관측·평가·후보 사이 참조 위반 0 [](공간 관계 참조는 M07)
-M10,동일 입력 재실행 결과 일치,PASS,다시 만든 산출물 15개 중 디스크와 다른 것 []; manifest.json 동일
+M10,동일 입력 재실행 결과 일치,PASS,다시 만든 산출물 16개 중 디스크와 다른 것 []; manifest.json 동일
 M11,입력 순서 변경 후 결정론,PASS,"입력 행 순서를 두 번 섞어 다시 만든 결과 차이 {3: [], 11: []}"
 M12,기존 P4 산출물 변경 0,PASS,P4 원본·정규화·필터·정제·검토·매핑·로그 변경 0 []; 매니페스트 입력 해시 불일치 []
-M13,계약 검사 회귀 오류 0,PASS,"check_contract.py 종료코드 0; 결과 {'LEGACY': 2, 'PASS': 13}; FAIL []; LEGACY ['C03L', 'C07L'](기존 산출물 기록, S2-B2 대상)"
+M13,계약 검사 회귀 오류 0,PASS,check_contract.py 종료코드 0; 결과 {'PASS': 16}; FAIL []; LEGACY []
 M14,신규 비밀정보 노출 0,PASS,data/contract 파일에서 로컬 .env 값(3개 키)·키 형태 문자열 발견 0 []
 M15,조건 의미 규칙(승격 금지·요구 수준·충돌 해소),PASS,"위반 0 []; 반려동물 필수 조건 만족 ANY_AREA 4곳·ALL_AREAS 1곳(일부구역은 전 구역 요구를 만족하지 않음); 요구 수준 미지정 거부 True; 충돌 해소 시험 8/8 통과 []; 현재 장소×조건당 관측 수 분포 {0: 181053, 1: 14578}(복수 원천 충돌 0)"
 M16,조건 판정의 독립 재유도 일치,PASS,"관측→판정 경로(materialize_contract)와 장소별 직접 유도(check_contract.derive_conditions) 비교 195,631건 대 195,631건, 상태·사유·한정어 차이 0 []"
+M17,구형 장소 ID 대응표(동일성 확정 아님),PASS,"구형 canonical_place_id 51개 → 공식 장소 대응 98행 {'MERGED_WITHOUT_APPROVAL': 94, 'SINGLE_RECORD': 4}; 구형 병합 47건은 두 장소로 남고 후보 UNDECIDED; 공식 장소 ID로 구형 ID 재사용 0; 문제 []"
+M18,공식 데이터 접근 로더(contract_data.py),PASS,"공식 표 11개·감사·호환 표 3개를 검사 후 읽음 {'source_records': 6667, 'places': 6481, 'match_candidates': 47, 'condition_observations': 14578, 'condition_assertions': 195631}; 문자열 아닌 값 0, 파일 순서 그대로 True; 원천·장소·후보, 관측·판정을 다른 표로 구분 True; 망가뜨린 사본 거부 5/5 {'계약 버전 불일치': True, '파일 변조': True, '참조 끊김': True, '기본키 중복': True, '정렬 위반': True}; K5 원천 코드표 해석(TourAPI 39→JDT:food, 휴게음식점→JDT:cafe_or_snack, 없는 체계 거부) True"

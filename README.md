@@ -131,7 +131,7 @@ python -I -X utf8 scripts/docs/build_cleaning_results.py           # 7. 컬럼�
 | 6. `generate_column_dictionary.py` | 종료코드 0. 동일 스키마로 선언한 파일이 없으면(전국 Foodservice 파일, 루트 사본) 커밋된 헤더 스냅샷으로 컬럼 이름·순서만 대조하고, 내용·결측률·중복은 검증하지 않았다고 결과에 적는다 |
 | 7. `build_cleaning_results.py` | 종료코드 0 |
 
-**회귀 확인**: 실행 후 `git status`에서 `data/` 아래 파일은 바뀌지 않아야 한다. 바뀌어도 되는 것은 `logs/wk05_*`와 생성 문서의 실행 시각, 다시 그린 차트 PNG(픽셀은 같음), 전국 원천 유무에 따라 달라지는 V17 근거 출처 문구와 6번 검사의 대조 방식 문구뿐이다. 그 밖의 변경은 회귀로 본다.
+**회귀 확인**: 실행 후 `git status`에서 `data/` 아래 파일은 바뀌지 않아야 한다. 바뀌어도 되는 것은 `logs/wk05_*`와 생성 문서의 실행 시각, 다시 그린 차트 PNG(픽셀은 같음), 전국 원천 유무에 따라 달라지는 V17 근거 출처 문구와 6번 검사의 대조 방식 문구, 스키마가 바뀐 직후 첫 실행과 다음 실행 사이에 바뀌는 컬럼 명세 `validation_report.md`의 변경 목록뿐이다. 그 밖의 변경은 회귀로 본다.
 
 **데이터 계약 검사**: 연결키·식별자·매칭 상태·조건 상태 계약(v1.0.1, `docs/data_design/13_data_contract_v1.md`)을 확인한다. 기존 파일은 바꾸지 않고 결과를 `logs/s2a_contract/`에 쓴다.
 
@@ -139,7 +139,7 @@ python -I -X utf8 scripts/docs/build_cleaning_results.py           # 7. 컬럼�
 python -I -X utf8 scripts/contract/check_contract.py
 ```
 
-기대 결과는 종료코드 0, PASS 13·LEGACY 2·FAIL 0이다. LEGACY는 기존 산출물의 계약 위반(정규화 지역코드 혼용, `canonical_places.csv`의 미승인 병합)을 기록한 것이며 S2-B2에서 고친다.
+기대 결과는 종료코드 0, PASS 16·FAIL 0이다. S2-B1까지 LEGACY였던 C03L(정규화 지역코드 혼용)과 C07L(`canonical_places.csv`의 미승인 병합)은 S2-B2에서 원인을 고쳐 완료 기준을 직접 검사한다. C14는 구형 K 이름을 쓰는 코드를 분류 목록과 대조한다.
 
 **계약 산출물 생성·검사**: 정제본과 기존 매핑 파일을 읽어 `data/contract/`에 원천 레코드, 장소, 연결, 매칭 평가·후보, 조건 관측·판정, 공간 관계, 주차장 ID 등록부, `manifest.json`을 만든다(S2-B1, M1~M7). 원본·정규화·정제·매핑 파일은 바꾸지 않는다.
 
@@ -148,7 +148,21 @@ python -I -X utf8 scripts/contract/materialize_contract.py
 python -I -X utf8 scripts/contract/check_materialization.py
 ```
 
-기대 결과는 두 명령 모두 종료코드 0이다. 생성은 산출물 15개와 `manifest.json`을 쓰며, 커밋된 파일과 바이트 단위로 같아야 한다(`git status data/contract`가 깨끗함). 검사는 M01~M16 PASS 16·FAIL 0이며 결과를 `logs/s2b1_contract/materialization_check.csv`에 쓴다. 주차장 원천을 다시 받아 등록부에 없는 주차장이 생기면 생성이 멈춘다. 새 주차장이면 `--register-new-parking`으로 다음 번호를 주고, 모호하면 사람이 등록부를 확인한다.
+기대 결과는 두 명령 모두 종료코드 0이다. 생성은 산출물 16개(S2-B2의 구형 ID 대응표 포함)와 `manifest.json`을 쓰며, 커밋된 파일과 바이트 단위로 같아야 한다(`git status data/contract`가 깨끗함). 검사는 M01~M18 PASS 18·FAIL 0이며 결과를 `logs/s2b1_contract/materialization_check.csv`에 쓴다. 주차장 원천을 다시 받아 등록부에 없는 주차장이 생기면 생성이 멈춘다. 새 주차장이면 `--register-new-parking`으로 다음 번호를 주고, 모호하면 사람이 등록부를 확인한다.
+
+**공식 데이터 접근(S2-B2)**: XML·JSON-LD·RDF·UI·분석 코드는 `data/contract/`의 공식 표만 읽는다. 구형 파일(`data/mapped/canonical_places.csv`, 정규화본의 `K1_name`~`K5_category`)을 직접 읽지 않는다. 읽기 전용 로더 `scripts/contract/contract_data.py`가 계약 버전, 매니페스트 해시, 기본키, 정렬, 표 사이 참조를 확인한 뒤 값을 문자열 그대로 돌려준다.
+
+```python
+from scripts.contract import contract_data as CD
+data = CD.load()          # {"places": [...], "condition_assertions": [...], ...}
+```
+
+```powershell
+python -I -X utf8 scripts/contract/contract_data.py      # 검사만 하고 표마다 행 수 출력
+python -I -X utf8 scripts/audit/s2b2_change_audit.py   # S2-B1 기준 대비 data/ 변경 감사
+```
+
+공식 표와 구형 파일 격리 규칙은 `docs/data_design/13_data_contract_v1.md` 10장에 있다. 구형 산출물 생성기(`scripts/mapping/01`·`02`, `scripts/audit/generate_candidates.py`)는 `--allow-legacy-rebuild` 없이 실행하면 멈춘다.
 
 ---
 
@@ -156,14 +170,14 @@ python -I -X utf8 scripts/contract/check_materialization.py
 
 강의 산출물 번호(P0~P13)와 개발 우선순위는 다른 체계다. 개발 작업 순서와 우선순위는 [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)을 따른다.
 
-| 산출물 | 내용 | 상태(2026-11-03) |
+| 산출물 | 내용 | 상태(2026-11-04) |
 |---|---|---|
 | P0 | 실행 환경 | `requirements.txt`, 이 README, 보안 훅 마련. 새 클론·새 가상환경 재현 확인 |
-| P1 | 저장소 | 작업 브랜치(`s0-stabilization` → `s1a-gunsan-scope` → `s2a-data-contract` → `s2b1-contract-materialization`)에 보존. 원격 푸시는 키 교체 후 |
+| P1 | 저장소 | 작업 브랜치(`s0-stabilization` → `s1a-gunsan-scope` → `s2a-data-contract` → `s2b1-contract-materialization` → `s2b2-legacy-migration`)에 보존. 원격 푸시는 키 교체 후 |
 | P2 | 기획서 | 저장소에 없음(확인 필요) |
 | P3 | 수집·카탈로그 | 수집 완료, 카탈로그 `data/metadata/datasets.csv`. 군산 범위 복구 완료(S1-A). 상세정보 261건 수집 대기 |
 | P4 | 정제 | 군산 범위 복구 후 재정제·검증 완료(PASS 20, BLOCKED 5). 보고서 생성 정상 |
-| P5 | EDA·개체 관계 후보 | 계약 산출물 `data/contract/`: 정확 ID 연결 186(현재 원천 기준), 동일성 후보 47(모두 미확정)·후보 없음 4·평가 안 함 74, 주차장 근접 8,499. EDA는 정제 품질 차트뿐 |
+| P5 | EDA·개체 관계 후보 | 공식 장소 마스터 `data/contract/places.csv`(미승인 병합 0)와 계약 산출물: 정확 ID 연결 186(현재 원천 기준), 동일성 후보 47(모두 미확정)·후보 없음 4·평가 안 함 74, 주차장 근접 8,499. 구형 `canonical_places.csv`는 감사용 LEGACY. EDA는 정제 품질 차트뿐 |
 | P6 | 대시보드 | 미구현 |
 | P7 | XML·HTML·JSON-LD | JSON·생성 HTML만 있음. XML·JSON-LD 미구현 |
 | P8 | 온톨로지 | 미구현 |
@@ -185,6 +199,7 @@ python -I -X utf8 scripts/contract/check_materialization.py
 | S2-A 데이터 계약 보고서 | `docs/data_audit/s2a_data_contract_report_2026-11-02.md` |
 | S2-B 마이그레이션 계획 | `docs/planning/s2b_migration_plan_2026-11-02.md` |
 | S2-B1 계약 적용 보고서 | `docs/data_audit/s2b1_migration_report_2026-11-03.md` |
+| S2-B2 구형 계약 정리 보고서 | `docs/data_audit/s2b2_legacy_migration_report_2026-11-03.md` |
 | 개발 로드맵 | `docs/planning/development_roadmap_2026-11-02.md` |
 | UI 설계 초안 | `docs/ui_design/ui_design_draft_2026-11-02.md` |
 | 정제 규칙서 | `docs/cleaning_rules.md` |

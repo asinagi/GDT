@@ -3,7 +3,7 @@
 **작성일**: 2026-11-02 (S2-A 산출물)  
 **근거**: [데이터 계약 v1.0.0](../data_design/13_data_contract_v1.md) · [S2-A 완료 보고서](../data_audit/s2a_data_contract_report_2026-11-02.md)  
 **입력 미리보기**: `logs/s2a_contract/`(계약 검사가 만든 변환 결과. 기존 파일은 아직 그대로다)  
-**진행 상황 (2026-11-03)**: M1~M7은 S2-B1에서 계약 v1.0.1로 적용했다([S2-B1 보고서](../data_audit/s2b1_migration_report_2026-11-03.md)). M8~M10은 S2-B2에서 한다.
+**진행 상황 (2026-11-04)**: M1~M7은 S2-B1에서 계약 v1.0.1로 적용했다([S2-B1 보고서](../data_audit/s2b1_migration_report_2026-11-03.md)). M8~M10은 S2-B2에서 적용했다([S2-B2 보고서](../data_audit/s2b2_legacy_migration_report_2026-11-03.md)). 계약 검사 LEGACY는 0이다.
 
 ---
 
@@ -27,11 +27,12 @@
 | M5 | 검토 기록 양식 | — | `data/contract/match_reviews.csv`(후보 ID, 결정, 검토자, 시각, 근거) | 빈 양식과 입력 규칙 | C07 | 완료(S2-B1) M04 |
 | M6 | 조건 단언 표 | 정제본, 주차장 근접 후보 | `data/contract/condition_assertions.csv` | 장소마다 조건 상태 하나, MET은 명시 근거만 | C08·C09 | 완료(S2-B1) M05·M15·M16 |
 | M7 | 공간 관계 표 | `data/mapped/parking_nearby_candidates.csv` | `data/contract/spatial_relations.csv` | 8,499행 SPATIAL_NEARBY, 동일성 관계 0 | C06 | 완료(S2-B1) M07 |
-| M8 | 정규화 지역코드 혼용 정리 | `scripts/accessibility/02_normalize_accessibility.py` | 원천 구 지역코드와 법정동 코드를 다른 열로 저장하는 정규화 | 혼용 5,637행 → 0, 정제본 변화 0 | C03·C03L | S2-B2 |
-| M9 | `canonical_places.csv` 대체 | M2·M4 | 장소 표로 대체, 구형 파일은 `legacy` 표시 후 보존 | 미승인 병합 0 | C07L → PASS | S2-B2 |
-| M10 | 구형 K 이름 사용 코드 정리 | 구형 이름을 읽는 스크립트 13개 | 표준 필드 사용 또는 호환 계층 호출 | 새 코드의 구형 이름 0, 기존 산출물 회귀 0 | C01·P4 V16 | S2-B2 |
+| M8 | 정규화 지역코드 혼용 정리 | `scripts/accessibility/02_normalize_accessibility.py` | 원천 구 지역코드와 법정동 코드를 다른 열로 저장하는 정규화 | 혼용 5,637행 → 0, 정제본 변화 0 | C03·C03L | 완료(S2-B2) C03L |
+| M9 | `canonical_places.csv` 대체 | M2·M4 | 장소 표로 대체, 구형 파일은 `legacy` 표시 후 보존 | 미승인 병합 0 | C07L → PASS | 완료(S2-B2) C07L·M17 |
+| M10 | 구형 K 이름 사용 코드 정리 | 구형 이름을 읽는 스크립트 13개 | 표준 필드 사용 또는 호환 계층 호출 | 새 코드의 구형 이름 0, 기존 산출물 회귀 0 | C01·P4 V16 | 완료(S2-B2) C14 |
 
 - M1~M7은 새 파일만 만든다. M8~M10은 기존 코드를 고치므로 회귀 시험을 먼저 준비한다.
+- S2-B2 결과: M8은 정규화 스크립트를 고치고 무장애 정규화본·군산 필터본을 다시 만들었다(혼용 5,637행 → 0, 정제본 변화 0). M9는 구형 파일을 지우거나 이름을 바꾸지 않고 감사용 LEGACY로 격리하고 공식 장소 마스터를 `data/contract/places.csv`로 정했다. M10은 구형 이름을 쓰는 코드를 A·B·C로 나누고 현재 실행되는 3개를 표준 열로 바꿨다(나머지는 호환 계층 6개, 실행 금지 기록 6개).
 - S2-B1 적용 중 계약을 v1.0.1로 보완했다. 조건 적용 대상(분모), 원천별 관측과 장소 판정 분리, 반려동물 요구 수준, 매칭 평가 이력, 검토 기록 검증, 주차장 ID 등록부가 더해졌다. 상태 열의 M01~M16은 `scripts/contract/check_materialization.py`의 검사 번호다.
 - M6 산출물은 `condition_observations.csv`(관측), `condition_assertions.csv`(판정), `condition_coverage.csv`(분모)로 나뉘었다. M4에는 `match_evaluations.csv`(평가 이력)가 더해졌고 M2에는 `parking_id_registry.csv`(주차장 ID 등록부)가 더해졌다.
 - `data/contract/`는 P4 보호 대상 디렉터리가 아니다. 계약 산출물이므로 `run_all.py` 입력 해시 목록에는 넣지 않는다.

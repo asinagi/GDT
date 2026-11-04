@@ -2,6 +2,8 @@
 
 **작성일**: 2026-10-13
 
+> **S2-B2(2026-11-04) 현황**: 이 문서는 2026-10-13 기준 흐름이다. 공식 장소 마스터는 `data/contract/places.csv`(원천 연결 `place_source_links.csv`, 휴리스틱 후보 `match_candidates.csv`)이며 `scripts/contract/contract_data.py`로 읽는다. 아래의 `data/mapped/canonical_places.csv`와 `tourapi_foodservice_mapping.csv`는 사람 승인 없는 병합 47건이 든 구형 산출물로, 감사·호환용 LEGACY다(`docs/data_design/13_data_contract_v1.md` 10장).
+
 ---
 
 ## 전체 흐름
@@ -101,8 +103,8 @@
 | 군산 필터 | `data/filtered/gunsan/*.csv` | 완료 |
 | 정규화 | `data/normalized/*.csv,*.json` | 완료 |
 | contentid 매치 | `docs/data_audit/place_match_candidates.csv` | 완료 |
-| Foodservice 매핑 | `data/mapped/tourapi_foodservice_mapping.csv` | 완료 |
-| Place Master | `data/mapped/canonical_places.csv` | 부분 완료 (51건) |
+| Foodservice 매핑 | `data/mapped/tourapi_foodservice_mapping.csv` | 완료 (S2-B2부터 LEGACY, 공식 후보는 `data/contract/match_candidates.csv`) |
+| Place Master | `data/contract/places.csv` (공식, S2-B1) · 구형 `data/mapped/canonical_places.csv`(LEGACY, 51건) | 공식 6,481곳(병합 전, 미승인 병합 0) |
 | Knowledge Graph | — | 미구현 |
 
 ---

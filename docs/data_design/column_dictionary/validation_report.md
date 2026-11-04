@@ -53,7 +53,7 @@
 
 ## 직전 실행 대비 스키마 변경
 
-- accessibility_normalized 추가: ldong_regn_cd, ldong_signgu_cd
+- 변경 없음
 
 ## 의미 확인 필요 컬럼
 
