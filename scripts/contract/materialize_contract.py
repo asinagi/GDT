@@ -19,6 +19,7 @@ S2-B1: 데이터 계약(scripts/contract/jdt_contract.py)을 실제 데이터에
       condition_assertions.csv          장소 단위 조건 판정(적용 대상 장소만)
       condition_coverage.csv            조건별 적용 대상·제외·상태 합계
   M7  spatial_relations.csv             주차장 근접 공간 관계
+  M9  legacy/canonical_place_id_map.csv 구형 canonical_place_id → 공식 장소 대응(동일성 확정 아님, S2-B2)
       manifest.json                     계약 버전, 입력·출력 해시, 생성 방법, 건수
 
 사용: py -I -X utf8 scripts/contract/materialize_contract.py
@@ -419,6 +420,32 @@ def build_spatial(data, pmap, seed=None):
     return rels
 
 
+# ───────────────────────── M9 구형 장소 ID 대응 ─────────────────────────
+def build_legacy_id_map(data, candidates):
+    """구형 canonical_place_id → 공식 장소. 구형 파일이 합친 두 레코드는 두 장소로 두고 후보 상태를 함께 적는다."""
+    pair = {(c["left_record"], c["right_record"]): c for c in candidates}
+    rows = []
+    for r in data["canonical"]:
+        sides = [("tourapi", r["tourapi_source_id"])] + ([("foodservice", r["foodservice_source_id"])]
+                                                          if r["foodservice_source_id"] else [])
+        keys = [C.source_record_key(src, sid) for src, sid in sides]
+        merged = len(keys) == 2
+        cand = pair.get(tuple(keys)) if merged else None
+        if merged and cand is None:
+            raise SystemExit(f"구형 병합에 대응하는 후보가 없음: {r['canonical_place_id']}")
+        for (src, sid), key in zip(sides, keys):
+            rows.append({"legacy_canonical_place_id": r["canonical_place_id"], "legacy_match_status": r["match_status"],
+                         "legacy_source_count": r["source_count"], "source_record_key": key,
+                         "place_id": C.place_id_for(src, sid),
+                         "correspondence": "MERGED_WITHOUT_APPROVAL" if merged else "SINGLE_RECORD",
+                         "candidate_id": cand["candidate_id"] if cand else "",
+                         "identity_decision": cand["identity_decision"] if cand else "",
+                         "note": ("구형 파일이 사람 승인 없이 합친 두 레코드. 공식 장소 마스터에서는 두 장소이며 같은 장소로 확정하지 않는다"
+                                  if merged else "구형 장소가 원천 레코드 하나만 가리킴")})
+    rows.sort(key=lambda x: (x["legacy_canonical_place_id"], x["source_record_key"]))
+    return rows
+
+
 # ───────────────────────── 전체 ─────────────────────────
 FIELDS = {
     "source_records.csv": ["source_record_key", "source", "source_id", "dataset_id", "source_natural_id", "clean_file",
@@ -451,6 +478,9 @@ FIELDS = {
     "spatial_relations.csv": ["relation_id", "subject_place_id", "object_place_id", "relation_kind", "relation_type",
                               "relation_status", "distance_m", "distance_method", "radius_m", "rank", "crs_status",
                               "source_file", "producer", "evidence"],
+    "legacy/canonical_place_id_map.csv": ["legacy_canonical_place_id", "legacy_match_status", "legacy_source_count",
+                                          "source_record_key", "place_id", "correspondence", "candidate_id",
+                                          "identity_decision", "note"],
 }
 
 
@@ -472,7 +502,8 @@ def build_all(data, seed=None) -> dict:
               "place_source_links.csv": links, "parking_id_registry.csv": registry, "id_repair_log.csv": repair_log,
               "match_evaluations.csv": evaluations, "match_candidates.csv": candidates, "match_reviews.csv": [],
               "condition_observations.csv": obs, "condition_assertions.csv": assertions,
-              "condition_coverage.csv": coverage, "spatial_relations.csv": spatial}
+              "condition_coverage.csv": coverage, "spatial_relations.csv": spatial,
+              "legacy/canonical_place_id_map.csv": build_legacy_id_map(data, candidates)}
     out = {name: csv_text(FIELDS[name], rows) for name, rows in tables.items()}
     out["repaired/place_match_candidates.repaired.csv"] = csv_text(*copies["candidates"])
     out["repaired/place_match_k1_recheck.repaired.csv"] = csv_text(*copies["recheck"])
@@ -493,7 +524,7 @@ def manifest(outputs: dict) -> str:
     m = {"contract_version": C.CONTRACT_VERSION, "contract_definition": "scripts/contract/jdt_contract.py",
          "contract_document": "docs/data_design/13_data_contract_v1.md",
          "generated_by": "scripts/contract/materialize_contract.py", "command": COMMAND,
-         "migration_steps": ["M1", "M2", "M3", "M4", "M5", "M6", "M7"],
+         "migration_steps": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M9"],
          "notes": ["입력 해시는 줄바꿈을 LF로 맞춘 내용 해시(sha256_lf)다.",
                    "출력은 LF·UTF-8(BOM)로 쓰며 .gitattributes에서 줄바꿈 변환을 끈다.",
                    "실행 시각은 기록하지 않는다(같은 입력이면 같은 매니페스트)."],
@@ -522,8 +553,8 @@ def main():
             raise SystemExit(str(e))
         print(f"등록부에 추가: {[(a['parking_id'], a['source_natural_id'], a['name']) for a in added]}")
     outputs = build_all(data)
-    (OUT / "repaired").mkdir(parents=True, exist_ok=True)
     for name, text in outputs.items():
+        (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         (OUT / name).write_bytes(text.encode("utf-8"))
     (OUT / "manifest.json").write_bytes(manifest(outputs).encode("utf-8"))
     for name, text in sorted(outputs.items()):

@@ -26,7 +26,8 @@ df = pd.read_csv(
     encoding="utf-8-sig",
 )
 
-linking_keys = ["K1_name", "K2_address", "K3_latitude", "K4_longitude", "K5_category"]
+# 표준 열로 검사한다(정규화본의 구형 K 임시 열은 이 열들의 복사본, 계약 LEGACY_K_COLUMNS)
+linking_keys = ["normalized_name", "normalized_address", "latitude", "longitude", "normalized_category"]
 
 print("=" * 60)
 print("무장애 여행 정보 데이터 검증")
@@ -68,10 +69,11 @@ print(f"\n[카테고리 분포]")
 if "normalized_category" in df.columns:
     print(df["normalized_category"].value_counts().to_string())
 
-print(f"\n[지역 분포 상위 20]")
-if "area_code" in df.columns:
-    top_areas = df["area_code"].value_counts().head(20)
-    print(top_areas.to_string())
+# 구 지역코드(area_code)와 법정동 시도 코드(ldong_regn_cd)는 다른 체계라 따로 센다. 빈 값은 원천에 없음
+for col, label in (("area_code", "구 지역코드"), ("ldong_regn_cd", "법정동 시도 코드")):
+    if col in df.columns:
+        print(f"\n[지역 분포 상위 20: {label} {col}] 빈 값 {(df[col] == '').sum()}건")
+        print(df.loc[df[col] != "", col].value_counts().head(20).to_string())
 
 print(f"\n[정상 샘플 5건] — 이름/주소/좌표 모두 있는 레코드")
 sample_cols = ["source_id", "name", "address", "latitude", "longitude",
@@ -79,17 +81,17 @@ sample_cols = ["source_id", "name", "address", "latitude", "longitude",
 sample_cols = [c for c in sample_cols if c in df.columns]
 
 complete_mask = (
-    (df["K1_name"] != "") &
-    (df["K2_address"] != "") &
-    (df["K3_latitude"] != "") &
-    (df["K3_longitude"] != "") if "K3_longitude" in df.columns else df["K3_latitude"] != ""
+    (df["normalized_name"] != "") &
+    (df["normalized_address"] != "") &
+    (df["latitude"] != "") &
+    (df["longitude"] != "")
 )
 complete = df[complete_mask][sample_cols].head(5)
 print(complete.to_string(index=False))
 
 print(f"\n[결측 많은 샘플 3건] — 주소 또는 좌표 없는 레코드")
 incomplete_mask = (
-    (df["K2_address"] == "") | (df["K3_latitude"] == "")
+    (df["normalized_address"] == "") | (df["latitude"] == "")
 )
 incomplete = df[incomplete_mask][sample_cols].head(3)
 if len(incomplete) > 0:

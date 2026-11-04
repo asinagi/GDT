@@ -134,7 +134,7 @@ for item in items:
         "first_image": item.get("firstimage", ""),
         "copyright_type": item.get("cpyrhtDivCd", ""),
 
-        # 5대 연결키
+        # 5대 연결키 → 구형 호환 열(계약 LEGACY_K_COLUMNS, S2-B2 분류 B). 공식 K1~K5와 번호 의미가 다르며 새 코드는 읽지 않는다
         "K1_name": normalized_name,
         "K2_address": normalized_address,
         "K3_latitude": latitude,

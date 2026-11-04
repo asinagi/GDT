@@ -15,16 +15,24 @@
   - 좌표는 WGS84 확인 범위 검증 후 사용 (범위 밖이면 빈 값)
   - 텍스트 무장애 정보를 boolean으로 단순 변환하지 않음
     → 원문 필드(_raw) + 텍스트 있음 여부(_available) 같이 저장
+  - 지역코드는 체계별 열에 원천 값 그대로 둔다(데이터 계약 source_region_codes)
+    → area_code·sigungu_code = 구 지역코드(areacode·sigungucode), ldong_regn_cd·ldong_signgu_cd = 법정동 코드
+    → 한쪽이 비어도 다른 체계의 값으로 채우지 않는다(S2-B2 전에는 법정동 코드로 채웠다)
+  - K1_name~K5_category는 구형 호환 열이다(계약 LEGACY_K_COLUMNS). 새 코드는 읽지 않는다
 """
 
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.contract import jdt_contract as C  # noqa: E402
 
 LIST_FILE = ROOT / "data" / "raw" / "accessibility" / "accessibility_list.json"
 DETAILS_DIR = ROOT / "data" / "raw" / "accessibility" / "details"
@@ -179,8 +187,8 @@ for item in all_items:
     content_type_id = nfc(item.get("contenttypeid", ""))
     normalized_category = CONTENT_TYPE_MAP.get(content_type_id, "other")
 
-    area_code = nfc(item.get("areacode", "")) or nfc(item.get("lDongRegnCd", ""))
-    sigungu_code = nfc(item.get("sigungucode", "")) or nfc(item.get("lDongSignguCd", ""))
+    # 구 지역코드와 법정동 코드를 다른 열에 둔다(서로 채우지 않음)
+    region = C.source_region_codes(item)
 
     # 신규 분류 체계 (lclsSystm1~3)
     cls1 = nfc(item.get("lclsSystm1", ""))
@@ -204,8 +212,7 @@ for item in all_items:
         "lclsSystm2": cls2,
         "lclsSystm3": cls3,
         "normalized_category": normalized_category,
-        "area_code": area_code,
-        "sigungu_code": sigungu_code,
+        **region,
         "zipcode": nfc(item.get("zipcode", "")),
         "tel": nfc(item.get("tel", "")),
         "first_image": nfc(item.get("firstimage", "")),
@@ -231,7 +238,7 @@ for item in all_items:
             True if raw_val else (False if cache.get(contentid) in ("fetched", "no_data") else None)
         )
 
-    # 프로젝트 공통 연결키
+    # 구형 호환 열(계약 LEGACY_K_COLUMNS). 공식 K1~K5와 번호 의미가 다르며 새 코드는 읽지 않는다
     row["K1_name"] = normalized_name
     row["K2_address"] = normalized_address
     row["K3_latitude"] = latitude
@@ -258,9 +265,13 @@ print("\n=== 정규화 완료 ===")
 print(f"전체 행 수: {len(df)}")
 print(f"source_id 고유 수: {df['source_id'].nunique()}")
 print(f"source_id 중복: {dup_count}")
-print(f"\n좌표 결측: {( (df['K3_latitude'] == '') | df['K3_latitude'].isna() ).sum()}")
-print(f"주소 결측: {( (df['K2_address'] == '') | df['K2_address'].isna() ).sum()}")
-print(f"이름 결측: {( (df['K1_name'] == '') | df['K1_name'].isna() ).sum()}")
+print(f"\n좌표 결측: {( (df['latitude'] == '') | df['latitude'].isna() ).sum()}")
+print(f"주소 결측: {( (df['normalized_address'] == '') | df['normalized_address'].isna() ).sum()}")
+print(f"이름 결측: {( (df['normalized_name'] == '') | df['normalized_name'].isna() ).sum()}")
+
+print("\n지역코드(체계별, 빈 값은 원천에 없음):")
+for col in C.NORMALIZED_REGION_FIELDS:
+    print(f"  {col:16s} 값 있음 {(df[col] != '').sum():,} / 빈 값 {(df[col] == '').sum():,}")
 
 print(f"\ndetail_status 분포:")
 print(df["detail_status"].value_counts().to_string())

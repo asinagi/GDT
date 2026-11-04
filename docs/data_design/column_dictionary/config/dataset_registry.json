@@ -644,7 +644,7 @@
     },
     {
       "dataset_id": "tourapi_foodservice_mapping",
-      "title": "TourAPI ↔ Foodservice 매핑",
+      "title": "(LEGACY) TourAPI ↔ Foodservice 매핑 (감사·호환용)",
       "group": "linking",
       "stage": "Linking",
       "path": "data/mapped/tourapi_foodservice_mapping.csv",
@@ -656,7 +656,7 @@
       "linking_keys": "이름 유사도 + 좌표 거리",
       "retrieved_at": "미기록",
       "license": "해당 없음",
-      "relation": "place_match_candidates의 Foodservice 51건의 바탕이 된 초기 매칭 결과.",
+      "relation": "LEGACY(S2-B2). place_match_candidates의 Foodservice 51건의 바탕이 된 초기 매칭 결과. 매칭 평가 이력(data/contract/match_evaluations.csv)의 근거로만 쓰며 공식 후보는 data/contract/match_candidates.csv다.",
       "preview_columns": [
         "tourapi_source_id",
         "foodservice_source_id",
@@ -668,7 +668,7 @@
     },
     {
       "dataset_id": "canonical_places",
-      "title": "통합 장소 초안 (음식 51건)",
+      "title": "(LEGACY) 통합 장소 초안 (음식 51건, 감사·호환용)",
       "group": "linking",
       "stage": "Linking",
       "path": "data/mapped/canonical_places.csv",
@@ -680,7 +680,7 @@
       "linking_keys": "tourapi_source_id, foodservice_source_id",
       "retrieved_at": "미기록",
       "license": "해당 없음",
-      "relation": "음식 분류만 다룬 초기 산출물. 전체 Place Master는 아직 없다.",
+      "relation": "LEGACY(S2-B2). 사람 승인 없이 47건을 병합한 초기 산출물(REVIEW 6·AMBIGUOUS 1 포함)로 감사·호환용으로만 보존한다. 공식 장소 마스터는 data/contract/places.csv, 원천 연결은 place_source_links.csv, 동일성 후보는 match_candidates.csv(모두 UNDECIDED)이며 구형 ID 대응은 data/contract/legacy/canonical_place_id_map.csv다.",
       "preview_columns": [
         "canonical_place_id",
         "canonical_name",

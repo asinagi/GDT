@@ -1,12 +1,13 @@
 # 13 JDT 데이터 계약 v1.0.1
 
 **작성일**: 2026-11-02 (S2-A, v1.0.0)  
-**개정일**: 2026-11-03 (S2-B1, v1.0.1)  
+**개정일**: 2026-11-03 (S2-B1, v1.0.1) · 2026-11-04 (S2-B2 적용, 계약 모델 변경 없음 → v1.0.1 유지)  
 **정의 원본**: `scripts/contract/jdt_contract.py` — 이 문서와 코드가 다르면 코드가 기준이며, `scripts/contract/check_contract.py`의 C11 검사가 불일치를 잡는다.  
 **계약 검사**: `py -I -X utf8 scripts/contract/check_contract.py` → `logs/s2a_contract/`  
 **계약 산출물**: `py -I -X utf8 scripts/contract/materialize_contract.py` → `data/contract/` (9장)  
 **산출물 검사**: `py -I -X utf8 scripts/contract/check_materialization.py` → `logs/s2b1_contract/`  
-**범위**: 연결키(K1~K5), 식별자, 매칭 상태, 조건 상태, 지식그래프 관계의 정의. 원본·정규화·정제·매핑 파일은 바꾸지 않는다. 계획 M1~M7은 S2-B1에서 `data/contract/`에 적용했고 M8~M10은 S2-B2에서 한다.
+**공식 데이터 접근**: `scripts/contract/contract_data.py` (10장). 새 코드는 구형 파일을 직접 읽지 않는다  
+**범위**: 연결키(K1~K5), 식별자, 매칭 상태, 조건 상태, 지식그래프 관계의 정의. 계획 M1~M7은 S2-B1에서 `data/contract/`에 적용했다. M8~M10은 S2-B2에서 적용했다. M8은 무장애 정규화의 지역코드 혼용을 고쳐 정규화·필터본을 다시 만들었고, 원본·정제·매핑 파일은 바꾸지 않았다.
 
 ## 0. 변경 이력
 
@@ -27,6 +28,15 @@ v1.0.1에서 더하거나 고친 것
 | 주차장 ID 등록부 | `parking_id`가 파일 행 순서 번호라 다시 받으면 바뀔 수 있다 | 3.7 |
 | 사유 코드 `CONFLICTING_OBSERVATIONS` | 원천끼리 MET·NOT_MET이 엇갈릴 때 | 5.2 |
 | 4.4절 건수 정정 | v1.0.0의 contentid 연결 141은 2026-10-12 구형 후보 파일 기준이었다. 현재 원천 기준은 186 | 4.4 |
+
+S2-B2(2026-11-04)에서 더한 것. 식별자·상태·관계 모델과 산출물 의미를 바꾸지 않았으므로 버전은 v1.0.1을 유지한다.
+
+| 항목 | 이유 | 절 |
+|---|---|---|
+| 정규화 지역코드 열 분리(`source_region_codes`) | 무장애 정규화본의 지역코드 혼용 5,637행 해소(M8) | 2.3 |
+| 구형 이름을 쓰는 코드의 분류 A·B·C와 검사 C14 | 새 코드가 구형 연결키 이름을 쓰지 못하게 하기 위해(M10) | 2.4 |
+| 구형 장소 마스터 격리, 구형 ID 대응표, 검사 C07L | 미승인 병합 47건이 든 구형 파일을 공식 마스터로 읽지 못하게 하기 위해(M9) | 10.3 |
+| 공식 데이터 접근 경로와 읽기 전용 로더 | XML·JSON-LD·RDF·UI가 검증된 표만 읽게 하기 위해 | 10 |
 
 ---
 
@@ -108,7 +118,18 @@ v1.0.1에서 더하거나 고친 것
 - `area_code`·`k1_*`는 법정동 코드표에서 확인한 10자리 코드다.
 - `tourapi_area_code`·`tourapi_sigungu_code`는 TourAPI 구 지역코드(군산 37·2)다. 법정동코드가 아니다.
 - `tourapi_ldong_regn_cd`·`tourapi_ldong_signgu_cd`는 원천이 준 법정동 앞자리(군산 52·130)다. 10자리 코드가 아니다.
-- 정규화 계층의 `area_code`·`sigungu_code`는 원천마다 의미가 다를 수 있다(무장애는 법정동 코드로 대체된 행이 있다). 정제 계층은 원천 JSON의 값을 직접 읽는다.
+- 정규화 계층(S2-B2부터)의 지역코드 열은 체계별로 나뉜다. 원천 값을 그대로 두고 한쪽이 비어도 다른 체계 값으로 채우지 않는다(`source_region_codes`).
+
+| 정규화 열 | 원천 키 | 체계 |
+|---|---|---|
+| `area_code` | areacode | TourAPI 구 지역코드(시도). 군산이 속한 전북은 37 |
+| `sigungu_code` | sigungucode | TourAPI 구 시군구 코드. 군산은 2 |
+| `ldong_regn_cd` | lDongRegnCd | 법정동 시도 코드. 군산이 속한 전북특별자치도는 52 |
+| `ldong_signgu_cd` | lDongSignguCd | 법정동 시군구 코드. 군산은 130 |
+
+- S2-B2 전에는 무장애 정규화본이 구 지역코드가 빈 5,637행의 `area_code`·`sigungu_code`에 법정동 코드를 넣었다. 두 체계의 같은 숫자가 다른 지역을 가리킨다(31은 구 체계에서 경기, 법정동 체계에서 울산). 지금은 그 행의 구 지역코드가 빈 값이고 법정동 코드는 새 열에 있다.
+- 원천 법정동 시도 코드는 대부분 2자리지만 원천 값을 바꾸지 않는다. 세종은 5자리 36110(61행), 전남광주통합은 12(779행)다.
+- 정제 계층은 계속 원천 JSON의 값을 직접 읽는다. 정규화본 값과 같다.
 
 ### 2.4 구형 이름 대응표(호환 계층)
 
@@ -126,8 +147,34 @@ v1.0.1에서 더하거나 고친 것
 | 모든 업소가 food(업종 구분 소실) | Foodservice 정규화본·필터본 |
 | TourAPI contenttypeid 숫자 코드 | 지역별 관광명소 500건 |
 
-- 구형 컬럼은 지우지 않는다. 구형 이름을 읽는 스크립트 13개(수집·정규화·매핑·메타데이터)는 이번 단계에서 고치지 않는다.
-- 새 코드는 구형 이름을 쓰지 않는다. 구형 파일을 읽을 때는 이 대응표로 표준 필드로 바꾼다.
+- 구형 컬럼은 정규화·필터 계층 파일에서 지우지 않는다. 새 코드는 구형 이름을 쓰지 않는다. 구형 파일을 읽을 때는 이 대응표로 표준 필드로 바꾼다.
+- `K5_category`를 공식 K5로 바꿀 때 문자열을 치환하지 않는다. 원천 분류 코드를 `data/metadata/k5_category_skos_map.csv`의 원천 체계별 행으로 해석한다(`contract_data.k5_concept_map`). Foodservice 정규화본의 food는 업종 구분이 없으므로 `INDUTY_NM`(Foodservice_INDUTY_NM)을 쓴다.
+
+**구형 이름을 쓰는 코드의 분류(S2-B2 M10)**. C14가 이 분류와 실제 코드를 대조한다. 목록 밖 코드에 구형 이름이 나오거나 A 분류 코드에 남아 있으면 FAIL이다.
+
+| 분류 | 뜻 |
+|---|---|
+| A | 현재 실행되는 코드. 표준 열·계약 함수로 바꿨고 구형 이름이 0개여야 한다 |
+| B | 과거 데이터 호환 계층. 구형 열을 만들거나 해석하며 남겨 둔다 |
+| C | 실행하지 않는 역사적 코드·생성 문서 문구. 고치지 않고 상태와 실행 금지 여부만 기록한다 |
+
+| 파일 | 분류 | 상태 |
+|---|---|---|
+| `scripts/accessibility/04_validate_accessibility.py` | A | P4 V16이 실행. 표준 열로 전환(경도 검사에 위도 열을 쓰던 오타도 함께 해소) |
+| `scripts/accessibility/03_make_metadata.py` | A | M8 메타데이터 재생성에 실행. 표준 열로 전환, dataset_id·retrieved_at 유지 |
+| `scripts/mapping/03_validate_mapping.py` | A | P4 V16이 실행. 음식점 판정을 원천 contenttypeid와 SKOS 매핑표로 |
+| `scripts/accessibility/02_normalize_accessibility.py` | B | 정규화본에 구형 호환 열을 쓴다. 내부 집계는 표준 열 |
+| `scripts/tourapi/03_normalize.py` | B | 정규화본에 구형 호환 열을 쓴다. 재수집 때만 실행 |
+| `scripts/foodservice/02_normalize.py` | B | 정규화본에 구형 호환 열을 쓴다. 재수집 때만 실행 |
+| `scripts/tourapi/07_normalize_pet_tour.py` | B | 반려동물 정규화본에 구형 열을 복사한다. 재수집 때만 실행 |
+| `scripts/contract/jdt_contract.py` | B | 호환 계층 정의와 이 분류 |
+| `scripts/contract/check_contract.py` | B | 구형 열의 실제 의미 감사(C01·C12)와 이 분류 검사(C14) |
+| `scripts/mapping/01_map_tourapi_foodservice.py` | C | 구형 매칭 생성기. 실행 금지(가드) |
+| `scripts/mapping/02_build_canonical_places.py` | C | 구형 장소 마스터 생성기. 실행 금지(가드) |
+| `scripts/tourapi/04_make_catalog.py` | C | 구 메타데이터 생성기. dataset_id·수집일을 실행 날짜로 바꾸므로 고치기 전 실행 금지 |
+| `scripts/foodservice/03_make_metadata.py` | C | 같은 이유로 고치기 전 실행 금지 |
+| `scripts/tourapi/08_make_pet_metadata.py` | C | 같은 이유로 고치기 전 실행 금지 |
+| `scripts/clean/10_build_reports.py` | C | 생성 문서의 설명 문구. 데이터를 읽지 않음 |
 
 ### 2.5 K4 시간 속성의 의미
 
@@ -481,25 +528,26 @@ RDF는 이번 단계에서 만들지 않는다. 아래는 S5에서 변환할 때
 
 ### 7.1 계약 검사
 
-`scripts/contract/check_contract.py`가 다음을 검사한다. 결과는 PASS·FAIL·LEGACY다. LEGACY는 기존 산출물의 계약 위반을 숨기지 않고 기록하는 것이며, 고치는 일은 S2-B에서 한다.
+`scripts/contract/check_contract.py`가 다음을 검사한다. 결과는 PASS·FAIL·LEGACY다. LEGACY는 기존 산출물의 계약 위반을 숨기지 않고 기록하는 것이었다. S2-B2에서 C03L·C07L의 원인을 고쳤고, 두 검사는 이제 완료 기준을 직접 검사해 PASS·FAIL을 낸다. 구형 파일의 과거 위반 건수는 C07L 결과에 따로 적는다.
 
 | 검사 | 내용 |
 |---|---|
 | C01 | 구형 K 컬럼의 실제 의미를 파일마다 확인하고 대응표로 해석되는지 |
 | C02 | 정제본 표준 필드의 자료형·열거형·NULL 문자열, 구형 불리언 해석 |
 | C03 | 정제본의 구 지역코드 칸에 법정동 코드가 섞이지 않았는지 |
-| C03L | 정규화 계층의 지역코드 혼용 건수(LEGACY) |
+| C03L | 정규화 계층의 지역코드 체계 분리: 체계별 열이 원천 값 그대로인지, 혼용 0, 군산 필터본 일치, 정규화 스크립트가 계약 함수를 쓰는지(S2-B2부터 PASS·FAIL) |
 | C04 | 식별자 손상 판정과 원천 대조 복구 제안 |
 | C05 | 원천 레코드 키·장소 ID의 고유성, 입력 순서와 무관한 결정성, IRI 안전성 |
 | C06 | 구형 매칭 상태 전부 변환, 두 파일의 같은 쌍이 같은 모델 값으로 바뀌는지 |
 | C07 | 승인 없는 확정 금지(실데이터 + 합성 시험) |
-| C07L | 기존 `canonical_places.csv`의 미승인 병합 건수(LEGACY) |
+| C07L | 공식 장소 마스터의 미승인 병합 0, 구형 파일을 참조하는 코드가 등록된 역할 안에만 있는지, 구형 ID 대응표. 구형 파일의 과거 위반은 별도 보고(S2-B2부터 PASS·FAIL) |
 | C08 | 미확인 조건의 MET·NOT_MET 승격 금지(실데이터 + 합성 시험) |
 | C09 | 적용 대상 장소마다 조건 상태가 하나씩, 적용 대상이 아닌 장소에는 판정 없음, 근거 원천 레코드 기록 |
 | C10 | 입력 순서를 섞어 다시 계산해도 같은 결과 |
 | C11 | 이 문서가 코드의 정의를 모두 담는지, 변경 이력의 모든 버전 표기 |
 | C12 | 구형 컬럼 → 표준 필드 호환 계층 |
 | C13 | 정제본의 시간 필드 의미 등록, 콘텐츠 시각을 운영시간으로 쓰지 않음 |
+| C14 | 구형 K 이름을 쓰는 코드가 분류 목록과 맞는지, 현재 실행 코드(A)에 구형 이름이 남지 않았는지(S2-B2) |
 
 ### 7.2 계약 산출물 검사 (v1.0.1)
 
@@ -523,6 +571,8 @@ RDF는 이번 단계에서 만들지 않는다. 아래는 S5에서 변환할 때
 | M14 | 산출물에 로컬 `.env` 값과 키 형태 문자열 없음 |
 | M15 | 승격 금지, 요구 수준, 충돌 해소의 순서 무관성 |
 | M16 | 관측→판정 경로와 장소별 직접 유도(`check_contract`)의 판정이 같음 |
+| M17 | 구형 장소 ID 대응표: 구형 ID 51개 모두 대응, 구형 병합은 두 장소와 UNDECIDED 후보, 공식 장소 ID로 구형 ID 재사용 0(S2-B2) |
+| M18 | 공식 데이터 접근 로더: 검사 후 읽기, 문자열 유지, 파일 순서, 망가뜨린 사본 5종 거부, K5 원천 코드표 해석(S2-B2) |
 
 ---
 
@@ -541,9 +591,9 @@ RDF는 이번 단계에서 만들지 않는다. 아래는 S5에서 변환할 때
 
 ---
 
-## 9. 계약 산출물 (S2-B1 적용)
+## 9. 계약 산출물 (S2-B1·S2-B2 적용)
 
-`scripts/contract/materialize_contract.py`가 마이그레이션 계획 M1~M7을 적용해 `data/contract/`에 만든다. 원본·정규화·정제·매핑 파일은 읽기만 한다. 출력은 UTF-8(BOM)·LF이고 실행 시각을 담지 않아, 같은 입력이면 바이트 단위로 같은 파일이 나온다.
+`scripts/contract/materialize_contract.py`가 마이그레이션 계획 M1~M7과 M9의 구형 ID 대응표를 적용해 `data/contract/`에 만든다. 원본·정규화·정제·매핑 파일은 읽기만 한다. 출력은 UTF-8(BOM)·LF이고 실행 시각을 담지 않아, 같은 입력이면 바이트 단위로 같은 파일이 나온다.
 
 | 단계 | 파일 | 행 | 키 | 내용 |
 |---|---|---|---|---|
@@ -561,7 +611,101 @@ RDF는 이번 단계에서 만들지 않는다. 아래는 S5에서 변환할 때
 | M6 | `condition_assertions.csv` | 195,631 | (`place_id`, condition) | 적용 대상 장소의 조건 판정 |
 | M6 | `condition_coverage.csv` | 31 | condition | 조건별 적용 대상·제외·상태 합계 |
 | M7 | `spatial_relations.csv` | 8,499 | `relation_id` | 300m 안 공영주차장 근접 관계. 동일성 아님 |
+| M9 | `legacy/canonical_place_id_map.csv` | 98 | (`legacy_canonical_place_id`, `source_record_key`) | 구형 canonical_place_id 51개 → 공식 장소. 동일성 확정 아님(10.3절) |
 | | `manifest.json` | | | 계약 버전, 입력 파일 LF 정규화 해시와 행 수, 출력 해시와 행 수, 생성 명령 |
 
-- 구형 파일(`canonical_places.csv`, `tourapi_foodservice_mapping.csv`, 구형 후보 파일)은 지우거나 덮어쓰지 않는다. 출처는 `LEGACY_ARTIFACTS`에 둔다.
+- 구형 파일(`canonical_places.csv`, `tourapi_foodservice_mapping.csv`, 구형 후보 파일)은 지우거나 덮어쓰지 않는다. 출처는 `LEGACY_ARTIFACTS`에 둔다. 격리 방식은 10.3절.
 - 계약 산출물을 읽는 쪽은 `place_id`·`source_record_key`로만 잇는다. 정제본의 주차장 `content_id`는 행 순서 번호라 계약 산출물 밖에서 키로 쓰지 않는다.
+
+---
+
+## 10. 공식 데이터 접근 경로 (S2-B2)
+
+### 10.1 공식 표
+
+XML·JSON-LD·RDF·UI·분석 코드는 아래 표만 읽는다. 경로의 단일 정의는 `OFFICIAL_DATA_PATHS`·`SUPPORT_DATA_PATHS`, 버전과 해시는 `data/contract/manifest.json`(`CONTRACT_MANIFEST`)이다.
+
+| 이름 | 파일 | 기본키 | 내용 |
+|---|---|---|---|
+| `source_records` | `data/contract/source_records.csv` | `source_record_key` | 원천 레코드 |
+| `places` | `data/contract/places.csv` | `place_id` | 공식 장소 마스터(병합 전, 미승인 병합 0) |
+| `place_source_links` | `data/contract/place_source_links.csv` | (`place_id`, `source_record_key`) | 장소–원천 연결(식별자 규칙만) |
+| `parking_id_registry` | `data/contract/parking_id_registry.csv` | `parking_id` | 주차장 ID 등록부 |
+| `match_evaluations` | `data/contract/match_evaluations.csv` | `evaluation_id` | 매칭 평가 이력 |
+| `match_candidates` | `data/contract/match_candidates.csv` | `candidate_id` | 동일성 후보(장소에 합치지 않음) |
+| `match_reviews` | `data/contract/match_reviews.csv` | `review_id` | 사람 검토 기록 |
+| `condition_observations` | `data/contract/condition_observations.csv` | `observation_id` | 원천별 조건 관측 |
+| `condition_assertions` | `data/contract/condition_assertions.csv` | (`place_id`, condition) | 장소 단위 조건 판정 |
+| `condition_coverage` | `data/contract/condition_coverage.csv` | condition | 조건별 분모 |
+| `spatial_relations` | `data/contract/spatial_relations.csv` | `relation_id` | 공간 관계(동일성 아님) |
+
+감사·호환 표는 공식 모델이 아니며 장소·동일성 판단에 쓰지 않는다.
+
+| 이름 | 파일 | 내용 |
+|---|---|---|
+| `source_records_out_of_scope` | `data/contract/source_records_out_of_scope.csv` | 군산 범위 밖 레코드와 제외 근거 |
+| `id_repair_log` | `data/contract/id_repair_log.csv` | 손상 식별자 복구 기록 |
+| `legacy_canonical_place_id_map` | `data/contract/legacy/canonical_place_id_map.csv` | 구형 장소 ID 대응(10.3절) |
+
+### 10.2 읽기 전용 로더
+
+`scripts/contract/contract_data.py`는 DB나 API 없이 파일만 읽는 최소 인터페이스다.
+
+```python
+from scripts.contract import contract_data as CD
+data = CD.load()                                  # 검사에 실패하면 ContractDataError
+places = data["places"]                           # [행 dict, ...], 값은 모두 문자열
+CD.k5_concept_map("TourAPI_contenttypeid")        # {"39": "JDT:food", ...}
+```
+
+| 보장 | 방법 |
+|---|---|
+| 식별자는 문자열 | CSV 값을 변환하지 않는다. 빈 값은 빈 문자열 그대로 |
+| 계약 버전 확인 | 매니페스트의 `contract_version`이 코드의 버전과 다르면 읽지 않는다 |
+| 무결성 | 파일 바이트가 매니페스트 해시와 같고, 기본키가 고유하고, 표 사이 참조가 모두 이어진다 |
+| 결정론 | 파일 순서 그대로 돌려주고, 표마다 정한 정렬 키를 지키는지 확인한다 |
+| 원천·장소·후보 구분 | 원천 레코드, 장소, 매칭 후보는 다른 표다. 후보를 장소에 합치지 않는다 |
+| 관측·판정 구분 | 조건 관측과 조건 판정은 다른 표다. 판정은 근거 관측 ID를 가진다 |
+| 빈 값과 미확인 | `INDETERMINATE`·`NO_INFORMATION`·`NOT_COLLECTED`를 그대로 둔다. 필수 조건은 `satisfies_requirement`로만 판단한다 |
+
+명령 `py -I -X utf8 scripts/contract/contract_data.py`는 검사만 하고 표마다 행 수를 출력한다. 산출물 검사 M18이 망가뜨린 사본 5종(버전, 해시, 참조, 기본키, 정렬)을 로더가 거부하는지 확인한다.
+
+### 10.3 구형 장소 마스터 격리
+
+구형 파일 `LEGACY_MASTER_FILES`(`data/mapped/canonical_places.csv`, `data/mapped/tourapi_foodservice_mapping.csv`)는 지우거나 이름을 바꾸지 않고 감사·호환용으로 보존한다. 2026-10-06 첫 커밋 이후 바뀌지 않았다. `canonical_places.csv`에는 사람 승인 없는 병합 47건(EXACT_MATCH 38, HIGH_CONFIDENCE_MATCH 2, REVIEW 6, AMBIGUOUS 1)이 기록으로 남아 있다.
+
+| 통제 | 내용 |
+|---|---|
+| 공식 마스터 지정 | 장소는 `data/contract/places.csv`, 원천 연결은 `place_source_links.csv`, 휴리스틱 후보는 `match_candidates.csv`(모두 UNDECIDED) |
+| 참조 코드 등록 | 구형 파일 이름을 참조하는 코드는 `LEGACY_MASTER_REFERENCES`에 역할과 함께 등록한다. 목록 밖 코드가 참조하면 C07L이 FAIL이다 |
+| 생성기 가드 | 구형 파일을 만드는 생성기는 `--allow-legacy-rebuild` 없이 실행하면 멈춘다 |
+| 구형 ID | `PLACE_000001` 형식은 공식 장소 ID로 쓰지 않는다. 대응은 `legacy/canonical_place_id_map.csv`로만 찾는다 |
+| 안내 | `data/mapped/README.md` |
+
+| 역할 | 뜻 |
+|---|---|
+| `LEGACY_PRODUCER` | 구형 파일 생성기. 실행 가드가 있다 |
+| `LEGACY_VALIDATOR` | 구형 파일 자체를 검증만 한다 |
+| `PROTECTED_INPUT` | P4 불변 입력으로 해시만 확인한다 |
+| `AUDIT` | 과거 병합·식별자 손상을 감사한다 |
+| `COMPAT_INPUT` | 평가 이력의 근거와 구형 ID 대응표를 만드는 데만 읽는다 |
+| `REGISTRY` | 등록 목록 자체 |
+
+| 참조 코드 | 역할 |
+|---|---|
+| `scripts/mapping/01_map_tourapi_foodservice.py` | LEGACY_PRODUCER |
+| `scripts/mapping/02_build_canonical_places.py` | LEGACY_PRODUCER |
+| `scripts/audit/generate_candidates.py` | LEGACY_PRODUCER |
+| `scripts/mapping/03_validate_mapping.py` | LEGACY_VALIDATOR |
+| `scripts/clean/run_all.py` | PROTECTED_INPUT |
+| `scripts/clean/09_validate.py` | AUDIT |
+| `scripts/contract/check_contract.py` | AUDIT |
+| `scripts/contract/materialize_contract.py` | COMPAT_INPUT |
+| `scripts/contract/jdt_contract.py` | REGISTRY |
+
+구형 ID 대응표의 대응 종류는 두 가지다. 대응은 동일성을 확정하지 않는다.
+
+| 대응 종류 | 뜻 |
+|---|---|
+| `SINGLE_RECORD` | 구형 장소가 원천 레코드 하나만 가리킴. 그 레코드의 공식 장소와 대응(4건) |
+| `MERGED_WITHOUT_APPROVAL` | 구형 장소가 두 레코드를 사람 승인 없이 합침. 공식 마스터에서는 두 장소이고 후보는 UNDECIDED(47건, 94행) |

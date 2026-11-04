@@ -5,16 +5,26 @@ TourAPI(food) ↔ 식품접객업 매핑 스크립트
 - 식품접객업 LOCP_ADDR은 "전북특별자치도 군산시"만 있어 주소 매핑 불가
 - 매핑 근거: 좌표 거리 + 이름 유사도
 - 원본 CSV 변경 없음
+
+LEGACY(S2-B2): 결과 파일 tourapi_foodservice_mapping.csv는 2026-10-06 구형 매칭 결과다. 지금은 매칭 평가 이력의 근거로만
+쓰며(data/contract/match_evaluations.csv) 새 후보는 data/contract/match_candidates.csv에 UNDECIDED로 둔다.
+구형 파일을 덮어쓰지 않도록 --allow-legacy-rebuild 없이는 실행을 멈춘다.
 """
 
 import math
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from difflib import SequenceMatcher
+
+if "--allow-legacy-rebuild" not in sys.argv[1:]:
+    raise SystemExit("[중지] 구형 매칭 결과(data/mapped/tourapi_foodservice_mapping.csv)를 다시 만드는 스크립트다. "
+                     "매칭 후보의 공식 경로는 data/contract/match_candidates.csv이고 구형 파일은 감사용으로 보존한다. "
+                     "감사 목적으로 재현할 때만 --allow-legacy-rebuild를 붙인다.")
 
 ROOT = Path(__file__).resolve().parents[2]
 TOURAPI_FILE = ROOT / "data" / "normalized" / "tourapi_gunsan_normalized.csv"

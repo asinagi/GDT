@@ -1,12 +1,19 @@
 """
 매핑 및 canonical places 검증 리포트
+
+LEGACY(S2-B2): 구형 산출물(tourapi_foodservice_mapping.csv·canonical_places.csv) 자체를 검증만 한다.
+공식 장소 마스터는 data/contract/places.csv, 매칭 후보는 data/contract/match_candidates.csv다.
 """
 
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.contract import contract_data as CD  # noqa: E402
 MAPPING_FILE = ROOT / "data" / "mapped" / "tourapi_foodservice_mapping.csv"
 CANONICAL_FILE = ROOT / "data" / "mapped" / "canonical_places.csv"
 TOURAPI_FILE = ROOT / "data" / "normalized" / "tourapi_gunsan_normalized.csv"
@@ -24,7 +31,9 @@ canonical = pd.read_csv(CANONICAL_FILE, dtype=str, keep_default_na=False, encodi
 tourapi = pd.read_csv(TOURAPI_FILE, dtype=str, keep_default_na=False, encoding="utf-8-sig")
 foodservice = pd.read_csv(FOODSERVICE_FILE, dtype=str, keep_default_na=False, encoding="utf-8-sig")
 
-tourapi_food = tourapi[tourapi["K5_category"] == "food"]
+# 음식점 판정: 원천 분류 코드(contenttypeid)를 SKOS 매핑표로 해석한다(정규화본 구형 K 임시 열의 영문 라벨을 비교하지 않음)
+tourapi_concept = tourapi["contenttypeid"].map(CD.k5_concept_map("TourAPI_contenttypeid"))
+tourapi_food = tourapi[tourapi_concept == "JDT:food"]
 
 print("=" * 60)
 print("기본 통계")

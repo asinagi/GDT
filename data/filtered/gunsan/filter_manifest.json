@@ -1,6 +1,6 @@
 {
   "target": "군산시(전북특별자치도). 법정동 시군구 코드는 법정동 코드표에서 찾는다",
-  "generated_at": "2026-11-02",
+  "generated_at": "2026-11-03",
   "datasets": {
     "tourapi": {
       "source": "data/normalized/tourapi_normalized.csv",

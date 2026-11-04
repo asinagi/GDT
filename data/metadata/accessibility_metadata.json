@@ -27,9 +27,9 @@
   "coordinate_system": "WGS84 (mapx=경도, mapy=위도; 범위 33~39°N, 124~132°E 검증)",
   "detail_collection_status": {
     "total_list": 9629,
-    "detail_fetched": 979,
+    "detail_fetched": 1003,
     "detail_no_data": 0,
-    "detail_pending": 8649,
+    "detail_pending": 8625,
     "note": "detailWithTour2는 contentid별 개별 호출. 개발계정 1,000회/일 제한으로 분할 수집. 01_collect_accessibility.py 재실행 시 checkpoint/resume로 이어서 수집."
   },
   "normalization_rules": [
@@ -39,16 +39,17 @@
     "mapx/mapy WGS84 범위 검증 (124~132°E, 33~39°N)",
     "무장애 텍스트 정보: acc_*_raw(원문) + acc_*_available(유무) 분리 저장",
     "acc_*_available = True(텍스트 있음) / False(수집됐으나 빈 값) / None(미수집)",
+    "지역코드는 체계별 열에 원천 값 그대로: area_code·sigungu_code = 구 지역코드(areacode·sigungucode), ldong_regn_cd·ldong_signgu_cd = 법정동 코드. 한쪽이 비어도 다른 체계 값으로 채우지 않음(2026-11-03 S2-B2)",
     "지역/업종/영업상태 필터 없음",
     "좌표 결측 행 삭제 없음"
   ],
   "coordinate_missing_count": 13,
   "missing_counts": {
-    "K1_name": 0,
-    "K2_address": 1,
-    "K3_latitude": 13,
-    "K4_longitude": 13,
-    "K5_category": 0
+    "normalized_name": 0,
+    "normalized_address": 1,
+    "latitude": 13,
+    "longitude": 13,
+    "normalized_category": 0
   },
   "category_distribution": {
     "tourist_attraction": 3106,
@@ -60,36 +61,57 @@
     "event": 2
   },
   "area_distribution_top20": {
-    "41": 926,
     "32": 862,
-    "11": 860,
-    "31": 789,
-    "51": 646,
-    "12": 515,
+    "31": 692,
     "1": 500,
-    "28": 442,
-    "48": 418,
-    "47": 338,
-    "52": 267,
-    "50": 240,
     "35": 235,
-    "26": 232,
     "38": 218,
     "34": 217,
-    "44": 210,
     "36": 210,
     "37": 207,
-    "43": 156
+    "6": 154,
+    "39": 154,
+    "33": 148,
+    "4": 115,
+    "2": 98,
+    "3": 68,
+    "7": 47,
+    "5": 47,
+    "8": 20
+  },
+  "ldong_regn_distribution_top20": {
+    "41": 1618,
+    "51": 1508,
+    "11": 1360,
+    "12": 779,
+    "48": 628,
+    "47": 573,
+    "28": 540,
+    "52": 473,
+    "44": 428,
+    "50": 394,
+    "26": 386,
+    "43": 304,
+    "27": 247,
+    "30": 185,
+    "31": 144,
+    "36110": 61
+  },
+  "region_code_empty_counts": {
+    "area_code": 5637,
+    "sigungu_code": 5637,
+    "ldong_regn_cd": 1,
+    "ldong_signgu_cd": 1
   },
   "detail_status_distribution": {
-    "not_collected": 8649,
-    "fetched": 979,
+    "not_collected": 8625,
+    "fetched": 1003,
     "error: HTTPSConnectionPool(host='apis.data.go.kr', port=443): Max retries exceeded with": 1
   },
   "known_missing_fields": [
-    "areacode/sigungucode — 일부 레코드에서 비어 있음; lDongRegnCd/lDongSignguCd로 대체"
+    "areacode/sigungucode — 5,637건 비어 있음(원천에 없음). 법정동 코드는 ldong_regn_cd·ldong_signgu_cd에 따로 있음(빈 값 1건)"
   ],
-  "notes": "무장애 상세(detailWithTour2) 미수집 건은 acc_*_available=None으로 표시. 01_collect_accessibility.py 재실행 시 자동으로 이어받아 수집. 군산시 포함 전국 데이터. 지역 필터는 서비스 계층에서 area_code 기준 수행.",
+  "notes": "무장애 상세(detailWithTour2) 미수집 건은 acc_*_available=None으로 표시. 01_collect_accessibility.py 재실행 시 자동으로 이어받아 수집. 군산시 포함 전국 데이터. 군산 범위는 scripts/filter/filter_gunsan.py가 법정동 코드·주소·구 지역코드로 판정.",
   "linked_dataset": "TOURAPI-KR-* (contentid 공유 가능 — 서비스 계층에서 조인)",
   "columns": [
     "source",
@@ -110,6 +132,8 @@
     "normalized_category",
     "area_code",
     "sigungu_code",
+    "ldong_regn_cd",
+    "ldong_signgu_cd",
     "zipcode",
     "tel",
     "first_image",

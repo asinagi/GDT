@@ -8,7 +8,8 @@ Accessibility 군산 범위 정제 → data/clean/accessibility.csv
        data/review/accessibility_review.csv
 
 tourapi_area_code / tourapi_sigungu_code 는 원천(accessibility_list.json)의 구 지역코드(areacode, sigungucode)다.
-정규화본 area_code는 구 지역코드가 비면 법정동 코드(lDongRegnCd)로 채워져 있어 쓰지 않는다.
+정규화본 area_code는 S2-B2 전까지 구 지역코드가 비면 법정동 코드(lDongRegnCd)로 채워져 있었다. 지금은 구 지역코드만 담지만,
+정제는 계속 원천 값을 직접 읽는다(두 값은 같다).
 
 acc_* 무장애 세부 속성은 모두 그대로 보존한다. 상세 미수집 레코드는 detail_status=not_collected 그대로 둔다(값을 채우지 않는다).
 

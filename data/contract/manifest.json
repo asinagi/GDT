@@ -11,7 +11,8 @@
   "M4",
   "M5",
   "M6",
-  "M7"
+  "M7",
+  "M9"
  ],
  "notes": [
   "입력 해시는 줄바꿈을 LF로 맞춘 내용 해시(sha256_lf)다.",
@@ -115,6 +116,11 @@
    "path": "data/contract/id_repair_log.csv",
    "sha256": "e3b5223a2f1e29353e6d36652daa0f8ecffc2f5900e535cc7cd46b96623462d9",
    "rows": 376
+  },
+  {
+   "path": "data/contract/legacy/canonical_place_id_map.csv",
+   "sha256": "a1234b8efcf66a4921964cc5021d843ba7b41507ded31eac382f2d37e7f6e753",
+   "rows": 98
   },
   {
    "path": "data/contract/match_candidates.csv",

@@ -2,8 +2,9 @@
 scripts/contract/check_materialization.py
 ------------------------------------------
 S2-B1 계약 산출물(data/contract/) 검증. 기준을 낮춰 통과시키지 않는다.
+S2-B2에서 M17(구형 장소 ID 대응표)·M18(공식 데이터 접근 로더)을 더했다.
 
-검사(M01~M15) → logs/s2b1_contract/materialization_check.csv
+검사(M01~M18) → logs/s2b1_contract/materialization_check.csv
 종료코드: FAIL이 하나라도 있으면 1
 
 사용: py -I -X utf8 scripts/contract/check_materialization.py
@@ -17,8 +18,10 @@ import itertools
 import json
 import math
 import random
+import shutil
 import subprocess
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -487,7 +490,7 @@ def m13():
     record("M13", "계약 검사 회귀 오류 0", r.returncode == 0 and res["FAIL"] == 0,
            f"check_contract.py 종료코드 {r.returncode}; 결과 {dict(sorted(res.items()))}; "
            f"FAIL {[x['check_id'] for x in rows if x['result'] == 'FAIL']}; "
-           f"LEGACY {[x['check_id'] for x in rows if x['result'] == 'LEGACY']}(기존 산출물 기록, S2-B2 대상)")
+           f"LEGACY {[x['check_id'] for x in rows if x['result'] == 'LEGACY']}")
 
 
 # M14 비밀정보
@@ -568,9 +571,102 @@ def m16():
            f"{len(mat):,}건 대 {len(derived):,}건, 상태·사유·한정어 차이 {len(diff)} {diff[:3]}")
 
 
+# M17 구형 장소 ID 대응표(S2-B2 M9)
+def m17():
+    bad = []
+    rows = T["legacy/canonical_place_id_map.csv"]
+    canon = data["canonical"]
+    cands = {c["candidate_id"]: c for c in T["match_candidates.csv"]}
+    link_pairs = {(l["place_id"], l["source_record_key"]) for l in links}
+    by_legacy = defaultdict(list)
+    for r in rows:
+        by_legacy[r["legacy_canonical_place_id"]].append(r)
+        if (r["place_id"], r["source_record_key"]) not in link_pairs or r["correspondence"] not in C.LEGACY_ID_CORRESPONDENCE:
+            bad.append(f"참조·대응 종류 {r['legacy_canonical_place_id']}")
+    for c in canon:
+        got = by_legacy.get(c["canonical_place_id"], [])
+        n = int(c["source_count"])
+        if len(got) != n or len({g["place_id"] for g in got}) != n:
+            bad.append(f"레코드 수 {c['canonical_place_id']}")
+        if n == 2:
+            ids = {g["candidate_id"] for g in got}
+            cid = next(iter(ids))
+            if len(ids) != 1 or cid not in cands or cands[cid]["identity_decision"] != "UNDECIDED" \
+                    or any(g["correspondence"] != "MERGED_WITHOUT_APPROVAL" or g["identity_decision"] != "UNDECIDED" for g in got):
+                bad.append(f"병합 후보 {c['canonical_place_id']}")
+    legacy_ids = {c["canonical_place_id"] for c in canon}
+    reused = sorted(p for p in places if p in legacy_ids or p.startswith("PLACE_"))
+    kinds = Counter(r["correspondence"] for r in rows)
+    record("M17", "구형 장소 ID 대응표(동일성 확정 아님)", not bad and not reused and set(by_legacy) == legacy_ids,
+           f"구형 canonical_place_id {len(legacy_ids)}개 → 공식 장소 대응 {len(rows)}행 {dict(sorted(kinds.items()))}; "
+           f"구형 병합 {sum(c['source_count'] == '2' for c in canon)}건은 두 장소로 남고 후보 UNDECIDED; "
+           f"공식 장소 ID로 구형 ID 재사용 {len(reused)}; 문제 {bad[:5]}")
+
+
+# M18 공식 데이터 접근 로더(S2-B2)
+def m18():
+    from scripts.contract import contract_data as CD
+    loaded = CD.load()
+    non_str = sum(1 for rows in loaded.values() for r in rows for v in r.values() if not isinstance(v, str))
+    same_order = all(loaded[n] == rd(Path(p).relative_to("data/contract").as_posix())
+                     for n, p in CD.table_paths().items())
+
+    def broken(mutate, expect):
+        """임시 사본을 망가뜨려 로더가 거부하는지, 문제 목록에 expect가 있는지."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(D, root / "data/contract")
+            mutate(root)
+            try:
+                CD.load(root=root)
+                return False
+            except CD.ContractDataError as e:
+                return any(expect in p for p in e.problems)
+
+    def edit_manifest(root, fn):
+        m = json.loads((root / C.CONTRACT_MANIFEST).read_text(encoding="utf-8"))
+        fn(m)
+        (root / C.CONTRACT_MANIFEST).write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
+
+    def rewrite(root, rel, fn, fix_hash):
+        p = root / rel
+        lines = p.read_bytes().decode("utf-8").split("\n")
+        p.write_bytes("\n".join(fn(lines)).encode("utf-8"))
+        if fix_hash:
+            digest = hashlib.sha256(p.read_bytes()).hexdigest()
+            edit_manifest(root, lambda m: [o.update(sha256=digest) for o in m["outputs"] if o["path"] == rel])
+
+    places_rel = C.OFFICIAL_DATA_PATHS["places"]
+    cand_rel = C.OFFICIAL_DATA_PATHS["match_candidates"]
+    probes = {
+        "계약 버전 불일치": broken(lambda r: edit_manifest(r, lambda m: m.update(contract_version="0.0.0")), "계약 버전 불일치"),
+        "파일 변조": broken(lambda r: rewrite(r, places_rel, lambda ls: ls[:1] + ls[2:], False), "매니페스트 해시 불일치"),
+        "참조 끊김": broken(lambda r: rewrite(r, places_rel, lambda ls: ls[:1] + ls[2:], True), "연결 참조"),
+        "기본키 중복": broken(lambda r: rewrite(r, cand_rel, lambda ls: ls[:2] + ls[1:], True), "기본키 중복: match_candidates"),
+        "정렬 위반": broken(lambda r: rewrite(r, places_rel, lambda ls: [ls[0], ls[2], ls[1]] + ls[3:], True),
+                        "정렬 순서 위반: places"),
+    }
+    k5 = CD.k5_concept_map("TourAPI_contenttypeid")
+    fs = CD.k5_concept_map("Foodservice_INDUTY_NM")
+    try:
+        CD.k5_concept_map("없는_체계")
+        unknown_rejected = False
+    except KeyError:
+        unknown_rejected = True
+    k5_ok = k5.get("39") == "JDT:food" and fs.get("휴게음식점") == "JDT:cafe_or_snack" and unknown_rejected
+    official = set(C.OFFICIAL_DATA_PATHS)
+    separated = {"source_records", "places", "match_candidates", "condition_observations", "condition_assertions"} <= official
+    record("M18", "공식 데이터 접근 로더(contract_data.py)", non_str == 0 and same_order and all(probes.values()) and k5_ok and separated,
+           f"공식 표 {len(official)}개·감사·호환 표 {len(C.SUPPORT_DATA_PATHS)}개를 검사 후 읽음 "
+           f"{ {n: len(v) for n, v in loaded.items() if n in ('source_records', 'places', 'match_candidates', 'condition_observations', 'condition_assertions')} }; "
+           f"문자열 아닌 값 {non_str}, 파일 순서 그대로 {same_order}; 원천·장소·후보, 관측·판정을 다른 표로 구분 {separated}; "
+           f"망가뜨린 사본 거부 {sum(probes.values())}/{len(probes)} {probes}; K5 원천 코드표 해석(TourAPI 39→JDT:food, "
+           f"휴게음식점→JDT:cafe_or_snack, 없는 체계 거부) {k5_ok}")
+
+
 def main():
     LOG.mkdir(parents=True, exist_ok=True)
-    for fn in (m01, m02, m03, m04, m05, m06, m07, m08_m09, m10_m11, m12, m13, m14, m15, m16):
+    for fn in (m01, m02, m03, m04, m05, m06, m07, m08_m09, m10_m11, m12, m13, m14, m15, m16, m17, m18):
         fn()
     with open(LOG / "materialization_check.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["check_id", "item", "result", "detail"], lineterminator="\n")

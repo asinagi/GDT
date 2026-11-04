@@ -388,7 +388,8 @@ def main():
            f"이번 실행의 신규 병합 0건(신규 TourAPI {len(new_tour)}곳 중 병합 파일 등장 {len(new_in_merge)}); "
            f"기존 매칭 상태 변경 {status_changed}건; 병합 파일 변경 {'있음' if merge_changed else '없음'}; "
            f"참고: 기존 canonical_places.csv의 휴리스틱 병합 {len(legacy_merged)}건(그중 REVIEW·AMBIGUOUS "
-           f"{legacy_weak}건)은 사람 검토 전 상태로 남아 있으며 P4가 읽지 않음(S2 이관)")
+           f"{legacy_weak}건)은 사람 검토 전 상태로 남아 있으며 P4가 읽지 않음. S2-B2에서 감사용 LEGACY로 격리했고 "
+           f"공식 장소 마스터는 data/contract/places.csv")
 
     # V21 기본키 중복
     dup_pk = {}

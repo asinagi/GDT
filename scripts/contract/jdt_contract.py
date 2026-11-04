@@ -139,8 +139,23 @@ K5_LEGACY_EXPECTATION = {
     "contenttypeid": "contenttypeid_code",
     "food": "coarse_food_only",
 }
-# 정규화 계층에서 구 지역코드 칸에 법정동 코드가 섞인 원천(구형 동작, S2-B 이관)
-LEGACY_MIXED_AREA_CODE = {"data/normalized/accessibility_normalized.csv": "areacode가 비면 lDongRegnCd로 채움"}
+# 정규화 계층에서 구 지역코드 칸에 법정동 코드가 섞였던 원천(구형 동작). S2-B2에서 고쳤고 C03L이 재발을 막는다.
+LEGACY_MIXED_AREA_CODE = {"data/normalized/accessibility_normalized.csv":
+                          "S2-B2 전에는 areacode가 비면 lDongRegnCd로 채움(5,637행). 지금은 source_region_codes로 체계별 열에 둔다"}
+# 정규화 계층의 원천 지역코드 열 → (원천 키, 자료형). 구 지역코드와 법정동 코드를 다른 열에 두고,
+# 한쪽이 비어도 다른 체계의 값으로 채우지 않는다.
+NORMALIZED_REGION_FIELDS = {
+    "area_code": ("areacode", "legacy_area_code"),
+    "sigungu_code": ("sigungucode", "legacy_area_code"),
+    "ldong_regn_cd": ("lDongRegnCd", "ldong_regn"),
+    "ldong_signgu_cd": ("lDongSignguCd", "ldong_signgu"),
+}
+
+
+def source_region_codes(item: dict) -> dict:
+    """원천 항목의 지역코드를 체계별 열로 옮긴다. 값은 문자열 그대로(NFC·앞뒤 공백 정리), 빈 값은 빈 값으로 둔다."""
+    return {col: normalize_source_id(item.get(key) or "") for col, (key, _) in NORMALIZED_REGION_FIELDS.items()}
+
 
 FIELD_CHECKERS = {
     "code10": lambda v: v == "" or bool(re.fullmatch(r"\d{10}", v)),
@@ -722,3 +737,79 @@ def register_parking_rows(incoming: list, registry: list, registered_from: str) 
               "registration_rule": "NEW_ROW: 등록부에 없는 자연키에 다음 번호를 준다"}
              for pid, x in zip(next_parking_ids(registry, len(ordered)), ordered)]
     return [dict(r) for r in registry] + added, added
+
+
+# ───────────────────────── 9. S2-B2: 공식 데이터 경로·구형 산출물 통제 ─────────────────────────
+# 계약 모델(식별자·상태·관계)은 v1.0.1 그대로다. 아래는 새 코드가 읽을 경로와 구형 이름·파일을 쓸 수 있는 범위다.
+CONTRACT_MANIFEST = "data/contract/manifest.json"
+# 새 기능(XML·JSON-LD·RDF·UI·분석)이 읽는 공식 표. scripts/contract/contract_data.py로 읽는다.
+OFFICIAL_DATA_PATHS = {
+    "source_records": "data/contract/source_records.csv",
+    "places": "data/contract/places.csv",
+    "place_source_links": "data/contract/place_source_links.csv",
+    "parking_id_registry": "data/contract/parking_id_registry.csv",
+    "match_evaluations": "data/contract/match_evaluations.csv",
+    "match_candidates": "data/contract/match_candidates.csv",
+    "match_reviews": "data/contract/match_reviews.csv",
+    "condition_observations": "data/contract/condition_observations.csv",
+    "condition_assertions": "data/contract/condition_assertions.csv",
+    "condition_coverage": "data/contract/condition_coverage.csv",
+    "spatial_relations": "data/contract/spatial_relations.csv",
+}
+# 감사·호환용 표. 공식 모델이 아니며 장소·동일성 판단에 쓰지 않는다.
+SUPPORT_DATA_PATHS = {
+    "source_records_out_of_scope": "data/contract/source_records_out_of_scope.csv",
+    "id_repair_log": "data/contract/id_repair_log.csv",
+    "legacy_canonical_place_id_map": "data/contract/legacy/canonical_place_id_map.csv",
+}
+# 구형 장소 마스터와 매칭 결과. 지우거나 고치지 않고 감사·호환용으로 보존한다(출처는 LEGACY_ARTIFACTS).
+LEGACY_MASTER_FILES = ["data/mapped/canonical_places.csv", "data/mapped/tourapi_foodservice_mapping.csv"]
+LEGACY_REFERENCE_ROLES = {
+    "LEGACY_PRODUCER": "구형 파일 생성기. --allow-legacy-rebuild 없이 실행하면 멈춘다",
+    "LEGACY_VALIDATOR": "구형 파일 자체를 검증만 한다",
+    "PROTECTED_INPUT": "P4 불변 입력으로 해시만 확인한다",
+    "AUDIT": "과거 병합·식별자 손상을 감사한다",
+    "COMPAT_INPUT": "평가 이력의 근거와 구형 ID 대응표를 만드는 데만 읽는다",
+    "REGISTRY": "이 목록 자체",
+}
+# 구형 파일(LEGACY_MASTER_FILES)의 파일 이름을 참조해도 되는 코드와 역할. 목록 밖 코드가 참조하면 C07L이 FAIL이다.
+# 공식 장소 마스터로 읽는 역할은 없다. 구형 ID 열(legacy_canonical_place_id)은 파일 참조가 아니므로 대상이 아니다.
+LEGACY_MASTER_REFERENCES = {
+    "scripts/mapping/01_map_tourapi_foodservice.py": "LEGACY_PRODUCER",
+    "scripts/mapping/02_build_canonical_places.py": "LEGACY_PRODUCER",
+    "scripts/audit/generate_candidates.py": "LEGACY_PRODUCER",
+    "scripts/mapping/03_validate_mapping.py": "LEGACY_VALIDATOR",
+    "scripts/clean/run_all.py": "PROTECTED_INPUT",
+    "scripts/clean/09_validate.py": "AUDIT",
+    "scripts/contract/check_contract.py": "AUDIT",
+    "scripts/contract/materialize_contract.py": "COMPAT_INPUT",
+    "scripts/contract/jdt_contract.py": "REGISTRY",
+}
+# 구형 연결키 이름(정규화 계층의 K 임시 열)을 쓰는 코드의 분류(S2-B2 M10).
+LEGACY_CODE_CLASSES = {
+    "A": "현재 실행되는 코드. 표준 열·계약 함수로 바꿨고 구형 이름이 0개여야 한다",
+    "B": "과거 데이터 호환 계층. 구형 열을 만들거나 해석하며 남겨 둔다",
+    "C": "실행하지 않는 역사적 코드·생성 문서 문구. 고치지 않고 상태와 실행 금지 여부만 기록한다",
+}
+LEGACY_K_CODE_USAGE = {
+    "scripts/accessibility/04_validate_accessibility.py": ("A", "P4 V16이 실행. 표준 열로 전환"),
+    "scripts/accessibility/03_make_metadata.py": ("A", "M8 메타데이터 재생성에 실행. 표준 열로 전환, dataset_id·retrieved_at 유지"),
+    "scripts/mapping/03_validate_mapping.py": ("A", "P4 V16이 실행. 음식점 판정을 원천 contenttypeid와 SKOS 매핑표로"),
+    "scripts/accessibility/02_normalize_accessibility.py": ("B", "정규화본에 구형 호환 열을 쓴다. 내부 집계는 표준 열"),
+    "scripts/tourapi/03_normalize.py": ("B", "정규화본에 구형 호환 열을 쓴다. 재수집 때만 실행"),
+    "scripts/foodservice/02_normalize.py": ("B", "정규화본에 구형 호환 열을 쓴다. 재수집 때만 실행. 이 파일의 K5 값 food는 업종 구분이 없다"),
+    "scripts/tourapi/07_normalize_pet_tour.py": ("B", "반려동물 정규화본에 TourAPI 정규화본의 구형 열을 복사한다. 재수집 때만 실행"),
+    "scripts/contract/jdt_contract.py": ("B", "호환 계층 정의(LEGACY_K_COLUMNS·K5_LEGACY_SEMANTICS)와 이 분류"),
+    "scripts/contract/check_contract.py": ("B", "구형 열의 실제 의미 감사(C01·C12)와 이 분류 검사(C14)"),
+    "scripts/mapping/01_map_tourapi_foodservice.py": ("C", "구형 매칭 생성기. 실행 금지(--allow-legacy-rebuild 없으면 멈춤)"),
+    "scripts/mapping/02_build_canonical_places.py": ("C", "구형 장소 마스터 생성기. 실행 금지(--allow-legacy-rebuild 없으면 멈춤)"),
+    "scripts/tourapi/04_make_catalog.py": ("C", "구 메타데이터 생성기. dataset_id·수집일을 실행 날짜로 바꾸므로 고치기 전 실행 금지"),
+    "scripts/foodservice/03_make_metadata.py": ("C", "구 메타데이터 생성기. dataset_id·수집일을 실행 날짜로 바꾸므로 고치기 전 실행 금지"),
+    "scripts/tourapi/08_make_pet_metadata.py": ("C", "구 메타데이터 생성기. dataset_id·수집일을 실행 날짜로 바꾸므로 고치기 전 실행 금지"),
+    "scripts/clean/10_build_reports.py": ("C", "생성 문서의 설명 문구(구 임시 컬럼명을 지적하는 문장). 데이터를 읽지 않음"),
+}
+# 구형 canonical_place_id → 공식 장소 대응(data/contract/legacy/canonical_place_id_map.csv). 동일성을 확정하지 않는다.
+LEGACY_ID_CORRESPONDENCE = {
+    "SINGLE_RECORD": "구형 장소가 원천 레코드 하나만 가리킴. 그 레코드의 공식 장소와 대응",
+    "MERGED_WITHOUT_APPROVAL": "구형 장소가 두 원천 레코드를 사람 승인 없이 합침. 공식 마스터에서는 두 장소이고 후보는 UNDECIDED",
+}

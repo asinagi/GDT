@@ -2,11 +2,21 @@
 매핑 결과를 기반으로 canonical_places.csv 생성
 
 canonical_place_id는 tourapi_source_id 기준 정렬로 결정론적 생성
+
+LEGACY(S2-B2): 이 스크립트가 만든 canonical_places.csv는 사람 승인 없이 47건을 병합한 구형 산출물이다.
+공식 장소 마스터는 data/contract/places.csv(scripts/contract/materialize_contract.py)다. 구형 파일은 감사·호환용으로
+보존하므로, 덮어쓰지 않도록 --allow-legacy-rebuild 없이는 실행을 멈춘다.
 """
 
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+if "--allow-legacy-rebuild" not in sys.argv[1:]:
+    raise SystemExit("[중지] 구형 산출물(data/mapped/canonical_places.csv·tourapi_foodservice_mapping.csv)을 다시 만드는 "
+                     "스크립트다. 공식 장소 마스터는 data/contract/places.csv이고 구형 파일은 감사용으로 보존한다. "
+                     "감사 목적으로 재현할 때만 --allow-legacy-rebuild를 붙인다.")
 
 ROOT = Path(__file__).resolve().parents[2]
 MAPPING_FILE = ROOT / "data" / "mapped" / "tourapi_foodservice_mapping.csv"

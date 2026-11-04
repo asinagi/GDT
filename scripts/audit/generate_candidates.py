@@ -1,10 +1,19 @@
 """
 generate_candidates.py
 Generate place_match_candidates.csv for entity resolution
+
+LEGACY(S2-B2): 결과 파일 docs/data_audit/place_match_candidates.csv는 2026-10-12 구형 후보 기록이다(P4 불변 입력,
+계약 산출물의 근거). 공식 후보는 data/contract/match_candidates.csv다. 덮어쓰지 않도록 --allow-legacy-rebuild 없이는 멈춘다.
 """
 import csv
 import json
 import os
+import sys
+
+if "--allow-legacy-rebuild" not in sys.argv[1:]:
+    raise SystemExit("[중지] 구형 후보 기록(docs/data_audit/place_match_candidates.csv)을 다시 만드는 스크립트다. "
+                     "공식 후보는 data/contract/match_candidates.csv이고 구형 파일은 감사용으로 보존한다. "
+                     "감사 목적으로 재현할 때만 --allow-legacy-rebuild를 붙인다.")
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(BASE, "docs", "data_audit", "place_match_candidates.csv")

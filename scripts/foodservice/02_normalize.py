@@ -354,7 +354,7 @@ for _, item in df.iterrows():
         "closed_date": closed_date,
         "business_status": business_status,
         "last_updated": last_updated,
-        # 프로젝트 공통 연결키
+        # 구형 호환 열(계약 LEGACY_K_COLUMNS, S2-B2 분류 B). 새 코드는 읽지 않는다. K5 값 food는 업종 구분이 없다(INDUTY_NM을 쓴다)
         "K1_name": normalized_name,
         "K2_address": normalized_address,
         "K3_latitude": latitude,

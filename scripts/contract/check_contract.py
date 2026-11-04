@@ -142,7 +142,7 @@ def c01_legacy_k():
            f"구형 컬럼 사용 {len(inv)}건({len({r['file'] for r in inv})}개 파일) 모두 표준 필드에 대응 "
            f"{'확인' if not unresolved else '실패 ' + str(unresolved)}; 정제 계층의 구형 이름 {len(clean_legacy)}개; "
            f"충돌: 같은 이름 K5_category가 {len(k5)}가지 의미 {dict(sorted(k5.items()))}, 구형 K2·K3·K4 번호가 공식 K3·K2·K2와 어긋남; "
-           f"구형 이름을 읽는 스크립트 {len(code_users)}개(호환 계층 LEGACY_K_COLUMNS로 대응, 이번 단계에서 수정 안 함)")
+           f"구형 이름을 쓰는 스크립트 {len(code_users)}개(분류와 통제는 C14)")
     return code_users
 
 
@@ -185,16 +185,48 @@ def c03_region_codes():
                     and (r["tourapi_area_code"], r.get("tourapi_sigungu_code")) == \
                     (r["tourapi_ldong_regn_cd"], r.get("tourapi_ldong_signgu_cd")):
                 bad.append(f"{src}:{r['content_id']} 구 지역코드 칸에 법정동 코드")
-    with open(ROOT / "data/raw/accessibility/accessibility_list.json", encoding="utf-8-sig") as f:
-        raw = {str(i["contentid"]): i for i in json.load(f)["items"]}
-    mixed = sum(1 for r in read_csv(ROOT / "data/normalized/accessibility_normalized.csv")
-                if not str(raw.get(r["source_id"], {}).get("areacode") or "")
-                and r["area_code"] and r["area_code"] == str(raw.get(r["source_id"], {}).get("lDongRegnCd") or ""))
     record("C03", "원천 지역코드와 법정동코드 구분(정제 계층)", "PASS" if not bad else "FAIL",
            f"정제본에서 구 지역코드 칸에 법정동 코드가 든 행 {len(bad)} {bad[:3]}; area_code는 C02에서 10자리 검사")
-    record("C03L", "정규화 계층의 지역코드 혼용(기존 산출물)", "LEGACY",
-           f"accessibility_normalized.csv에서 구 지역코드가 없어 area_code에 법정동 시도 코드가 들어간 행 {mixed}건 "
-           "(정제 단계는 원천 구 지역코드를 읽어 영향 없음; 정규화 스크립트 수정은 S2-B)")
+
+    # C03L 정규화 계층(S2-B2 M8에서 수정): 체계별 열이 원천 값 그대로이고 서로 채우지 않았는지, 다시 만든 데이터로 확인
+    with open(ROOT / "data/raw/accessibility/accessibility_list.json", encoding="utf-8-sig") as f:
+        raw = {str(i["contentid"]): i for i in json.load(f)["items"]}
+    norm = read_csv(ROOT / "data/normalized/accessibility_normalized.csv")
+    filt = read_csv(ROOT / "data/filtered/gunsan/accessibility_gunsan.csv")
+    fields = list(C.NORMALIZED_REGION_FIELDS)
+    no_cols = sorted({c for rows in (norm, filt) for c in fields if c not in rows[0]})
+    mixed = not_raw = 0
+    if not no_cols:
+        for r in norm:
+            item = raw.get(r["source_id"], {})
+            if not str(item.get("areacode") or "") and r["area_code"] \
+                    and r["area_code"] == str(item.get("lDongRegnCd") or ""):
+                mixed += 1
+            not_raw += C.source_region_codes(item) != {c: r[c] for c in fields} if item else 1
+    norm_by = {r["source_id"]: r for r in norm}
+    filt_diff = [] if no_cols else [r["source_id"] for r in filt if {c: r[c] for c in fields} != {c: norm_by[r["source_id"]][c] for c in fields}]
+    script = (ROOT / "scripts/accessibility/02_normalize_accessibility.py").read_text(encoding="utf-8")
+    code_ok = "C.source_region_codes(item)" in script and "lDongRegnCd" not in script and "lDongSignguCd" not in script
+    probes = [
+        (C.source_region_codes({"areacode": "", "sigungucode": "", "lDongRegnCd": "52", "lDongSignguCd": "130"}),
+         {"area_code": "", "sigungu_code": "", "ldong_regn_cd": "52", "ldong_signgu_cd": "130"}),
+        (C.source_region_codes({"areacode": "37", "sigungucode": "2", "lDongRegnCd": "52", "lDongSignguCd": "130"}),
+         {"area_code": "37", "sigungu_code": "2", "ldong_regn_cd": "52", "ldong_signgu_cd": "130"}),
+        (C.source_region_codes({"areacode": None, "lDongRegnCd": " 52 "}),
+         {"area_code": "", "sigungu_code": "", "ldong_regn_cd": "52", "ldong_signgu_cd": ""}),
+    ]
+    probe_fail = [i for i, (got, exp) in enumerate(probes) if got != exp]
+    empty = {c: sum(r[c] == "" for r in norm) for c in fields} if not no_cols else {}
+    odd_format = Counter(r["ldong_regn_cd"] for r in norm
+                         if not no_cols and not C.FIELD_CHECKERS["ldong_regn"](r["ldong_regn_cd"]))
+    ok = not no_cols and mixed == 0 and not_raw == 0 and not filt_diff and code_ok and not probe_fail
+    record("C03L", "정규화 계층의 지역코드 체계 분리(S2-B2 M8에서 수정)", "PASS" if ok else "FAIL",
+           f"accessibility_normalized.csv {len(norm):,}행: 열 누락 {no_cols}; 구 지역코드 칸의 법정동 코드 혼용 {mixed}"
+           f"(수정 전 5,637); 체계별 열 4개가 원천 값과 다른 행 {not_raw}; 빈 값 {empty}은 원천에 없는 값 그대로; "
+           f"2자리가 아닌 원천 법정동 시도 코드 {dict(sorted(odd_format.items()))}는 원천 값 그대로 보존(세종 5자리 코드); "
+           f"군산 필터본 {len(filt)}행 중 정규화본과 지역코드가 다른 행 {len(filt_diff)}; "
+           f"정규화 스크립트가 계약 source_region_codes를 쓰고 원천 법정동 키를 직접 읽지 않음 {code_ok}; "
+           f"합성 시험 {len(probes) - len(probe_fail)}/{len(probes)} 통과 {probe_fail}")
 
 
 # ───────────────────────── C04 식별자 손상 ─────────────────────────
@@ -363,12 +395,69 @@ def c06_c07_status():
     record("C07", "REVIEW·AMBIGUOUS·휴리스틱의 승인 없는 확정 금지", "PASS" if ok else "FAIL",
            f"새 모델에서 규칙 위반 {len(invalid)}; 휴리스틱 출신 확정 {len(weak_same)}; 시험: 승인 없는 SAME 거부 {not t1}, "
            f"검토자 없는 승인 거부 {not t2}, 검토자·시각 있는 승인 허용 {t3}, EXACT_MATCH를 식별자 규칙으로 확정 거부 {not t4}")
+    c07l_legacy_master()
+    return out
+
+
+# ───────────────────────── C07L 구형 장소 마스터 격리(S2-B2 M9) ─────────────────────────
+LEGACY_FILE_PATTERN = re.compile("|".join(re.escape(Path(f).name) for f in C.LEGACY_MASTER_FILES))
+
+
+def scan_code(pattern) -> dict:
+    """scripts/ 아래 모든 .py(커밋 전 새 파일 포함)에서 pattern이 나온 파일 → 횟수."""
+    hits = {}
+    for p in sorted(ROOT.glob("scripts/**/*.py")):
+        n = len(pattern.findall(p.read_text(encoding="utf-8")))
+        if n:
+            hits[p.relative_to(ROOT).as_posix()] = n
+    return hits
+
+
+def c07l_legacy_master():
+    d = ROOT / "data/contract"
+    places = read_csv(d / "places.csv")
+    links = read_csv(d / "place_source_links.csv")
+    cands = read_csv(d / "match_candidates.csv")
+    reviews = read_csv(d / "match_reviews.csv")
+    legacy_map = read_csv(d / "legacy/canonical_place_id_map.csv")
+    # (a) 공식 장소 마스터의 미승인 병합: 장소마다 기준 레코드 하나, 연결은 식별자 규칙뿐, 후보 두 레코드가 한 장소에 묶이지 않음
+    anchors = Counter(l["place_id"] for l in links if l["link_basis"] == "ANCHOR")
+    not_one_anchor = sorted({p["place_id"] for p in places if anchors.get(p["place_id"]) != 1})
+    not_id_rule = [l["source_record_key"] for l in links
+                   if l["link_basis"] not in ("ANCHOR", "SHARED_CONTENT_ID") or l["decision_source"] != "ID_RULE"]
+    place_of = defaultdict(set)
+    for l in links:
+        place_of[l["source_record_key"]].add(l["place_id"])
+    co_linked = [c["candidate_id"] for c in cands if place_of[c["left_record"]] & place_of[c["right_record"]]]
+    by_id = {c["candidate_id"]: c for c in cands}
+    approved = {r["candidate_id"] for r in reviews if r["decision"] == "APPROVED" and not C.validate_review(r, by_id)}
+    same_without_review = [c["candidate_id"] for c in cands if c["identity_decision"] == "SAME" and c["candidate_id"] not in approved]
+    unapproved = len(not_one_anchor) + len(not_id_rule) + len(co_linked) + len(same_without_review)
+    # (b) 코드: 구형 파일을 참조하는 코드가 등록된 역할 안에만 있고, 공식 접근 로더는 참조하지 않음
+    hits = scan_code(LEGACY_FILE_PATTERN)
+    unregistered = sorted(set(hits) - set(C.LEGACY_MASTER_REFERENCES))
+    not_referencing = sorted(set(C.LEGACY_MASTER_REFERENCES) - set(hits))
+    roles = Counter(C.LEGACY_MASTER_REFERENCES[p] for p in hits if p in C.LEGACY_MASTER_REFERENCES)
+    loader_clean = "scripts/contract/contract_data.py" not in hits
+    guards = {p: "--allow-legacy-rebuild" in (ROOT / p).read_text(encoding="utf-8")
+              for p, role in C.LEGACY_MASTER_REFERENCES.items() if role == "LEGACY_PRODUCER"}
+    # (c) 구형 파일 보존과 과거 위반(통과 여부와 별도로 보고)
+    preserved = {f: subprocess.run(["git", "diff", "--quiet", C.LEGACY_ARTIFACTS[f]["first_commit"], "--", f],
+                                   cwd=ROOT).returncode == 0 for f in C.LEGACY_MASTER_FILES}
     merged = [r for r in canonical if r["source_count"] == "2"]
     weak = Counter(r["match_status"] for r in merged)
-    record("C07L", "기존 canonical_places.csv의 미승인 병합(기존 산출물)", "LEGACY",
-           f"출처 2개로 병합된 {len(merged)}건 {dict(sorted(weak.items()))} 모두 사람 승인 기록 없음 → 새 계약에서는 MatchCandidate(UNDECIDED)로만 "
-           "옮긴다. 파일은 수정하지 않았고 P4는 이 파일을 읽지 않음(S2-B에서 장소 마스터로 대체)")
-    return out
+    map_ids = {m["legacy_canonical_place_id"] for m in legacy_map}
+    map_ok = map_ids == {r["canonical_place_id"] for r in canonical} \
+        and all(m["identity_decision"] in ("", "UNDECIDED") for m in legacy_map)
+    ok = unapproved == 0 and not unregistered and loader_clean and all(guards.values()) and map_ok
+    record("C07L", "구형 장소 마스터 격리, 공식 장소 마스터의 미승인 병합 0(S2-B2 M9)", "PASS" if ok else "FAIL",
+           f"공식 장소 마스터(data/contract/places.csv) {len(places):,}곳: 기준 레코드가 하나가 아닌 장소 {len(not_one_anchor)}, "
+           f"식별자 규칙이 아닌 연결 {len(not_id_rule)}, 후보 두 레코드가 한 장소에 묶임 {len(co_linked)}, 검토 없는 SAME "
+           f"{len(same_without_review)} → 미승인 병합 {unapproved}; 구형 파일 참조 코드 {len(hits)}개 역할 {dict(sorted(roles.items()))}, "
+           f"미등록 {unregistered}, 공식 로더의 참조 없음 {loader_clean}, 생성기 실행 가드 {sum(guards.values())}/{len(guards)}; "
+           f"구형 ID 대응표 {len(map_ids)}개 ID·동일성 확정 0 {map_ok}; [별도 보고] 구형 파일 보존(첫 커밋 이후 변경 없음) "
+           f"{preserved}, canonical_places.csv의 과거 미승인 병합 {len(merged)}건 {dict(sorted(weak.items()))}은 감사 기록으로 남김; "
+           f"등록됐지만 참조하지 않는 코드 {not_referencing}")
 
 
 # ───────────────────────── C08·C09 조건 상태 ─────────────────────────
@@ -506,7 +595,11 @@ def c11_doc():
              + [lvl for levels in C.REQUIREMENT_LEVELS.values() for lvl in levels]
              + [q for qs in C.QUALIFIER_RESTRICTIVENESS.values() for q in qs]
              + C.EVALUATION_STATES + C.EVALUATION_OUTCOMES + C.REVIEW_FIELDS + C.PARKING_REGISTRY_FIELDS
-             + C.PARKING_MATCH_RULES + C.PARKING_RESOLUTION + C.REGISTRY_STATUSES + C.SOURCE_RECORD_LIFECYCLE)
+             + C.PARKING_MATCH_RULES + C.PARKING_RESOLUTION + C.REGISTRY_STATUSES + C.SOURCE_RECORD_LIFECYCLE
+             # S2-B2
+             + list(C.NORMALIZED_REGION_FIELDS) + list(C.OFFICIAL_DATA_PATHS) + list(C.SUPPORT_DATA_PATHS)
+             + list(C.LEGACY_REFERENCE_ROLES) + list(C.LEGACY_ID_CORRESPONDENCE)
+             + list(C.LEGACY_MASTER_REFERENCES) + list(C.LEGACY_K_CODE_USAGE))
     missing = sorted({n for n in names if f"`{n}`" not in text})
     versions = [f"v{v}" for v, *_ in C.CONTRACT_CHANGELOG]
     ver = f"v{C.CONTRACT_VERSION}" in text and all(v in text for v in versions)
@@ -558,6 +651,29 @@ def c13_time():
            f"의미 종류 {len(C.K4_TIME_SEMANTICS)}개")
 
 
+# ───────────────────────── C14 구형 K 이름 사용 통제(S2-B2 M10) ─────────────────────────
+LEGACY_K_PATTERN = re.compile(r"K[1-5]_(?:name|address|latitude|longitude|category)")
+
+
+def c14_legacy_k_code():
+    hits = scan_code(LEGACY_K_PATTERN)
+    usage = C.LEGACY_K_CODE_USAGE
+    unregistered = sorted(set(hits) - set(usage))
+    class_a_left = {p: hits[p] for p, (cls, _) in usage.items() if cls == "A" and p in hits}
+    by_class = Counter(usage[p][0] for p in hits if p in usage)
+    no_longer = sorted(p for p, (cls, _) in usage.items() if cls != "A" and p not in hits)
+    rows = [{"file": p, "class": usage[p][0] if p in usage else "UNREGISTERED", "occurrences": hits.get(p, 0),
+             "class_meaning": C.LEGACY_CODE_CLASSES.get(usage[p][0], "") if p in usage else "등록되지 않은 새 코드",
+             "status": usage[p][1] if p in usage else ""} for p in sorted(set(hits) | set(usage))]
+    write_csv(OUT / "legacy_k_code_usage.csv", rows, ["file", "class", "occurrences", "class_meaning", "status"])
+    ok = not unregistered and not class_a_left
+    record("C14", "구형 K 이름을 쓰는 코드의 분류와 통제(S2-B2 M10)", "PASS" if ok else "FAIL",
+           f"구형 이름을 쓰는 코드 {len(hits)}개 분류 {dict(sorted(by_class.items()))}; 현재 실행 코드(A) "
+           f"{sum(cls == 'A' for cls, _ in usage.values())}개는 표준 열로 바꿔 남은 구형 이름 {sum(class_a_left.values())} "
+           f"{class_a_left}; 미등록 새 코드 {unregistered}; B는 호환 계층으로 유지, C는 실행 금지 기록"
+           f"(logs/s2a_contract/legacy_k_code_usage.csv); 등록됐지만 이제 구형 이름이 없는 코드 {no_longer}")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     c01_legacy_k()
@@ -571,6 +687,7 @@ def main():
     c11_doc()
     c12_compat()
     c13_time()
+    c14_legacy_k_code()
     write_csv(OUT / "contract_check.csv", results, ["check_id", "item", "result", "detail"])
     for r in results:
         print(f"{r['check_id']:5} {r['result']:7} {r['item']} — {r['detail']}")

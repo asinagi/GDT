@@ -75,7 +75,6 @@ RULES = {
     "BJ": ("법정동 계층 파생", "코드 자릿수와 명칭 유무로 계층·전체 명칭·상위 코드를 파생. 원본 값은 바꾸지 않음", "00_normalize_beopjeongdong.py", "R04"),
     "VERIFY": ("값 검증 (변경 없음)", "형식·공백 검사만 하고 값은 그대로 둠", "00_normalize_beopjeongdong.py", "—"),
     "CONST": ("고정값 기록", "검증 상태·출처를 나타내는 고정값", "각 단계 스크립트", "—"),
-    "LEGACY": ("구 지역코드 복원", "정규화본 area_code가 구 지역코드 대신 법정동 코드(lDongRegnCd)로 채워진 경우 쓰지 않고, 원천 목록의 areacode·sigungucode를 그대로 기록(없으면 빈 값)", "02_clean_accessibility.raw_by_id", "—"),
     "NO_OP": ("NO_OP", "정제 불필요. 값 그대로 전달", "—", "—"),
 }
 
@@ -174,7 +173,7 @@ SOURCES = [
         "before": "data/filtered/gunsan/accessibility_gunsan.csv", "after": "data/clean/accessibility.csv", "bkey": "source_id",
         "raw_json": "data/filtered/gunsan/tourapi_gunsan_source_items.json", "log": "Accessibility",
         "plan": head("source_id", "name", "address", "latitude", "longitude", "normalized_category", "tel")
-        + [("tourapi_area_code", "map", "area_code", "LEGACY"), ("tourapi_sigungu_code", "map", "sigungu_code", "LEGACY")]
+        + [("tourapi_area_code", "map", "area_code", "NO_OP"), ("tourapi_sigungu_code", "map", "sigungu_code", "NO_OP")]
         + REGION_ENRICH + TOUR_K4 + same(["lclsSystm1", "lclsSystm2", "lclsSystm3", "detail_status", "source", "source_id"])
         + [ACC_COLS_PLACEHOLDER],
         "time_pairs": [("created_time", "k4_created_iso"), ("modified_time", "k4_modified_iso")],

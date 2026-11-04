@@ -143,7 +143,7 @@ for entry in raw_data["items"]:
         # 원본 전체 보존
         "raw_pet_fields": raw_item,
 
-        # 프로젝트 공통 연결키
+        # 구형 호환 열을 TourAPI 정규화본에서 복사(계약 LEGACY_K_COLUMNS, S2-B2 분류 B). 새 코드는 읽지 않는다
         "K1_name": base.get("K1_name", ""),
         "K2_address": base.get("K2_address", ""),
         "K3_latitude": base.get("K3_latitude", ""),
