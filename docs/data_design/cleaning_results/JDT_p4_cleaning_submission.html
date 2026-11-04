@@ -23,7 +23,7 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;ma
 </head>
 <body><main>
 <h1>JDT 데이터셋별 컬럼 명세 및 정제·전처리 결과</h1>
-<p>군산시 당일여행 추천 시스템(JDT)의 수집원 7종, 정제 컬럼 401개에 대한 컬럼 명세와 정제·전처리 수행 결과다. 정제 파이프라인 2.0.0 실행분(2026-11-04T10:18:06)의 산출물을 그대로 읽어 집계했다.</p>
+<p>군산시 당일여행 추천 시스템(JDT)의 수집원 7종, 정제 컬럼 401개에 대한 컬럼 명세와 정제·전처리 수행 결과다. 정제 파이프라인 2.0.0 실행분(2026-11-04T11:25:23)의 산출물을 그대로 읽어 집계했다.</p>
 <ul><li>컬럼 401개 중 값이 바뀐 컬럼 <strong>25개</strong>, 새로 만든 컬럼(파생·표시) <strong>197개</strong>, 검증만 한 컬럼 <strong>71개</strong>, NO_OP <strong>108개</strong></li><li>정제 전 컬럼과 1:1로 비교할 수 있는 값 294,818개 중 <strong>33,279개(11.29%)</strong> 가 바뀌었다</li><li>파이프라인 검증 결과: PASS 20 / FAIL 0 / BLOCKED 5 (<code>logs/wk05_validation.csv</code>)</li><li>원본·정규화 파일은 수정하지 않았다. 정제 결과는 모두 별도 파일(<code>data/clean/</code> 등)이다</li></ul>
 <p><strong>집계 기준</strong></p>
 <ul><li>정제 전 = 정제 파이프라인이 읽는 입력 파일, 정제 후 = 정제 산출물. 같은 식별자를 가진 레코드끼리만 비교한다</li><li>변경 건수 = 정제 전 컬럼과 1:1로 대응하는 컬럼에서 값이 달라진 레코드 수. 변경률 = 변경 건수 / 비교 가능한 값 수</li><li>새로 만든 컬럼(법정동코드, 품질 표시 등)은 비교할 정제 전 값이 없으므로 변경 건수 대신 &#x27;신규&#x27;로 적고 생성 건수를 결과에 적는다</li><li>폐업·서비스 밖 업종으로 빠진 Foodservice 12,429행은 범위 필터이지 컬럼 정제가 아니므로 변경 건수와 유효값 계산에서 뺀다</li><li>유효값 비율은 아래 ⑤의 품질 규칙이 있는 값만 계산한다. 규칙이 없는 컬럼은 N/A다. 변경률은 품질 개선율이 아니다</li></ul>
@@ -463,7 +463,7 @@ img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;ma
 <h2>② Skill·Agent 목록</h2>
 <p>컬럼마다 Skill을 따로 만들지 않고, Skill 하나가 여러 컬럼을 처리한다. 컬럼별로 어떤 규칙과 코드가 적용됐는지는 ③의 <code>[규칙ID]</code>와 아래 규칙표, 그리고 <code>column_cleaning_results_all.csv</code>의 <code>rule_id</code>·<code>executor</code>·<code>stage_script</code>·<code>skill</code> 컬럼으로 확인할 수 있다.</p>
 <div class="wrap"><table><thead><tr><th>Skill/Agent</th><th>유형</th><th>역할</th><th>적용 데이터셋·컬럼</th><th>실행 여부</th></tr></thead><tbody>
-<tr><td><code>jdt-p4-clean</code></td><td>Skill (<code>.claude/skills/jdt-p4-clean/SKILL.md</code>)</td><td>정제 파이프라인(00~08 단계) 실행, 검증(09), 규칙서·보고서 생성(10)</td><td>TourAPI 관광명소 54개, Accessibility 무장애 관광정보 105개, Foodservice 음식점·카페·제과점 48개, Pet Tour 반려동물 동반 관광정보 52개, 군산시 주차장 65개, 법정동코드 19개 — 합계 343개 컬럼. 규칙 ID·TXT·NAME·ADDR·COORD·K1·TIME·K5·FLAG 등</td><td>파이프라인은 실행됨 (로그 2026-11-04T10:18:06, v2.0.0). 이 문서를 만든 세션에서는 Skill 도구로 호출하지 않았고 그 실행 결과를 재사용했다. 당시 실행이 Skill 도구 호출이었는지 직접 Python 실행이었는지는 로그로 구분할 수 없다</td></tr>
+<tr><td><code>jdt-p4-clean</code></td><td>Skill (<code>.claude/skills/jdt-p4-clean/SKILL.md</code>)</td><td>정제 파이프라인(00~08 단계) 실행, 검증(09), 규칙서·보고서 생성(10)</td><td>TourAPI 관광명소 54개, Accessibility 무장애 관광정보 105개, Foodservice 음식점·카페·제과점 48개, Pet Tour 반려동물 동반 관광정보 52개, 군산시 주차장 65개, 법정동코드 19개 — 합계 343개 컬럼. 규칙 ID·TXT·NAME·ADDR·COORD·K1·TIME·K5·FLAG 등</td><td>파이프라인은 실행됨 (로그 2026-11-04T11:25:23, v2.0.0). 이 문서를 만든 세션에서는 Skill 도구로 호출하지 않았고 그 실행 결과를 재사용했다. 당시 실행이 Skill 도구 호출이었는지 직접 Python 실행이었는지는 로그로 구분할 수 없다</td></tr>
 <tr><td><code>jdt-column-cleaning-report</code></td><td>Skill (<code>.claude/skills/jdt-column-cleaning-report/SKILL.md</code>)</td><td>지역별 관광명소 컬럼 정제 사본 생성(11), 컬럼 명세 재생성, 컬럼별 정제 결과표·통계·차트·제출 문서 생성</td><td>지역별 관광명소 58개 컬럼의 정제, 그리고 전 수집원의 결과 집계</td><td>파일 작성함. 스크립트 3개(<code>11_clean_tourist_spots_sample.py</code>, <code>generate_column_dictionary.py</code>, <code>build_cleaning_results.py</code>)는 직접 Python 명령으로 실행했다. Skill 도구 호출로 실행한 것이 아니다</td></tr>
 <tr><td>Agent</td><td>—</td><td>사용하지 않음</td><td>—</td><td>하위 Agent를 만들거나 실행하지 않았다. 모든 처리는 위 Skill이 가리키는 Python 스크립트가 수행한다</td></tr>
 </tbody></table></div>
