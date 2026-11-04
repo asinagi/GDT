@@ -6,3 +6,5 @@ numpy==1.26.4
 requests==2.34.2
 python-dotenv==1.2.4
 matplotlib==3.8.3
+# S3-A XML: DTD/XSD validation and safe parsing (libxml2)
+lxml==6.1.3

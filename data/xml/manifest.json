@@ -1,0 +1,36 @@
+{
+ "contract_version": "1.0.1",
+ "input": "data/contract/manifest.json",
+ "input_sha256": "f9fcf29046b9f9fe4c1003596ebee2dc3ae9bd43290e9526af3af428bdeba102",
+ "namespace": "urn:jdt:place-data:1.0",
+ "generated_by": "scripts/xml/build_xml.py",
+ "command": "py -I -X utf8 scripts/xml/build_xml.py",
+ "schemas": [
+  {
+   "path": "data/xml/schema/jdt_places.dtd",
+   "sha256": "5bf3424a555e720215c7dd11420b13db54d31425cc1b019b85569c4b8b3872eb",
+   "bytes": 10606
+  },
+  {
+   "path": "data/xml/schema/jdt_places.xsd",
+   "sha256": "340dfeabddf6cdf855f810911e4402d67bae51b9cc6b96699b92c3adb75a4ccb",
+   "bytes": 30920
+  }
+ ],
+ "outputs": [
+  {
+   "path": "data/xml/jdt_places_full.xml",
+   "sha256": "15fc6d358534a0f6863865f01d030eba2bba6f0403b97c0f313999cac8ef9bfd",
+   "bytes": 12843264
+  },
+  {
+   "path": "data/xml/jdt_places_sample.xml",
+   "sha256": "f020d976413d29d6b791618d2785ac866d3695dda1a5eefd670ba085ad511f43",
+   "bytes": 101592
+  }
+ ],
+ "notes": [
+  "실행 시각을 기록하지 않는다(같은 입력이면 같은 출력).",
+  "관측이 없는 조건 판정은 conditionCatalog의 기본 판정으로 표현한다. 되읽으면 계약의 판정과 같다."
+ ]
+}

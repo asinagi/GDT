@@ -14,3 +14,6 @@ data/filtered/gunsan/tourapi_gunsan_source_items.json -text
 
 # S2-B1 계약 산출물은 LF·UTF-8(BOM)로 쓰고 manifest.json에 바이트 해시를 남기므로 변환하지 않는다.
 data/contract/** -text
+
+# S3-A XML 산출물·스키마는 LF로 쓰고 manifest.json에 바이트 해시를 남기므로 변환하지 않는다.
+data/xml/** -text
