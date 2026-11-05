@@ -128,6 +128,8 @@ S3의 설계·XSD 작성은 S1과 병렬로 시작할 수 있다. 최종 XML 산
 
 **진행 상태(2026-11-04 S3-A)**: 공식 계약을 XML로 직렬화하고(표본 16곳·전체 6,481곳) DTD·XSD·Python 의미 검사로 검증했다. XML → CSV·HTML 변환은 계약과 바이트가 같은 CSV를 만든다. 검사 PASS 20, 일부러 망가뜨린 XML 26가지가 설계대로 막힌다. 결과: [S3-A 보고서](../data_audit/s3a_xml_report_2026-11-04.md), 설계: [구조 검증](../structure_validation.md)
 
+**진행 상태(2026-11-05 S3-B, S3-3의 JSON-LD 부분)**: 공통 `@context` 하나로 JSON-LD 초안(`data/entities-draft.json`, 16곳)과 전체(`data/entities.json`, 6,481곳)를 만들었다. 파일 이름은 S3-3 표의 `places.jsonld` 대신 강의 실습 이름을 따랐다. rdflib 해석 결과 438,477트리플이 계약에서 센 기대값과 같고, 계약·XML과 값이 모두 같다. 관측 없는 판정 181,053건은 계약 규칙으로 계산하는 값으로 두었다. UI V0용 `places.json`과 카탈로그 JSON-LD(DCAT)는 만들지 않았다(데이터셋 IRI 규칙이 계약에 없음, P8에서 결정). 검사 PASS 23, 망가뜨린 문서 31가지가 막힌다. 결과: [S3-B 보고서](../data_audit/s3b_jsonld_report_2026-11-04.md)
+
 | ID | 작업 | 산출물 | 우선순위 | 선행조건 | 필수 산출물 | 완료 기준 | 검증 방법 |
 |---|---|---|---|---|---|---|---|
 | S3-1 | XML 직렬화 | P7 | 중간 | 초안은 현재 데이터로 시작, 최종본은 S2-1 이후 | `data/export/xml/places_gunsan.xml`: 장소·출처·K1~K5·조건 상태 요소와 네임스페이스 선언 | 정제본 장소 수와 XML 장소 요소 수 일치 | 건수 비교 스크립트 |

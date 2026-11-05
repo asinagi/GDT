@@ -18,7 +18,9 @@
 | `scripts/clean/` | P4 정제 파이프라인(00~11 단계, 검증·보고서) |
 | `scripts/docs/` | 컬럼 명세·정제 결과 문서 생성 |
 | `scripts/security/` | 비밀정보 차단 검사(Git 훅이 실행) |
+| `scripts/contract/`, `scripts/xml/`, `scripts/jsonld/` | 데이터 계약 정의·적용·공식 로더(S2), XML·DTD·XSD(S3-A), JSON-LD·RDF 해석 검증(S3-B) |
 | `data/raw/` → `data/normalized/` → `data/filtered/gunsan/` → `data/clean/` | 원천 → 정규화 → 군산 추출 → 정제 |
+| `data/contract/` → `data/xml/`, `data/jsonld/`·`data/entities*.json` | 공식 계약 산출물 → XML, JSON-LD(context·매니페스트, 초안·전체) |
 | `data/review/`, `data/mapped/`, `data/metadata/` | 보류·제외 레코드, 연결 후보, 메타데이터·카탈로그 |
 | `logs/` | 정제 실행 로그(`wk05_*`) |
 | `docs/` | 수집·감사·설계·계획 문서 |
@@ -174,22 +176,31 @@ python -I -X utf8 scripts/xml/check_xml.py       # X01~X20 → logs/s3a_xml/
 
 기대 결과는 세 명령 모두 종료코드 0이다. 다시 만든 XML·CSV·HTML은 커밋된 파일과 바이트 단위로 같고, 내보낸 CSV 2개는 `data/contract/`의 같은 이름 파일과 바이트가 같다. 검사는 PASS 20·FAIL 0이며, 일부러 망가뜨린 XML 26가지를 DTD·XSD·의미 검사가 설계대로 막는지도 본다. DTD·XSD 검증에는 `lxml`이 필요하다(`requirements.txt`).
 
+**JSON-LD 표현·RDF 해석 검증(S3-B)**: 공식 계약을 공통 `@context` 하나(`data/jsonld/jdt_context.jsonld`)로 JSON-LD로 만들고, rdflib로 RDF로 해석해 계약·XML과 대조한다. 문서의 `@id`는 계약 IRI에서 `{BASE}/`를 뗀 상대 IRI라서, RDF로 읽을 때 `BASE + "/"`를 처리 기준 IRI로 줘야 한다(`scripts/jsonld/jdt_jsonld.py`의 `to_graph`). 설계는 `docs/structure_validation.md` 7~8장에 있다.
+
+```powershell
+python -I -X utf8 scripts/jsonld/build_jsonld.py   # data/entities-draft.json, data/entities.json, data/jsonld/manifest.json
+python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld/ (약 2분, 최대 작업 메모리 약 1.2GB)
+```
+
+기대 결과는 두 명령 모두 종료코드 0이다. 다시 만든 JSON-LD는 커밋된 파일과 바이트 단위로 같고, 전체 문서는 438,477트리플로 해석된다. 검사는 PASS 23·FAIL 0이며, 일부러 망가뜨린 문서·context 31가지를 기대한 검출기가 막는지도 본다. 관측 없는 조건 판정 181,053건은 RDF 진술이 아니라 계약 규칙으로 계산하는 값이다. RDF 해석에는 `rdflib`가 필요하다(`requirements.txt`).
+
 ---
 
 ## 7. 강의 마일스톤
 
 강의 산출물 번호(P0~P13)와 개발 우선순위는 다른 체계다. 개발 작업 순서와 우선순위는 [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)을 따른다.
 
-| 산출물 | 내용 | 상태(2026-11-04) |
+| 산출물 | 내용 | 상태(2026-11-05) |
 |---|---|---|
 | P0 | 실행 환경 | `requirements.txt`, 이 README, 보안 훅 마련. 새 클론·새 가상환경 재현 확인 |
-| P1 | 저장소 | 작업 브랜치(`s0-stabilization` → `s1a-gunsan-scope` → `s2a-data-contract` → `s2b1-contract-materialization` → `s2b2-legacy-migration` → `s3a-xml-structure`)에 보존. 원격 푸시는 키 교체 후 |
+| P1 | 저장소 | 작업 브랜치(`s0-stabilization` → `s1a-gunsan-scope` → `s2a-data-contract` → `s2b1-contract-materialization` → `s2b2-legacy-migration` → `s3a-xml-structure` → `s3b-jsonld`)에 보존. 원격 푸시는 키 교체 후 |
 | P2 | 기획서 | 저장소에 없음(확인 필요) |
 | P3 | 수집·카탈로그 | 수집 완료, 카탈로그 `data/metadata/datasets.csv`. 군산 범위 복구 완료(S1-A). 상세정보 261건 수집 대기 |
 | P4 | 정제 | 군산 범위 복구 후 재정제·검증 완료(PASS 20, BLOCKED 5). 보고서 생성 정상 |
 | P5 | EDA·개체 관계 후보 | 공식 장소 마스터 `data/contract/places.csv`(미승인 병합 0)와 계약 산출물: 정확 ID 연결 186(현재 원천 기준), 동일성 후보 47(모두 미확정)·후보 없음 4·평가 안 함 74, 주차장 근접 8,499. 구형 `canonical_places.csv`는 감사용 LEGACY. EDA는 정제 품질 차트뿐 |
 | P6 | 대시보드 | 미구현 |
-| P7 | XML·HTML·JSON-LD | XML·DTD·XSD 구현과 검증, XML → CSV·HTML 변환(S3-A). JSON-LD 미구현 |
+| P7 | XML·HTML·JSON-LD | XML·DTD·XSD 구현과 검증, XML → CSV·HTML 변환(S3-A). JSON-LD 초안(16곳)·전체(6,481곳)와 RDF 해석 검증(S3-B) |
 | P8 | 온톨로지 | 미구현 |
 | P9 | RDF 그래프·중간발표 | 미구현 |
 | P10 | SPARQL | 미구현 |
@@ -210,8 +221,9 @@ python -I -X utf8 scripts/xml/check_xml.py       # X01~X20 → logs/s3a_xml/
 | S2-B 마이그레이션 계획 | `docs/planning/s2b_migration_plan_2026-11-02.md` |
 | S2-B1 계약 적용 보고서 | `docs/data_audit/s2b1_migration_report_2026-11-03.md` |
 | S2-B2 구형 계약 정리 보고서 | `docs/data_audit/s2b2_legacy_migration_report_2026-11-03.md` |
-| XML 구조 검증 | `docs/structure_validation.md` |
+| XML·JSON-LD 구조 검증 | `docs/structure_validation.md` |
 | S3-A XML 보고서 | `docs/data_audit/s3a_xml_report_2026-11-04.md` |
+| S3-B JSON-LD 보고서 | `docs/data_audit/s3b_jsonld_report_2026-11-04.md` |
 | 개발 로드맵 | `docs/planning/development_roadmap_2026-11-02.md` |
 | UI 설계 초안 | `docs/ui_design/ui_design_draft_2026-11-02.md` |
 | 정제 규칙서 | `docs/cleaning_rules.md` |

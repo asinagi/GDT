@@ -1,9 +1,11 @@
-# 구조 검증: JDT 장소 데이터 XML·DTD·XSD
+# 구조 검증: JDT 장소 데이터 XML·DTD·XSD·JSON-LD
 
-**단계**: S3-A (강의 산출물 P7 XML·HTML·JSON-LD 중 XML 부분)  
-**작성일**: 2026-11-04  
+**단계**: S3-A XML(1~6절), S3-B JSON-LD(7~8절). 강의 산출물 P7 XML·HTML·JSON-LD  
+**작성일**: 2026-11-04(S3-A), 2026-11-05(S3-B 추가)  
 **입력**: 공식 데이터 계약 `data/contract/`(계약 v1.0.1). `scripts/contract/contract_data.py` 로더로만 읽는다  
-**보고서**: [S3-A 보고서](data_audit/s3a_xml_report_2026-11-04.md)
+**보고서**: [S3-A 보고서](data_audit/s3a_xml_report_2026-11-04.md), [S3-B 보고서](data_audit/s3b_jsonld_report_2026-11-04.md)
+
+이 문서의 예시는 모두 `data/entities-draft.json`·`data/xml/jdt_places_sample.xml`에 실제로 있는 공공데이터 장소다. 강의 실습의 가상 관광지와 섞지 않는다. 강의 PDF 원문은 저장소에 넣지 않는다.
 
 ---
 
@@ -217,12 +219,212 @@ DTD만으로는 범위·날짜·패턴·16진수 키를 막지 못하고, XSD로
 
 ---
 
-## 7. 향후 확장
+## 7. JSON-LD (S3-B)
 
-| 다음 단계 | XML에서 이어지는 것 |
-|---|---|
-| JSON-LD | 같은 되읽기 결과(`read_tables`)를 쓰면 계약 표와 같은 값으로 시작한다 |
-| 온톨로지 | 요소 ↔ 클래스 대응(2.1절), 조건 상태 열거형, 관측과 판정의 구분 |
-| RDF 지식그래프 | `place@iri`, `sourceLink`(hasSourceRecord), `observation`(wasDerivedFrom), 후보는 장소를 합치지 않는 별도 노드 |
+### 7.1 파일과 실행
 
-이번 단계에서는 JSON-LD·RDF·SPARQL·UI·추천을 만들지 않았다.
+| 구분 | 파일 | 내용 |
+|---|---|---|
+| context | `data/jsonld/jdt_context.jsonld` | 공통 `@context` 원본 하나(손으로 관리). 접두어 6개, 클래스 8개, 속성 용어 58개 |
+| 인스턴스 | `data/entities-draft.json` | 초안(강의 실습). 장소 16곳(S3-A 표본과 같은 장소), 들여쓰기 |
+| 인스턴스 | `data/entities.json` | 전체. 장소 6,481곳, 노드 한 줄에 하나, 17,282,116바이트 |
+| 기록 | `data/jsonld/manifest.json` | 계약 버전, 입력·context·출력 해시, 노드·연결·기대 트리플 수, 명시·계산 가능·제외 범위 |
+| 코드 | `scripts/jsonld/jdt_jsonld.py` | 상대 IRI, 로컬 context 문서 로더, 네트워크 차단, RDF 해석(`to_graph`) |
+| 코드 | `scripts/jsonld/build_jsonld.py` | 계약 → JSON-LD. 변환 전에 계약과 S3-A XML이 같은지 확인한다 |
+| 시험 | `scripts/jsonld/check_jsonld.py` | 검사 J01~J23, 망가뜨린 문서·context 31가지 |
+
+```powershell
+python -I -X utf8 scripts/jsonld/build_jsonld.py   # 초안·전체 JSON-LD와 manifest.json
+python -I -X utf8 scripts/jsonld/check_jsonld.py   # 검사 J01~J23 → logs/s3b_jsonld/
+```
+
+RDF 해석에는 `rdflib`(7.6.0, `requirements.txt`에 고정)를 쓴다. 해석 중에는 네트워크를 막는다.
+
+### 7.2 JSON과 JSON-LD: 금강호 관광지
+
+계약의 `places.csv` 한 행과 `place_source_links.csv` 세 행을 그냥 JSON으로 옮기면 이렇다.
+
+```json
+{
+  "place_id": "P-tourapi-1624685",
+  "name": "금강호 관광지",
+  "k5_skos_concept_id": "JDT:tourist_attraction",
+  "area_code": "5213037021",
+  "lat": "36.018882",
+  "routable": "Y",
+  "source_record_keys": ["tourapi:1624685", "accessibility:1624685", "pettour:1624685"]
+}
+```
+
+키는 이 파일 안에서만 뜻이 있는 문자열이다. `"JDT:tourist_attraction"`이 분류인지, `"tourapi:1624685"`가 다른 곳에 있는 무엇을 가리키는지 기계는 알 수 없다. 같은 장소를 `data/entities-draft.json`에서는 이렇게 쓴다(조건 판정 30개는 줄였다).
+
+```json
+{
+  "@id": "place/tourapi/1624685",
+  "@type": "Place",
+  "identifier": "P-tourapi-1624685",
+  "name": "금강호 관광지",
+  "category": "concept/tourist_attraction",
+  "inAdminArea": "admin/5213037021",
+  "latitude": "36.018882",
+  "routable": true,
+  "anchorSourceRecord": "source/tourapi/1624685",
+  "hasSourceRecord": ["source/accessibility/1624685", "source/pettour/1624685", "source/tourapi/1624685"],
+  "wasDerivedFrom": ["source/tourapi/1624685"],
+  "hasCondition": [{"@id": "place/tourapi/1624685/condition/PET_ACCOMPANY", "@type": "ConditionAssertion",
+                    "conditionStatus": "NO_INFORMATION", "reasonCode": "PET_NO_DATA",
+                    "wasDerivedFrom": ["source/pettour/1624685"], "...": "..."}]
+}
+```
+
+JSON 도구로 그대로 읽을 수 있는 JSON이면서, `@context`(`jsonld/jdt_context.jsonld`)를 따라 읽으면 트리플이 된다. `{BASE}`는 배포 도메인이 정해지면 들어갈 자리다(7.9절).
+
+```
+<{BASE}/place/tourapi/1624685> rdf:type jdt:Place .
+<{BASE}/place/tourapi/1624685> schema:name "금강호 관광지"@ko .
+<{BASE}/place/tourapi/1624685> schema:latitude "36.018882"^^xsd:decimal .
+<{BASE}/place/tourapi/1624685> jdt:routable "true"^^xsd:boolean .
+<{BASE}/place/tourapi/1624685> jdt:category <{BASE}/concept/tourist_attraction> .
+<{BASE}/place/tourapi/1624685> jdt:hasSourceRecord <{BASE}/source/accessibility/1624685> .
+<{BASE}/place/tourapi/1624685/condition/PET_ACCOMPANY> prov:wasDerivedFrom <{BASE}/source/pettour/1624685> .
+```
+
+| | JSON | JSON-LD |
+|---|---|---|
+| 키 | 파일 안에서만 뜻이 있는 이름 | context가 전역 IRI로 바꾼다(`name` → `https://schema.org/name`) |
+| 사물 | 행. 다른 파일과 이을 열쇠가 문자열 | `@id`로 전역 식별자를 가진 노드 |
+| 종류 | 없음(파일 이름으로 짐작) | `@type` → `rdf:type` |
+| 값 | 모두 문자열·숫자 | IRI, 십진수·정수·참거짓, 한국어 태그 문자열을 구분 |
+| 참조 | `"tourapi:1624685"` 같은 문자열 | 다른 노드를 가리키는 IRI. 그래프로 이어진다 |
+| 합치기 | 열 이름을 맞추는 별도 작업 | 같은 IRI는 같은 자원이라 그래프가 그대로 합쳐진다 |
+
+### 7.3 `@context`·`@id`·`@type`의 역할
+
+| 키워드 | 하는 일 | 실제 예 |
+|---|---|---|
+| `@context` | 키(용어)를 IRI로, 값을 IRI·형식 리터럴·언어 태그 문자열로 해석하는 규칙. 문서는 공통 원본을 가리키기만 한다 | `name` → `schema:name`(값에 `@ko`), `category` → `jdt:category`(값은 IRI), `latitude` → `schema:latitude`(값은 `xsd:decimal`) |
+| `@id` | 노드의 전역 식별자. 같은 `@id`는 같은 자원이다 | `place/tourapi/1624685` → `{BASE}/place/tourapi/1624685` |
+| `@type` | 노드의 클래스. RDF에서 `rdf:type` 트리플이 된다 | `Place` → `jdt:Place`, `Concept` → `skos:Concept` |
+
+### 7.4 리터럴과 IRI
+
+| 값 | JSON-LD | RDF 해석 |
+|---|---|---|
+| 장소 이름 | `"name": "금강호 관광지"` | 언어 태그 리터럴 `"금강호 관광지"@ko` |
+| 위도 | `"latitude": "36.018882"` | `"36.018882"^^xsd:decimal` |
+| 경로 계산 가능 | `"routable": true` | `"true"^^xsd:boolean` |
+| 근접 순위 | `"rank": 1` | `"1"^^xsd:integer` |
+| 원천 ID | `"sourceId": "1624685"` | 문자열 `"1624685"`(숫자로 바꾸지 않는다) |
+| 분류 개념 | `"category": "concept/tourist_attraction"` | IRI `<{BASE}/concept/tourist_attraction>` |
+| 분류 코드 | `"notation": "JDT:tourist_attraction"` | 문자열 `"JDT:tourist_attraction"` |
+| 원천 레코드 키 | `"identifier": "tourapi:1624685"` | 문자열 `"tourapi:1624685"` |
+| 원천 레코드 | `"anchorSourceRecord": "source/tourapi/1624685"` | IRI `<{BASE}/source/tourapi/1624685>` |
+
+- IRI 자리에 `JDT:food`를 쓰면 처리기는 `JDT`를 IRI 체계(scheme)로 읽어 `<JDT:food>`라는 엉뚱한 절대 IRI를 만든다. `tourapi:1624685`도 같다. 개념 코드·원천 레코드 키는 문자열로만 쓰고, 가리킬 때는 `concept/…`·`source/…`를 쓴다(음성 시험 N13).
+- 십진수는 문자열로 쓰고 context가 `xsd:decimal`을 붙인다. JSON 숫자로 쓰면 처리기가 배정밀도 실수로 바꿀 수 있어 소수 6자리 어휘형이 보장되지 않는다(N15).
+- context에 없는 키는 오류 없이 버려진다(rdflib 7.6.0에서 확인). 키 오타는 RDF에서 조용히 사라지므로 검사 J02가 문서의 모든 키를 context와 대조한다(N16).
+- 처리기는 IRI여야 할 값을 `{"@value": …}`로 쓰거나 context에서 `"@type": "@id"`가 빠지면 문자열 리터럴로 만든다. 검사 J07이 IRI 자리·리터럴 자리를 술어마다 나눠 본다(N05·N14).
+
+### 7.5 장소–원천 연결의 트리플과 세 가지 관계
+
+금강호 관광지는 TourAPI·무장애·반려동물 원천 레코드 세 개가 같은 contentid로 이어진 한 장소다.
+
+```
+<{BASE}/place/tourapi/1624685> jdt:anchorSourceRecord <{BASE}/source/tourapi/1624685> .
+<{BASE}/place/tourapi/1624685> jdt:hasSourceRecord <{BASE}/source/tourapi/1624685> .
+<{BASE}/place/tourapi/1624685> jdt:hasSourceRecord <{BASE}/source/accessibility/1624685> .
+<{BASE}/place/tourapi/1624685> jdt:hasSourceRecord <{BASE}/source/pettour/1624685> .
+<{BASE}/place/tourapi/1624685> prov:wasDerivedFrom <{BASE}/source/tourapi/1624685> .
+<{BASE}/source/accessibility/1624685> rdf:type jdt:SourceRecord .
+<{BASE}/source/accessibility/1624685> dcterms:identifier "accessibility:1624685" .
+```
+
+장소 IRI(`place/…`)와 원천 레코드 IRI(`source/…`)는 다른 자원이다. 연결의 근거(`ANCHOR`·`SHARED_CONTENT_ID`)·결정(`ID_RULE`)·상태(`ACTIVE`)·근거 문구는 트리플로 따로 두지 않았다. `anchorSourceRecord`와 같으면 `ANCHOR`, 아니면 `SHARED_CONTENT_ID`로 계산되며, 검사 J06이 계산 결과를 계약 6열과 대조한다(7.8절).
+
+| 관계 | JSON-LD | 뜻 | 수 |
+|---|---|---|---|
+| 같은 장소의 여러 원천 | 장소의 `hasSourceRecord` | ID 규칙으로 확정된 연결. 장소는 하나 | 6,667(기준 6,481 + 같은 contentid 186) |
+| 공간 근접 | `SpatialRelation` 노드. `relationSubject` → 장소, `relationObject` → 주차장 장소, `relationStatus` CANDIDATE | 300m 안 공영주차장 후보. 동일성·소유 관계가 아니다 | 8,499 |
+| 동일성 후보 | `MatchCandidate` 노드. `candidateLeft`·`candidateRight` → 원천 레코드, `identityDecision` UNDECIDED | 확정 아님. 장소를 합치지 않고 `owl:sameAs`를 쓰지 않는다 | 47 |
+
+예: 동국사(군산)(`P-tourapi-129509`)는 근접 주차장 후보 3곳(삼학동 1·월명동 2·월명동 11)과 공간 관계로 이어지지만 같은 장소가 아니다. 해송(`P-tourapi-2569129`)과 해송(`P-foodservice-2008001002180707`)은 이름이 같고 2.1m 떨어진 동일성 후보지만 두 장소로 남는다.
+
+### 7.6 XML 네임스페이스와 JSON-LD context
+
+| | XML 네임스페이스(S3-A) | JSON-LD context(S3-B) |
+|---|---|---|
+| 값 | `urn:jdt:place-data:1.0` | `data/jsonld/jdt_context.jsonld`, 어휘 `jdt:` = `urn:jdt:vocab#` |
+| 이름 붙이는 대상 | XML 요소 이름(문서 형식) | RDF 클래스·속성(의미 어휘)과 값의 해석(IRI·형식·언어) |
+| 개체 식별자 | 없다. `ID`·`IDREF`는 문서 안에서만 유효 | `@id`가 전역 IRI(BASE 아래 상대 참조) |
+| 바꾸는 곳 | 문서·DTD·XSD | context 한 곳(데이터 문서는 그대로) |
+| 검증 | DTD·XSD가 구조를 검증 | JSON 문법 + RDF로 해석한 뒤 그래프를 검사 |
+
+두 값 모두 네트워크 주소로 오해되지 않도록 URN이지만 문자열도 역할도 다르다. 검사는 RDF 어휘에 XML 네임스페이스가 쓰이면 막는다(N08).
+
+### 7.7 JSON-LD 검증과 XSD 검증의 목적
+
+| | XSD(S3-A) | JSON-LD 검사(S3-B) |
+|---|---|---|
+| 묻는 것 | 문서가 정해진 구조·형식에 맞는가 | 문서가 뜻하는 트리플이 의도한 그래프와 같은가 |
+| 틀렸을 때 | 검증 오류로 멈춘다 | 처리기는 거의 멈추지 않는다. 모르는 키는 버리고, IRI 자리의 잘못된 값은 리터럴이나 엉뚱한 IRI가 된다 |
+| 수단 | 스키마 하나 | JSON 단계(문법·키·값 형식) + RDF 단계(rdflib 해석 뒤 클래스별 모양·범위·계약 대조) |
+| 범위·형식 | `xs:decimal`·범위·패턴 | 형식 리터럴(`xsd:decimal` 등)과 `ill_typed`, 좌표·거리 범위 |
+| 계약 대조 | Python 의미 검사 | Python 검사(계약 표·계약 규칙이 기대값) |
+| 다음 단계 | — | 클래스별 모양 검사(J14)를 P9에서 SHACL 형상으로 옮길 수 있다 |
+
+JSON-LD에는 XSD 같은 표준 스키마 검증이 없다. "해석이 성공했다"는 것만으로는 아무것도 보장되지 않아서, 해석 결과의 트리플 수가 계약에서 센 기대값(438,477)과 같은지, 핵심 트리플이 실제로 있는지까지 본다.
+
+### 7.8 표현 범위: 명시 진술, 계약 규칙으로 계산, 제외
+
+| 범위 | 대상 | 건수 | RDF |
+|---|---|---|---|
+| 명시 진술 | 장소, 원천 레코드, 행정구역, 분류 개념, 관측이 있는 조건 판정, 공간 관계(후보), 동일성 후보(미결정) | 6,481·6,667·78·12·14,578·8,499·47 | 트리플 438,477 |
+| 계약 규칙으로 계산 | 관측 없는 조건 판정(NOT_COLLECTED) | 181,053 | 트리플 없음 |
+| 계약 규칙으로 계산 | 연결 근거·결정·상태·근거 문구, 장소의 파생 열(기준 원천, 원천 수, 분류 이름, 행정구역 수준, 계약 IRI) | 6,667 연결 등 | 트리플 없음 |
+| 제외 | 관측의 원천 필드·원문, 매칭 평가 이력, 후보의 평가 ID·구형 열, 감사·호환 표 | | 없음 |
+
+금강호 관광지에 적용되는 조건은 31개다. 무장애 28·반려동물·근접 주차 30개는 관측이 있어 명시 판정이고, 운영시간은 관측이 없어 RDF에 진술이 없다. 계약 규칙(`NO_OBSERVATION_REASON`)으로 계산하면 `NOT_COLLECTED`·`HOURS_NO_SOURCE_FIELD`가 된다. **트리플이 없다는 것은 "NOT_COLLECTED라고 진술했다"와 같지 않다.** SPARQL로 이 판정이 필요하면 P9에서 규칙을 적용해 트리플을 만들거나(약 145만 개 추가) 규칙으로 계산해야 한다. 판정을 모두 노드로 펼친 JSON-LD는 70MB를 넘어 이번에 만들지 않았다(보고서 8절).
+
+### 7.9 BASE와 IRI
+
+- 계약 IRI `{BASE}/place/tourapi/1624685`에서 `{BASE}/`를 떼 문서에는 `place/tourapi/1624685`만 쓴다. BASE 값은 정하지 않았다(배포 도메인 미정, 계약 3.5절).
+- RDF로 읽을 때 처리 기준 IRI로 `BASE + "/"`를 준다(`jdt_jsonld.to_graph(path, base)`). 검사는 예약 도메인 두 개(`https://jdt-base-a.example/`, `https://jdt-base-b.example/nested/root/`)로 읽어 기준만 다르고 그래프가 같음을 확인한다. 이 둘은 시험값이고 BASE가 아니며 어떤 산출물에도 들어가지 않는다.
+- 기준 없이 읽으면 파일 위치가 기준이 되어 `file:///D:/JDT/place/…`처럼 실행 위치마다 IRI가 달라진다(N23). 기준 끝에 `/`가 없으면 마지막 경로 조각이 버려진다(RFC 3986). `to_graph()`는 둘 다 거부한다(N24).
+- 문서는 context를 상대 참조로 가리킨다. 검사·해석은 이 참조를 로컬 파일 내용으로 바꿔 넣고 네트워크를 막는다. 다른 참조·원격 URL·문서 안 context는 거부하고, 정책을 건너뛰어도 네트워크 차단이 원격 내려받기를 막는다(N01~N04, N30).
+- 분류 개념 IRI의 `concept_name`은 `k5_skos_concept_id`에서 `JDT:`를 뗀 이름이다(`JDT:food` → `concept/food`). UI 설계 문서의 S5 행(`{BASE}/concept/{name}`)과 같은 해석이며 P8에서 확정한다.
+
+### 7.10 초안 16곳과 고른 이유
+
+`data/entities-draft.json`은 S3-A 표본(`data/xml/jdt_places_sample.xml`의 `sampleSelection`)과 같은 장소를 같은 규칙으로 담는다. 고른 장소의 연결·판정을 빠짐없이 담고, 공간 관계·동일성 후보는 양 끝이 초안 안에 있는 것만 담는다. 범위 밖 원천 레코드 2건은 JSON-LD에 넣지 않는다(7.8절 제외).
+
+| 장소 ID | 이름 | 분류 | 고른 이유 |
+|---|---|---|---|
+| `P-foodservice-1973001002173391` | 충남옥 | 음식점 | 좌표가 없어 근접 주차 판정이 NOT_COLLECTED(PARKING_NOT_ROUTABLE). 위도·경도 진술이 없고 `routable` false |
+| `P-foodservice-1989001002173857` | 발렌타인 | 음식점 | Foodservice 반려동물 값(PET_OUTIN_YN)의 의미 미검증으로 INDETERMINATE |
+| `P-foodservice-1999001002176924` | 씨앤와이컴퍼니(C&Y COMPANY) | 음식점 | 이름에 &와 괄호(JSON 문자열과 RDF 리터럴에서 그대로 유지) |
+| `P-foodservice-2008001002180648` | 새만금횟집 | 음식점 | 복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 Foodservice 쪽. 병합하지 않은 별도 장소 |
+| `P-foodservice-2008001002180707` | 해송 | 음식점 | 동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 Foodservice 쪽. 병합하지 않은 별도 장소 |
+| `P-parking-PARK-0040` | 삼학동 1 | 노외주차장 | 근접 관계 1순위 대상 주차장(운영시간 INDETERMINATE) |
+| `P-parking-PARK-0090` | 월명동 11 | 노외주차장 | 근접 관계 3순위 대상 주차장 |
+| `P-parking-PARK-0162` | 월명동 2 | 노상주차장 | 근접 관계 2순위 대상 주차장 |
+| `P-tourapi-1034132` | [군산 구불길] 구불1길 비단강길 | 레저/스포츠 | 반려동물 조회 결과 정보 없음(PET_NO_DATA). 동반 불가가 아니라 NO_INFORMATION |
+| `P-tourapi-129509` | 동국사(군산) | 관광지 | 300m 안 공영주차장 후보 3곳(좌표계 미확인이라 INDETERMINATE). 공간 관계 3건의 기준 장소 |
+| `P-tourapi-1305903` | 등대로 | 음식점 | 범위 복구로 추가돼 매칭을 평가하지 않은(NOT_EVALUATED) TourAPI 음식점 |
+| `P-tourapi-1624685` | 금강호 관광지 | 관광지 | 무장애·반려동물 원천이 같은 contentid로 연결된 장소(원천 레코드 3개). 7.2·7.5절 예시 |
+| `P-tourapi-2568786` | 새만금횟집 | 음식점 | 모호한 동일성 후보의 TourAPI 쪽 |
+| `P-tourapi-2569129` | 해송 | 음식점 | EXACT_MATCH 동일성 후보의 TourAPI 쪽 |
+| `P-tourapi-2605528` | 경암동 철길마을 | 관광지 | 반려동물 동반 MET·전 구역(ALL_AREAS) |
+| `P-tourapi-2606117` | 금강습지생태공원 | 관광지 | 반려동물 동반 MET·일부 구역(PARTIAL_AREAS). 전 구역 요구를 만족하지 않는다 |
+
+초안에는 노드 228개(장소 16, 원천 레코드 27, 행정구역 8, 분류 개념 5, 조건 판정 166, 공간 관계 3, 활동 1, 동일성 후보 2)가 있고 트리플 2,309개가 된다.
+
+---
+
+## 8. P8·P9 확장 계획
+
+| 단계 | JSON-LD에서 이어지는 것 | P8·P9에서 정할 것 |
+|---|---|---|
+| P8 온톨로지 | context의 클래스 8개·속성 58개가 어휘 목록이다. 계약에 정의된 것(`KG_CLASSES`·`KG_PROPERTIES`)과 S3-B가 제안한 것을 보고서 2절에 나눠 두었다 | `jdt:` 네임스페이스와 BASE 확정, 정의역·치역과 기수, 상태·사유 코드를 개념 IRI로 올릴지, SKOS 개념 체계(`skos:broader`·ConceptScheme, 개념 14개), 행정구역 이름의 출처 |
+| P9 RDF 인스턴스 | `to_graph(data/entities.json, BASE + "/")`가 트리플 438,477개를 만든다. 검사의 클래스별 모양 표가 SHACL 형상의 초안이다 | 관측 없는 판정을 트리플로 펼칠지(약 145만 개, 해석 메모리 약 2.7GB 추정) 규칙으로 계산할지, Turtle 파일 나누기, `kg/links.ttl`에 넣을 관계 |
+
+S3-B에서도 온톨로지 파일·Turtle 인스턴스·SPARQL·UI·추천은 만들지 않았다.

@@ -1,0 +1,32 @@
+﻿case,mutation,expected,caught_by,first_problem,result
+N01,@context를 원격 URL로 바꿈,context,context,[context] context 참조 정책 위반 ×1 (예: @context는 공통 원본 참조 'jsonld/jdt_context.jsonld' 하나여야 함: 'https://jdt-remote.example/context.jsonld') / 정책 거부(해석하지 않음) ×1 (예: @context는 공통 원본 참조 'jsonld/jdt_context.jsonld' 하나여야 함: 'https://jdt-remote.example/context.jsonld'),PASS
+N02,@context를 다른 로컬 파일로 바꿈,context,context,[context] context 참조 정책 위반 ×1 (예: @context는 공통 원본 참조 'jsonld/jdt_context.jsonld' 하나여야 함: 'jsonld/other.jsonld') / 정책 거부(해석하지 않음) ×1 (예: @context는 공통 원본 참조 'jsonld/jdt_context.jsonld' 하나여야 함: 'jsonld/other.jsonld'),PASS
+N03,문서에 context를 덧붙여 name을 schema:description으로 재정의,context,context,"[context] context 참조 정책 위반 ×1 (예: @context는 공통 원본 참조 'jsonld/jdt_context.jsonld' 하나여야 함: ['jsonld/jdt_context.jsonld', {'name': 'schema:description'}]) / 정책 거부(해석하지 않음) ×1 (예: @context는 공통 원본 참조 'jsonld/jdt_context.jsonld' 하나여야 함: ['jsonld/jdt_context.jsonld', {'name': 'schema:description'}])",PASS
+N04,장소 노드 안에 @context를 둠,context,context,[context] context 참조 정책 위반 ×1 (예: 문서 안에 따로 둔 @context 1곳: ['$.@graph[11]']) / 정책 거부(해석하지 않음) ×1 (예: 문서 안에 따로 둔 @context 1곳: ['$.@graph[11]']),PASS
+N05,context에서 category의 @type: @id를 뺌(분류 IRI가 문자열로),category+context+iri_literal,category+context+iri_literal+shape+values,[category] 분류가 그래프 안 skos:Concept을 가리키지 않음 ×16 (예: concept/food) / 장소의 분류 개념이 계약과 다름 ×16 (예: P-foodservice-1973001002173391),PASS
+N06,context에 @base를 넣음(새 BASE 도입),context,context+iri_literal+places+values,[context] context에 @base 금지(BASE·기본 어휘·원격 가져오기를 들이지 않는다) ×1,PASS
+N07,context에 @vocab을 넣음(정의 안 된 키가 조용히 jdt 술어가 됨),context,context,[context] context에 @vocab 금지(BASE·기본 어휘·원격 가져오기를 들이지 않는다) ×1,PASS
+N08,jdt 접두어를 XML 네임스페이스로 바꿈,context+shape,conditions+context+links+places+provenance+shape+values,[context] RDF 어휘에 XML 네임스페이스를 씀 ×1 / 용어 해석이 대응표와 다름 ×55 (예: AdminArea: urn:jdt:place-data:1.0#AdminArea string []) / 접두어 대응이 대응표와 다름 ×1 (예: {'jdt': 'urn:jdt:place-data:1.0#'}),PASS
+N09,context에서 latitude를 xsd:string으로 강제,context+datatypes,context+datatypes,[context] 용어 해석이 대응표와 다름 ×1 (예: latitude: https://schema.org/latitude string []),PASS
+N10,장소 노드의 @id를 지움,ids+places,ids+places+values,[ids] @id 없는 노드(빈 노드가 된다) ×1 (예: P-tourapi-1624685) / IRI 없는 장소(빈 노드) ×1,PASS
+N11,같은 @id의 장소 노드를 이름만 바꿔 하나 더 둠,ids+shape,ids+parse+shape,[ids] 같은 @id를 두 번 이상 정의 ×31 (예: place/tourapi/1624685),PASS
+N12,장소 IRI를 기준 원천 레코드 IRI와 같게 함,collision,collision+conditions+ids+links+parse+places+provenance+unsourced+values,"[collision] Place IRI가 계약 IRI 규칙 모양과 다름 ×1 (예: source/tourapi/1624685) / Place·SourceRecord IRI 충돌 ×1 (예: source/tourapi/1624685) / 한 IRI에 클래스 둘 이상 ×1 (예: {BASE}/source/tourapi/1624685 ['Place', 'SourceRecord'])",PASS
+N13,분류를 접두어 표기 'JDT:food'로 씀(IRI 체계 JDT로 해석),category+iri_literal,category+iri_literal+shape+values,[category] 분류가 그래프 안 skos:Concept을 가리키지 않음 ×1 (예: JDT:food) / 장소의 분류 개념이 계약과 다름 ×1 (예: P-tourapi-1624685),PASS
+N14,원천 연결을 문자열 값 객체로 씀,iri_literal+links,iri_literal+links+shape,[iri_literal] hasSourceRecord: IRI 자리에 문자열 리터럴 ×3 (예: source/accessibility/1624685) / hasSourceRecord: IRI 자리에 문자열 참조가 아닌 값 ×3 (예: {'@value': 'source/accessibility/1624685'}),PASS
+N15,위도를 JSON 숫자로 씀(어휘형 손실),datatypes,datatypes,[datatypes] latitude: 십진수는 어휘형 그대로 문자열로 적는다 ×1 (예: 36.018882),PASS
+N16,정의되지 않은 키(name → nmae),context+shape,context+parse+shape+values,[context] context에 없는 키(RDF로 바뀌지 않고 버려진다) ×1 (예: nmae),PASS
+N17,동일성 후보의 두 레코드 사이에 owl:sameAs,context+identity,context+identity+ids+parse,[context] context에 없는 키(RDF로 바뀌지 않고 버려진다) ×1 (예: http://www.w3.org/2002/07/owl#sameAs),PASS
+N18,동일성 후보의 identityDecision을 SAME으로,identity,identity+values,[identity] 동일성 후보가 미결정·미검토 상태가 아님 ×1 (예: 02cabbc568bad817),PASS
+N19,미확인(INDETERMINATE) 판정을 MET으로 바꿈,conditions,conditions+provenance,"[conditions] MET 판정이 계약과 다름(미확인 조건의 승격 등) ×1 (예: [('P-foodservice-1989001002173857', 'PET_ACCOMPANY', '')]) / 명시 조건 판정: 값이 다른 행 ×1 (예: 1건 예 ('P-foodservice-1989001002173857', 'PET_ACCOMPANY') 열 ['status']) / 판정 전체(명시 + 계약 규칙 계산): 값이 다른 행 ×1 (예: 1건 예 ('P-foodservice-1989001002173857', 'PET_ACCOMPANY'",PASS
+N20,공간 관계 상태를 CONFIRMED로,identity+links,identity+links,[identity] 공간 관계가 후보(CANDIDATE) 상태가 아님 ×1 (예: 566306de5b1fbc66),PASS
+N21,장소의 prov:wasDerivedFrom을 지움,provenance+unsourced,parse+provenance+shape+unsourced,[provenance] 장소의 wasDerivedFrom이 기준 원천 레코드가 아님 ×1 (예: P-tourapi-1624685),PASS
+N22,wasDerivedFrom이 그래프에 없는 원천 레코드를 가리킴,provenance+unsourced,provenance+unsourced,[provenance] 장소의 wasDerivedFrom이 기준 원천 레코드가 아님 ×1 (예: P-tourapi-1624685),PASS
+N23,처리 기준 IRI 없이 해석(파일 위치가 기준이 됨),parse,parse+places+values,[parse] file: IRI(기준 IRI 없이 해석됨) ×670 (예: file:///D:/JDT/place/tourapi/2606117/condition/ACCESSIBILITY.bigprint),PASS
+N24,처리 기준 IRI 끝의 '/'를 뺌,parse,parse,[parse] RDF 해석 거부·실패 ×1 (예: ValueError: base는 '/'로 끝나는 절대 http(s) IRI여야 함(BASE + '/'): 'https://jdt-base-a.example'),PASS
+N25,다중 출처 장소의 원천 연결 하나를 지움,links,links+parse+values,"[links] 장소–원천 연결: 빠진 행 ×1 (예: 1건 예 ('P-tourapi-1624685', 'tourapi:1624685'))",PASS
+N26,장소 이름을 바꿈,values,values,"[values] 장소: 값이 다른 행 ×1 (예: 1건 예 ('P-tourapi-1624685',) 열 ['name'])",PASS
+N27,관측 없는 기본 판정을 명시 노드로 추가,conditions,conditions+parse+provenance,"[conditions] 관측 없는 기본 판정을 명시 진술로 넣음(계산 범위와 중복) ×1 / 명시 조건 판정: 계약에 없는 행 ×1 (예: 1건 예 ('P-foodservice-1973001002173391', 'ACCESSIBILITY.audioguide')) / 판정 전체(명시 + 계약 규칙 계산): 값이 다른 행 ×1 (예: 1건 예 ('P-foodservice-1973001002173391', 'ACCESSIBILITY.audioguide') 열 ['observation_ids'])",PASS
+N28,장소의 @type을 지움,parse+places,conditions+links+parse+places+provenance,[parse] rdf:type 없는 주어 ×1 (예: {BASE}/place/tourapi/1624685) / 트리플 수가 계약에서 센 기대값과 다름 ×1 (예: 2308 ≠ 2309),PASS
+N29,무장애 판정의 근거를 기준 레코드로 바꿈,provenance,provenance,"[provenance] 근거 관측(판정에서 되살림): 값이 다른 행 ×1 (예: 1건 예 ('6f3d7340ab3284cc',) 열 ['source_record_key']) / 판정의 wasDerivedFrom이 근거 관측의 원천 레코드와 다름 ×1 (예: P-tourapi-1305903 ACCESSIBILITY.audioguide)",PASS
+N30,정책을 건너뛰고 원격 context를 처리기에 바로 넘김,parse,context+parse,[parse] RDF 해석 거부·실패 ×1 (예: URLError: <urlopen error JSON-LD 해석 중 네트워크 연결 금지>); 네트워크 연결 시도 1회(막힘),PASS
+N31,위도를 범위 밖 값으로,datatypes+values,datatypes+values,"[datatypes] 좌표 범위 밖(위도 33~39, 경도 124~132) ×1 (예: P-tourapi-1624685)",PASS
