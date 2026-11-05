@@ -1053,6 +1053,10 @@ def build_dataset(ctx, dataset):
         "sample_place_ids": ctx["sample_ids"],
         "relation_constants": ctx["relation_constants"],
         "relation_evidence_by_rank": ctx["relation_evidence_by_rank"],
+        # 근거 펼침의 "사유를 쉬운 말로"는 계약 정의(jdt_contract.py)의 설명을 그대로 쓴다.
+        "reason_codes": C.REASON_CODES,
+        "resolution_rules": C.RESOLUTION_RULES,
+        "condition_status": C.CONDITION_STATUS,
         "images": {"shown": sum(1 for s in summaries if s["image_thumb"]),
                    "status_counts": dict(sorted(Counter((det["image_status"] or {}).get("status", "not_tourapi")
                                                         for det in details.values()).items()))},

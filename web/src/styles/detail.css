@@ -1,0 +1,276 @@
+/* 장소 상세(블루프린트 6.3): 데스크톱은 목록 패널 자리, 휴대폰·태블릿은 전체 화면. 절 사이 32. */
+.dpanel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--g-card);
+  animation: panel-in 240ms var(--ease);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+.pdetail {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-4) var(--s-5) var(--s-7);
+}
+.phead {
+  display: grid;
+  gap: var(--s-1);
+}
+.phead__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 calc(-1 * var(--s-1)) var(--s-1);
+}
+.phead__back {
+  color: var(--ink);
+  text-decoration: none;
+}
+.phead__name {
+  font-size: 24px;
+  line-height: 34px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+/* 상세가 열리면 초점이 장소 이름으로 간다(화면 낭독기 안내용, 블루프린트 7.6). 상호작용 요소가 아니라 고리는 그리지 않는다. */
+.phead__name:focus,
+.phead__name:focus-visible {
+  outline: none;
+}
+.phead__meta {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.phead__addr {
+  font-size: 15px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+.srcchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+}
+.srcchip {
+  padding: 0 var(--s-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 500;
+}
+.photo {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--g-alt);
+}
+.photo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.pactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: calc(-1 * var(--s-3));
+}
+.dsec {
+  display: grid;
+  gap: var(--s-3);
+}
+.dsec__title {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  margin-top: var(--s-2);
+}
+
+/* 조건 행: 이름(18·500) | 기호 20 + 문장(16) | 근거 */
+.crows {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.crow {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.crow__name {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.crow__text {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 26px;
+}
+.crow__text .glyph {
+  margin-top: 3px;
+}
+.crow__sub {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.crow__jump {
+  font-size: 14px;
+  margin-left: 28px;
+  width: max-content;
+}
+
+/* 무장애 원문 목록 */
+.accgroup {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-2);
+}
+.accgroup__title {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.acclist {
+  display: grid;
+  gap: var(--s-2);
+}
+.acclist li {
+  display: grid;
+  gap: 2px;
+  padding-left: var(--s-1);
+}
+.acclist__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.acclist__raw {
+  font-size: 15px;
+  line-height: 24px;
+  padding-left: 22px;
+}
+.acclist__tag {
+  margin-left: 4px;
+  font-size: 13px;
+  color: var(--st-met);
+}
+
+/* 관계 목록(주차 후보·역방향) */
+.rlist {
+  display: grid;
+  gap: var(--s-3);
+}
+.rlist__row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-3);
+  align-items: start;
+}
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rlist__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.rlist__name {
+  font-weight: 500;
+}
+.rlist__meta {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.idnote {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+}
+
+/* 출처와 검증 상태 */
+.srclist {
+  display: grid;
+  gap: var(--s-3);
+}
+.srclist__row {
+  display: grid;
+  gap: 2px;
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+.srclist__name {
+  font-weight: 500;
+}
+.srclist__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--s-3);
+  font-size: 14px;
+  line-height: 22px;
+}
+.pdetail__data {
+  font-weight: 500;
+}
+
+/* 상세 전체 페이지(휴대폰·태블릿): 태블릿은 최대 폭 640, 왼쪽 여백 48 */
+.dpage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--g-card);
+}
+.appheader--detail .appheader__in {
+  gap: var(--s-2);
+  padding: 0 var(--s-2);
+}
+.dpage__main {
+  max-width: 640px;
+  padding-bottom: 96px;
+}
+@media (min-width: 640px) {
+  .dpage__main {
+    margin-left: 48px;
+  }
+}
+.dpage .pdetail {
+  padding: var(--s-4) var(--s-4) var(--s-7);
+}
+.actionbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));
+  background: var(--g-card);
+  border-top: 1px solid var(--line);
+}
