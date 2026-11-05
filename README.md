@@ -21,6 +21,7 @@
 | `scripts/contract/`, `scripts/xml/`, `scripts/jsonld/` | 데이터 계약 정의·적용·공식 로더(S2), XML·DTD·XSD(S3-A), JSON-LD·RDF 해석 검증(S3-B) |
 | `data/raw/` → `data/normalized/` → `data/filtered/gunsan/` → `data/clean/` | 원천 → 정규화 → 군산 추출 → 정제 |
 | `data/contract/` → `data/xml/`, `data/jsonld/`·`data/entities*.json` | 공식 계약 산출물 → XML, JSON-LD(context·매니페스트, 초안·전체) |
+| `scripts/ui/` → `data/export/ui/v0/` → `web/` | 웹 UI 화면 데이터 생성·검사(UI-V0) → 정적 JSON(Git 제외, 다시 만든다) → React 웹 앱(9장) |
 | `data/review/`, `data/mapped/`, `data/metadata/` | 보류·제외 레코드, 연결 후보, 메타데이터·카탈로그 |
 | `logs/` | 정제 실행 로그(`wk05_*`) |
 | `docs/` | 수집·감사·설계·계획 문서 |
@@ -206,7 +207,7 @@ python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld
 | P10 | SPARQL | 미구현 |
 | P11 | 그래프 ML | 미구현 |
 | P12 | 그래프 병합·추론·GraphRAG | 미구현 |
-| P13 | 웹 UI·배포 | 미구현 |
+| P13 | 웹 UI·배포 | UI-V0 구현(브랜치 `ui-v0`, 9장): 장소 찾기·상세·원천 데이터·데이터 영역·홈·표시 기준. 배포는 미정 |
 
 ---
 
@@ -226,7 +227,28 @@ python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld
 | S3-B JSON-LD 보고서 | `docs/data_audit/s3b_jsonld_report_2026-11-04.md` |
 | 개발 로드맵 | `docs/planning/development_roadmap_2026-11-02.md` |
 | UI 설계 초안 | `docs/ui_design/ui_design_draft_2026-11-02.md` |
+| UI 설계 확정본(청사진·적용 명세) | `docs/ui_design/jdt-ui-blueprint.md`, `docs/ui_design/jdt-ui-handoff.md` |
+| UI-V0 개발 보고서·검수 캡처 | `docs/ui_design/ui_v0_report_2026-11-05.md`, `docs/ui_design/review/ui_v0/` |
 | 정제 규칙서 | `docs/cleaning_rules.md` |
 | P4 감사·조치 보고서 | `docs/data_audit/p4_full_compliance_audit_2026-10-13.md`, `p4_remediation_report_2026-10-13.md` |
 | 컬럼 명세·정제 결과 | `docs/data_design/column_dictionary/`, `docs/data_design/cleaning_results/` |
 | 수집 범위·이력 | `docs/data_acquisition/` |
+
+---
+
+## 9. 웹 UI(UI-V0)
+
+공식 계약 산출물을 화면 데이터로 만든 뒤 React 웹 앱으로 본다. 화면 데이터와 빌드 결과는 Git에 넣지 않으므로 클론마다 다시 만든다. 자세한 내용과 검증 결과는 [UI-V0 개발 보고서](docs/ui_design/ui_v0_report_2026-11-05.md)에 있다.
+
+```powershell
+py -I -X utf8 scripts/ui/build_ui_data.py          # 공식 계약 → data/export/ui/v0/{full,sample}
+py -I -X utf8 scripts/ui/check_ui_data.py          # 의미 검사(약 3분) → logs/ui_v0/ui_data_check.csv
+cd web
+npm ci --ignore-scripts                            # Node 20.19 이상(확인: Node 26.13.0)
+npm run dev                                        # http://localhost:5173
+npm test; npm run build; npm run e2e               # 단위 시험, 빌드, 브라우저 시험(시스템 Edge)
+```
+
+- 화면 데이터 검사 PASS 20, 단위 시험 26, 브라우저 시험 63(2026-11-05).
+- 표본 16곳으로 보려면 주소에 `?dataset=sample`을 붙인다(핸드오프 7장 인수 시험과 같은 장소).
+- 지도는 OpenFreeMap(키 없음)을 쓴다. 공급자는 `web/src/config.ts` 또는 `VITE_MAP_STYLE_URL`로 바꾼다. 비밀 키를 브라우저 코드에 넣지 않는다.
