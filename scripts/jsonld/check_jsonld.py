@@ -19,6 +19,7 @@ import copy
 import csv
 import gc
 import hashlib
+import io
 import json
 import logging
 import random
@@ -1283,15 +1284,23 @@ def regression(d, manifest):
         with open(ROOT / log, encoding="utf-8-sig", newline="") as f:
             res = Counter(x["result"] for x in csv.DictReader(f))
         out[name] = (r.returncode, dict(sorted(res.items())))
-    p4 = subprocess.run([sys.executable, "-I", "-X", "utf8", "scripts/clean/09_validate.py"], cwd=ROOT, capture_output=True,
-                        text=True, encoding="utf-8")
+    # P4 검증기는 추적 중인 로그에 결과를 쓴다. 설명 문구가 실행 환경(Git에 없는 전국 원천 유무)에 따라 달라지므로
+    # 검사가 추적 파일을 바꾸지 않도록 실행 전 바이트로 되돌리고, 판정은 이번 실행 결과로 한다.
+    p4_log = ROOT / "logs/wk05_validation.csv"
+    before = p4_log.read_bytes()
+    try:
+        p4 = subprocess.run([sys.executable, "-I", "-X", "utf8", "scripts/clean/09_validate.py"], cwd=ROOT,
+                            capture_output=True, text=True, encoding="utf-8")
+        p4_rows = list(csv.DictReader(io.StringIO(p4_log.read_bytes().decode("utf-8-sig"), newline="")))
+    finally:
+        p4_log.write_bytes(before)
     line = next((l for l in p4.stdout.splitlines() if l.startswith("합계")), "")
-    with open(ROOT / "logs/wk05_validation.csv", encoding="utf-8-sig", newline="") as f:
-        p4_res = Counter(r["result"] for r in csv.DictReader(f))
+    p4_res = Counter(r["result"] for r in p4_rows)
     out["P4 정제 검증"] = (p4.returncode, dict(sorted(p4_res.items())))
     ok = all(rc == 0 and "FAIL" not in res for rc, res in out.values()) and p4_res.get("PASS") == 20 and p4_res.get("BLOCKED") == 5
     record("J21", "P4·계약·산출물 검사 회귀 0", ok and not git_status("data/clean", "data/contract"),
-           f"(종료코드, 결과) {out}; P4 {line!r}(BLOCKED 5는 외부 근거가 필요한 기존 항목); data/clean·data/contract 변경 없음")
+           f"(종료코드, 결과) {out}; P4 {line!r}(BLOCKED 5는 외부 근거가 필요한 기존 항목, 추적 로그는 실행 전 바이트로 "
+           f"되돌림); data/clean·data/contract 변경 없음")
 
     from scripts.security import check_secrets as S
     secrets = S.load_secret_values()
