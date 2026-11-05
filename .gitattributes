@@ -17,3 +17,8 @@ data/contract/** -text
 
 # S3-A XML 산출물·스키마는 LF로 쓰고 manifest.json에 바이트 해시를 남기므로 변환하지 않는다.
 data/xml/** -text
+
+# S3-B JSON-LD 산출물·context는 LF·UTF-8(BOM 없음)로 쓰고 data/jsonld/manifest.json에 바이트 해시를 남기므로 변환하지 않는다.
+data/jsonld/** -text
+data/entities-draft.json -text
+data/entities.json -text
