@@ -22,3 +22,10 @@ data/xml/** -text
 data/jsonld/** -text
 data/entities-draft.json -text
 data/entities.json -text
+
+# S2-A~S3-B 검사 로그는 검사 스크립트가 LF로 쓰고, scripts/ui/build_ui_data.py가 그 바이트 해시를 화면 데이터(meta.json·quality.json)에 남긴다.
+# core.autocrlf=true인 클론에서 CRLF로 바뀌면 화면 데이터 해시가 PC마다 달라지므로 변환하지 않는다(저장소에는 LF로 들어 있다).
+logs/s2a_contract/** -text
+logs/s2b1_contract/** -text
+logs/s3a_xml/** -text
+logs/s3b_jsonld/** -text
