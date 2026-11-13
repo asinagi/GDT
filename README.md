@@ -37,7 +37,7 @@
 Windows PowerShell 기준이다. Python 3.12.1에서 확인했다.
 
 ```powershell
-git clone https://github.com/asinagi/JDT.git
+git clone https://github.com/asinagi/GDT.git JDT
 cd JDT
 git config core.hooksPath .githooks          # 필수: 비밀정보 차단 훅을 켠다(클론마다 한 번)
 
@@ -77,7 +77,7 @@ python -I -X utf8 scripts/security/check_secrets.py --tree HEAD    # 현재 커�
 python -I -X utf8 scripts/security/check_secrets.py --history      # 설치 의존성·생성물 없이 Git 이력만
 ```
 
-- 알려진 이력: 첫 커밋 `fcad983`부터 원격 `main`(2026-11-13 기준 `30edcfe`)까지 `.env`가 추적되어 있고, 그 안의 `TOUR_API_KEY`는 2026-11-13에도 쓰는 키와 같다. 통합 브랜치를 병합하면 `main` 트리에서는 `.env`가 빠지지만 과거 커밋에는 값이 그대로 남는다. 파일 삭제로는 해결되지 않으므로 키를 재발급(기존 키 폐기)해야 하며, 키 교체 전에는 공개 저장소로 푸시하지 않는다.
+- 알려진 이력: 첫 커밋 `fcad983`부터 통합 전 원격 `main`(`30edcfe`)까지 `.env`가 추적되어 있었다. 통합 트리에서는 `.env`를 제외하며 과거 커밋의 값은 남는다. 2026-11-13 사용자는 저장소를 비공개로 유지하고 기존 키는 추후 폐기·교체하기로 하면서 main 통합을 명시적으로 요청했다. 이번 통합은 키를 변경하지 않는다. 파일 삭제만으로 과거 노출이 해결되는 것은 아니며 키 교체는 남은 작업이다.
 
 ---
 
@@ -243,7 +243,7 @@ python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld
 
 ## 9. 웹 UI(UI-V0)
 
-**통합 상태(2026-11-13):** 이 실행 절차는 `integration/gdt-release`의 내용이다. 원격 `main`은 아직 `30edcfe`이며 UI가 포함되지 않았다. 노출된 키 폐기·재발급 확인 전에는 푸시·PR·main 병합을 하지 않는다. 아래 새 클론 절차는 통합 PR이 main에 병합된 뒤 팀원에게 전달한다. 검증 결과와 보류 사유는 [통합 보고서](docs/data_audit/release_integration_2026-11-13.md)에 있다.
+최신 `main`을 클론한 뒤 아래 절차로 UI를 실행한다. GitHub 저장소의 현재 이름은 `asinagi/GDT`이며, 명령에서 로컬 폴더를 `JDT`로 지정한다. 초기 검증 결과와 통합 결정은 [통합 보고서](docs/data_audit/release_integration_2026-11-13.md)에 있다.
 
 공식 계약 산출물(`data/contract/`)로 화면 데이터를 만든 뒤 React 웹 앱으로 본다. 화면 데이터(`data/export/ui/v0/`, 약 65MB·6,500여 개 파일)와 빌드 결과(`web/dist/`)는 Git에 넣지 않는다. 저장소에 있는 파일만으로 클론마다 같은 바이트로 다시 만들어진다. 자세한 설계와 검증은 [UI-V0 개발 보고서](docs/ui_design/ui_v0_report_2026-11-05.md)에 있다.
 
@@ -261,7 +261,7 @@ UI만 실행할 때는 2장의 가상환경·`pip install`과 `.env`(API 키)가
 ### 9.2 새 PC에서 실행(Windows PowerShell)
 
 ```powershell
-git clone https://github.com/asinagi/JDT.git
+git clone https://github.com/asinagi/GDT.git JDT
 cd JDT
 git config core.hooksPath .githooks     # 이 PC에서 커밋할 거라면 켠다(3장)
 cd web
