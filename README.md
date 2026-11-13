@@ -5,6 +5,7 @@
 - 현재 단계: P4 정제까지 동작한다. 2026-11-02 S1-A에서 군산 범위를 복구했다(TourAPI 330곳, 무장애 72곳). 결과는 [S1-A 완료 보고서](docs/data_audit/s1a_gunsan_scope_report_2026-11-02.md)에 있다.
 - 다음 단계: [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)의 S1-B(상세정보 수집, API 키 재발급 후)와 S2(데이터 계약)다.
 - 남은 데이터 공백: 무장애 상세 45곳, 반려동물 상세 216곳은 API로 받아야 한다(`data/review/detail_collection_targets.csv`).
+- **웹 UI만 실행하려면** [9장](#9-웹-uiui-v0)으로 바로 간다. Node.js와 Python만 있으면 되고 API 키나 Python 패키지 설치는 필요 없다.
 
 ---
 
@@ -22,6 +23,8 @@
 | `data/raw/` → `data/normalized/` → `data/filtered/gunsan/` → `data/clean/` | 원천 → 정규화 → 군산 추출 → 정제 |
 | `data/contract/` → `data/xml/`, `data/jsonld/`·`data/entities*.json` | 공식 계약 산출물 → XML, JSON-LD(context·매니페스트, 초안·전체) |
 | `scripts/ui/` → `data/export/ui/v0/` → `web/` | 웹 UI 화면 데이터 생성·검사(UI-V0) → 정적 JSON(Git 제외, 다시 만든다) → React 웹 앱(9장) |
+| `popup.html` | 축제 선택 팝업 시안(팀원 작업, 한 파일짜리 페이지, 9.5절) |
+| `data/무장애데이터`, `data/disabled_restaurant.json`, `data/disabled_restaurant_gunsan.csv` | 군산 무장애 음식점 243곳(팀원 작업, 같은 데이터의 세 형식). 계약·UI에는 아직 넣지 않았다. 검토 노트 `data/metadata/disabled_restaurant_gunsan_notes.md` |
 | `data/review/`, `data/mapped/`, `data/metadata/` | 보류·제외 레코드, 연결 후보, 메타데이터·카탈로그 |
 | `logs/` | 정제 실행 로그(`wk05_*`) |
 | `docs/` | 수집·감사·설계·계획 문서 |
@@ -72,7 +75,7 @@ Copy-Item .env.example .env                  # 그다음 .env에 발급받은 �
 python -I -X utf8 scripts/security/check_secrets.py --all
 ```
 
-- 알려진 이력: 첫 커밋 `fcad983`과 원격 `main`(`7e60719`)에 예전 `.env`가 들어 있다. 그 키는 재발급으로 폐기해야 하며, 키 교체 전에는 공개 저장소로 푸시하지 않는다.
+- 알려진 이력: 첫 커밋 `fcad983`부터 원격 `main`(2026-11-13 기준 `30edcfe`)까지 `.env`가 추적되어 있고, 그 안의 `TOUR_API_KEY`는 2026-11-13에도 쓰는 키와 같다. 통합 브랜치를 병합하면 `main` 트리에서는 `.env`가 빠지지만 과거 커밋에는 값이 그대로 남는다. 파일 삭제로는 해결되지 않으므로 키를 재발급(기존 키 폐기)해야 하며, 키 교체 전에는 공개 저장소로 푸시하지 않는다.
 
 ---
 
@@ -238,17 +241,62 @@ python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld
 
 ## 9. 웹 UI(UI-V0)
 
-공식 계약 산출물을 화면 데이터로 만든 뒤 React 웹 앱으로 본다. 화면 데이터와 빌드 결과는 Git에 넣지 않으므로 클론마다 다시 만든다. 자세한 내용과 검증 결과는 [UI-V0 개발 보고서](docs/ui_design/ui_v0_report_2026-11-05.md)에 있다.
+공식 계약 산출물(`data/contract/`)로 화면 데이터를 만든 뒤 React 웹 앱으로 본다. 화면 데이터(`data/export/ui/v0/`, 약 65MB·6,500여 개 파일)와 빌드 결과(`web/dist/`)는 Git에 넣지 않는다. 저장소에 있는 파일만으로 클론마다 같은 바이트로 다시 만들어진다. 자세한 설계와 검증은 [UI-V0 개발 보고서](docs/ui_design/ui_v0_report_2026-11-05.md)에 있다.
+
+UI만 실행할 때는 2장의 가상환경·`pip install`과 `.env`(API 키)가 필요 없다. 화면 데이터 생성기는 Python 표준 라이브러리만 쓴다.
+
+### 9.1 준비물(PC마다 한 번)
+
+| 도구 | 버전 | 확인 명령 |
+|---|---|---|
+| Git | 아무 버전 | `git --version` |
+| Node.js | **24 LTS 권장**. 22.22 이상 또는 26 이상(Node 20은 안 된다: react-router 8·vitest 5 요구) | `node --version` |
+| Python | 3.12 권장(3.10 이상). python.org 설치본의 `py` 런처 포함 | `py -3 --version` |
+| Microsoft Edge | Windows 기본 설치본 | 브라우저 시험(`npm run e2e`)에만 필요 |
+
+### 9.2 새 PC에서 실행(Windows PowerShell)
 
 ```powershell
-py -I -X utf8 scripts/ui/build_ui_data.py          # 공식 계약 → data/export/ui/v0/{full,sample}
-py -I -X utf8 scripts/ui/check_ui_data.py          # 의미 검사(약 3분) → logs/ui_v0/ui_data_check.csv
+git clone https://github.com/asinagi/JDT.git
+cd JDT
+git config core.hooksPath .githooks     # 이 PC에서 커밋할 거라면 켠다(3장)
 cd web
-npm ci --ignore-scripts                            # Node 20.19 이상(확인: Node 26.13.0)
-npm run dev                                        # http://localhost:5173
-npm test; npm run build; npm run e2e               # 단위 시험, 빌드, 브라우저 시험(시스템 Edge)
+npm ci --ignore-scripts                 # 의존성 설치(package-lock.json 그대로, 설치 스크립트 실행 안 함)
+npm run dev                             # 화면 데이터가 없으면 먼저 만든다(약 10초) → http://localhost:5173
 ```
 
-- 화면 데이터 검사 PASS 20, 단위 시험 26, 브라우저 시험 63(2026-11-05).
-- 표본 16곳으로 보려면 주소에 `?dataset=sample`을 붙인다(핸드오프 7장 인수 시험과 같은 장소).
+- 터미널에 `Local: http://localhost:5173/`이 나오면 브라우저로 연다. 홈에서 시작하고, 위쪽 **장소 찾기**에서 검색·필터·지도·상세를 본다. 끌 때는 터미널에서 `Ctrl+C`.
+- `npm run dev`·`npm run build`·`npm test`는 시작 전에 `web/scripts/ui-data.mjs`가 화면 데이터를 확인한다. 없거나 `git pull` 뒤 계약·생성기·입력이 바뀌었으면 Python으로 다시 만든다. 강제로 다시 만들 때는 `npm run data`, 확인만 할 때는 `npm run data:check`.
+- 표본 16곳만 보려면 `http://localhost:5173/places?dataset=sample`(핸드오프 7장 인수 시험과 같은 장소). `?dataset=full`로 되돌린다.
 - 지도는 OpenFreeMap(키 없음)을 쓴다. 공급자는 `web/src/config.ts` 또는 `VITE_MAP_STYLE_URL`로 바꾼다. 비밀 키를 브라우저 코드에 넣지 않는다.
+
+### 9.3 검사·시험
+
+```powershell
+# web 폴더에서
+npm test                                    # 단위 시험 26개
+npm run build                               # 형 검사 + 배포용 빌드(web/dist)
+npm run e2e                                 # 브라우저 시험 63개(시스템 Edge, 빌드 결과를 4173 포트로 띄운다)
+# 저장소 루트에서
+py -I -X utf8 scripts/ui/check_ui_data.py   # 화면 데이터 의미 검사 PASS 20(약 3분) → logs/ui_v0/ui_data_check.csv
+```
+
+- 2026-11-13 새 클론에서 확인: 의미 검사 PASS 20, 단위 시험 26, 브라우저 시험 63.
+- `npm run e2e`는 검수 캡처(`docs/ui_design/review/ui_v0/*.jpg`)를, 의미 검사는 `logs/ui_v0/ui_data_check.csv`를 다시 쓴다. 바꿀 생각이 없으면 커밋 전에 `git restore docs/ui_design/review/ui_v0 logs/ui_v0`로 되돌린다.
+
+### 9.4 문제 해결
+
+| 증상 | 해결 |
+|---|---|
+| `npm.ps1 파일을 로드할 수 없습니다`(PowerShell 실행 정책) | `npm.cmd ci --ignore-scripts`처럼 `npm.cmd`로 실행하거나, `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`를 한 번 실행한다 |
+| `npm ci`에서 `EBADENGINE`, 개발 서버가 뜨지 않음 | Node가 낮다. Node 24 LTS를 설치하고 새 터미널을 연다 |
+| `[ui-data] 화면 데이터를 만들 Python ... 을 찾지 못했다` | Python 3.12를 설치한다. 이미 있으면 `$env:JDT_PYTHON = "C:\경로\python.exe"` 뒤 다시 실행한다 |
+| 화면에 "자료 파일이 없습니다" | 화면 데이터가 없다. `web`에서 `npm run data`. `npx vite`로 직접 띄우면 확인 단계가 빠진다 |
+| "데이터 버전이 맞지 않아 표시하지 않습니다" | 화면 데이터가 웹 코드와 다른 계약 버전으로 만들어졌다. `npm run data` |
+| `Port 5173 is already in use` | 다른 개발 서버를 끄거나 `npm run dev -- --port 5174` |
+| 지도 자리에 "지도를 불러오지 못했습니다" | 지도 타일 서버(OpenFreeMap)에 닿지 못했다(인터넷·방화벽). 목록·상세는 그대로 쓴다 |
+| `npm run e2e`에서 Edge를 찾지 못함 | `npx playwright install chromium` 뒤 `$env:JDT_E2E_CHANNEL = "chromium"`으로 실행한다 |
+
+### 9.5 축제 팝업 시안(`popup.html`)
+
+저장소 루트의 `popup.html`은 팀원이 만든 축제 선택 팝업 시안이다(커밋 `30edcfe`). React 앱과 별개인 한 파일짜리 페이지라 브라우저로 바로 연다(`start popup.html`). "코스에 추가하기" 버튼의 `addCourse()`는 아직 안내창만 띄우며, 추천 가중치 연결은 남은 작업이다(파일 안 TODO).
