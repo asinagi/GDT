@@ -1,0 +1,86 @@
+column_name,meaning,data_type,example_value,k_role,null_ratio_nationwide,null_ratio_gunsan,notes
+source,원천 식별자,string,KOR_WITH_SERVICE2,Provenance,0.0,0.0,고정값
+source_id,TourAPI contentid,string,2568281,PK/Source ID,0.0,0.0,TourAPI와 직접 연결; 100% 고유
+name,원본 장소명,string,갈비스토리,서비스 속성,0.0,0.0,
+normalized_name,정규화 장소명,string,갈비스토리,MATCH 보조,0.0,0.0,
+address,원본 주소,string,전북특별자치도 군산시...,K3 도로명주소,0.0001,0.0,전국 1건 결측
+normalized_address,정규화 주소,string,전북특별자치도 군산시...,K3 도로명주소,0.0001,0.0,
+latitude,위도 WGS84,decimal,35.9679251522,K2 좌표,0.001,0.0,
+longitude,경도 WGS84,decimal,126.6982062510,K2 좌표,0.001,0.0,
+contenttypeid,콘텐츠 유형 숫자 코드,string,39,K5 분류,0.0,0.0,
+cat1,TourAPI 대분류 코드,string,A01,K5 분류,0.583,0.0,전국 58.3% 결측
+cat2,TourAPI 중분류 코드,string,A0101,K5 분류,0.583,0.0,
+cat3,TourAPI 소분류 코드,string,A01011300,K5 분류,0.583,0.0,
+lclsSystm1,KorWithService2 대분류,string,SH,K5 분류(보조),—,—,KorWithService2 전용 체계; cat1-3과 다름
+lclsSystm2,KorWithService2 중분류,string,SH06,K5 분류(보조),—,—,
+lclsSystm3,KorWithService2 소분류,string,SH060200,K5 분류(보조),—,—,
+normalized_category,정규화 분류,string,shopping,K5 분류,0.0,0.0,7개 값 (travel_course 없음)
+area_code,광역시도 코드,string,37,K1 행정구역,0.0,0.0,전국 0% 결측 (TourAPI보다 우수)
+sigungu_code,시군구 코드,string,2,K1 행정구역,0.0,0.0,area_code와 조합
+zipcode,우편번호,string,54093,서비스 속성,0.004,0.0,
+tel,전화번호,string,(없음),서비스 속성,1.0,1.0,전국 100% 결측
+first_image,대표 이미지 URL,string,https://tong.visitkorea.or.kr/...,서비스 속성,0.171,0.192,
+created_time,최초 등록 일시,string,20210928012320,K4 시간,0.0,0.0,YYYYMMDDHHmmss
+modified_time,최종 수정 일시,string,20260813160615,K4 시간,0.0,0.0,YYYYMMDDHHmmss
+detail_status,무장애 상세 수집 상태,string,fetched,—,0.0,0.0,fetched/not_collected/error; K1~K5 아님
+acc_wheelchair_raw,휠체어 접근 원문,string/null,(없음),서비스 속성,0.977,1.0,미수집시 null
+acc_wheelchair_available,휠체어 접근 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_exit_raw,출입구 무장애 원문,string/null,(없음),서비스 속성,0.927,0.962,
+acc_exit_available,출입구 무장애 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_elevator_raw,엘리베이터 원문,string/null,(없음),서비스 속성,0.970,1.0,
+acc_elevator_available,엘리베이터 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_parking_raw,장애인 주차 원문,string/null,(없음),서비스 속성,0.932,0.962,
+acc_parking_available,장애인 주차 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_restroom_raw,장애인 화장실 원문,string/null,(없음),서비스 속성,0.940,0.962,
+acc_restroom_available,장애인 화장실 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_route_raw,이동 경로 원문,string/null,(없음),서비스 속성,0.918,0.923,
+acc_route_available,이동 경로 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_room_raw,장애인 객실 원문,string/null,(없음),서비스 속성,0.996,1.0,
+acc_room_available,장애인 객실 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_ticketoffice_raw,매표소 원문,string/null,(없음),서비스 속성,0.999,1.0,
+acc_ticketoffice_available,매표소 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_promotion_raw,홍보물 원문,string/null,(없음),서비스 속성,1.0,1.0,
+acc_promotion_available,홍보물 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_braileblock_raw,점자블록 원문,string/null,(없음),서비스 속성,0.985,0.962,
+acc_braileblock_available,점자블록 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_brailepromotion_raw,점자 홍보물 원문,string/null,(없음),서비스 속성,0.993,0.962,
+acc_brailepromotion_available,점자 홍보물 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_audioguide_raw,오디오 가이드 원문,string/null,(없음),서비스 속성,0.994,1.0,
+acc_audioguide_available,오디오 가이드 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_videoguide_raw,영상 가이드 원문,string/null,(없음),서비스 속성,1.0,1.0,
+acc_videoguide_available,영상 가이드 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_signguide_raw,수어 가이드 원문,string/null,(없음),서비스 속성,1.0,1.0,
+acc_signguide_available,수어 가이드 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_guidesystem_raw,안내 시스템 원문,string/null,(없음),서비스 속성,1.0,0.962,
+acc_guidesystem_available,안내 시스템 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_guidehuman_raw,인적 안내 원문,string/null,(없음),서비스 속성,0.996,1.0,
+acc_guidehuman_available,인적 안내 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_helpdog_raw,안내견 원문,string/null,(없음),서비스 속성,0.991,1.0,
+acc_helpdog_available,안내견 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_blindhandicapetc_raw,시각 장애 기타 원문,string/null,(없음),서비스 속성,0.996,1.0,
+acc_blindhandicapetc_available,시각 장애 기타 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_hearinghandicapetc_raw,청각 장애 기타 원문,string/null,(없음),서비스 속성,0.999,1.0,
+acc_hearinghandicapetc_available,청각 장애 기타 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_hearingroom_raw,청각 장애 객실 원문,string/null,(없음),서비스 속성,1.0,1.0,
+acc_hearingroom_available,청각 장애 객실 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_auditorium_raw,공연장 원문,string/null,(없음),서비스 속성,0.995,1.0,
+acc_auditorium_available,공연장 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_publictransport_raw,대중교통 원문,string/null,(없음),서비스 속성,0.980,1.0,
+acc_publictransport_available,대중교통 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_stroller_raw,유모차 원문,string/null,(없음),서비스 속성,0.986,1.0,
+acc_stroller_available,유모차 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_lactationroom_raw,수유실 원문,string/null,(없음),서비스 속성,0.984,1.0,
+acc_lactationroom_available,수유실 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_babysparechair_raw,유아 의자 원문,string/null,(없음),서비스 속성,0.994,1.0,
+acc_babysparechair_available,유아 의자 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_infantsfamilyetc_raw,영유아 가족 기타 원문,string/null,(없음),서비스 속성,0.990,0.962,
+acc_infantsfamilyetc_available,영유아 가족 기타 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_handicapetc_raw,장애 기타 원문,string/null,(없음),서비스 속성,0.984,0.962,
+acc_handicapetc_available,장애 기타 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+acc_bigprint_raw,큰활자 자료 원문,string/null,(없음),서비스 속성,1.0,1.0,
+acc_bigprint_available,큰활자 자료 유무,bool/null,True/False/None,서비스 속성,0.898,0.923,
+K1_name,(임시) 정규화 장소명 복사,string,갈비스토리,—,0.0,0.0,K1 아님; 구 임시 컬럼
+K2_address,(임시) address 복사,string,전북특별자치도...,—,0.0001,0.0,구 임시 컬럼
+K3_latitude,(임시) latitude 복사,decimal,35.9679...,—,0.001,0.0,구 임시 컬럼
+K4_longitude,(임시) longitude 복사,decimal,126.698...,—,0.001,0.0,구 임시 컬럼
+K5_category,(임시) normalized_category 복사,string,shopping,—,0.0,0.0,구 임시 컬럼

@@ -1,0 +1,10 @@
+﻿path,status,rows_before,rows_after,columns_added,columns_removed,changed_cells,cause
+data/contract/legacy/canonical_place_id_map.csv,ADDED,,98,legacy_canonical_place_id;legacy_match_status;legacy_source_count;source_record_key;place_id;correspondence;candidate_id;identity_decision;note,,새 파일,M9 신규: 구형 canonical_place_id → 공식 장소 대응표
+data/contract/manifest.json,MODIFIED,,,,,"바뀐 최상위 키 ['migration_steps', 'outputs']","M9: 출력에 구형 ID 대응표 추가, migration_steps에 M9"
+data/filtered/gunsan/accessibility_gunsan.csv,MODIFIED,72,72,ldong_regn_cd;ldong_signgu_cd,,area_code 46; sigungu_code 46,"M8: 정규화 행을 그대로 복사하는 군산 필터본 재생성(같은 변경이 군산 46행에 적용, 열 2개 추가)"
+data/filtered/gunsan/filter_manifest.json,MODIFIED,,,,,바뀐 최상위 키 ['generated_at'],M8 필터 재실행: generated_at 날짜만 바뀜
+data/mapped/README.md,ADDED,,,,,새 문서,M9 신규: 구형 산출물 안내
+data/metadata/accessibility_metadata.json,MODIFIED,,,,,"바뀐 최상위 키 ['area_distribution_top20', 'columns', 'detail_collection_status', 'detail_status_distribution', 'known_missing_fields', 'ldong_regn_distribution_top20', 'missing_counts', 'normalization_rules', 'notes', 'region_code_empty_counts']","M8 메타데이터 재생성: 열 목록, 체계별 지역 분포, 결측 집계를 표준 열 이름으로, 2026-10-13 이후 상세 수집(979→1,003) 반영. dataset_id·retrieved_at 유지"
+data/metadata/datasets.csv,MODIFIED,7,7,,,notes 1,M8: 무장애 정규화본 SHA-256 기록 갱신(무장애 행 notes만)
+data/normalized/accessibility_normalized.csv,MODIFIED,9629,9629,ldong_regn_cd;ldong_signgu_cd,,"area_code 5,637; sigungu_code 5,637","M8 지역코드 분리: 구 지역코드가 빈 5,637행의 area_code·sigungu_code에 들어 있던 법정동 코드를 빈 값으로, 법정동 코드는 ldong_regn_cd·ldong_signgu_cd 열에 원천 값 그대로"
+data/review/accessibility_review.csv,MODIFIED,0,0,ldong_regn_cd;ldong_signgu_cd,,,M8: 입력 열을 따르는 빈 검토 파일의 헤더에 열 2개 추가(데이터 행 0)

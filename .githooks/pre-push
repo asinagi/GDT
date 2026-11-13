@@ -1,0 +1,10 @@
+#!/bin/sh
+# JDT pre-push: 푸시할 새 커밋에 .env 파일, 로컬 .env의 실제 키 값, 교안 PDF가 있으면 푸시를 막는다.
+# Git이 넘겨주는 인자: $1 원격 이름, $2 원격 URL. 표준입력: 푸시할 ref 목록.
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+. "$ROOT/.githooks/_python.sh"
+if [ -z "$JDT_PY" ]; then
+  echo "[차단] 비밀정보 검사에 필요한 Python을 찾지 못해 푸시를 멈췄습니다." >&2
+  exit 1
+fi
+exec $JDT_PY -I -X utf8 "$ROOT/scripts/security/check_secrets.py" --pre-push "$1" "$2"

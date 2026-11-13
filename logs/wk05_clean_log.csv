@@ -1,0 +1,10 @@
+﻿run_at,script_version,dataset,input_rows,clean_rows,review_rows,routable_rows,pk_missing,coord_error,time_error,note
+2026-11-04T11:25:23,2.0.0,Beopjeongdong(reference),20561,20561,0,,0,0,0,참조 데이터; 군산=140; 장소 건수 미포함
+2026-11-04T11:25:23,2.0.0,TourAPI,330,330,0,,0,0,0,
+2026-11-04T11:25:23,2.0.0,Accessibility,72,72,0,,0,0,0,
+2026-11-04T11:25:23,2.0.0,Foodservice,18404,5975,12429,5967,0,8,0,폐업제외=12051; 업종스코프밖=378; 중복=0; 좌표결측(보존·보류)=8; 좌표이상(보존·보류)=0; 위치계산가능=5967; 일괄갱신시각행=3423
+2026-11-04T11:25:23,2.0.0,PetTour,115,114,1,,1,0,0,원천에 시간 속성 없음; 군산 범위 밖 조회 결과 1건은 review
+2026-11-04T11:25:23,2.0.0,Parking,176,176,0,175,0,1,0,coord_missing=1; disabled_parking_unknown=2; paid_but_fee_missing=2; road_name_split_suspected=18; same_address_and_coord_as_other_lot=6; source_id_collision=8
+2026-11-04T11:25:23,2.0.0,DetailTargets,330,0,261,,0,0,0,무장애상세미수집=45(detailWithTour2); 반려동물미조회=216(detailPetTour2); 예상호출=261; API 호출 안 함
+2026-11-04T11:25:23,2.0.0,TouristSpotsAll(check),500,0,500,,0,0,0,"중복=499; 신규(군산외)=1; 신규(군산)=0; 군산행=1; 기존대비속성변경=12; K1={'EXACT': 178, 'PARTIAL': 305, 'MISSING': 16, 'UNMATCHED': 1}; 원천시군구코드대조={'agree': 478, 'not_comparable': 20, 'disagree': 2}; 장소 정제결과에 미추가"
+2026-11-04T11:25:23,2.0.0,LinkCandidates,192,0,8499,,0,0,0,"근접주차후보=8499(반경300m,최대3); 후보보유_관광지=202; 후보보유_음식점=3711; K1재확인={'AMBIGUOUS/same_sigungu_only': 1, 'CONFIRMED/not_comparable': 1, 'CONFIRMED/same_code': 103, 'CONFIRMED/same_sigungu_only': 37, 'HIGH_CONFIDENCE/same_sigungu_only': 40, 'NO_MATCH/not_comparable': 4, 'REVIEW/same_sigungu_only': 6}"

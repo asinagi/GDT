@@ -1,0 +1,126 @@
+﻿evaluation_id,subject_record,target_source,evaluation_state,outcome,candidate_count_recorded,method,legacy_mapping_status,legacy_candidate_status,legacy_source,legacy_recorded_on,note
+96b109b0e5eec93f,tourapi:1305903,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+1031348afc5e63b5,tourapi:133561,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_sim_0.73+distance_2m,REVIEW,REVIEW,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+e3f957bd50b0a3c1,tourapi:134446,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+e58b2128b099b413,tourapi:1603190,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+4375db6cf3106aba,tourapi:1827859,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+8a0df344a78d80ee,tourapi:1947071,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_3m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+7b9eb93034d6cf83,tourapi:1947093,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+c6f49725c97e73f5,tourapi:1985787,foodservice,EVALUATED,NO_CANDIDATE,0,"best_score_72_below_threshold(sim=0.50,dist=13m)",NO_MATCH,NO_MATCH,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+14d7b1679b73385c,tourapi:2010167,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+fe6e9d5c5f69b4a0,tourapi:2010199,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+9cde2bcf385e3dac,tourapi:2568281,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+49e4a3b22a9dc661,tourapi:2568526,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_5m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+ea5b9ca7e5c056de,tourapi:2568658,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+48eed0a873d455d0,tourapi:2568701,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_1m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+48946259783bf6fe,tourapi:2568724,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+38f51766bbda426c,tourapi:2568757,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+e35f505b93c2ad4e,tourapi:2568786,foodservice,EVALUATED,CANDIDATE_FOUND,1,"name_exact+distance_2m+ambiguous(2nd_score=100,name=새만금횟집)",AMBIGUOUS,AMBIGUOUS,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,구형 파일 기준 2순위 후보가 같은 점수였으나 그 후보는 기록되지 않음
+8f42fc8c3f1e508e,tourapi:2568918,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_14m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+d133ce45bc9ddfa8,tourapi:2568920,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_4m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+abe3969d91f21673,tourapi:2568939,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+8e91be2c3051faec,tourapi:2568965,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+49dd38125fe71043,tourapi:2568973,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+4d2e8f9a308f1d60,tourapi:2568982,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+d2b70140c3b95e6a,tourapi:2569040,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+80ef9d7109b41c5c,tourapi:2569106,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_4m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+11d9d2da8527cdff,tourapi:2569127,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+b373bf3b423cab4c,tourapi:2569129,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+03cb6f31f8c05e96,tourapi:2569143,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+ae25cfe151265514,tourapi:2580454,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+9dccb8fcb00da539,tourapi:2580455,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_2m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+a92893ac5cd8edfa,tourapi:2580459,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+7df5fdc0f11ad849,tourapi:2580478,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+1bde1337bf6bc667,tourapi:2580486,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+18f966e31677f944,tourapi:2616289,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+b3d55b06951f72c9,tourapi:2616290,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_5m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+abae45d8f6dd1d24,tourapi:2738819,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+71c503ad4810248a,tourapi:2743284,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+0d62fe61d981b6fa,tourapi:2748797,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+c5e52bf532682cc8,tourapi:2752485,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_6m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+8ae3da92cedb82de,tourapi:2774043,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_12m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+0a3e999941addbb6,tourapi:2778087,foodservice,EVALUATED,CANDIDATE_FOUND,1,proximity_latin_name:dist_5m+possible_transliteration(엠씨엘),REVIEW,REVIEW,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+ae476f30fd9008a1,tourapi:2778090,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_251m,HIGH_CONFIDENCE_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+c8b5460eda102223,tourapi:2778092,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_4m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+a2743307ccc50b90,tourapi:2778843,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+a2977995ef67952c,tourapi:2778852,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_30m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+541be61090424965,tourapi:2778895,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_6m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+99a62ad3cf8e810e,tourapi:2783366,foodservice,EVALUATED,NO_CANDIDATE,0,"best_score_72_below_threshold(sim=0.50,dist=5m)",NO_MATCH,NO_MATCH,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+925ca7c261464d25,tourapi:2788157,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+8ad64bf8b1905c11,tourapi:2809293,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+4c7ec7d279f5a524,tourapi:2810866,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+92ebacf98156f39f,tourapi:2811482,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+87e9113634b2e0a4,tourapi:2864910,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+e3eaa3b525a10d28,tourapi:2866882,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_22m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+b3b7f364ffe7044f,tourapi:2866903,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_sim_0.65+distance_5m,REVIEW,REVIEW,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+6e7236d53cf9d6af,tourapi:2866921,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+0a87af3e40bda410,tourapi:2866942,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_6m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+e9fa6011b719bccb,tourapi:2866966,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_11m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+5d02d6e82ccbaae3,tourapi:2866984,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_6m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+0ff076c7b82bd11b,tourapi:2867007,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_sim_0.75+distance_5m,REVIEW,REVIEW,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+a437dd23b775a4d7,tourapi:2867023,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_5m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+434e135ea8559d01,tourapi:2871087,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+cf0acff34c9a1bbc,tourapi:2871145,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_5m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+53695d0e50453e46,tourapi:2877149,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_7m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+cedfdd5b22168513,tourapi:2877157,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_sim_0.75+distance_56m,REVIEW,REVIEW,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+2db1309493ec7c77,tourapi:2877165,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_5m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+7c18570c5180786e,tourapi:2877171,foodservice,EVALUATED,NO_CANDIDATE,0,"best_score_61_below_threshold(sim=0.50,dist=90m)",NO_MATCH,NO_MATCH,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+304fcca15d7be9dc,tourapi:2877177,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_sim_0.75+distance_5m,REVIEW,REVIEW,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+61470a4a5ce0d59e,tourapi:2877189,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_5m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+d93b42ad1b1d9b97,tourapi:2877195,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_sim_0.81+distance_51m,HIGH_CONFIDENCE_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+bf511238f9e7c811,tourapi:2891300,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_18m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+d5ffe37f60a60d4b,tourapi:2891312,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_6m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+9aacdb56491621ad,tourapi:2902216,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+f01fcd335dd19a89,tourapi:2902297,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+3a7ab99ab55ac8d1,tourapi:2904335,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+9eb2d570975d2df0,tourapi:2904356,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+914e1efc66088382,tourapi:2904934,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+2ade9e6447047409,tourapi:2904967,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+d8fefb89292ea642,tourapi:2904982,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+d3f61dd943e5b20a,tourapi:2905022,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+6d97d97a5ef3ba70,tourapi:2905077,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+178bd9ee48c33223,tourapi:2905089,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+852bbe14c1ff0f78,tourapi:2907300,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+9686f6c6fc06636a,tourapi:2907325,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+2904895d867c7f78,tourapi:2907442,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+81e30732e88ba914,tourapi:2907446,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+473f195650acbfbb,tourapi:2923482,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_5m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+7d55d6b003a29303,tourapi:2923504,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+50c82ace22f535f3,tourapi:2923530,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+d8e0721eddb2cb49,tourapi:2923605,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+c67ec90fb1ea432f,tourapi:2923627,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+c9a5275ae2592443,tourapi:2923690,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+5c322e48be8aab1e,tourapi:2923711,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+491b2710cdaedd11,tourapi:2923752,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+f464df97976831cc,tourapi:2923780,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+2c5665621386321c,tourapi:2923809,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+b2c5bd0dd556781d,tourapi:2923854,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+df1b1d984972683d,tourapi:2923881,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+55b8b238ceb6ac30,tourapi:2924657,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+353828e486e70cdf,tourapi:2924673,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+4ba64581e726d299,tourapi:2924710,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+a1cca31948da61ee,tourapi:2924730,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+f3e4a7b53a352efe,tourapi:2924748,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+0fa57dd46d311fca,tourapi:2924762,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+7dabda843a95e75d,tourapi:2924930,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+69e078f184b8c542,tourapi:2925121,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+684dbe6a25568a47,tourapi:2925372,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+5667c06c55066505,tourapi:2925571,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+4670e4c6e54c1369,tourapi:2929407,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+2f2801c3069c1f62,tourapi:2929425,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+a8347464e2b7c565,tourapi:2929521,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+3164e364162af61d,tourapi:2929595,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+909faa75e38aaa50,tourapi:2929734,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+7e7c504473220269,tourapi:2929854,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+958e4c6d423d097c,tourapi:2929910,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+f3851b5a3d4c7258,tourapi:3355966,foodservice,EVALUATED,NO_CANDIDATE,0,"best_score_72_below_threshold(sim=0.57,dist=48m)",NO_MATCH,NO_MATCH,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+c813e6bf067389ff,tourapi:3356579,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+885b39af1c99b594,tourapi:4089151,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+7154c8494ffc6a44,tourapi:685143,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+950f9ab4d2b92e64,tourapi:854442,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+5a1442c04f944a37,tourapi:854516,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+35d4cbece6f44950,tourapi:854679,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+b19087838a29efd4,tourapi:854727,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_1m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,
+20c6d91da3fef0c7,tourapi:854837,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+669fd1f3d2b2c5eb,tourapi:854883,foodservice,NOT_EVALUATED,,,,,,,,S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음
+5b99c92bc783be0c,tourapi:854916,foodservice,EVALUATED,CANDIDATE_FOUND,1,name_exact+distance_1m,EXACT_MATCH,HIGH_CONFIDENCE,data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv,2026-10-06,

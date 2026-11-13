@@ -1,0 +1,1004 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE jdtData SYSTEM "schema/jdt_places.dtd">
+<jdtData xmlns="urn:jdt:place-data:1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:jdt:place-data:1.0 schema/jdt_places.xsd" contractVersion="1.0.1" scope="sample" contractManifestSha256="f9fcf29046b9f9fe4c1003596ebee2dc3ae9bd43290e9526af3af428bdeba102">
+  <!-- JDT 군산 장소 데이터(표본). 공식 입력 data/contract/(계약 v1.0.1, 매니페스트 SHA-256 f9fcf29046b9…). 생성 py -I -X utf8 scripts/xml/build_xml.py. 손으로 고치지 않는다. -->
+  <sources>
+    <source code="tourapi" dataset="TOURAPI-KR-20261006" cleanFile="data/clean/tour_spots.csv" idPattern="\d+" role="ANCHOR"/>
+    <source code="accessibility" dataset="ACCESSIBILITY-KR-20261007" cleanFile="data/clean/accessibility.csv" idPattern="\d+" role="ATTRIBUTE" attachesTo="tourapi"/>
+    <source code="pettour" dataset="TOURAPI-GUNSAN-PET-20261006" cleanFile="data/clean/pet_tour.csv" idPattern="\d+" role="ATTRIBUTE" attachesTo="tourapi"/>
+    <source code="foodservice" dataset="FOODSERVICE-KR-20261006" cleanFile="data/clean/foodservice.csv" idPattern="\d{16}" role="ANCHOR"/>
+    <source code="parking" dataset="PARKING-GUNSAN-20260417" cleanFile="data/clean/parking.csv" idPattern="PARK-\d{4}" role="ANCHOR"/>
+  </sources>
+  <sampleSelection>
+    <selected place="P-foodservice-1973001002173391">좌표가 없어 근접 주차 판정이 NOT_COLLECTED(PARKING_NOT_ROUTABLE)인 장소</selected>
+    <selected place="P-foodservice-1989001002173857">Foodservice 반려동물 값(PET_OUTIN_YN)의 의미 미검증으로 INDETERMINATE인 업소</selected>
+    <selected place="P-foodservice-1999001002176924">이름에 &amp;와 괄호가 든 장소(XML·HTML 이스케이프 확인)</selected>
+    <selected place="P-foodservice-2008001002180648">복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 Foodservice 업소. 공식 마스터에서는 병합하지 않은 별도 장소</selected>
+    <selected place="P-foodservice-2008001002180707">동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 Foodservice 업소. 공식 마스터에서는 병합하지 않은 별도 장소</selected>
+    <selected place="P-parking-PARK-0040">근접 관계 1순위 대상 주차장(운영시간은 INDETERMINATE)</selected>
+    <selected place="P-parking-PARK-0090">근접 관계 3순위 대상 주차장(운영시간은 INDETERMINATE)</selected>
+    <selected place="P-parking-PARK-0162">근접 관계 2순위 대상 주차장(운영시간은 INDETERMINATE)</selected>
+    <selected place="P-tourapi-1034132">반려동물 조회 결과 정보 없음(PET_NO_DATA). 동반 불가가 아니라 NO_INFORMATION</selected>
+    <selected place="P-tourapi-129509">300m 안 공영주차장 후보 3곳(좌표계 미확인이라 INDETERMINATE)이 있는 TourAPI 장소</selected>
+    <selected place="P-tourapi-1305903">범위 복구로 추가돼 매칭을 평가하지 않은(NOT_EVALUATED) TourAPI 음식점</selected>
+    <selected place="P-tourapi-1624685">무장애·반려동물 원천이 같은 contentid로 함께 연결된 TourAPI 장소(원천 레코드 3개)</selected>
+    <selected place="P-tourapi-2568786">복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 TourAPI 음식점</selected>
+    <selected place="P-tourapi-2569129">동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 TourAPI 음식점</selected>
+    <selected place="P-tourapi-2605528">반려동물 동반 MET·전 구역(ALL_AREAS)</selected>
+    <selected place="P-tourapi-2606117">반려동물 동반 MET·일부 구역(PARTIAL_AREAS). 전 구역(ALL_AREAS) 요구를 만족하지 않는다</selected>
+  </sampleSelection>
+  <conditionCatalog>
+    <condition name="ACCESSIBILITY.audioguide" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.auditorium" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.babysparechair" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.bigprint" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.blindhandicapetc" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.braileblock" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.brailepromotion" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.elevator" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.exit" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.guidehuman" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.guidesystem" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.handicapetc" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.hearinghandicapetc" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.hearingroom" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.helpdog" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.infantsfamilyetc" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.lactationroom" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.parking" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.promotion" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.publictransport" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.restroom" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.room" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.route" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.signguide" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.stroller" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.ticketoffice" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.videoguide" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="ACCESSIBILITY.wheelchair" group="ACCESSIBILITY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="ACC_NOT_IN_SOURCE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장은 방문 목적지가 아니다. 장애인 주차구역은 주차장 속성(disabled_parking)이다</excluded>
+    </condition>
+    <condition name="PET_ACCOMPANY" group="PET_ACCOMPANY">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="PET_NOT_QUERIED" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice"/>
+      <excluded placeType="parking">반려동물 동반은 방문 목적지의 조건이다</excluded>
+    </condition>
+    <condition name="PUBLIC_PARKING_WITHIN_300M" group="PUBLIC_PARKING_WITHIN_300M">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="PARKING_NOT_ROUTABLE" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="PARKING_NOT_ROUTABLE" defaultRule="NO_OBSERVATION"/>
+      <excluded placeType="parking">주차장 자신에게 근접 주차장 조건을 적용하지 않는다</excluded>
+    </condition>
+    <condition name="OPERATING_HOURS" group="OPERATING_HOURS">
+      <appliesTo placeType="tourapi" defaultStatus="NOT_COLLECTED" defaultReason="HOURS_NO_SOURCE_FIELD" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="foodservice" defaultStatus="NOT_COLLECTED" defaultReason="HOURS_NO_SOURCE_FIELD" defaultRule="NO_OBSERVATION"/>
+      <appliesTo placeType="parking" defaultStatus="NOT_COLLECTED" defaultReason="HOURS_NO_SOURCE_FIELD" defaultRule="NO_OBSERVATION"/>
+    </condition>
+  </conditionCatalog>
+  <sourceRecords count="29">
+    <sourceRecord id="accessibility:1305903" source="accessibility" sourceId="1305903" lifecycle="PRESENT" cleanRowSha1="9eb068fa3432bc174f9e9c54b890ac8c9a7097f1">
+      <name>등대로</name>
+    </sourceRecord>
+    <sourceRecord id="accessibility:1624685" source="accessibility" sourceId="1624685" lifecycle="PRESENT" cleanRowSha1="5d86aa9c59d97eaac21fefbef8363b535f108b6b">
+      <name>금강호 관광지</name>
+    </sourceRecord>
+    <sourceRecord id="accessibility:2568786" source="accessibility" sourceId="2568786" lifecycle="PRESENT" cleanRowSha1="9c5b8132835888be2fab684f011d1b309e72fcdd">
+      <name>새만금횟집</name>
+    </sourceRecord>
+    <sourceRecord id="accessibility:2605528" source="accessibility" sourceId="2605528" lifecycle="PRESENT" cleanRowSha1="34aac394727f2b1f31669662966a392d86c3b94e">
+      <name>경암동 철길마을</name>
+    </sourceRecord>
+    <sourceRecord id="accessibility:2606117" source="accessibility" sourceId="2606117" lifecycle="PRESENT" cleanRowSha1="f0f187379b3fccfa067c855c186ce71d03cb3c31">
+      <name>금강습지생태공원</name>
+    </sourceRecord>
+    <sourceRecord id="foodservice:1973001002173391" source="foodservice" sourceId="1973001002173391" lifecycle="PRESENT" cleanRowSha1="e388258dfb8d6cfb7758ac42c208be0e8a77ace8">
+      <name>충남옥</name>
+    </sourceRecord>
+    <sourceRecord id="foodservice:1989001002173857" source="foodservice" sourceId="1989001002173857" lifecycle="PRESENT" cleanRowSha1="63542c337fb187011593d008ecaeac7c26dfafdc">
+      <name>발렌타인</name>
+    </sourceRecord>
+    <sourceRecord id="foodservice:1999001002176924" source="foodservice" sourceId="1999001002176924" lifecycle="PRESENT" cleanRowSha1="38cff33e0c98e5d0e2f6791b9bf3c9acab2e9f36">
+      <name>씨앤와이컴퍼니(C&amp;Y COMPANY)</name>
+    </sourceRecord>
+    <sourceRecord id="foodservice:2008001002180648" source="foodservice" sourceId="2008001002180648" lifecycle="PRESENT" cleanRowSha1="e2de398c80f2ce08b5c964a14da5f73c6ea4f508">
+      <name>새만금횟집</name>
+    </sourceRecord>
+    <sourceRecord id="foodservice:2008001002180707" source="foodservice" sourceId="2008001002180707" lifecycle="PRESENT" cleanRowSha1="462f40cbe4af7a1ecd85c3b16db8947b6a30e752">
+      <name>해송</name>
+    </sourceRecord>
+    <sourceRecord id="parking:PARK-0040" source="parking" sourceId="PARK-0040" naturalId="307-2-000031" lifecycle="PRESENT" cleanRowSha1="9a462faf9c32073a28bde5492420c37ba62dbc83">
+      <name>삼학동 1</name>
+    </sourceRecord>
+    <sourceRecord id="parking:PARK-0090" source="parking" sourceId="PARK-0090" naturalId="307-2-000081" lifecycle="PRESENT" cleanRowSha1="e679cda8f5e32ca0e3b0666dd4a9295e4d081339">
+      <name>월명동 11</name>
+    </sourceRecord>
+    <sourceRecord id="parking:PARK-0162" source="parking" sourceId="PARK-0162" naturalId="307-1-000026" lifecycle="PRESENT" cleanRowSha1="e9164a0c47cbf32746fbd6311c27aff412c54966">
+      <name>월명동 2</name>
+    </sourceRecord>
+    <sourceRecord id="pettour:1034132" source="pettour" sourceId="1034132" lifecycle="PRESENT" cleanRowSha1="90ad1785e788f28f494b145fb76310421c80d9c9">
+      <name>[군산 구불길] 구불1길 비단강길</name>
+    </sourceRecord>
+    <sourceRecord id="pettour:1624685" source="pettour" sourceId="1624685" lifecycle="PRESENT" cleanRowSha1="7ecf388b751691ed03d5e450e6def294972bf8d6">
+      <name>금강호 관광지</name>
+    </sourceRecord>
+    <sourceRecord id="pettour:2568786" source="pettour" sourceId="2568786" lifecycle="PRESENT" cleanRowSha1="e886172ae39244359938d776e26fcd629c4f2d57">
+      <name>새만금횟집</name>
+    </sourceRecord>
+    <sourceRecord id="pettour:2569129" source="pettour" sourceId="2569129" lifecycle="PRESENT" cleanRowSha1="8e7b2e317280504c35018b038c3c6f1757a007c7">
+      <name>해송</name>
+    </sourceRecord>
+    <sourceRecord id="pettour:2605528" source="pettour" sourceId="2605528" lifecycle="PRESENT" cleanRowSha1="0139a254a988305bc743faa1bba0a1661e62fe38">
+      <name>경암동 철길마을</name>
+    </sourceRecord>
+    <sourceRecord id="pettour:2606117" source="pettour" sourceId="2606117" lifecycle="PRESENT" cleanRowSha1="56660636229fc7aa7b47ed94e951e28876344709">
+      <name>금강습지생태공원</name>
+    </sourceRecord>
+    <sourceRecord id="pettour:2743296" source="pettour" sourceId="2743296" lifecycle="OUT_OF_SCOPE">
+      <name>새만금무궁화공원</name>
+      <exclusion reason="SCOPE_out_of_gunsan" evidenceFile="data/review/pet_tour_review.csv">조회 결과 pet_data_status=NO_DATA; 연결 대상 TourAPI 장소가 군산 범위 밖</exclusion>
+    </sourceRecord>
+    <sourceRecord id="tourapi:1034132" source="tourapi" sourceId="1034132" lifecycle="PRESENT" cleanRowSha1="f530af418f5b9af4ddb7e794fd45f0666d346275">
+      <name>[군산 구불길] 구불1길 비단강길</name>
+    </sourceRecord>
+    <sourceRecord id="tourapi:129509" source="tourapi" sourceId="129509" lifecycle="PRESENT" cleanRowSha1="d5c120add4c6184da6fb8073f53a46ac6b18a486">
+      <name>동국사(군산)</name>
+    </sourceRecord>
+    <sourceRecord id="tourapi:1305903" source="tourapi" sourceId="1305903" lifecycle="PRESENT" cleanRowSha1="2dd6fe28b84a086fef8cea3891eea98df15e6961">
+      <name>등대로</name>
+    </sourceRecord>
+    <sourceRecord id="tourapi:1624685" source="tourapi" sourceId="1624685" lifecycle="PRESENT" cleanRowSha1="cb0a7d870dbf8ffaeb387b6dd9b61ec176b7e567">
+      <name>금강호 관광지</name>
+    </sourceRecord>
+    <sourceRecord id="tourapi:2568786" source="tourapi" sourceId="2568786" lifecycle="PRESENT" cleanRowSha1="17a773c95b4900456fda2a18badff5195a5eaab0">
+      <name>새만금횟집</name>
+    </sourceRecord>
+    <sourceRecord id="tourapi:2569129" source="tourapi" sourceId="2569129" lifecycle="PRESENT" cleanRowSha1="7445ccb670f6c338ae7dc78409ce5a1f4d22d150">
+      <name>해송</name>
+    </sourceRecord>
+    <sourceRecord id="tourapi:2605528" source="tourapi" sourceId="2605528" lifecycle="PRESENT" cleanRowSha1="4ddcf6c9b9171f3cc03c82e171352e6be030f742">
+      <name>경암동 철길마을</name>
+    </sourceRecord>
+    <sourceRecord id="tourapi:2606117" source="tourapi" sourceId="2606117" lifecycle="PRESENT" cleanRowSha1="104e6ad107fea7b7bdb9df9fb4aefd6bf09cefe4">
+      <name>금강습지생태공원</name>
+    </sourceRecord>
+    <sourceRecord id="tourapi:2743296" source="tourapi" sourceId="2743296" lifecycle="OUT_OF_SCOPE">
+      <name>새만금무궁화공원</name>
+      <exclusion reason="GUNSAN_SCOPE_CONFLICT" evidenceFile="data/review/gunsan_scope_review.csv">근거 충돌: 군산=legacy, 다른 지역=legal+address</exclusion>
+    </sourceRecord>
+  </sourceRecords>
+  <places count="16">
+    <place id="P-foodservice-1973001002173391" type="foodservice" anchorRecord="foodservice:1973001002173391" status="ACTIVE" iri="{BASE}/place/foodservice/1973001002173391">
+      <name>충남옥</name>
+      <category concept="JDT:food">음식점</category>
+      <address>전북특별자치도 군산시</address>
+      <region code="5213000000" level="sigungu"/>
+      <sourceLinks>
+        <sourceLink record="foodservice:1973001002173391" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="PET_ACCOMPANY" status="NO_INFORMATION" reason="PET_FIELD_EMPTY" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="660df43b6ecfa2c1" record="foodservice:1973001002173391" field="pet_allowed" status="NO_INFORMATION" reason="PET_FIELD_EMPTY"/>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-foodservice-1989001002173857" type="foodservice" anchorRecord="foodservice:1989001002173857" status="ACTIVE" iri="{BASE}/place/foodservice/1989001002173857">
+      <name>발렌타인</name>
+      <category concept="JDT:food">음식점</category>
+      <address>전북특별자치도 군산시</address>
+      <region code="5213000000" level="sigungu"/>
+      <location lat="35.986941" lng="126.71398" crs="assumed_wgs84_unverified"/>
+      <sourceLinks>
+        <sourceLink record="foodservice:1989001002173857" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="PET_ACCOMPANY" status="INDETERMINATE" reason="PET_SOURCE_MEANING_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b29e908f8a6dc2fc" record="foodservice:1989001002173857" field="pet_allowed" status="INDETERMINATE" reason="PET_SOURCE_MEANING_UNVERIFIED">N</observation>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="0c77e1802da392cf" record="foodservice:1989001002173857" field="spatial_relations(parking_nearby_candidates.csv)" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED">3; 최단 136.0m</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-foodservice-1999001002176924" type="foodservice" anchorRecord="foodservice:1999001002176924" status="ACTIVE" iri="{BASE}/place/foodservice/1999001002176924">
+      <name>씨앤와이컴퍼니(C&amp;Y COMPANY)</name>
+      <category concept="JDT:food">음식점</category>
+      <address>전북특별자치도 군산시</address>
+      <region code="5213000000" level="sigungu"/>
+      <location lat="35.97587" lng="126.730967" crs="assumed_wgs84_unverified"/>
+      <sourceLinks>
+        <sourceLink record="foodservice:1999001002176924" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="PET_ACCOMPANY" status="NO_INFORMATION" reason="PET_FIELD_EMPTY" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="01195620a55d6e9d" record="foodservice:1999001002176924" field="pet_allowed" status="NO_INFORMATION" reason="PET_FIELD_EMPTY"/>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="88d875ab916f9ab8" record="foodservice:1999001002176924" field="spatial_relations(parking_nearby_candidates.csv)" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED">3; 최단 86.0m</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-foodservice-2008001002180648" type="foodservice" anchorRecord="foodservice:2008001002180648" status="ACTIVE" iri="{BASE}/place/foodservice/2008001002180648">
+      <name>새만금횟집</name>
+      <category concept="JDT:food">음식점</category>
+      <address>전북특별자치도 군산시</address>
+      <region code="5213000000" level="sigungu"/>
+      <location lat="35.939349" lng="126.532501" crs="assumed_wgs84_unverified"/>
+      <sourceLinks>
+        <sourceLink record="foodservice:2008001002180648" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="PET_ACCOMPANY" status="NO_INFORMATION" reason="PET_FIELD_EMPTY" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="62a6e645b2694b4a" record="foodservice:2008001002180648" field="pet_allowed" status="NO_INFORMATION" reason="PET_FIELD_EMPTY"/>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b5f014ed1fb6a207" record="foodservice:2008001002180648" field="spatial_relations(parking_nearby_candidates.csv)" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE">0</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-foodservice-2008001002180707" type="foodservice" anchorRecord="foodservice:2008001002180707" status="ACTIVE" iri="{BASE}/place/foodservice/2008001002180707">
+      <name>해송</name>
+      <category concept="JDT:food">음식점</category>
+      <address>전북특별자치도 군산시</address>
+      <region code="5213000000" level="sigungu"/>
+      <location lat="35.964856" lng="126.709325" crs="assumed_wgs84_unverified"/>
+      <sourceLinks>
+        <sourceLink record="foodservice:2008001002180707" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="PET_ACCOMPANY" status="NO_INFORMATION" reason="PET_FIELD_EMPTY" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="954847b99f482bbb" record="foodservice:2008001002180707" field="pet_allowed" status="NO_INFORMATION" reason="PET_FIELD_EMPTY"/>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="78c97d01b6c3b3d3" record="foodservice:2008001002180707" field="spatial_relations(parking_nearby_candidates.csv)" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED">1; 최단 75.9m</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-parking-PARK-0040" type="parking" anchorRecord="parking:PARK-0040" status="ACTIVE" iri="{BASE}/place/parking/PARK-0040">
+      <name>삼학동 1</name>
+      <category concept="JDT:parking_off_street">노외주차장</category>
+      <address>전북특별자치도 군산시 동 국사길19, (금광동 , 베르하임)</address>
+      <region code="5213010700" level="dong"/>
+      <location lat="35.98249" lng="126.707832" crs="assumed_wgs84_unverified"/>
+      <sourceLinks>
+        <sourceLink record="parking:PARK-0040" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="OPERATING_HOURS" status="INDETERMINATE" reason="HOURS_SOURCE_UNIFORM_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="a19ac0cb1f0b9b11" record="parking:PARK-0040" field="weekday_open~holiday_close" status="INDETERMINATE" reason="HOURS_SOURCE_UNIFORM_UNVERIFIED">00:00~23:59</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-parking-PARK-0090" type="parking" anchorRecord="parking:PARK-0090" status="ACTIVE" iri="{BASE}/place/parking/PARK-0090">
+      <name>월명동 11</name>
+      <category concept="JDT:parking_off_street">노외주차장</category>
+      <address>전북특별자치도 군산시 월명1길3, (월명동 , 클래시움)</address>
+      <region code="5213010400" level="dong"/>
+      <location lat="35.984834" lng="126.706635" crs="assumed_wgs84_unverified"/>
+      <sourceLinks>
+        <sourceLink record="parking:PARK-0090" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="OPERATING_HOURS" status="INDETERMINATE" reason="HOURS_SOURCE_UNIFORM_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="56e6bc965cfc9eed" record="parking:PARK-0090" field="weekday_open~holiday_close" status="INDETERMINATE" reason="HOURS_SOURCE_UNIFORM_UNVERIFIED">00:00~23:59</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-parking-PARK-0162" type="parking" anchorRecord="parking:PARK-0162" status="ACTIVE" iri="{BASE}/place/parking/PARK-0162">
+      <name>월명동 2</name>
+      <category concept="JDT:parking_on_street">노상주차장</category>
+      <address>전북특별자치도 군산시 오룡로 55-1 (명산동 )</address>
+      <region code="5213011500" level="dong"/>
+      <location lat="35.982291" lng="126.709743" crs="assumed_wgs84_unverified"/>
+      <sourceLinks>
+        <sourceLink record="parking:PARK-0162" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="OPERATING_HOURS" status="INDETERMINATE" reason="HOURS_SOURCE_UNIFORM_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="8870937a9c03a723" record="parking:PARK-0162" field="weekday_open~holiday_close" status="INDETERMINATE" reason="HOURS_SOURCE_UNIFORM_UNVERIFIED">00:00~23:59</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-tourapi-1034132" type="tourapi" anchorRecord="tourapi:1034132" status="ACTIVE" iri="{BASE}/place/tourapi/1034132">
+      <name>[군산 구불길] 구불1길 비단강길</name>
+      <category concept="JDT:leisure_sports">레저/스포츠</category>
+      <address>전북특별자치도 군산시 내흥2길 197 (내흥동)</address>
+      <region code="5213013800" level="dong"/>
+      <location lat="35.998051" lng="126.759228" crs="declared_wgs84"/>
+      <sourceLinks>
+        <sourceLink record="pettour:1034132" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 1034132와 같은 식별자"/>
+        <sourceLink record="tourapi:1034132" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="PET_ACCOMPANY" status="NO_INFORMATION" reason="PET_NO_DATA" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="c947df41d1f91ada" record="pettour:1034132" field="pet_data_status" status="NO_INFORMATION" reason="PET_NO_DATA">NO_DATA</observation>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="4473519c60f8c9cb" record="tourapi:1034132" field="spatial_relations(parking_nearby_candidates.csv)" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE">0</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-tourapi-129509" type="tourapi" anchorRecord="tourapi:129509" status="ACTIVE" iri="{BASE}/place/tourapi/129509">
+      <name>동국사(군산)</name>
+      <category concept="JDT:tourist_attraction">관광지</category>
+      <address>전북특별자치도 군산시 동국사길 16 (금광동)</address>
+      <region code="5213010700" level="dong"/>
+      <location lat="35.982903" lng="126.707571" crs="declared_wgs84"/>
+      <sourceLinks>
+        <sourceLink record="tourapi:129509" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="ca3375c9cf98e331" record="tourapi:129509" field="spatial_relations(parking_nearby_candidates.csv)" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED">3; 최단 51.6m</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-tourapi-1305903" type="tourapi" anchorRecord="tourapi:1305903" status="ACTIVE" iri="{BASE}/place/tourapi/1305903">
+      <name>등대로</name>
+      <category concept="JDT:food">음식점</category>
+      <address>전북특별자치도 군산시 비응로 71 (비응도동)</address>
+      <region code="5213014800" level="dong"/>
+      <location lat="35.940735" lng="126.529287" crs="declared_wgs84"/>
+      <sourceLinks>
+        <sourceLink record="accessibility:1305903" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 1305903와 같은 식별자"/>
+        <sourceLink record="tourapi:1305903" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="ACCESSIBILITY.audioguide" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="6f3d7340ab3284cc" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.auditorium" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="acff36d44631e38c" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.babysparechair" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="9e9bbc19276d1d7a" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.bigprint" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="5238c2c3208f869a" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.blindhandicapetc" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="ef025aef12b3b2b3" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.braileblock" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="bb859ae9f75577a4" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.brailepromotion" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="500aaa73f811eb82" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.elevator" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="cc2a0805f17614ec" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.exit" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="692c56ee06b90b5e" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidehuman" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="11bad71527c8e967" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidesystem" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="84e9417f6298969e" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.handicapetc" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="609e14e420eda6c1" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearinghandicapetc" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="3b15be61be9e9691" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearingroom" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="3de260c61af528a5" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.helpdog" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="1c7fb04469b3d325" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.infantsfamilyetc" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="952cf692831c363a" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.lactationroom" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="394120069584ebc8" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.parking" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="d2ac22257488b68a" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.promotion" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="89408a40e8049453" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.publictransport" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="5a7ed768dac0df15" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.restroom" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="5bbad0c67c259b80" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.room" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="e0ee201617f8b657" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.route" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="a1d32516f52bef71" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.signguide" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="2de8e13c1c353a53" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.stroller" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="68417f472758c67a" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.ticketoffice" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="253ccc6684fa4d91" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.videoguide" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="d0d7ad0401424362" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.wheelchair" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="71730c8f4bdf7030" record="accessibility:1305903" field="detail_status" status="NOT_COLLECTED" reason="ACC_DETAIL_NOT_COLLECTED">not_collected</observation>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="46ce58ccf1800b6d" record="tourapi:1305903" field="spatial_relations(parking_nearby_candidates.csv)" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE">0</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-tourapi-1624685" type="tourapi" anchorRecord="tourapi:1624685" status="ACTIVE" iri="{BASE}/place/tourapi/1624685">
+      <name>금강호 관광지</name>
+      <category concept="JDT:tourist_attraction">관광지</category>
+      <address>전북특별자치도 군산시 성산면 성덕리</address>
+      <region code="5213037021" level="ri"/>
+      <location lat="36.018882" lng="126.761108" crs="declared_wgs84"/>
+      <sourceLinks>
+        <sourceLink record="accessibility:1624685" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 1624685와 같은 식별자"/>
+        <sourceLink record="pettour:1624685" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 1624685와 같은 식별자"/>
+        <sourceLink record="tourapi:1624685" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="ACCESSIBILITY.audioguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="965d6450ebbf0875" record="accessibility:1624685" field="acc_audioguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.auditorium" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="396a8c0db460bcf7" record="accessibility:1624685" field="acc_auditorium_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.babysparechair" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="79f453dd03fc1037" record="accessibility:1624685" field="acc_babysparechair_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.bigprint" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="75558ed7a7c30103" record="accessibility:1624685" field="acc_bigprint_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.blindhandicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="fdbfd4a60b8b1513" record="accessibility:1624685" field="acc_blindhandicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.braileblock" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="02b1302fe37caca3" record="accessibility:1624685" field="acc_braileblock_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">점자블록 있음(주차장 공중화장실 앞)_시각장애인 편의시설</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.brailepromotion" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="54c7851f773190d2" record="accessibility:1624685" field="acc_brailepromotion_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.elevator" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="fa703e3cb1858c10" record="accessibility:1624685" field="acc_elevator_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.exit" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="819d3c2af75bd9c0" record="accessibility:1624685" field="acc_exit_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">주출입구는 단차가 없어 휠체어 접근 가능함</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidehuman" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="662f7632142515f8" record="accessibility:1624685" field="acc_guidehuman_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidesystem" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="2785b14f1352d288" record="accessibility:1624685" field="acc_guidesystem_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.handicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="1fcf8b22a495459e" record="accessibility:1624685" field="acc_handicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearinghandicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="9eb93250fb22f862" record="accessibility:1624685" field="acc_hearinghandicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearingroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="0ae2e731ac32f3f7" record="accessibility:1624685" field="acc_hearingroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.helpdog" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="346d850d3fc6d8a2" record="accessibility:1624685" field="acc_helpdog_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.infantsfamilyetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="31a1531eaf139521" record="accessibility:1624685" field="acc_infantsfamilyetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.lactationroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="9060f6abf3e9284e" record="accessibility:1624685" field="acc_lactationroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.parking" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="edc7c3e837dff718" record="accessibility:1624685" field="acc_parking_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">장애인 주차구역 있음_무장애 편의시설</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.promotion" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="ba81d6b679bd4b23" record="accessibility:1624685" field="acc_promotion_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.publictransport" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="833e1460c942e007" record="accessibility:1624685" field="acc_publictransport_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.restroom" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="32e06d1286a0bede" record="accessibility:1624685" field="acc_restroom_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">장애인 화장실 있음(주차장 화장실,경사로있음)</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.room" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="158201aceba76f95" record="accessibility:1624685" field="acc_room_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.route" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="123b2f2c4a3e06ae" record="accessibility:1624685" field="acc_route_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">출입구까지 단차가 없어 휠체어 접근 가능함</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.signguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="79a818d3b70f11c8" record="accessibility:1624685" field="acc_signguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.stroller" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="a64a052abd9173cb" record="accessibility:1624685" field="acc_stroller_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.ticketoffice" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="9ea626231bac2bde" record="accessibility:1624685" field="acc_ticketoffice_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.videoguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="34f6b951e81b8ed2" record="accessibility:1624685" field="acc_videoguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.wheelchair" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="230345c3ef39cceb" record="accessibility:1624685" field="acc_wheelchair_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="PET_ACCOMPANY" status="NO_INFORMATION" reason="PET_NO_DATA" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="d9e020673467f9c9" record="pettour:1624685" field="pet_data_status" status="NO_INFORMATION" reason="PET_NO_DATA">NO_DATA</observation>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="378808c258192419" record="tourapi:1624685" field="spatial_relations(parking_nearby_candidates.csv)" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE">0</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-tourapi-2568786" type="tourapi" anchorRecord="tourapi:2568786" status="ACTIVE" iri="{BASE}/place/tourapi/2568786">
+      <name>새만금횟집</name>
+      <category concept="JDT:food">음식점</category>
+      <address>전북특별자치도 군산시 비응안7길 13</address>
+      <region code="5213000000" level="sigungu"/>
+      <location lat="35.939328" lng="126.532511" crs="declared_wgs84"/>
+      <sourceLinks>
+        <sourceLink record="accessibility:2568786" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 2568786와 같은 식별자"/>
+        <sourceLink record="pettour:2568786" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 2568786와 같은 식별자"/>
+        <sourceLink record="tourapi:2568786" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="ACCESSIBILITY.audioguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="710ac72aa262a333" record="accessibility:2568786" field="acc_audioguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.auditorium" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="8a7b9c954d730148" record="accessibility:2568786" field="acc_auditorium_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.babysparechair" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="8d73a39aefc0b351" record="accessibility:2568786" field="acc_babysparechair_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.bigprint" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="9d198bc280ab3f2a" record="accessibility:2568786" field="acc_bigprint_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.blindhandicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="ff34ef80e020564f" record="accessibility:2568786" field="acc_blindhandicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.braileblock" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="4c487615f52591d9" record="accessibility:2568786" field="acc_braileblock_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.brailepromotion" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="2e4ed50987a5cfea" record="accessibility:2568786" field="acc_brailepromotion_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.elevator" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="f8f478b937316c71" record="accessibility:2568786" field="acc_elevator_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">엘리베이터 있음</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.exit" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b33abd218ca2992f" record="accessibility:2568786" field="acc_exit_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">주출입구는 경사로가 있어 휠체어 접근 가능함(수동문)</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidehuman" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b2e508308d41f59d" record="accessibility:2568786" field="acc_guidehuman_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidesystem" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="a86011b16d09867b" record="accessibility:2568786" field="acc_guidesystem_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.handicapetc" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="991dd280c94343ea" record="accessibility:2568786" field="acc_handicapetc_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">의자식 테이블 있음(1층)</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearinghandicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="f7f62903639fe78f" record="accessibility:2568786" field="acc_hearinghandicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearingroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="03e16ed4bc8801d0" record="accessibility:2568786" field="acc_hearingroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.helpdog" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="efa21d9f52a86a66" record="accessibility:2568786" field="acc_helpdog_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.infantsfamilyetc" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="cc5a72745c1e619a" record="accessibility:2568786" field="acc_infantsfamilyetc_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">유아식기 있음</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.lactationroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="e9910ffdd04b0fd4" record="accessibility:2568786" field="acc_lactationroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.parking" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="e1174c2955065a61" record="accessibility:2568786" field="acc_parking_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.promotion" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="6febbc9041bcac82" record="accessibility:2568786" field="acc_promotion_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.publictransport" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="18b75355eed45991" record="accessibility:2568786" field="acc_publictransport_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.restroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b1c265460bc83b44" record="accessibility:2568786" field="acc_restroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.room" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="859b02b9b7644a1e" record="accessibility:2568786" field="acc_room_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.route" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="033008ef62c40d38" record="accessibility:2568786" field="acc_route_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">출입구까지 경사로가 설치되어 있음_무장애 편의시설</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.signguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="71adadd1090b046b" record="accessibility:2568786" field="acc_signguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.stroller" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="61d9051462747555" record="accessibility:2568786" field="acc_stroller_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.ticketoffice" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="f478e60e1ccb32ec" record="accessibility:2568786" field="acc_ticketoffice_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.videoguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="f052be676b9fed20" record="accessibility:2568786" field="acc_videoguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.wheelchair" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="2d9e60320faba554" record="accessibility:2568786" field="acc_wheelchair_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="PET_ACCOMPANY" status="NO_INFORMATION" reason="PET_NO_DATA" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="33468c1ae5daa302" record="pettour:2568786" field="pet_data_status" status="NO_INFORMATION" reason="PET_NO_DATA">NO_DATA</observation>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="6855c7b3c4a889f2" record="tourapi:2568786" field="spatial_relations(parking_nearby_candidates.csv)" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE">0</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-tourapi-2569129" type="tourapi" anchorRecord="tourapi:2569129" status="ACTIVE" iri="{BASE}/place/tourapi/2569129">
+      <name>해송</name>
+      <category concept="JDT:food">음식점</category>
+      <address>전북특별자치도 군산시 서수송1길 12-5</address>
+      <region code="5213000000" level="sigungu"/>
+      <location lat="35.964837" lng="126.709328" crs="declared_wgs84"/>
+      <sourceLinks>
+        <sourceLink record="pettour:2569129" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 2569129와 같은 식별자"/>
+        <sourceLink record="tourapi:2569129" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="PET_ACCOMPANY" status="NO_INFORMATION" reason="PET_NO_DATA" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b0bcda8e64a17ada" record="pettour:2569129" field="pet_data_status" status="NO_INFORMATION" reason="PET_NO_DATA">NO_DATA</observation>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="239563b366f714f1" record="tourapi:2569129" field="spatial_relations(parking_nearby_candidates.csv)" status="INDETERMINATE" reason="PARKING_CANDIDATE_CRS_UNVERIFIED">1; 최단 73.9m</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-tourapi-2605528" type="tourapi" anchorRecord="tourapi:2605528" status="ACTIVE" iri="{BASE}/place/tourapi/2605528">
+      <name>경암동 철길마을</name>
+      <category concept="JDT:tourist_attraction">관광지</category>
+      <address>전북특별자치도 군산시 경촌4길 14 (경암동)</address>
+      <region code="5213013600" level="dong"/>
+      <location lat="35.981352" lng="126.736233" crs="declared_wgs84"/>
+      <sourceLinks>
+        <sourceLink record="accessibility:2605528" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 2605528와 같은 식별자"/>
+        <sourceLink record="pettour:2605528" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 2605528와 같은 식별자"/>
+        <sourceLink record="tourapi:2605528" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="ACCESSIBILITY.audioguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="e122c4cbc0b48056" record="accessibility:2605528" field="acc_audioguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.auditorium" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="04239469a0668615" record="accessibility:2605528" field="acc_auditorium_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.babysparechair" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b2736d0979bd5e21" record="accessibility:2605528" field="acc_babysparechair_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.bigprint" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="c5c268216dd90214" record="accessibility:2605528" field="acc_bigprint_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.blindhandicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="7f781f1231858913" record="accessibility:2605528" field="acc_blindhandicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.braileblock" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="9a04ca676527b10c" record="accessibility:2605528" field="acc_braileblock_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">점자블록 있음 (화장실 앞)</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.brailepromotion" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="75e3a3f6e09ed48f" record="accessibility:2605528" field="acc_brailepromotion_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">촉지·음성 안내판 있음</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.elevator" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="6f4717eeeae79d80" record="accessibility:2605528" field="acc_elevator_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.exit" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="697b90cffce259ef" record="accessibility:2605528" field="acc_exit_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidehuman" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="0120d01bac097b9a" record="accessibility:2605528" field="acc_guidehuman_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidesystem" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="3cd8b780aca72e53" record="accessibility:2605528" field="acc_guidesystem_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">경사로 핸드레일 점자 표시 있음</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.handicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="02d0a03161f1b9d6" record="accessibility:2605528" field="acc_handicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearinghandicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="cbd57ffd8a832c9a" record="accessibility:2605528" field="acc_hearinghandicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearingroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="f88f81b4df9e622e" record="accessibility:2605528" field="acc_hearingroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.helpdog" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="c88ea577a1cffdc2" record="accessibility:2605528" field="acc_helpdog_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.infantsfamilyetc" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="c2ad6afffeb36bef" record="accessibility:2605528" field="acc_infantsfamilyetc_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">장애인 화장실 내 유아용 보호의자 있음</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.lactationroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="5f2913145f43e423" record="accessibility:2605528" field="acc_lactationroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.parking" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="e81db979a7d35ea9" record="accessibility:2605528" field="acc_parking_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">장애인 주차장 있음</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.promotion" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="6ea2d531ec860666" record="accessibility:2605528" field="acc_promotion_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.publictransport" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="9ab4222c68b0d654" record="accessibility:2605528" field="acc_publictransport_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.restroom" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="d44e4ef7c049c4a5" record="accessibility:2605528" field="acc_restroom_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">대변기, 대변기 등받이 있음, 유아용 보호의자 있음,호출벨 있음</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.room" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="7fbd38ff32b5d243" record="accessibility:2605528" field="acc_room_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.route" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="dadff2c1a5b4066f" record="accessibility:2605528" field="acc_route_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">출입구까지 단차가 없어 휠체어 접근 가능함</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.signguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b42b1879521109c4" record="accessibility:2605528" field="acc_signguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.stroller" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="bc46e0bc5b398530" record="accessibility:2605528" field="acc_stroller_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.ticketoffice" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="4fb64b283ce2b460" record="accessibility:2605528" field="acc_ticketoffice_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.videoguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="197154f3ee0b9f62" record="accessibility:2605528" field="acc_videoguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.wheelchair" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="08c9fe74e2d93caa" record="accessibility:2605528" field="acc_wheelchair_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="PET_ACCOMPANY" status="MET" reason="PET_EXPLICIT_ALLOWED" qualifier="ALL_AREAS" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="d01aae9f8c284eeb" record="pettour:2605528" field="acmpy_type" status="MET" reason="PET_EXPLICIT_ALLOWED" qualifier="ALL_AREAS">전구역 동반가능</observation>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="ef68f8caefb73302" record="tourapi:2605528" field="spatial_relations(parking_nearby_candidates.csv)" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE">0</observation>
+        </assertion>
+      </conditions>
+    </place>
+    <place id="P-tourapi-2606117" type="tourapi" anchorRecord="tourapi:2606117" status="ACTIVE" iri="{BASE}/place/tourapi/2606117">
+      <name>금강습지생태공원</name>
+      <category concept="JDT:tourist_attraction">관광지</category>
+      <address>전북특별자치도 군산시 성산면 성덕리 181-1</address>
+      <region code="5213037021" level="ri"/>
+      <location lat="36.022428" lng="126.767049" crs="declared_wgs84"/>
+      <sourceLinks>
+        <sourceLink record="accessibility:2606117" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 2606117와 같은 식별자"/>
+        <sourceLink record="pettour:2606117" basis="SHARED_CONTENT_ID" decision="ID_RULE" status="ACTIVE" evidence="tourapi contentid 2606117와 같은 식별자"/>
+        <sourceLink record="tourapi:2606117" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>
+      </sourceLinks>
+      <conditions>
+        <assertion condition="ACCESSIBILITY.audioguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="caafcc78c535fe46" record="accessibility:2606117" field="acc_audioguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.auditorium" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="975131a6adcb1274" record="accessibility:2606117" field="acc_auditorium_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.babysparechair" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="3568f809407427f3" record="accessibility:2606117" field="acc_babysparechair_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.bigprint" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="5fc3e94b15b49303" record="accessibility:2606117" field="acc_bigprint_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.blindhandicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="36df037ae0c8b970" record="accessibility:2606117" field="acc_blindhandicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.braileblock" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="6fc80a5e781c7de0" record="accessibility:2606117" field="acc_braileblock_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.brailepromotion" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="109f4b99236f3a67" record="accessibility:2606117" field="acc_brailepromotion_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.elevator" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="a6f52f78c9168c40" record="accessibility:2606117" field="acc_elevator_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.exit" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="0eb06158c437d07d" record="accessibility:2606117" field="acc_exit_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">주출입구는 턱이 없어 휠체어 접근 가능함</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidehuman" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="3e9f4d5143224e43" record="accessibility:2606117" field="acc_guidehuman_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.guidesystem" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="a68abb587334a856" record="accessibility:2606117" field="acc_guidesystem_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.handicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="c970e1a0265cba7c" record="accessibility:2606117" field="acc_handicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearinghandicapetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="65c625c7d1191034" record="accessibility:2606117" field="acc_hearinghandicapetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.hearingroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="fd417ae728b62e19" record="accessibility:2606117" field="acc_hearingroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.helpdog" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="88bd6361dc7c00ba" record="accessibility:2606117" field="acc_helpdog_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">동반가능_시각장애인 편의시설</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.infantsfamilyetc" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="b457275694080d16" record="accessibility:2606117" field="acc_infantsfamilyetc_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.lactationroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="7740c955ba81e407" record="accessibility:2606117" field="acc_lactationroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.parking" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="916372433cd75874" record="accessibility:2606117" field="acc_parking_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.promotion" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="66ef4b5cac0e7ff1" record="accessibility:2606117" field="acc_promotion_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.publictransport" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="8d9bd634a18af567" record="accessibility:2606117" field="acc_publictransport_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.restroom" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="633c2c378da36e8f" record="accessibility:2606117" field="acc_restroom_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.room" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="eb27ee122227dd0f" record="accessibility:2606117" field="acc_room_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.route" status="INDETERMINATE" reason="ACC_TEXT_PRESENT" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="25fa14ead9fbc5d0" record="accessibility:2606117" field="acc_route_raw" status="INDETERMINATE" reason="ACC_TEXT_PRESENT">출입구까지 턱이 없어 휠체어 접근 가능함_무장애 편의시설</observation>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.signguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="26bee5431e157f4f" record="accessibility:2606117" field="acc_signguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.stroller" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="f5a103cdd096d679" record="accessibility:2606117" field="acc_stroller_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.ticketoffice" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="57285264c4b35157" record="accessibility:2606117" field="acc_ticketoffice_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.videoguide" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="03fa8a1f74b4b30a" record="accessibility:2606117" field="acc_videoguide_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="ACCESSIBILITY.wheelchair" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="27ca14cb20eef656" record="accessibility:2606117" field="acc_wheelchair_raw" status="NO_INFORMATION" reason="ACC_FIELD_EMPTY_AFTER_FETCH"/>
+        </assertion>
+        <assertion condition="PET_ACCOMPANY" status="MET" reason="PET_EXPLICIT_ALLOWED" qualifier="PARTIAL_AREAS" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="fc3eb07c7d3f1a57" record="pettour:2606117" field="acmpy_type" status="MET" reason="PET_EXPLICIT_ALLOWED" qualifier="PARTIAL_AREAS">일부구역 동반가능</observation>
+        </assertion>
+        <assertion condition="PUBLIC_PARKING_WITHIN_300M" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE" conflict="NONE" rule="SINGLE_OBSERVATION">
+          <observation id="83f750b955bed1f3" record="tourapi:2606117" field="spatial_relations(parking_nearby_candidates.csv)" status="NO_INFORMATION" reason="PARKING_NO_CANDIDATE">0</observation>
+        </assertion>
+      </conditions>
+    </place>
+  </places>
+  <spatialRelations count="3" kind="SPATIAL_NEARBY" type="NEARBY_PARKING" status="CANDIDATE" radiusM="300" distanceMethod="haversine 대원거리(R=6,371,008.8m), 정제본 lat·lng(소수 6자리) 사용" sourceFile="data/mapped/parking_nearby_candidates.csv" producer="scripts/clean/07_link_candidates.py" evidenceTemplate="반경 300m 안 공영주차장 중 직선거리 {rank}위(장소당 최대 3곳). 전용·이용 가능 여부 미확인">
+    <spatialRelation id="dfa8695395e5a2b0" subject="P-tourapi-129509" object="P-parking-PARK-0040" distanceM="51.6" rank="1" crs="crs_unverified"/>
+    <spatialRelation id="a0eef954adcdc4f3" subject="P-tourapi-129509" object="P-parking-PARK-0162" distanceM="206.9" rank="2" crs="crs_unverified"/>
+    <spatialRelation id="566306de5b1fbc66" subject="P-tourapi-129509" object="P-parking-PARK-0090" distanceM="230.6" rank="3" crs="crs_unverified"/>
+  </spatialRelations>
+  <matchEvaluations count="3">
+    <matchEvaluation id="96b109b0e5eec93f" subject="tourapi:1305903" target="foodservice" state="NOT_EVALUATED">
+      <note>S1-A 범위 복구로 추가된 음식점. 휴리스틱 매칭을 실행하지 않음</note>
+    </matchEvaluation>
+    <matchEvaluation id="e35f505b93c2ad4e" subject="tourapi:2568786" target="foodservice" state="EVALUATED" outcome="CANDIDATE_FOUND" candidateCount="1" method="name_exact+distance_2m+ambiguous(2nd_score=100,name=새만금횟집)" legacyMappingStatus="AMBIGUOUS" legacyCandidateStatus="AMBIGUOUS" legacySource="data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv" recordedOn="2026-10-06">
+      <note>구형 파일 기준 2순위 후보가 같은 점수였으나 그 후보는 기록되지 않음</note>
+    </matchEvaluation>
+    <matchEvaluation id="b373bf3b423cab4c" subject="tourapi:2569129" target="foodservice" state="EVALUATED" outcome="CANDIDATE_FOUND" candidateCount="1" method="name_exact+distance_2m" legacyMappingStatus="EXACT_MATCH" legacyCandidateStatus="HIGH_CONFIDENCE" legacySource="data/mapped/tourapi_foodservice_mapping.csv; docs/data_audit/place_match_candidates.csv" recordedOn="2026-10-06"/>
+  </matchEvaluations>
+  <matchCandidates count="2">
+    <matchCandidate id="02cabbc568bad817" evaluation="b373bf3b423cab4c" left="tourapi:2569129" right="foodservice:2008001002180707" kind="IDENTITY_CANDIDATE" basis="NAME_DISTANCE_HEURISTIC" confidence="HIGH" ambiguous="N" identityDecision="UNDECIDED" decisionSource="NONE" reviewState="NOT_REVIEWED">
+      <scores distanceM="2.1" nameSimilarity="1.0" legacyScore="100.0"/>
+      <legacy mappingStatus="EXACT_MATCH" candidateStatus="HIGH_CONFIDENCE" method="name_exact+distance_2m" canonicalPlaceId="PLACE_000019">이름 완전 일치 + 거리 기준의 휴리스틱이다. 식별자 일치가 아니므로 SAME이 아니다</legacy>
+    </matchCandidate>
+    <matchCandidate id="a59e81269264c1ff" evaluation="e35f505b93c2ad4e" left="tourapi:2568786" right="foodservice:2008001002180648" kind="IDENTITY_CANDIDATE" basis="NAME_DISTANCE_HEURISTIC" confidence="MEDIUM" ambiguous="Y" identityDecision="UNDECIDED" decisionSource="NONE" reviewState="NOT_REVIEWED">
+      <scores distanceM="2.5" nameSimilarity="1.0" legacyScore="100.0"/>
+      <legacy mappingStatus="AMBIGUOUS" candidateStatus="AMBIGUOUS" method="name_exact+distance_2m+ambiguous(2nd_score=100,name=새만금횟집)" canonicalPlaceId="PLACE_000012"/>
+    </matchCandidate>
+  </matchCandidates>
+</jdtData>

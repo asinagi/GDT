@@ -1,0 +1,33 @@
+﻿content_id,source_id,name,addr,review_reason,kept_in_clean
+PARK-0003,307-1-000036,중앙동 2,전북특별자치도 군산시 신영1길 26 (평화동 ),same_address_and_coord_as_other_lot,Y
+PARK-0007,307-1-000040,청암산 주차장,"전북특별자치도 군산시 회현면 죽동 2길55, (세장리)",same_address_and_coord_as_other_lot;road_name_split_suspected,Y
+PARK-0008,307-1-000041,흥남동 1,"전북특별자치도 군산시 동 팔마길39, (장재동 , 한일)",road_name_split_suspected,Y
+PARK-0009,307-1-000042,흥남동 2,전북특별자치도 군산시 동 팔마길 12 (대명동 ),road_name_split_suspected,Y
+PARK-0030,307-2-000021,나운7,전북특별자치도 군산시 은파순환길 56 (나운동 ),same_address_and_coord_as_other_lot,Y
+PARK-0040,307-2-000031,삼학동 1,"전북특별자치도 군산시 동 국사길19, (금광동 , 베르하임)",road_name_split_suspected,Y
+PARK-0051,307-2-000042,성산면4,"전북특별자치도 군산시 성산면 동 군산로38, (고봉리)",road_name_split_suspected,Y
+PARK-0062,307-2-000053,수송동 4,"전북특별자치도 군산시 축동 안길 37 (수송동 , 수송동 제일아파트)",road_name_split_suspected,Y
+PARK-0063,307-2-000054,수송동 5,전북특별자치도 군산시 동 수송1길 7 (수송동 ),road_name_split_suspected,Y
+PARK-0066,307-2-000057,수송동 8,전북특별자치도 군산시 축동 2길 39-4 (수송동 ),road_name_split_suspected,Y
+PARK-0075,307-2-000066,옥서면1,"전북특별자치도 군산시 옥서면 신동 1길123, (옥봉리)",road_name_split_suspected,Y
+PARK-0076,307-2-000067,옥서면2,"전북특별자치도 군산시 옥서면 신동 1길42, (옥봉리)",road_name_split_suspected,Y
+PARK-0114,307-2-000105,중앙동 2,전북특별자치도 군산시 동 신영길 48-6,road_name_split_suspected,Y
+PARK-0116,307-2-000107,중앙동 4,전북특별자치도 군산시 신영1길 26 (평화동 ),same_address_and_coord_as_other_lot,Y
+PARK-0131,307-2-000122,청암산 주차장,"전북특별자치도 군산시 회현면 죽동 2길55, (세장리)",same_address_and_coord_as_other_lot;road_name_split_suspected,Y
+PARK-0134,307-2-000125,흥남동 3,전북특별자치도 군산시 월명로 377 (미원동 ),source_id_collision,Y
+PARK-0135,307-2-000126,흥남동 4,전북특별자치도 군산시 팔마로 195-6,source_id_collision,Y
+PARK-0136,307-2-000127,임시공영주차장(흥남동 5),전북특별자치도 군산시 구암3.1로 13,source_id_collision,Y
+PARK-0137,307-2-000128,동 부시장 공영주차장(경암동 ),"전북특별자치도 군산시 경암로53, 경암동 (경암동 )",source_id_collision,Y
+PARK-0143,307-1-000007,나운4,전북특별자치도 군산시 은파순환길 56 (나운동 ),same_address_and_coord_as_other_lot,Y
+PARK-0152,307-1-000016,수송동 4,"전북특별자치도 군산시 수송동 로100, (수송동 , 세영리첼)",road_name_split_suspected,Y
+PARK-0153,307-1-000017,수송동 5,전북특별자치도 군산시 수송동 로 58 (수송동 ),road_name_split_suspected,Y
+PARK-0155,307-1-000019,수송동 7,전북특별자치도 군산시 동 수송안길 35 (수송동 ),road_name_split_suspected,Y
+PARK-0157,307-1-000021,수송동 9,전북특별자치도 군산시 동 수송안길 23 (수송동 ),road_name_split_suspected,Y
+PARK-0158,307-1-000022,수송동 10,전북특별자치도 군산시 축동 1길 15-2 (수송동 ),road_name_split_suspected,Y
+PARK-0164,307-1-000028,월명동 4,전북특별자치도 군산시 동 령길 50-3 (장미동 ),road_name_split_suspected,Y
+PARK-0170,307-2-000125,옥도면 장자1,전북특별자치도 군산시 옥도면 장자도리 57,source_id_collision;paid_but_fee_missing,Y
+PARK-0171,307-2-000126,옥도면 장자2,전북특별자치도 군산시 옥도면 장자도리 12-1,source_id_collision,Y
+PARK-0172,307-2-000127,옥도면 선유1,전북특별자치도 군산시 옥도면 선유도리 353-2,source_id_collision,Y
+PARK-0173,307-2-000128,옥도면 선유2,전북특별자치도 군산시 옥도면 선유도리 279-8,source_id_collision;paid_but_fee_missing,Y
+PARK-0175,307-2-000130,구암,전북특별자치도 군산시 내흥동1044-1,coord_missing;disabled_parking_unknown,Y
+PARK-0176,307-2-000131,구암,전북특별자치도 군산시 내흥동 912-1,disabled_parking_unknown,Y

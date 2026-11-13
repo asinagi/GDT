@@ -1,0 +1,48 @@
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large data files — regenerate with pipeline scripts
+data/raw/foodservice/foodservice_raw.csv
+data/raw/tourapi/tourapi_all.json
+data/raw/tourapi/tourapi_all_page_*.json
+data/normalized/foodservice_normalized.csv
+
+# Accessibility raw pages (large, regeneratable)
+data/raw/accessibility/pages/
+data/raw/accessibility/details/
+
+# 강의자료: 수강생 전용 교안 PDF는 공개 저장소에 올리지 않는다.
+# 공개해도 되는 PDF만 git add -f 로 추가하고, Git 훅은 JDT_ALLOW_PDF=1일 때만 허용한다.
+*.pdf
+
+# Claude Code 개인 로컬 설정은 커밋하지 않는다. 팀 공용 설정은 .claude/settings.json에 둔다.
+.claude/settings.local.json
+
+# Taste Skill(design-taste-frontend)은 이 PC에만 둔 로컬 설치본이다.
+# JDT에서는 쓰지 않고 D:\JDT-UI-Lab에서만 쓴다(.claude/settings.json이 호출을 막는다).
+.claude/skills/design-taste-frontend/
+/skills-lock.json
+.taste-skill/
+
+# UI-V0 화면 데이터: py -I -X utf8 scripts/ui/build_ui_data.py로 다시 만든다(같은 입력이면 같은 바이트).
+data/export/ui/
+# UI-V0 웹 앱의 의존성·빌드·시험 결과
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+web/.vite/

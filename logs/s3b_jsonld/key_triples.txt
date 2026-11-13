@@ -1,0 +1,28 @@
+# S3-B 핵심 트리플(entities-draft.json). {BASE}는 배포 도메인이 정해지면 바뀌는 자리표시다.
+# jdt: = urn:jdt:vocab#  schema: = https://schema.org/  prov: = http://www.w3.org/ns/prov#
+# skos: = http://www.w3.org/2004/02/skos/core#  dcterms: = http://purl.org/dc/terms/
+<{BASE}/place/tourapi/1624685> rdf:type jdt:Place .
+<{BASE}/place/tourapi/1624685> dcterms:identifier "P-tourapi-1624685" .
+<{BASE}/place/tourapi/1624685> schema:name "금강호 관광지"@ko .
+<{BASE}/place/tourapi/1624685> jdt:category <{BASE}/concept/tourist_attraction> .
+<{BASE}/place/tourapi/1624685> schema:latitude "36.018882"^^xsd:decimal .
+<{BASE}/place/tourapi/1624685> prov:wasDerivedFrom <{BASE}/source/tourapi/1624685> .
+<{BASE}/place/tourapi/1624685> jdt:hasSourceRecord <{BASE}/source/accessibility/1624685> .
+<{BASE}/place/tourapi/1624685> jdt:hasSourceRecord <{BASE}/source/pettour/1624685> .
+<{BASE}/place/tourapi/1624685> jdt:hasSourceRecord <{BASE}/source/tourapi/1624685> .
+<{BASE}/source/accessibility/1624685> rdf:type jdt:SourceRecord .
+<{BASE}/source/pettour/1624685> rdf:type jdt:SourceRecord .
+<{BASE}/source/tourapi/1624685> rdf:type jdt:SourceRecord .
+<{BASE}/place/tourapi/2605528/condition/PET_ACCOMPANY> rdf:type jdt:ConditionAssertion .
+<{BASE}/place/tourapi/2605528/condition/PET_ACCOMPANY> jdt:conditionStatus "MET" .
+<{BASE}/place/tourapi/2605528/condition/PET_ACCOMPANY> jdt:qualifier "ALL_AREAS" .
+<{BASE}/place/tourapi/2605528/condition/PET_ACCOMPANY> prov:wasDerivedFrom <{BASE}/source/pettour/2605528> .
+<{BASE}/relation/dfa8695395e5a2b0> rdf:type jdt:SpatialRelation .
+<{BASE}/relation/dfa8695395e5a2b0> jdt:relationStatus "CANDIDATE" .
+<{BASE}/relation/dfa8695395e5a2b0> jdt:relationSubject <{BASE}/place/tourapi/129509> .
+<{BASE}/relation/dfa8695395e5a2b0> jdt:relationObject <{BASE}/place/parking/PARK-0040> .
+<{BASE}/relation/dfa8695395e5a2b0> jdt:distanceM "51.6"^^xsd:decimal .
+<{BASE}/candidate/02cabbc568bad817> rdf:type jdt:MatchCandidate .
+<{BASE}/candidate/02cabbc568bad817> jdt:identityDecision "UNDECIDED" .
+<{BASE}/candidate/02cabbc568bad817> jdt:candidateLeft <{BASE}/source/tourapi/2569129> .
+<{BASE}/candidate/02cabbc568bad817> jdt:candidateRight <{BASE}/source/foodservice/2008001002180707> .

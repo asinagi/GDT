@@ -1,0 +1,16 @@
+﻿file,class,occurrences,class_meaning,status
+scripts/accessibility/02_normalize_accessibility.py,B,7,과거 데이터 호환 계층. 구형 열을 만들거나 해석하며 남겨 둔다,정규화본에 구형 호환 열을 쓴다. 내부 집계는 표준 열
+scripts/accessibility/03_make_metadata.py,A,0,현재 실행되는 코드. 표준 열·계약 함수로 바꿨고 구형 이름이 0개여야 한다,"M8 메타데이터 재생성에 실행. 표준 열로 전환, dataset_id·retrieved_at 유지"
+scripts/accessibility/04_validate_accessibility.py,A,0,현재 실행되는 코드. 표준 열·계약 함수로 바꿨고 구형 이름이 0개여야 한다,P4 V16이 실행. 표준 열로 전환
+scripts/clean/10_build_reports.py,C,1,실행하지 않는 역사적 코드·생성 문서 문구. 고치지 않고 상태와 실행 금지 여부만 기록한다,생성 문서의 설명 문구(구 임시 컬럼명을 지적하는 문장). 데이터를 읽지 않음
+scripts/contract/check_contract.py,B,15,과거 데이터 호환 계층. 구형 열을 만들거나 해석하며 남겨 둔다,구형 열의 실제 의미 감사(C01·C12)와 이 분류 검사(C14)
+scripts/contract/jdt_contract.py,B,8,과거 데이터 호환 계층. 구형 열을 만들거나 해석하며 남겨 둔다,호환 계층 정의(LEGACY_K_COLUMNS·K5_LEGACY_SEMANTICS)와 이 분류
+scripts/foodservice/02_normalize.py,B,10,과거 데이터 호환 계층. 구형 열을 만들거나 해석하며 남겨 둔다,정규화본에 구형 호환 열을 쓴다. 재수집 때만 실행. 이 파일의 K5 값 food는 업종 구분이 없다
+scripts/foodservice/03_make_metadata.py,C,7,실행하지 않는 역사적 코드·생성 문서 문구. 고치지 않고 상태와 실행 금지 여부만 기록한다,구 메타데이터 생성기. dataset_id·수집일을 실행 날짜로 바꾸므로 고치기 전 실행 금지
+scripts/mapping/01_map_tourapi_foodservice.py,C,18,실행하지 않는 역사적 코드·생성 문서 문구. 고치지 않고 상태와 실행 금지 여부만 기록한다,구형 매칭 생성기. 실행 금지(--allow-legacy-rebuild 없으면 멈춤)
+scripts/mapping/02_build_canonical_places.py,C,5,실행하지 않는 역사적 코드·생성 문서 문구. 고치지 않고 상태와 실행 금지 여부만 기록한다,구형 장소 마스터 생성기. 실행 금지(--allow-legacy-rebuild 없으면 멈춤)
+scripts/mapping/03_validate_mapping.py,A,0,현재 실행되는 코드. 표준 열·계약 함수로 바꿨고 구형 이름이 0개여야 한다,P4 V16이 실행. 음식점 판정을 원천 contenttypeid와 SKOS 매핑표로
+scripts/tourapi/03_normalize.py,B,10,과거 데이터 호환 계층. 구형 열을 만들거나 해석하며 남겨 둔다,정규화본에 구형 호환 열을 쓴다. 재수집 때만 실행
+scripts/tourapi/04_make_catalog.py,C,7,실행하지 않는 역사적 코드·생성 문서 문구. 고치지 않고 상태와 실행 금지 여부만 기록한다,구 메타데이터 생성기. dataset_id·수집일을 실행 날짜로 바꾸므로 고치기 전 실행 금지
+scripts/tourapi/07_normalize_pet_tour.py,B,12,과거 데이터 호환 계층. 구형 열을 만들거나 해석하며 남겨 둔다,반려동물 정규화본에 TourAPI 정규화본의 구형 열을 복사한다. 재수집 때만 실행
+scripts/tourapi/08_make_pet_metadata.py,C,10,실행하지 않는 역사적 코드·생성 문서 문구. 고치지 않고 상태와 실행 금지 여부만 기록한다,구 메타데이터 생성기. dataset_id·수집일을 실행 날짜로 바꾸므로 고치기 전 실행 금지

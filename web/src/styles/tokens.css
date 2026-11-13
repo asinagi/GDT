@@ -1,0 +1,101 @@
+/* 디자인 토큰(블루프린트 9장). 팔레트 cool-white-slate "Frost and slate", 강조색 청록 #0d7480 하나.
+   어두운 화면은 V0 범위 밖(블루프린트 9.1)이라 밝은 화면만 정의하고 브라우저에 color-scheme: light를 알린다. */
+:root {
+  color-scheme: light;
+
+  /* 9.1 색 */
+  --g-main: #f7f9fa;
+  --g-alt: #ecf0f2;
+  --g-card: #ffffff;
+  --ink: #1f3038;
+  --muted: #5d6b72;
+  --line: rgb(31 48 56 / 0.14);
+  --line-strong: rgb(31 48 56 / 0.28);
+  --field-line: #7b878d;
+  --action: #0d7480;
+  --action-ink: #ffffff;
+  --action-hover: #106a76;
+  --shadow-map: 0 2px 8px rgb(31 48 56 / 0.16);
+
+  /* 9.2 상태 색(기호·글자) */
+  --st-met: #1d6b45;
+  --st-notmet: #a8361c;
+  --st-indet: #8a5300;
+  --st-noinfo: #5d6b72;
+  --st-notcol: #5d6b72;
+  /* 9.2 막대 채움 */
+  --st-met-fill: #1f6a47;
+  --st-notmet-fill: #a6321f;
+  --st-indet-fill: #d9a53a;
+  --st-noinfo-fill: #7f8b92;
+  --st-notcol-fill: #d3dadd;
+
+  /* 9.3 서체 */
+  --font-sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  /* 9.4 간격 4·8·12·16·24·32·48·64·96·128 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* 9.5 반경·높이 */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --h-btn: 44px;
+  --h-chip: 36px;
+  --h-input: 48px;
+
+  /* 앱 틀 */
+  --header-h: 64px;
+  --filterbar-h: 56px;
+  --panel-w: 440px;
+  --wrap: 1280px;
+  --gutter: 80px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 9.3 글자 크기(1440 기준) */
+  --t-h1: 56px;
+  --t-h1-lh: 64px;
+  --t-h2: 40px;
+  --t-h2-lh: 50px;
+  --t-title: 24px;
+  --t-title-lh: 34px;
+  --t-lead: 20px;
+  --t-lead-lh: 32px;
+}
+
+@media (max-width: 1279.98px) {
+  :root {
+    --panel-w: 400px;
+    --gutter: 48px;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  :root {
+    --header-h: 56px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  :root {
+    --gutter: 16px;
+    --t-h1: 36px;
+    --t-h1-lh: 46px;
+    --t-h2: 28px;
+    --t-h2-lh: 38px;
+    --t-title: 22px;
+    --t-title-lh: 32px;
+    --t-lead: 18px;
+    --t-lead-lh: 30px;
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "dataset_id": "DS-PET-GUNSAN",
+  "file_path": "D:\\JDT-data-audit\\data\\normalized\\tourapi_gunsan_pet_normalized.json",
+  "file_size_bytes": 122995,
+  "sha256": "274166ed9061b3b8c32b5388c5f07a4b3d80ffb1acfba6c0f7194a2578d3b95e",
+  "row_count": 115,
+  "column_count": 28,
+  "column_names": [
+    "source",
+    "source_id",
+    "contentid",
+    "name",
+    "normalized_name",
+    "address",
+    "normalized_address",
+    "latitude",
+    "longitude",
+    "normalized_category",
+    "pet_data_status",
+    "pet_allowed",
+    "acmpy_type",
+    "acmpy_psbl_cpam",
+    "acmpy_need_mtr",
+    "etc_acmpy_info_raw",
+    "etc_acmpy_info",
+    "rela_poses_fclty",
+    "rela_purc_prdlst",
+    "rela_rntl_prdlst",
+    "rela_frnsh_prdlst",
+    "rela_acdnt_risk_mtr",
+    "raw_pet_fields",
+    "K1_name",
+    "K2_address",
+    "K3_latitude",
+    "K4_longitude",
+    "K5_category"
+  ],
+  "columns": [
+    {
+      "column": "source",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "TOUR_API",
+        "TOUR_API",
+        "TOUR_API"
+      ]
+    },
+    {
+      "column": "source_id",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2568281",
+        "2569871",
+        "2605528"
+      ]
+    },
+    {
+      "column": "contentid",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2568281",
+        "2569871",
+        "2605528"
+      ]
+    },
+    {
+      "column": "name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "게스트하우스 소설여행",
+        "경암동 철길마을"
+      ]
+    },
+    {
+      "column": "normalized_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "게스트하우스소설여행",
+        "경암동철길마을"
+      ]
+    },
+    {
+      "column": "address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 월명로 516-1 (신흥동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)"
+      ]
+    },
+    {
+      "column": "normalized_address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 월명로 516-1 (신흥동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)"
+      ]
+    },
+    {
+      "column": "latitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "35.9679251522",
+        "35.9858398862",
+        "35.9813520474"
+      ]
+    },
+    {
+      "column": "longitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "126.6982062510",
+        "126.7047940872",
+        "126.7362330582"
+      ]
+    },
+    {
+      "column": "normalized_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "food",
+        "accommodation",
+        "tourist_attraction"
+      ]
+    },
+    {
+      "column": "pet_data_status",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "NO_DATA",
+        "NO_DATA",
+        "AVAILABLE"
+      ]
+    },
+    {
+      "column": "pet_allowed",
+      "null_count": 111,
+      "null_ratio": 0.9652,
+      "samples": [
+        "True",
+        "True",
+        "True"
+      ]
+    },
+    {
+      "column": "acmpy_type",
+      "null_count": 111,
+      "null_ratio": 0.9652,
+      "samples": [
+        "전구역 동반가능",
+        "일부구역 동반가능",
+        "일부구역 동반가능"
+      ]
+    },
+    {
+      "column": "acmpy_psbl_cpam",
+      "null_count": 113,
+      "null_ratio": 0.9826,
+      "samples": [
+        "전 견종 동반 가능",
+        "동물 등록 완료한 전 견종 동반 가능"
+      ]
+    },
+    {
+      "column": "acmpy_need_mtr",
+      "null_count": 113,
+      "null_ratio": 0.9826,
+      "samples": [
+        "목줄 착용",
+        "입마개 착용,목줄 착용"
+      ]
+    },
+    {
+      "column": "etc_acmpy_info_raw",
+      "null_count": 113,
+      "null_ratio": 0.9826,
+      "samples": [
+        "- 맹견의 경우, 입마개 착용 필수\n- 배변봉투 지참 및 배변처리 필수",
+        "- 맹견의 경우, 입마개 착용 필수\n- 배변봉투 지참 및 배변처리 필수"
+      ]
+    },
+    {
+      "column": "etc_acmpy_info",
+      "null_count": 113,
+      "null_ratio": 0.9826,
+      "samples": [
+        "- 맹견의 경우, 입마개 착용 필수\n- 배변봉투 지참 및 배변처리 필수",
+        "- 맹견의 경우, 입마개 착용 필수\n- 배변봉투 지참 및 배변처리 필수"
+      ]
+    },
+    {
+      "column": "rela_poses_fclty",
+      "null_count": 115,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "rela_purc_prdlst",
+      "null_count": 115,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "rela_rntl_prdlst",
+      "null_count": 115,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "rela_frnsh_prdlst",
+      "null_count": 115,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "rela_acdnt_risk_mtr",
+      "null_count": 115,
+      "null_ratio": 1.0,
+      "samples": []
+    },
+    {
+      "column": "raw_pet_fields",
+      "null_count": 111,
+      "null_ratio": 0.9652,
+      "samples": [
+        "{'contentid': '2605528', 'relaAcdntRiskMtr': '', 'acmpyTypeCd': '전구역 동반가능', 'relaPosesFclty': '', 'relaFrnshPrdlst': '', 'etcAcmpyInfo': '- 맹견의 경우, 입마개 착용 필수\\n- 배변봉투 지참 및 배변처리 필수', 'relaPurcPrdlst': '', 'acmpyPsblCpam': '전 견종 동반 가능', 'relaRntlPrdlst': '', 'acmpyNeedMtr': '목줄 착용'}",
+        "{'contentid': '3018375', 'relaAcdntRiskMtr': '', 'acmpyTypeCd': '일부구역 동반가능', 'relaPosesFclty': '', 'relaFrnshPrdlst': '', 'etcAcmpyInfo': '', 'relaPurcPrdlst': '', 'acmpyPsblCpam': '', 'relaRntlPrdlst': '', 'acmpyNeedMtr': ''}",
+        "{'contentid': '2606117', 'relaAcdntRiskMtr': '', 'acmpyTypeCd': '일부구역 동반가능', 'relaPosesFclty': '', 'relaFrnshPrdlst': '', 'etcAcmpyInfo': '- 맹견의 경우, 입마개 착용 필수\\n- 배변봉투 지참 및 배변처리 필수', 'relaPurcPrdlst': '', 'acmpyPsblCpam': '동물 등록 완료한 전 견종 동반 가능', 'relaRntlPrdlst': '', 'acmpyNeedMtr': '입마개 착용,목줄 착용'}"
+      ]
+    },
+    {
+      "column": "K1_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "게스트하우스소설여행",
+        "경암동철길마을"
+      ]
+    },
+    {
+      "column": "K2_address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 월명로 516-1 (신흥동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)"
+      ]
+    },
+    {
+      "column": "K3_latitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "35.9679251522",
+        "35.9858398862",
+        "35.9813520474"
+      ]
+    },
+    {
+      "column": "K4_longitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "126.6982062510",
+        "126.7047940872",
+        "126.7362330582"
+      ]
+    },
+    {
+      "column": "K5_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "food",
+        "accommodation",
+        "tourist_attraction"
+      ]
+    }
+  ],
+  "identifier_column": "source_id",
+  "unique_ids": 115,
+  "duplicate_id_count": 0,
+  "k_mapping": {
+    "address": "K2",
+    "normalized_address": "K2",
+    "latitude": "K3",
+    "longitude": "K4",
+    "normalized_category": "K5",
+    "K1_name": "K1",
+    "K2_address": "K2",
+    "K3_latitude": "K3",
+    "K4_longitude": "K4",
+    "K5_category": "K5"
+  },
+  "coordinate_check": {
+    "lat_column": "latitude",
+    "lon_column": "longitude",
+    "checked": 115,
+    "missing": 0,
+    "out_of_range": 0,
+    "valid": 115
+  },
+  "file_metadata": {},
+  "inspected_at": "2026-10-12T11:44:12.883737"
+}

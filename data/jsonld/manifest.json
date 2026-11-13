@@ -1,0 +1,402 @@
+{
+ "contract_version": "1.0.1",
+ "generated_by": "scripts/jsonld/build_jsonld.py",
+ "command": "py -I -X utf8 scripts/jsonld/build_jsonld.py",
+ "inputs": [
+  {
+   "path": "data/contract/manifest.json",
+   "sha256": "f9fcf29046b9f9fe4c1003596ebee2dc3ae9bd43290e9526af3af428bdeba102",
+   "role": "공식 계약 산출물(값의 원천)"
+  },
+  {
+   "path": "data/xml/manifest.json",
+   "sha256": "77346c556d05874ba8f49aab5a984fe69369758cf72f788a68dd2a627dbf161c",
+   "role": "변환 전 계약·XML 일치 확인"
+  },
+  {
+   "path": "data/xml/jdt_places_sample.xml",
+   "sha256": "f020d976413d29d6b791618d2785ac866d3695dda1a5eefd670ba085ad511f43",
+   "role": "초안 16곳 선정 목록(S3-A 표본과 같은 장소)"
+  }
+ ],
+ "context": {
+  "path": "data/jsonld/jdt_context.jsonld",
+  "reference": "jsonld/jdt_context.jsonld",
+  "sha256": "1c92bd4a3a1aa48ae51775f4169a35af6cbbcb593cf627ff9e9076c58208cc84",
+  "bytes": 3706
+ },
+ "iri": {
+  "contract_template": "jdt_contract.IRI_TEMPLATES ({BASE}/place/{source}/{source_id} 등)",
+  "base": "{BASE}",
+  "base_status": "배포 도메인 미정. 문서·context에 BASE 값을 넣지 않는다",
+  "document_form": "계약 IRI에서 '{BASE}/'를 뗀 상대 IRI 참조",
+  "rdf_processing": "JSON-LD 처리 기준 IRI(base) = BASE + '/'. 기준 없이 읽으면 파일 위치가 기준이 되므로 금지",
+  "concept_name": "k5_skos_concept_id에서 'JDT:'를 뗀 이름(JDT:food → concept/food)",
+  "vocabulary": {
+   "jdt": "urn:jdt:vocab#",
+   "status": "임시 어휘 네임스페이스. P8에서 BASE와 함께 확정(context 한 곳만 바꾼다)"
+  },
+  "xml_namespace": "urn:jdt:place-data:1.0 (XML 요소 이름용. RDF IRI로 쓰지 않는다)"
+ },
+ "outputs": [
+  {
+   "path": "data/entities-draft.json",
+   "sha256": "024b30a44f786d1e75ee01b84baa9c9c3d6d96e3937ddc160e26112043555945",
+   "bytes": 124283,
+   "scope": "sample",
+   "selection": [
+    {
+     "place_id": "P-foodservice-1973001002173391",
+     "reason": "좌표가 없어 근접 주차 판정이 NOT_COLLECTED(PARKING_NOT_ROUTABLE)인 장소"
+    },
+    {
+     "place_id": "P-foodservice-1989001002173857",
+     "reason": "Foodservice 반려동물 값(PET_OUTIN_YN)의 의미 미검증으로 INDETERMINATE인 업소"
+    },
+    {
+     "place_id": "P-foodservice-1999001002176924",
+     "reason": "이름에 &와 괄호가 든 장소(XML·HTML 이스케이프 확인)"
+    },
+    {
+     "place_id": "P-foodservice-2008001002180648",
+     "reason": "복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 Foodservice 업소. 공식 마스터에서는 병합하지 않은 별도 장소"
+    },
+    {
+     "place_id": "P-foodservice-2008001002180707",
+     "reason": "동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 Foodservice 업소. 공식 마스터에서는 병합하지 않은 별도 장소"
+    },
+    {
+     "place_id": "P-parking-PARK-0040",
+     "reason": "근접 관계 1순위 대상 주차장(운영시간은 INDETERMINATE)"
+    },
+    {
+     "place_id": "P-parking-PARK-0090",
+     "reason": "근접 관계 3순위 대상 주차장(운영시간은 INDETERMINATE)"
+    },
+    {
+     "place_id": "P-parking-PARK-0162",
+     "reason": "근접 관계 2순위 대상 주차장(운영시간은 INDETERMINATE)"
+    },
+    {
+     "place_id": "P-tourapi-1034132",
+     "reason": "반려동물 조회 결과 정보 없음(PET_NO_DATA). 동반 불가가 아니라 NO_INFORMATION"
+    },
+    {
+     "place_id": "P-tourapi-129509",
+     "reason": "300m 안 공영주차장 후보 3곳(좌표계 미확인이라 INDETERMINATE)이 있는 TourAPI 장소"
+    },
+    {
+     "place_id": "P-tourapi-1305903",
+     "reason": "범위 복구로 추가돼 매칭을 평가하지 않은(NOT_EVALUATED) TourAPI 음식점"
+    },
+    {
+     "place_id": "P-tourapi-1624685",
+     "reason": "무장애·반려동물 원천이 같은 contentid로 함께 연결된 TourAPI 장소(원천 레코드 3개)"
+    },
+    {
+     "place_id": "P-tourapi-2568786",
+     "reason": "복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 TourAPI 음식점"
+    },
+    {
+     "place_id": "P-tourapi-2569129",
+     "reason": "동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 TourAPI 음식점"
+    },
+    {
+     "place_id": "P-tourapi-2605528",
+     "reason": "반려동물 동반 MET·전 구역(ALL_AREAS)"
+    },
+    {
+     "place_id": "P-tourapi-2606117",
+     "reason": "반려동물 동반 MET·일부 구역(PARTIAL_AREAS). 전 구역(ALL_AREAS) 요구를 만족하지 않는다"
+    }
+   ],
+   "nodes": {
+    "Place": 16,
+    "SourceRecord": 27,
+    "AdminArea": 8,
+    "Concept": 5,
+    "SpatialRelation": 3,
+    "Activity": 1,
+    "MatchCandidate": 2,
+    "ConditionAssertion": 166
+   },
+   "links": {
+    "anchorSourceRecord": 16,
+    "candidateLeft": 2,
+    "candidateRight": 2,
+    "category": 16,
+    "hasCondition": 166,
+    "hasSourceRecord": 27,
+    "inAdminArea": 16,
+    "relationObject": 3,
+    "relationSubject": 3,
+    "sharedContentIdLinks": 11,
+    "wasDerivedFrom": 192,
+    "wasGeneratedBy": 3
+   },
+   "condition_assertions_by_status": {
+    "INDETERMINATE": 29,
+    "MET": 2,
+    "NOT_COLLECTED": 28,
+    "NO_INFORMATION": 107
+   },
+   "triples_expected": 2309
+  },
+  {
+   "path": "data/entities.json",
+   "sha256": "231aac9fd01a65aaa75c8fb7e23ffd23832e2a2d7835d1d91db2bd74bafe92af",
+   "bytes": 17282116,
+   "scope": "full",
+   "nodes": {
+    "Place": 6481,
+    "SourceRecord": 6667,
+    "AdminArea": 78,
+    "Concept": 12,
+    "SpatialRelation": 8499,
+    "Activity": 1,
+    "MatchCandidate": 47,
+    "ConditionAssertion": 14578
+   },
+   "links": {
+    "anchorSourceRecord": 6481,
+    "candidateLeft": 47,
+    "candidateRight": 47,
+    "category": 6481,
+    "hasCondition": 14578,
+    "hasSourceRecord": 6667,
+    "inAdminArea": 6480,
+    "relationObject": 8499,
+    "relationSubject": 8499,
+    "sharedContentIdLinks": 186,
+    "wasDerivedFrom": 38151,
+    "wasGeneratedBy": 8499
+   },
+   "condition_assertions_by_status": {
+    "INDETERMINATE": 4612,
+    "MET": 4,
+    "NOT_COLLECTED": 1260,
+    "NO_INFORMATION": 8702
+   },
+   "triples_expected": 438477
+  }
+ ],
+ "representation": {
+  "explicit": [
+   {
+    "table": "places",
+    "rows": 6481,
+    "as": "jdt:Place",
+    "columns": "place_id→identifier, name→name, place_status→placeStatus, k5_skos_concept_id→category(IRI), area_code→inAdminArea(IRI), addr→address, lat·lng→latitude·longitude(xsd:decimal), k2_crs_status→crsStatus, routable→routable(xsd:boolean), anchor_source_record_key→anchorSourceRecord·wasDerivedFrom(IRI)"
+   },
+   {
+    "table": "place_source_links",
+    "rows": 6667,
+    "as": "jdt:hasSourceRecord(IRI)"
+   },
+   {
+    "table": "source_records",
+    "rows": 6667,
+    "as": "jdt:SourceRecord",
+    "columns": "전체 10열"
+   },
+   {
+    "table": "places(area_code·k1_code_level)",
+    "as": "jdt:AdminArea",
+    "columns": "identifier, adminLevel"
+   },
+   {
+    "table": "places(k5_skos_concept_id·k5_skos_label_ko)",
+    "as": "skos:Concept",
+    "columns": "notation, prefLabel"
+   },
+   {
+    "table": "condition_assertions(관측 있음)",
+    "rows": 14578,
+    "as": "jdt:ConditionAssertion",
+    "columns": "전체 9열(observation_ids→observationId), 근거 관측의 원천 레코드→wasDerivedFrom(IRI)"
+   },
+   {
+    "table": "spatial_relations",
+    "rows": 8499,
+    "as": "jdt:SpatialRelation",
+    "columns": "전체 14열. distance_method·producer·source_file은 wasGeneratedBy가 가리키는 prov:Activity 하나에 둔다. relation_status=CANDIDATE 그대로"
+   },
+   {
+    "table": "match_candidates",
+    "rows": 47,
+    "as": "jdt:MatchCandidate",
+    "columns": "evaluation_id·legacy_* 6열을 뺀 15열. identity_decision=UNDECIDED 그대로, owl:sameAs 없음"
+   }
+  ],
+  "computable_by_contract_rule": [
+   {
+    "what": "관측 없는 조건 판정",
+    "rows": 181053,
+    "rule": "jdt_contract.CONDITION_APPLICABILITY의 적용 대상 장소·조건 중 관측이 없는 쌍 → resolve_condition([], NO_OBSERVATION_REASON[(조건 종류, 장소 유형)])",
+    "defaults": [
+     {
+      "condition_group": "ACCESSIBILITY",
+      "place_type": "foodservice",
+      "status": "NOT_COLLECTED",
+      "reason": "ACC_NOT_IN_SOURCE",
+      "resolution_rule": "NO_OBSERVATION"
+     },
+     {
+      "condition_group": "ACCESSIBILITY",
+      "place_type": "tourapi",
+      "status": "NOT_COLLECTED",
+      "reason": "ACC_NOT_IN_SOURCE",
+      "resolution_rule": "NO_OBSERVATION"
+     },
+     {
+      "condition_group": "OPERATING_HOURS",
+      "place_type": "foodservice",
+      "status": "NOT_COLLECTED",
+      "reason": "HOURS_NO_SOURCE_FIELD",
+      "resolution_rule": "NO_OBSERVATION"
+     },
+     {
+      "condition_group": "OPERATING_HOURS",
+      "place_type": "parking",
+      "status": "NOT_COLLECTED",
+      "reason": "HOURS_NO_SOURCE_FIELD",
+      "resolution_rule": "NO_OBSERVATION"
+     },
+     {
+      "condition_group": "OPERATING_HOURS",
+      "place_type": "tourapi",
+      "status": "NOT_COLLECTED",
+      "reason": "HOURS_NO_SOURCE_FIELD",
+      "resolution_rule": "NO_OBSERVATION"
+     },
+     {
+      "condition_group": "PET_ACCOMPANY",
+      "place_type": "tourapi",
+      "status": "NOT_COLLECTED",
+      "reason": "PET_NOT_QUERIED",
+      "resolution_rule": "NO_OBSERVATION"
+     },
+     {
+      "condition_group": "PUBLIC_PARKING_WITHIN_300M",
+      "place_type": "foodservice",
+      "status": "NOT_COLLECTED",
+      "reason": "PARKING_NOT_ROUTABLE",
+      "resolution_rule": "NO_OBSERVATION"
+     },
+     {
+      "condition_group": "PUBLIC_PARKING_WITHIN_300M",
+      "place_type": "tourapi",
+      "status": "NOT_COLLECTED",
+      "reason": "PARKING_NOT_ROUTABLE",
+      "resolution_rule": "NO_OBSERVATION"
+     }
+    ],
+    "rdf": "장소별 트리플이 없다. 진술이 없는 것을 NOT_COLLECTED 진술로 보지 않는다. 필요하면 규칙으로 만든다"
+   },
+   {
+    "what": "장소–원천 연결의 근거·결정·상태·근거 문구",
+    "rows": 6667,
+    "columns": [
+     "link_basis",
+     "decision_source",
+     "link_status",
+     "evidence"
+    ],
+    "rule": "anchorSourceRecord와 같으면 ANCHOR, 아니면 SHARED_CONTENT_ID. 결정 ID_RULE, 상태 ACTIVE(생성기가 확인). 근거 문구 {'ANCHOR': '기준 원천 레코드', 'SHARED_CONTENT_ID': '{anchor_source} contentid {anchor_id}와 같은 식별자'}"
+   },
+   {
+    "what": "장소의 파생 열",
+    "columns": [
+     "anchor_source",
+     "source_record_count",
+     "k5_skos_label_ko",
+     "k1_code_level",
+     "place_iri"
+    ],
+    "rule": "기준 레코드의 sourceSystem, hasSourceRecord 수, 개념의 prefLabel, 행정구역의 adminLevel, BASE + '/' + @id"
+   },
+   {
+    "what": "판정의 근거 관측(관측 1건 판정)",
+    "rows": 14578,
+    "columns": [
+     "observation_id",
+     "place_id",
+     "condition",
+     "source_record_key",
+     "status",
+     "reason",
+     "qualifier"
+    ],
+    "rule": "observationId, 판정을 가진 장소, conditionType, wasDerivedFrom, 판정의 상태·사유·한정어(관측 1건이면 같다)"
+   }
+  ],
+  "excluded": [
+   {
+    "table": "condition_observations",
+    "columns": [
+     "source_field",
+     "raw_value"
+    ],
+    "rows": 14578,
+    "reason": "관측 원문은 해석하지 않은 값이다. 판정에는 observationId를 두어 계약 표에서 찾게 한다"
+   },
+   {
+    "table": "match_candidates",
+    "columns": [
+     "evaluation_id",
+     "legacy_score",
+     "legacy_mapping_status",
+     "legacy_candidate_status",
+     "legacy_method",
+     "legacy_status_note",
+     "legacy_canonical_place_id"
+    ],
+    "reason": "평가 이력·구형 매칭 열(S2-B2에서 감사용으로 격리)"
+   },
+   {
+    "table": "match_evaluations",
+    "rows": 125,
+    "reason": "평가 이력(이번 단계 클래스 밖)"
+   },
+   {
+    "table": "match_reviews",
+    "rows": 0,
+    "reason": "검토 0건. 후보의 reviewState로 대신한다"
+   },
+   {
+    "table": "condition_coverage",
+    "rows": 31,
+    "reason": "판정에서 계산되는 집계"
+   },
+   {
+    "table": "parking_id_registry",
+    "rows": 176,
+    "reason": "주차장 ID 고정용 등록부. 원천 ID 대응은 SourceRecord의 sourceNaturalId에 있다"
+   },
+   {
+    "table": "source_records_out_of_scope",
+    "rows": 2,
+    "reason": "활성 장소에 연결하지 않는 범위 밖 레코드(감사용)"
+   },
+   {
+    "table": "id_repair_log",
+    "rows": 376,
+    "reason": "식별자 복구 감사 기록"
+   },
+   {
+    "table": "legacy_canonical_place_id_map",
+    "rows": 98,
+    "reason": "구형 canonical ID 대응(감사용)"
+   },
+   {
+    "what": "분류 개념 체계(skos:broader·ConceptScheme), 행정구역 이름",
+    "reason": "P8(S5-2)에서 만든다. 계약 표에 행정구역 이름이 없다"
+   }
+  ]
+ },
+ "notes": [
+  "실행 시각을 기록하지 않는다(같은 입력이면 같은 출력).",
+  "출력은 UTF-8(BOM 없음)·LF. .gitattributes에서 줄바꿈 변환을 끈다.",
+  "triples_expected는 생성기가 JSON 값 수로 센 기대값이다. 검사(check_jsonld.py)가 rdflib 해석 결과와 대조한다."
+ ]
+}

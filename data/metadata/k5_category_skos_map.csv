@@ -1,0 +1,35 @@
+source_vocab,source_code,source_label_ko,skos_concept_id,skos_label_ko,parent_concept,mapping_confidence,notes
+TourAPI_contenttypeid,12,관광지,JDT:tourist_attraction,관광지,JDT:place,exact,
+TourAPI_contenttypeid,14,문화시설,JDT:cultural_facility,문화시설,JDT:place,exact,
+TourAPI_contenttypeid,15,행사/공연/축제,JDT:event,행사/공연,JDT:place,exact,
+TourAPI_contenttypeid,25,여행코스,JDT:travel_course,여행코스,JDT:place,exact,
+TourAPI_contenttypeid,28,레저/스포츠,JDT:leisure_sports,레저/스포츠,JDT:place,exact,
+TourAPI_contenttypeid,32,숙박,JDT:accommodation,숙박,JDT:place,exact,
+TourAPI_contenttypeid,38,쇼핑,JDT:shopping,쇼핑,JDT:place,exact,
+TourAPI_contenttypeid,39,음식점,JDT:food,음식점,JDT:place,exact,
+TourAPI_normalized_category,tourist_attraction,관광지,JDT:tourist_attraction,관광지,JDT:place,exact,
+TourAPI_normalized_category,cultural_facility,문화시설,JDT:cultural_facility,문화시설,JDT:place,exact,
+TourAPI_normalized_category,event,행사/공연,JDT:event,행사/공연,JDT:place,exact,
+TourAPI_normalized_category,travel_course,여행코스,JDT:travel_course,여행코스,JDT:place,exact,
+TourAPI_normalized_category,leisure_sports,레저/스포츠,JDT:leisure_sports,레저/스포츠,JDT:place,exact,
+TourAPI_normalized_category,accommodation,숙박,JDT:accommodation,숙박,JDT:place,exact,
+TourAPI_normalized_category,shopping,쇼핑,JDT:shopping,쇼핑,JDT:place,exact,
+TourAPI_normalized_category,food,음식점,JDT:food,음식점,JDT:place,exact,
+Foodservice_INDUTY_NM,일반음식점,일반음식점,JDT:food,음식점,JDT:place,close,식약처 분류를 TourAPI 분류로 매핑; 동일 체계 아님
+Foodservice_INDUTY_NM,휴게음식점,휴게음식점,JDT:cafe_or_snack,카페/간식,JDT:food,close,
+Foodservice_INDUTY_NM,제과점영업,제과점영업,JDT:bakery,제과점,JDT:food,close,
+Foodservice_INDUTY_NM,위탁급식영업,위탁급식영업,JDT:unmapped,미매핑,,none,서비스 스코프 밖
+Foodservice_INDUTY_NM,집단급식소,집단급식소,JDT:unmapped,미매핑,,none,서비스 스코프 밖
+Accessibility_normalized_category,tourist_attraction,관광지,JDT:tourist_attraction,관광지,JDT:place,exact,
+Accessibility_normalized_category,cultural_facility,문화시설,JDT:cultural_facility,문화시설,JDT:place,exact,
+Accessibility_normalized_category,event,행사/공연,JDT:event,행사/공연,JDT:place,exact,
+Accessibility_normalized_category,leisure_sports,레저/스포츠,JDT:leisure_sports,레저/스포츠,JDT:place,exact,
+Accessibility_normalized_category,accommodation,숙박,JDT:accommodation,숙박,JDT:place,exact,
+Accessibility_normalized_category,shopping,쇼핑,JDT:shopping,쇼핑,JDT:place,exact,
+Accessibility_normalized_category,food,음식점,JDT:food,음식점,JDT:place,exact,
+PetTour_normalized_category,food,음식점,JDT:food,음식점,JDT:place,exact,
+PetTour_normalized_category,tourist_attraction,관광지,JDT:tourist_attraction,관광지,JDT:place,exact,
+PetTour_normalized_category,accommodation,숙박,JDT:accommodation,숙박,JDT:place,exact,
+Parking_주차장유형,노외,노외,JDT:parking_off_street,노외주차장,JDT:parking,exact,주차장법상 노외주차장; JDT:parking의 상위는 JDT:place
+Parking_주차장유형,노상,노상,JDT:parking_on_street,노상주차장,JDT:parking,exact,주차장법상 노상주차장
+JDT_internal,parking,주차장,JDT:parking,주차장,JDT:place,exact,독립 시설 개체(관광지·음식점의 속성 아님)

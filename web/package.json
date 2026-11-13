@@ -1,0 +1,46 @@
+{
+  "name": "jdt-ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "JDT 군산 장소 탐색 웹 UI(UI-V0). 화면 데이터는 scripts/ui/build_ui_data.py가 data/export/ui/v0/에 만든다.",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "data": "node scripts/ui-data.mjs --force",
+    "data:check": "node scripts/ui-data.mjs --check",
+    "predev": "node scripts/ui-data.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/ui-data.mjs",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "pretest": "node scripts/ui-data.mjs",
+    "test": "vitest run",
+    "test:scripts": "node --test tests/scripts/*.test.mjs",
+    "pree2e": "npm run build",
+    "e2e": "playwright test",
+    "e2e:summary": "node tests/e2e/summary.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "3.14.21",
+    "lucide": "1.61.0",
+    "lucide-react": "1.61.0",
+    "maplibre-gl": "6.15.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.0",
+    "supercluster": "9.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "vitest": "5.0.5"
+  }
+}

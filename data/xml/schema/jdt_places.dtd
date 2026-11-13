@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  JDT 군산 장소 데이터 DTD (S3-A, 데이터 계약 v1.0.1)
+  네임스페이스: 기본 네임스페이스 urn:jdt:place-data:1.0 (요소에 접두어를 쓰지 않는다)
+  DTD는 네임스페이스를 모르므로 xmlns를 #FIXED 속성으로 선언한다.
+
+  DTD가 검사하는 것: 요소 구조·순서·반복, 필수 속성, 열거형 속성(상태·사유·관계 종류 등),
+                     원천 레코드·장소 ID의 문서 안 고유성(ID), 그 ID를 가리키는 참조의 존재(IDREF)
+  DTD가 검사하지 못하는 것: 숫자 범위(위도·경도·거리), 날짜 형식, 식별자 패턴,
+                     16진수 ID의 고유성(XML 이름이 아니라 ID 형을 쓸 수 없음), 참조 대상의 종류
+                     → XSD(jdt_places.xsd)와 Python 의미 검사(scripts/xml/jdt_xml.py)가 맡는다
+-->
+
+<!ENTITY % sourceCode "(tourapi|accessibility|pettour|foodservice|parking)">
+<!ENTITY % placeType "(tourapi|foodservice|parking)">
+<!ENTITY % conditionStatus "(MET|NOT_MET|INDETERMINATE|NO_INFORMATION|NOT_COLLECTED)">
+<!ENTITY % reasonCode "(ACC_TEXT_PRESENT|ACC_FIELD_EMPTY_AFTER_FETCH|ACC_DETAIL_NOT_COLLECTED|ACC_NOT_IN_SOURCE
+                       |PET_EXPLICIT_ALLOWED|PET_EXPLICIT_NOT_ALLOWED|PET_TEXT_UNCLASSIFIED|PET_NO_DATA|PET_NOT_QUERIED
+                       |PET_SOURCE_MEANING_UNVERIFIED|PET_FIELD_EMPTY|PET_NO_SOURCE
+                       |PARKING_CANDIDATE_CRS_DECLARED|PARKING_CANDIDATE_CRS_UNVERIFIED|PARKING_NO_CANDIDATE|PARKING_NOT_ROUTABLE
+                       |HOURS_NO_SOURCE_FIELD|HOURS_SOURCE_UNIFORM_UNVERIFIED|CONFLICTING_OBSERVATIONS)">
+<!ENTITY % qualifier "(ALL_AREAS|PARTIAL_AREAS)">
+<!ENTITY % resolutionRule "(NO_OBSERVATION|SINGLE_OBSERVATION|AGREEING_OBSERVATIONS|MOST_RESTRICTIVE_QUALIFIER
+                           |CONFLICT_MET_VS_NOT_MET|MOST_INFORMATIVE_NON_DECISIVE)">
+
+<!-- 문서 -->
+<!ELEMENT jdtData (sources, sampleSelection?, conditionCatalog, sourceRecords, places, spatialRelations,
+                   matchEvaluations, matchCandidates)>
+<!ATTLIST jdtData
+  xmlns                 CDATA          #FIXED "urn:jdt:place-data:1.0"
+  xmlns:xsi             CDATA          #FIXED "http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation    CDATA          #IMPLIED
+  contractVersion       CDATA          #REQUIRED
+  scope                 (full|sample)  #REQUIRED
+  contractManifestSha256 CDATA         #REQUIRED>
+
+<!-- 원천 목록: 데이터셋 ID와 정제 파일은 원천마다 하나라 레코드마다 되풀이하지 않는다 -->
+<!ELEMENT sources (source+)>
+<!ELEMENT source EMPTY>
+<!ATTLIST source
+  code        %sourceCode;          #REQUIRED
+  dataset     CDATA                 #REQUIRED
+  cleanFile   CDATA                 #REQUIRED
+  idPattern   CDATA                 #REQUIRED
+  role        (ANCHOR|ATTRIBUTE)    #REQUIRED
+  attachesTo  %placeType;           #IMPLIED>
+
+<!-- 표본 XML에서만: 고른 장소와 고른 이유 -->
+<!ELEMENT sampleSelection (selected+)>
+<!ELEMENT selected (#PCDATA)>
+<!ATTLIST selected place IDREF #REQUIRED>
+
+<!-- 조건 목록: 적용 대상 장소 유형과, 관측이 없을 때의 기본 판정.
+     기본 판정 속성이 없으면 그 유형의 장소는 관측이 반드시 있어야 한다(계약 NO_OBSERVATION_REASON에 없는 조합) -->
+<!ELEMENT conditionCatalog (condition+)>
+<!ELEMENT condition (appliesTo+, excluded*)>
+<!ATTLIST condition
+  name   CDATA                                                              #REQUIRED
+  group  (ACCESSIBILITY|PET_ACCOMPANY|PUBLIC_PARKING_WITHIN_300M|OPERATING_HOURS) #REQUIRED>
+<!ELEMENT appliesTo EMPTY>
+<!ATTLIST appliesTo
+  placeType      %placeType;        #REQUIRED
+  defaultStatus  %conditionStatus;  #IMPLIED
+  defaultReason  %reasonCode;       #IMPLIED
+  defaultRule    %resolutionRule;   #IMPLIED>
+<!ELEMENT excluded (#PCDATA)>
+<!ATTLIST excluded placeType %placeType; #REQUIRED>
+
+<!-- 원천 레코드 -->
+<!ELEMENT sourceRecords (sourceRecord*)>
+<!ATTLIST sourceRecords count CDATA #REQUIRED>
+<!ELEMENT sourceRecord (name, exclusion?)>
+<!ATTLIST sourceRecord
+  id            ID                                        #REQUIRED
+  source        %sourceCode;                              #REQUIRED
+  sourceId      CDATA                                     #REQUIRED
+  naturalId     CDATA                                     #IMPLIED
+  cleanRowId    CDATA                                     #IMPLIED
+  lifecycle     (PRESENT|WITHDRAWN_AT_SOURCE|OUT_OF_SCOPE) #REQUIRED
+  cleanRowSha1  CDATA                                     #IMPLIED>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT exclusion (#PCDATA)>
+<!ATTLIST exclusion
+  reason        CDATA #REQUIRED
+  evidenceFile  CDATA #REQUIRED>
+
+<!-- 장소와 장소–원천 연결(1:N), 조건 판정(1:N), 판정의 원천별 관측(1:N) -->
+<!ELEMENT places (place*)>
+<!ATTLIST places count CDATA #REQUIRED>
+<!ELEMENT place (name, category, address?, region?, location?, sourceLinks, conditions?)>
+<!ATTLIST place
+  id            ID                             #REQUIRED
+  type          %placeType;                    #REQUIRED
+  anchorRecord  IDREF                          #REQUIRED
+  status        (ACTIVE|MERGED|SPLIT|RETIRED)  #REQUIRED
+  iri           CDATA                          #REQUIRED>
+<!ELEMENT category (#PCDATA)>
+<!ATTLIST category concept CDATA #REQUIRED>
+<!ELEMENT address (#PCDATA)>
+<!ELEMENT region EMPTY>
+<!ATTLIST region
+  code   CDATA                              #REQUIRED
+  level  (ri|dong|eupmyeon|sigungu|sido)    #REQUIRED>
+<!ELEMENT location EMPTY>
+<!ATTLIST location
+  lat  CDATA                                         #REQUIRED
+  lng  CDATA                                         #REQUIRED
+  crs  (declared_wgs84|assumed_wgs84_unverified)     #REQUIRED>
+<!ELEMENT sourceLinks (sourceLink+)>
+<!ELEMENT sourceLink EMPTY>
+<!ATTLIST sourceLink
+  record    IDREF                         #REQUIRED
+  basis     (ANCHOR|SHARED_CONTENT_ID)    #REQUIRED
+  decision  (ID_RULE|HUMAN_REVIEW)        #REQUIRED
+  status    (ACTIVE)                      #REQUIRED
+  evidence  CDATA                         #REQUIRED>
+<!ELEMENT conditions (assertion+)>
+<!ELEMENT assertion (observation+)>
+<!ATTLIST assertion
+  condition  CDATA                        #REQUIRED
+  status     %conditionStatus;            #REQUIRED
+  reason     %reasonCode;                 #REQUIRED
+  qualifier  %qualifier;                  #IMPLIED
+  conflict   (NONE|STATUS|QUALIFIER)      #REQUIRED
+  rule       %resolutionRule;             #REQUIRED>
+<!ELEMENT observation (#PCDATA)>
+<!ATTLIST observation
+  id         CDATA              #REQUIRED
+  record     IDREF              #REQUIRED
+  field      CDATA              #REQUIRED
+  status     %conditionStatus;  #REQUIRED
+  reason     %reasonCode;       #REQUIRED
+  qualifier  %qualifier;        #IMPLIED>
+
+<!-- 공간 관계: 모든 관계가 같은 값(종류·방식·출처)은 상위 요소에 한 번만 둔다 -->
+<!ELEMENT spatialRelations (spatialRelation*)>
+<!ATTLIST spatialRelations
+  count             CDATA            #REQUIRED
+  kind              (SPATIAL_NEARBY) #REQUIRED
+  type              CDATA            #REQUIRED
+  status            (CANDIDATE)      #REQUIRED
+  radiusM           CDATA            #REQUIRED
+  distanceMethod    CDATA            #REQUIRED
+  sourceFile        CDATA            #REQUIRED
+  producer          CDATA            #REQUIRED
+  evidenceTemplate  CDATA            #REQUIRED>
+<!ELEMENT spatialRelation EMPTY>
+<!ATTLIST spatialRelation
+  id         CDATA                               #REQUIRED
+  subject    IDREF                               #REQUIRED
+  object     IDREF                               #REQUIRED
+  distanceM  CDATA                               #REQUIRED
+  rank       CDATA                               #REQUIRED
+  crs        (crs_declared_both|crs_unverified)  #REQUIRED>
+
+<!-- 매칭 평가 이력과 동일성 후보(확정 아님) -->
+<!ELEMENT matchEvaluations (matchEvaluation*)>
+<!ATTLIST matchEvaluations count CDATA #REQUIRED>
+<!ELEMENT matchEvaluation (note?)>
+<!ATTLIST matchEvaluation
+  id                     CDATA                             #REQUIRED
+  subject                IDREF                             #REQUIRED
+  target                 %sourceCode;                      #REQUIRED
+  state                  (EVALUATED|NOT_EVALUATED)         #REQUIRED
+  outcome                (CANDIDATE_FOUND|NO_CANDIDATE)    #IMPLIED
+  candidateCount         CDATA                             #IMPLIED
+  method                 CDATA                             #IMPLIED
+  legacyMappingStatus    CDATA                             #IMPLIED
+  legacyCandidateStatus  CDATA                             #IMPLIED
+  legacySource           CDATA                             #IMPLIED
+  recordedOn             CDATA                             #IMPLIED>
+<!ELEMENT note (#PCDATA)>
+<!ELEMENT matchCandidates (matchCandidate*)>
+<!ATTLIST matchCandidates count CDATA #REQUIRED>
+<!ELEMENT matchCandidate (scores, legacy)>
+<!ATTLIST matchCandidate
+  id                CDATA                                                      #REQUIRED
+  evaluation        CDATA                                                      #REQUIRED
+  left              IDREF                                                      #REQUIRED
+  right             IDREF                                                      #REQUIRED
+  kind              (SHARED_CONTENT_ID|IDENTITY_CANDIDATE|NO_CANDIDATE|SPATIAL_NEARBY) #REQUIRED
+  basis             (ID_EXACT|NAME_DISTANCE_HEURISTIC|NAME_PROXIMITY_HEURISTIC|DISTANCE_ONLY|NONE) #REQUIRED
+  confidence        (HIGH|MEDIUM|LOW|NONE)                                     #REQUIRED
+  ambiguous         (Y|N)                                                      #REQUIRED
+  identityDecision  (SAME|DIFFERENT|UNDECIDED)                                 #REQUIRED
+  decisionSource    (ID_RULE|HUMAN_REVIEW|NONE)                                #REQUIRED
+  reviewState       (NOT_REVIEWED|APPROVED|REJECTED|ON_HOLD)                   #REQUIRED
+  reviewer          CDATA                                                      #IMPLIED
+  reviewedAt        CDATA                                                      #IMPLIED>
+<!ELEMENT scores EMPTY>
+<!ATTLIST scores
+  distanceM          CDATA #IMPLIED
+  nameSimilarity     CDATA #IMPLIED
+  addressSimilarity  CDATA #IMPLIED
+  legacyScore        CDATA #IMPLIED>
+<!ELEMENT legacy (#PCDATA)>
+<!ATTLIST legacy
+  mappingStatus     CDATA #IMPLIED
+  candidateStatus   CDATA #IMPLIED
+  method            CDATA #IMPLIED
+  canonicalPlaceId  CDATA #IMPLIED>

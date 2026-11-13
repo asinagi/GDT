@@ -1,0 +1,9 @@
+﻿이름,한글 컬럼명,데이터 타입/예시
+source_vocab,원천 분류 어휘,문자열/범주 (예: TourAPI_contenttypeid)
+source_code,원천 분류 코드·값,문자열/코드 (예: 12)
+source_label_ko,원천 분류 한글 라벨,문자열 (예: 관광지)
+skos_concept_id,JDT SKOS 개념 ID,문자열/식별자 (예: JDT:tourist_attraction)
+skos_label_ko,SKOS 개념 한글 라벨,문자열 (예: 관광지)
+parent_concept,상위 개념 ID,문자열/식별자 (예: JDT:place)
+mapping_confidence,매핑 신뢰 수준,문자열/범주 (예: exact)
+notes,비고,문자열 (예: 식약처 분류를 TourAPI 분류로 매핑; 동일 체계 아님)

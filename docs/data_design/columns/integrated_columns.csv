@@ -1,0 +1,44 @@
+table_name,column_name,meaning,data_type,example_value,notes
+datasets,dataset_id,데이터셋 고유 식별자,string,TOURAPI-KR-20261006,4개 행; 전체 카탈로그
+datasets,title,데이터셋 이름,string,한국관광공사 TourAPI,
+datasets,provider,제공 기관,string,한국관광공사,
+datasets,portal_url,포털 URL,string,https://api.visitkorea.or.kr,
+datasets,api_or_file,수집 방법,string,API / FILE,
+datasets,license,라이선스,string,공공누리 제1유형,
+datasets,retrieved_at,수집 날짜,date,2026-10-06,
+datasets,row_count,전국 레코드 수,integer,49613,
+datasets,key_columns,주요 컬럼 목록,string,"source_id, area_code, ...",
+datasets,linking_keys,연결키,string,K1 K2 K3 K4 K5,
+datasets,notes,비고,string,군산 115건; contentid 고유,
+source_records,dataset_id,어느 데이터셋 출처인지,string,TOURAPI-KR-20261006,datasets.dataset_id FK
+source_records,source_id,원천 고유 식별자,string,2568281,데이터셋별 PK
+source_records,name,원본 장소명,string,갈비스토리,
+source_records,normalized_name,정규화 장소명,string,갈비스토리,fuzzy 매칭 보조
+source_records,address,원본 주소,string,전북특별자치도 군산시...,K3
+source_records,latitude,위도 WGS84,decimal,35.9679,K2; Foodservice는 CRS 미확인
+source_records,longitude,경도 WGS84,decimal,126.6982,K2
+source_records,area_code,광역시도 코드,string,37,K1; TourAPI·Accessibility만 존재
+source_records,sigungu_code,시군구 코드,string,2,K1; TourAPI·Accessibility만 존재
+source_records,normalized_category,정규화 분류,string,food,K5; 8개 값 기준
+source_records,created_time,최초 등록 일시,string,20210928012320,K4; Foodservice는 PRMS_DT
+places,place_id,통합 장소 고유 ID,string,PLACE-GS-000001,미구현 — 설계안
+places,primary_name,대표 장소명,string,갈비스토리,CONFIRMED 소스 우선
+places,latitude,대표 좌표 위도,decimal,35.9679,
+places,longitude,대표 좌표 경도,decimal,126.6982,
+places,address,대표 주소,string,전북특별자치도 군산시...,
+places,category,대표 분류,string,food,
+places,source_count,연결된 원천 수,integer,2,
+place_source_links,place_id,장소 ID,string,PLACE-GS-000001,places.place_id FK
+place_source_links,dataset_id,데이터셋 ID,string,TOURAPI-KR-20261006,
+place_source_links,source_id,원천 ID,string,2568281,
+place_source_links,match_status,연결 상태,string,CONFIRMED,CONFIRMED/HIGH_CONFIDENCE/REVIEW
+place_source_links,match_score,매칭 점수,decimal,1.0,CONFIRMED=1.0; heuristic<1.0
+place_source_links,match_method,매칭 방법,string,contentid_exact,
+place_match_candidates,candidate_id,후보 고유 ID,integer,1,192건 (현재 구현)
+place_match_candidates,tourapi_source_id,TourAPI source_id,string,2568281,
+place_match_candidates,other_source_id,다른 원천 ID,string,2019001002134521,Foodservice BSN_LCNS_LEDG_NO 등
+place_match_candidates,other_dataset,다른 데이터셋,string,FOOD_SAFETY_I1200,
+place_match_candidates,match_status,연결 상태,string,HIGH_CONFIDENCE,CONFIRMED 141/HIGH_CONFIDENCE 40/REVIEW 6/NO_MATCH 4/AMBIGUOUS 1
+place_match_candidates,name_similarity,이름 유사도,decimal,0.95,
+place_match_candidates,distance_m,좌표 거리 (미터),decimal,12.3,
+place_match_candidates,notes,비고,string,(없음),

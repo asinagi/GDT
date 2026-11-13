@@ -1,0 +1,15 @@
+{
+  "skillOverrides": {
+    "design-taste-frontend": "off"
+  },
+  "permissions": {
+    "deny": [
+      "Skill(design-taste-frontend)",
+      "Skill(design-taste-frontend *)",
+      "Bash(*design-taste-frontend*)",
+      "Bash(*taste-skill*)",
+      "PowerShell(*design-taste-frontend*)",
+      "PowerShell(*taste-skill*)"
+    ]
+  }
+}

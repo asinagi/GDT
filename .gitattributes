@@ -1,0 +1,31 @@
+# Git 훅은 Windows에서도 LF 줄바꿈이어야 sh가 실행할 수 있다.
+.githooks/* text eol=lf
+
+# 새로 추가하는 정제 산출물과 P4 입력은 줄바꿈 변환 없이 바이트 그대로 저장한다.
+# 셀 안 줄바꿈(반려동물 안내문)과 logs/wk05_input_sha256.csv의 입력 해시를 보존하기 위함이다.
+# 이미 추적 중이던 파일은 재정규화로 생기는 변경을 피하려고 대상에서 뺐다.
+data/clean/*.csv -text
+data/metadata/k5_category_skos_map.csv -text
+data/metadata/tourist_spots_all_metadata.json -text
+data/normalized/parking_gunsan_normalized.csv -text
+data/normalized/tourist_spots_all_normalized.csv -text
+data/raw/beopjeongdong/*.csv -text
+data/filtered/gunsan/tourapi_gunsan_source_items.json -text
+
+# S2-B1 계약 산출물은 LF·UTF-8(BOM)로 쓰고 manifest.json에 바이트 해시를 남기므로 변환하지 않는다.
+data/contract/** -text
+
+# S3-A XML 산출물·스키마는 LF로 쓰고 manifest.json에 바이트 해시를 남기므로 변환하지 않는다.
+data/xml/** -text
+
+# S3-B JSON-LD 산출물·context는 LF·UTF-8(BOM 없음)로 쓰고 data/jsonld/manifest.json에 바이트 해시를 남기므로 변환하지 않는다.
+data/jsonld/** -text
+data/entities-draft.json -text
+data/entities.json -text
+
+# S2-A~S3-B 검사 로그는 검사 스크립트가 LF로 쓰고, scripts/ui/build_ui_data.py가 그 바이트 해시를 화면 데이터(meta.json·quality.json)에 남긴다.
+# core.autocrlf=true인 클론에서 CRLF로 바뀌면 화면 데이터 해시가 PC마다 달라지므로 변환하지 않는다(저장소에는 LF로 들어 있다).
+logs/s2a_contract/** -text
+logs/s2b1_contract/** -text
+logs/s3a_xml/** -text
+logs/s3b_jsonld/** -text

@@ -1,0 +1,3602 @@
+{
+  "@context": "jsonld/jdt_context.jsonld",
+  "@graph": [
+    {
+      "@id": "place/foodservice/1973001002173391",
+      "@type": "Place",
+      "identifier": "P-foodservice-1973001002173391",
+      "name": "충남옥",
+      "placeStatus": "ACTIVE",
+      "category": "concept/food",
+      "inAdminArea": "admin/5213000000",
+      "address": "전북특별자치도 군산시",
+      "routable": false,
+      "anchorSourceRecord": "source/foodservice/1973001002173391",
+      "hasSourceRecord": [
+        "source/foodservice/1973001002173391"
+      ],
+      "wasDerivedFrom": [
+        "source/foodservice/1973001002173391"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/foodservice/1973001002173391/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PET_FIELD_EMPTY",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "660df43b6ecfa2c1"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/1973001002173391"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/foodservice/1989001002173857",
+      "@type": "Place",
+      "identifier": "P-foodservice-1989001002173857",
+      "name": "발렌타인",
+      "placeStatus": "ACTIVE",
+      "category": "concept/food",
+      "inAdminArea": "admin/5213000000",
+      "address": "전북특별자치도 군산시",
+      "latitude": "35.986941",
+      "longitude": "126.71398",
+      "crsStatus": "assumed_wgs84_unverified",
+      "routable": true,
+      "anchorSourceRecord": "source/foodservice/1989001002173857",
+      "hasSourceRecord": [
+        "source/foodservice/1989001002173857"
+      ],
+      "wasDerivedFrom": [
+        "source/foodservice/1989001002173857"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/foodservice/1989001002173857/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "PET_SOURCE_MEANING_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b29e908f8a6dc2fc"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/1989001002173857"
+          ]
+        },
+        {
+          "@id": "place/foodservice/1989001002173857/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "PARKING_CANDIDATE_CRS_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "0c77e1802da392cf"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/1989001002173857"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/foodservice/1999001002176924",
+      "@type": "Place",
+      "identifier": "P-foodservice-1999001002176924",
+      "name": "씨앤와이컴퍼니(C&Y COMPANY)",
+      "placeStatus": "ACTIVE",
+      "category": "concept/food",
+      "inAdminArea": "admin/5213000000",
+      "address": "전북특별자치도 군산시",
+      "latitude": "35.97587",
+      "longitude": "126.730967",
+      "crsStatus": "assumed_wgs84_unverified",
+      "routable": true,
+      "anchorSourceRecord": "source/foodservice/1999001002176924",
+      "hasSourceRecord": [
+        "source/foodservice/1999001002176924"
+      ],
+      "wasDerivedFrom": [
+        "source/foodservice/1999001002176924"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/foodservice/1999001002176924/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PET_FIELD_EMPTY",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "01195620a55d6e9d"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/1999001002176924"
+          ]
+        },
+        {
+          "@id": "place/foodservice/1999001002176924/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "PARKING_CANDIDATE_CRS_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "88d875ab916f9ab8"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/1999001002176924"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/foodservice/2008001002180648",
+      "@type": "Place",
+      "identifier": "P-foodservice-2008001002180648",
+      "name": "새만금횟집",
+      "placeStatus": "ACTIVE",
+      "category": "concept/food",
+      "inAdminArea": "admin/5213000000",
+      "address": "전북특별자치도 군산시",
+      "latitude": "35.939349",
+      "longitude": "126.532501",
+      "crsStatus": "assumed_wgs84_unverified",
+      "routable": true,
+      "anchorSourceRecord": "source/foodservice/2008001002180648",
+      "hasSourceRecord": [
+        "source/foodservice/2008001002180648"
+      ],
+      "wasDerivedFrom": [
+        "source/foodservice/2008001002180648"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/foodservice/2008001002180648/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PET_FIELD_EMPTY",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "62a6e645b2694b4a"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/2008001002180648"
+          ]
+        },
+        {
+          "@id": "place/foodservice/2008001002180648/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PARKING_NO_CANDIDATE",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b5f014ed1fb6a207"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/2008001002180648"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/foodservice/2008001002180707",
+      "@type": "Place",
+      "identifier": "P-foodservice-2008001002180707",
+      "name": "해송",
+      "placeStatus": "ACTIVE",
+      "category": "concept/food",
+      "inAdminArea": "admin/5213000000",
+      "address": "전북특별자치도 군산시",
+      "latitude": "35.964856",
+      "longitude": "126.709325",
+      "crsStatus": "assumed_wgs84_unverified",
+      "routable": true,
+      "anchorSourceRecord": "source/foodservice/2008001002180707",
+      "hasSourceRecord": [
+        "source/foodservice/2008001002180707"
+      ],
+      "wasDerivedFrom": [
+        "source/foodservice/2008001002180707"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/foodservice/2008001002180707/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PET_FIELD_EMPTY",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "954847b99f482bbb"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/2008001002180707"
+          ]
+        },
+        {
+          "@id": "place/foodservice/2008001002180707/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "PARKING_CANDIDATE_CRS_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "78c97d01b6c3b3d3"
+          ],
+          "wasDerivedFrom": [
+            "source/foodservice/2008001002180707"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/parking/PARK-0040",
+      "@type": "Place",
+      "identifier": "P-parking-PARK-0040",
+      "name": "삼학동 1",
+      "placeStatus": "ACTIVE",
+      "category": "concept/parking_off_street",
+      "inAdminArea": "admin/5213010700",
+      "address": "전북특별자치도 군산시 동 국사길19, (금광동 , 베르하임)",
+      "latitude": "35.98249",
+      "longitude": "126.707832",
+      "crsStatus": "assumed_wgs84_unverified",
+      "routable": true,
+      "anchorSourceRecord": "source/parking/PARK-0040",
+      "hasSourceRecord": [
+        "source/parking/PARK-0040"
+      ],
+      "wasDerivedFrom": [
+        "source/parking/PARK-0040"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/parking/PARK-0040/condition/OPERATING_HOURS",
+          "@type": "ConditionAssertion",
+          "conditionType": "OPERATING_HOURS",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "HOURS_SOURCE_UNIFORM_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "a19ac0cb1f0b9b11"
+          ],
+          "wasDerivedFrom": [
+            "source/parking/PARK-0040"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/parking/PARK-0090",
+      "@type": "Place",
+      "identifier": "P-parking-PARK-0090",
+      "name": "월명동 11",
+      "placeStatus": "ACTIVE",
+      "category": "concept/parking_off_street",
+      "inAdminArea": "admin/5213010400",
+      "address": "전북특별자치도 군산시 월명1길3, (월명동 , 클래시움)",
+      "latitude": "35.984834",
+      "longitude": "126.706635",
+      "crsStatus": "assumed_wgs84_unverified",
+      "routable": true,
+      "anchorSourceRecord": "source/parking/PARK-0090",
+      "hasSourceRecord": [
+        "source/parking/PARK-0090"
+      ],
+      "wasDerivedFrom": [
+        "source/parking/PARK-0090"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/parking/PARK-0090/condition/OPERATING_HOURS",
+          "@type": "ConditionAssertion",
+          "conditionType": "OPERATING_HOURS",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "HOURS_SOURCE_UNIFORM_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "56e6bc965cfc9eed"
+          ],
+          "wasDerivedFrom": [
+            "source/parking/PARK-0090"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/parking/PARK-0162",
+      "@type": "Place",
+      "identifier": "P-parking-PARK-0162",
+      "name": "월명동 2",
+      "placeStatus": "ACTIVE",
+      "category": "concept/parking_on_street",
+      "inAdminArea": "admin/5213011500",
+      "address": "전북특별자치도 군산시 오룡로 55-1 (명산동 )",
+      "latitude": "35.982291",
+      "longitude": "126.709743",
+      "crsStatus": "assumed_wgs84_unverified",
+      "routable": true,
+      "anchorSourceRecord": "source/parking/PARK-0162",
+      "hasSourceRecord": [
+        "source/parking/PARK-0162"
+      ],
+      "wasDerivedFrom": [
+        "source/parking/PARK-0162"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/parking/PARK-0162/condition/OPERATING_HOURS",
+          "@type": "ConditionAssertion",
+          "conditionType": "OPERATING_HOURS",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "HOURS_SOURCE_UNIFORM_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "8870937a9c03a723"
+          ],
+          "wasDerivedFrom": [
+            "source/parking/PARK-0162"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/tourapi/1034132",
+      "@type": "Place",
+      "identifier": "P-tourapi-1034132",
+      "name": "[군산 구불길] 구불1길 비단강길",
+      "placeStatus": "ACTIVE",
+      "category": "concept/leisure_sports",
+      "inAdminArea": "admin/5213013800",
+      "address": "전북특별자치도 군산시 내흥2길 197 (내흥동)",
+      "latitude": "35.998051",
+      "longitude": "126.759228",
+      "crsStatus": "declared_wgs84",
+      "routable": true,
+      "anchorSourceRecord": "source/tourapi/1034132",
+      "hasSourceRecord": [
+        "source/pettour/1034132",
+        "source/tourapi/1034132"
+      ],
+      "wasDerivedFrom": [
+        "source/tourapi/1034132"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/tourapi/1034132/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PET_NO_DATA",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "c947df41d1f91ada"
+          ],
+          "wasDerivedFrom": [
+            "source/pettour/1034132"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1034132/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PARKING_NO_CANDIDATE",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "4473519c60f8c9cb"
+          ],
+          "wasDerivedFrom": [
+            "source/tourapi/1034132"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/tourapi/129509",
+      "@type": "Place",
+      "identifier": "P-tourapi-129509",
+      "name": "동국사(군산)",
+      "placeStatus": "ACTIVE",
+      "category": "concept/tourist_attraction",
+      "inAdminArea": "admin/5213010700",
+      "address": "전북특별자치도 군산시 동국사길 16 (금광동)",
+      "latitude": "35.982903",
+      "longitude": "126.707571",
+      "crsStatus": "declared_wgs84",
+      "routable": true,
+      "anchorSourceRecord": "source/tourapi/129509",
+      "hasSourceRecord": [
+        "source/tourapi/129509"
+      ],
+      "wasDerivedFrom": [
+        "source/tourapi/129509"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/tourapi/129509/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "PARKING_CANDIDATE_CRS_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "ca3375c9cf98e331"
+          ],
+          "wasDerivedFrom": [
+            "source/tourapi/129509"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/tourapi/1305903",
+      "@type": "Place",
+      "identifier": "P-tourapi-1305903",
+      "name": "등대로",
+      "placeStatus": "ACTIVE",
+      "category": "concept/food",
+      "inAdminArea": "admin/5213014800",
+      "address": "전북특별자치도 군산시 비응로 71 (비응도동)",
+      "latitude": "35.940735",
+      "longitude": "126.529287",
+      "crsStatus": "declared_wgs84",
+      "routable": true,
+      "anchorSourceRecord": "source/tourapi/1305903",
+      "hasSourceRecord": [
+        "source/accessibility/1305903",
+        "source/tourapi/1305903"
+      ],
+      "wasDerivedFrom": [
+        "source/tourapi/1305903"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.audioguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.audioguide",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "6f3d7340ab3284cc"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.auditorium",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.auditorium",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "acff36d44631e38c"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.babysparechair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.babysparechair",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "9e9bbc19276d1d7a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.bigprint",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.bigprint",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "5238c2c3208f869a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.blindhandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.blindhandicapetc",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "ef025aef12b3b2b3"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.braileblock",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.braileblock",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "bb859ae9f75577a4"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.brailepromotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.brailepromotion",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "500aaa73f811eb82"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.elevator",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.elevator",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "cc2a0805f17614ec"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.exit",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.exit",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "692c56ee06b90b5e"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.guidehuman",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidehuman",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "11bad71527c8e967"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.guidesystem",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidesystem",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "84e9417f6298969e"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.handicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.handicapetc",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "609e14e420eda6c1"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.hearinghandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearinghandicapetc",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "3b15be61be9e9691"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.hearingroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearingroom",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "3de260c61af528a5"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.helpdog",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.helpdog",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "1c7fb04469b3d325"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.infantsfamilyetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.infantsfamilyetc",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "952cf692831c363a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.lactationroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.lactationroom",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "394120069584ebc8"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.parking",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.parking",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "d2ac22257488b68a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.promotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.promotion",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "89408a40e8049453"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.publictransport",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.publictransport",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "5a7ed768dac0df15"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.restroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.restroom",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "5bbad0c67c259b80"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.room",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.room",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "e0ee201617f8b657"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.route",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.route",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "a1d32516f52bef71"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.signguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.signguide",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "2de8e13c1c353a53"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.stroller",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.stroller",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "68417f472758c67a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.ticketoffice",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.ticketoffice",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "253ccc6684fa4d91"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.videoguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.videoguide",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "d0d7ad0401424362"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/ACCESSIBILITY.wheelchair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.wheelchair",
+          "conditionStatus": "NOT_COLLECTED",
+          "reasonCode": "ACC_DETAIL_NOT_COLLECTED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "71730c8f4bdf7030"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1305903"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1305903/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PARKING_NO_CANDIDATE",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "46ce58ccf1800b6d"
+          ],
+          "wasDerivedFrom": [
+            "source/tourapi/1305903"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/tourapi/1624685",
+      "@type": "Place",
+      "identifier": "P-tourapi-1624685",
+      "name": "금강호 관광지",
+      "placeStatus": "ACTIVE",
+      "category": "concept/tourist_attraction",
+      "inAdminArea": "admin/5213037021",
+      "address": "전북특별자치도 군산시 성산면 성덕리",
+      "latitude": "36.018882",
+      "longitude": "126.761108",
+      "crsStatus": "declared_wgs84",
+      "routable": true,
+      "anchorSourceRecord": "source/tourapi/1624685",
+      "hasSourceRecord": [
+        "source/accessibility/1624685",
+        "source/pettour/1624685",
+        "source/tourapi/1624685"
+      ],
+      "wasDerivedFrom": [
+        "source/tourapi/1624685"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.audioguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.audioguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "965d6450ebbf0875"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.auditorium",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.auditorium",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "396a8c0db460bcf7"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.babysparechair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.babysparechair",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "79f453dd03fc1037"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.bigprint",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.bigprint",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "75558ed7a7c30103"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.blindhandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.blindhandicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "fdbfd4a60b8b1513"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.braileblock",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.braileblock",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "02b1302fe37caca3"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.brailepromotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.brailepromotion",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "54c7851f773190d2"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.elevator",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.elevator",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "fa703e3cb1858c10"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.exit",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.exit",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "819d3c2af75bd9c0"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.guidehuman",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidehuman",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "662f7632142515f8"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.guidesystem",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidesystem",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "2785b14f1352d288"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.handicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.handicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "1fcf8b22a495459e"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.hearinghandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearinghandicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "9eb93250fb22f862"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.hearingroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearingroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "0ae2e731ac32f3f7"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.helpdog",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.helpdog",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "346d850d3fc6d8a2"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.infantsfamilyetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.infantsfamilyetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "31a1531eaf139521"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.lactationroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.lactationroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "9060f6abf3e9284e"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.parking",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.parking",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "edc7c3e837dff718"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.promotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.promotion",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "ba81d6b679bd4b23"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.publictransport",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.publictransport",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "833e1460c942e007"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.restroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.restroom",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "32e06d1286a0bede"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.room",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.room",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "158201aceba76f95"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.route",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.route",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "123b2f2c4a3e06ae"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.signguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.signguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "79a818d3b70f11c8"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.stroller",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.stroller",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "a64a052abd9173cb"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.ticketoffice",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.ticketoffice",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "9ea626231bac2bde"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.videoguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.videoguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "34f6b951e81b8ed2"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/ACCESSIBILITY.wheelchair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.wheelchair",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "230345c3ef39cceb"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PET_NO_DATA",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "d9e020673467f9c9"
+          ],
+          "wasDerivedFrom": [
+            "source/pettour/1624685"
+          ]
+        },
+        {
+          "@id": "place/tourapi/1624685/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PARKING_NO_CANDIDATE",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "378808c258192419"
+          ],
+          "wasDerivedFrom": [
+            "source/tourapi/1624685"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/tourapi/2568786",
+      "@type": "Place",
+      "identifier": "P-tourapi-2568786",
+      "name": "새만금횟집",
+      "placeStatus": "ACTIVE",
+      "category": "concept/food",
+      "inAdminArea": "admin/5213000000",
+      "address": "전북특별자치도 군산시 비응안7길 13",
+      "latitude": "35.939328",
+      "longitude": "126.532511",
+      "crsStatus": "declared_wgs84",
+      "routable": true,
+      "anchorSourceRecord": "source/tourapi/2568786",
+      "hasSourceRecord": [
+        "source/accessibility/2568786",
+        "source/pettour/2568786",
+        "source/tourapi/2568786"
+      ],
+      "wasDerivedFrom": [
+        "source/tourapi/2568786"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.audioguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.audioguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "710ac72aa262a333"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.auditorium",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.auditorium",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "8a7b9c954d730148"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.babysparechair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.babysparechair",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "8d73a39aefc0b351"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.bigprint",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.bigprint",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "9d198bc280ab3f2a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.blindhandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.blindhandicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "ff34ef80e020564f"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.braileblock",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.braileblock",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "4c487615f52591d9"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.brailepromotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.brailepromotion",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "2e4ed50987a5cfea"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.elevator",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.elevator",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "f8f478b937316c71"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.exit",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.exit",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b33abd218ca2992f"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.guidehuman",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidehuman",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b2e508308d41f59d"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.guidesystem",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidesystem",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "a86011b16d09867b"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.handicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.handicapetc",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "991dd280c94343ea"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.hearinghandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearinghandicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "f7f62903639fe78f"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.hearingroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearingroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "03e16ed4bc8801d0"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.helpdog",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.helpdog",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "efa21d9f52a86a66"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.infantsfamilyetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.infantsfamilyetc",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "cc5a72745c1e619a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.lactationroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.lactationroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "e9910ffdd04b0fd4"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.parking",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.parking",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "e1174c2955065a61"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.promotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.promotion",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "6febbc9041bcac82"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.publictransport",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.publictransport",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "18b75355eed45991"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.restroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.restroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b1c265460bc83b44"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.room",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.room",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "859b02b9b7644a1e"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.route",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.route",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "033008ef62c40d38"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.signguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.signguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "71adadd1090b046b"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.stroller",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.stroller",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "61d9051462747555"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.ticketoffice",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.ticketoffice",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "f478e60e1ccb32ec"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.videoguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.videoguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "f052be676b9fed20"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/ACCESSIBILITY.wheelchair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.wheelchair",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "2d9e60320faba554"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PET_NO_DATA",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "33468c1ae5daa302"
+          ],
+          "wasDerivedFrom": [
+            "source/pettour/2568786"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2568786/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PARKING_NO_CANDIDATE",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "6855c7b3c4a889f2"
+          ],
+          "wasDerivedFrom": [
+            "source/tourapi/2568786"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/tourapi/2569129",
+      "@type": "Place",
+      "identifier": "P-tourapi-2569129",
+      "name": "해송",
+      "placeStatus": "ACTIVE",
+      "category": "concept/food",
+      "inAdminArea": "admin/5213000000",
+      "address": "전북특별자치도 군산시 서수송1길 12-5",
+      "latitude": "35.964837",
+      "longitude": "126.709328",
+      "crsStatus": "declared_wgs84",
+      "routable": true,
+      "anchorSourceRecord": "source/tourapi/2569129",
+      "hasSourceRecord": [
+        "source/pettour/2569129",
+        "source/tourapi/2569129"
+      ],
+      "wasDerivedFrom": [
+        "source/tourapi/2569129"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/tourapi/2569129/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PET_NO_DATA",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b0bcda8e64a17ada"
+          ],
+          "wasDerivedFrom": [
+            "source/pettour/2569129"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2569129/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "PARKING_CANDIDATE_CRS_UNVERIFIED",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "239563b366f714f1"
+          ],
+          "wasDerivedFrom": [
+            "source/tourapi/2569129"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/tourapi/2605528",
+      "@type": "Place",
+      "identifier": "P-tourapi-2605528",
+      "name": "경암동 철길마을",
+      "placeStatus": "ACTIVE",
+      "category": "concept/tourist_attraction",
+      "inAdminArea": "admin/5213013600",
+      "address": "전북특별자치도 군산시 경촌4길 14 (경암동)",
+      "latitude": "35.981352",
+      "longitude": "126.736233",
+      "crsStatus": "declared_wgs84",
+      "routable": true,
+      "anchorSourceRecord": "source/tourapi/2605528",
+      "hasSourceRecord": [
+        "source/accessibility/2605528",
+        "source/pettour/2605528",
+        "source/tourapi/2605528"
+      ],
+      "wasDerivedFrom": [
+        "source/tourapi/2605528"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.audioguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.audioguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "e122c4cbc0b48056"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.auditorium",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.auditorium",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "04239469a0668615"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.babysparechair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.babysparechair",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b2736d0979bd5e21"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.bigprint",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.bigprint",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "c5c268216dd90214"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.blindhandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.blindhandicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "7f781f1231858913"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.braileblock",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.braileblock",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "9a04ca676527b10c"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.brailepromotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.brailepromotion",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "75e3a3f6e09ed48f"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.elevator",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.elevator",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "6f4717eeeae79d80"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.exit",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.exit",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "697b90cffce259ef"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.guidehuman",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidehuman",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "0120d01bac097b9a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.guidesystem",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidesystem",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "3cd8b780aca72e53"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.handicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.handicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "02d0a03161f1b9d6"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.hearinghandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearinghandicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "cbd57ffd8a832c9a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.hearingroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearingroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "f88f81b4df9e622e"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.helpdog",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.helpdog",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "c88ea577a1cffdc2"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.infantsfamilyetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.infantsfamilyetc",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "c2ad6afffeb36bef"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.lactationroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.lactationroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "5f2913145f43e423"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.parking",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.parking",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "e81db979a7d35ea9"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.promotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.promotion",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "6ea2d531ec860666"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.publictransport",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.publictransport",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "9ab4222c68b0d654"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.restroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.restroom",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "d44e4ef7c049c4a5"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.room",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.room",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "7fbd38ff32b5d243"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.route",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.route",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "dadff2c1a5b4066f"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.signguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.signguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b42b1879521109c4"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.stroller",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.stroller",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "bc46e0bc5b398530"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.ticketoffice",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.ticketoffice",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "4fb64b283ce2b460"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.videoguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.videoguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "197154f3ee0b9f62"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/ACCESSIBILITY.wheelchair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.wheelchair",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "08c9fe74e2d93caa"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "MET",
+          "reasonCode": "PET_EXPLICIT_ALLOWED",
+          "qualifier": "ALL_AREAS",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "d01aae9f8c284eeb"
+          ],
+          "wasDerivedFrom": [
+            "source/pettour/2605528"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2605528/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PARKING_NO_CANDIDATE",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "ef68f8caefb73302"
+          ],
+          "wasDerivedFrom": [
+            "source/tourapi/2605528"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "place/tourapi/2606117",
+      "@type": "Place",
+      "identifier": "P-tourapi-2606117",
+      "name": "금강습지생태공원",
+      "placeStatus": "ACTIVE",
+      "category": "concept/tourist_attraction",
+      "inAdminArea": "admin/5213037021",
+      "address": "전북특별자치도 군산시 성산면 성덕리 181-1",
+      "latitude": "36.022428",
+      "longitude": "126.767049",
+      "crsStatus": "declared_wgs84",
+      "routable": true,
+      "anchorSourceRecord": "source/tourapi/2606117",
+      "hasSourceRecord": [
+        "source/accessibility/2606117",
+        "source/pettour/2606117",
+        "source/tourapi/2606117"
+      ],
+      "wasDerivedFrom": [
+        "source/tourapi/2606117"
+      ],
+      "hasCondition": [
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.audioguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.audioguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "caafcc78c535fe46"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.auditorium",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.auditorium",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "975131a6adcb1274"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.babysparechair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.babysparechair",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "3568f809407427f3"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.bigprint",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.bigprint",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "5fc3e94b15b49303"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.blindhandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.blindhandicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "36df037ae0c8b970"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.braileblock",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.braileblock",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "6fc80a5e781c7de0"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.brailepromotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.brailepromotion",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "109f4b99236f3a67"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.elevator",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.elevator",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "a6f52f78c9168c40"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.exit",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.exit",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "0eb06158c437d07d"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.guidehuman",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidehuman",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "3e9f4d5143224e43"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.guidesystem",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.guidesystem",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "a68abb587334a856"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.handicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.handicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "c970e1a0265cba7c"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.hearinghandicapetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearinghandicapetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "65c625c7d1191034"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.hearingroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.hearingroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "fd417ae728b62e19"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.helpdog",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.helpdog",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "88bd6361dc7c00ba"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.infantsfamilyetc",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.infantsfamilyetc",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "b457275694080d16"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.lactationroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.lactationroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "7740c955ba81e407"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.parking",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.parking",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "916372433cd75874"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.promotion",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.promotion",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "66ef4b5cac0e7ff1"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.publictransport",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.publictransport",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "8d9bd634a18af567"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.restroom",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.restroom",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "633c2c378da36e8f"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.room",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.room",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "eb27ee122227dd0f"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.route",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.route",
+          "conditionStatus": "INDETERMINATE",
+          "reasonCode": "ACC_TEXT_PRESENT",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "25fa14ead9fbc5d0"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.signguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.signguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "26bee5431e157f4f"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.stroller",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.stroller",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "f5a103cdd096d679"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.ticketoffice",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.ticketoffice",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "57285264c4b35157"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.videoguide",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.videoguide",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "03fa8a1f74b4b30a"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/ACCESSIBILITY.wheelchair",
+          "@type": "ConditionAssertion",
+          "conditionType": "ACCESSIBILITY.wheelchair",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "ACC_FIELD_EMPTY_AFTER_FETCH",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "27ca14cb20eef656"
+          ],
+          "wasDerivedFrom": [
+            "source/accessibility/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/PET_ACCOMPANY",
+          "@type": "ConditionAssertion",
+          "conditionType": "PET_ACCOMPANY",
+          "conditionStatus": "MET",
+          "reasonCode": "PET_EXPLICIT_ALLOWED",
+          "qualifier": "PARTIAL_AREAS",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "fc3eb07c7d3f1a57"
+          ],
+          "wasDerivedFrom": [
+            "source/pettour/2606117"
+          ]
+        },
+        {
+          "@id": "place/tourapi/2606117/condition/PUBLIC_PARKING_WITHIN_300M",
+          "@type": "ConditionAssertion",
+          "conditionType": "PUBLIC_PARKING_WITHIN_300M",
+          "conditionStatus": "NO_INFORMATION",
+          "reasonCode": "PARKING_NO_CANDIDATE",
+          "conflict": "NONE",
+          "resolutionRule": "SINGLE_OBSERVATION",
+          "observationCount": 1,
+          "observationId": [
+            "83f750b955bed1f3"
+          ],
+          "wasDerivedFrom": [
+            "source/tourapi/2606117"
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "source/accessibility/1305903",
+      "@type": "SourceRecord",
+      "identifier": "accessibility:1305903",
+      "name": "등대로",
+      "sourceSystem": "accessibility",
+      "sourceId": "1305903",
+      "sourceNaturalId": "1305903",
+      "datasetId": "ACCESSIBILITY-KR-20261007",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/accessibility.csv",
+      "cleanRowId": "1305903",
+      "cleanRowSha1": "9eb068fa3432bc174f9e9c54b890ac8c9a7097f1"
+    },
+    {
+      "@id": "source/accessibility/1624685",
+      "@type": "SourceRecord",
+      "identifier": "accessibility:1624685",
+      "name": "금강호 관광지",
+      "sourceSystem": "accessibility",
+      "sourceId": "1624685",
+      "sourceNaturalId": "1624685",
+      "datasetId": "ACCESSIBILITY-KR-20261007",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/accessibility.csv",
+      "cleanRowId": "1624685",
+      "cleanRowSha1": "5d86aa9c59d97eaac21fefbef8363b535f108b6b"
+    },
+    {
+      "@id": "source/accessibility/2568786",
+      "@type": "SourceRecord",
+      "identifier": "accessibility:2568786",
+      "name": "새만금횟집",
+      "sourceSystem": "accessibility",
+      "sourceId": "2568786",
+      "sourceNaturalId": "2568786",
+      "datasetId": "ACCESSIBILITY-KR-20261007",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/accessibility.csv",
+      "cleanRowId": "2568786",
+      "cleanRowSha1": "9c5b8132835888be2fab684f011d1b309e72fcdd"
+    },
+    {
+      "@id": "source/accessibility/2605528",
+      "@type": "SourceRecord",
+      "identifier": "accessibility:2605528",
+      "name": "경암동 철길마을",
+      "sourceSystem": "accessibility",
+      "sourceId": "2605528",
+      "sourceNaturalId": "2605528",
+      "datasetId": "ACCESSIBILITY-KR-20261007",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/accessibility.csv",
+      "cleanRowId": "2605528",
+      "cleanRowSha1": "34aac394727f2b1f31669662966a392d86c3b94e"
+    },
+    {
+      "@id": "source/accessibility/2606117",
+      "@type": "SourceRecord",
+      "identifier": "accessibility:2606117",
+      "name": "금강습지생태공원",
+      "sourceSystem": "accessibility",
+      "sourceId": "2606117",
+      "sourceNaturalId": "2606117",
+      "datasetId": "ACCESSIBILITY-KR-20261007",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/accessibility.csv",
+      "cleanRowId": "2606117",
+      "cleanRowSha1": "f0f187379b3fccfa067c855c186ce71d03cb3c31"
+    },
+    {
+      "@id": "source/foodservice/1973001002173391",
+      "@type": "SourceRecord",
+      "identifier": "foodservice:1973001002173391",
+      "name": "충남옥",
+      "sourceSystem": "foodservice",
+      "sourceId": "1973001002173391",
+      "sourceNaturalId": "1973001002173391",
+      "datasetId": "FOODSERVICE-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/foodservice.csv",
+      "cleanRowId": "1973001002173391",
+      "cleanRowSha1": "e388258dfb8d6cfb7758ac42c208be0e8a77ace8"
+    },
+    {
+      "@id": "source/foodservice/1989001002173857",
+      "@type": "SourceRecord",
+      "identifier": "foodservice:1989001002173857",
+      "name": "발렌타인",
+      "sourceSystem": "foodservice",
+      "sourceId": "1989001002173857",
+      "sourceNaturalId": "1989001002173857",
+      "datasetId": "FOODSERVICE-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/foodservice.csv",
+      "cleanRowId": "1989001002173857",
+      "cleanRowSha1": "63542c337fb187011593d008ecaeac7c26dfafdc"
+    },
+    {
+      "@id": "source/foodservice/1999001002176924",
+      "@type": "SourceRecord",
+      "identifier": "foodservice:1999001002176924",
+      "name": "씨앤와이컴퍼니(C&Y COMPANY)",
+      "sourceSystem": "foodservice",
+      "sourceId": "1999001002176924",
+      "sourceNaturalId": "1999001002176924",
+      "datasetId": "FOODSERVICE-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/foodservice.csv",
+      "cleanRowId": "1999001002176924",
+      "cleanRowSha1": "38cff33e0c98e5d0e2f6791b9bf3c9acab2e9f36"
+    },
+    {
+      "@id": "source/foodservice/2008001002180648",
+      "@type": "SourceRecord",
+      "identifier": "foodservice:2008001002180648",
+      "name": "새만금횟집",
+      "sourceSystem": "foodservice",
+      "sourceId": "2008001002180648",
+      "sourceNaturalId": "2008001002180648",
+      "datasetId": "FOODSERVICE-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/foodservice.csv",
+      "cleanRowId": "2008001002180648",
+      "cleanRowSha1": "e2de398c80f2ce08b5c964a14da5f73c6ea4f508"
+    },
+    {
+      "@id": "source/foodservice/2008001002180707",
+      "@type": "SourceRecord",
+      "identifier": "foodservice:2008001002180707",
+      "name": "해송",
+      "sourceSystem": "foodservice",
+      "sourceId": "2008001002180707",
+      "sourceNaturalId": "2008001002180707",
+      "datasetId": "FOODSERVICE-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/foodservice.csv",
+      "cleanRowId": "2008001002180707",
+      "cleanRowSha1": "462f40cbe4af7a1ecd85c3b16db8947b6a30e752"
+    },
+    {
+      "@id": "source/parking/PARK-0040",
+      "@type": "SourceRecord",
+      "identifier": "parking:PARK-0040",
+      "name": "삼학동 1",
+      "sourceSystem": "parking",
+      "sourceId": "PARK-0040",
+      "sourceNaturalId": "307-2-000031",
+      "datasetId": "PARKING-GUNSAN-20260417",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/parking.csv",
+      "cleanRowId": "PARK-0040",
+      "cleanRowSha1": "9a462faf9c32073a28bde5492420c37ba62dbc83"
+    },
+    {
+      "@id": "source/parking/PARK-0090",
+      "@type": "SourceRecord",
+      "identifier": "parking:PARK-0090",
+      "name": "월명동 11",
+      "sourceSystem": "parking",
+      "sourceId": "PARK-0090",
+      "sourceNaturalId": "307-2-000081",
+      "datasetId": "PARKING-GUNSAN-20260417",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/parking.csv",
+      "cleanRowId": "PARK-0090",
+      "cleanRowSha1": "e679cda8f5e32ca0e3b0666dd4a9295e4d081339"
+    },
+    {
+      "@id": "source/parking/PARK-0162",
+      "@type": "SourceRecord",
+      "identifier": "parking:PARK-0162",
+      "name": "월명동 2",
+      "sourceSystem": "parking",
+      "sourceId": "PARK-0162",
+      "sourceNaturalId": "307-1-000026",
+      "datasetId": "PARKING-GUNSAN-20260417",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/parking.csv",
+      "cleanRowId": "PARK-0162",
+      "cleanRowSha1": "e9164a0c47cbf32746fbd6311c27aff412c54966"
+    },
+    {
+      "@id": "source/pettour/1034132",
+      "@type": "SourceRecord",
+      "identifier": "pettour:1034132",
+      "name": "[군산 구불길] 구불1길 비단강길",
+      "sourceSystem": "pettour",
+      "sourceId": "1034132",
+      "sourceNaturalId": "1034132",
+      "datasetId": "TOURAPI-GUNSAN-PET-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/pet_tour.csv",
+      "cleanRowId": "1034132",
+      "cleanRowSha1": "90ad1785e788f28f494b145fb76310421c80d9c9"
+    },
+    {
+      "@id": "source/pettour/1624685",
+      "@type": "SourceRecord",
+      "identifier": "pettour:1624685",
+      "name": "금강호 관광지",
+      "sourceSystem": "pettour",
+      "sourceId": "1624685",
+      "sourceNaturalId": "1624685",
+      "datasetId": "TOURAPI-GUNSAN-PET-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/pet_tour.csv",
+      "cleanRowId": "1624685",
+      "cleanRowSha1": "7ecf388b751691ed03d5e450e6def294972bf8d6"
+    },
+    {
+      "@id": "source/pettour/2568786",
+      "@type": "SourceRecord",
+      "identifier": "pettour:2568786",
+      "name": "새만금횟집",
+      "sourceSystem": "pettour",
+      "sourceId": "2568786",
+      "sourceNaturalId": "2568786",
+      "datasetId": "TOURAPI-GUNSAN-PET-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/pet_tour.csv",
+      "cleanRowId": "2568786",
+      "cleanRowSha1": "e886172ae39244359938d776e26fcd629c4f2d57"
+    },
+    {
+      "@id": "source/pettour/2569129",
+      "@type": "SourceRecord",
+      "identifier": "pettour:2569129",
+      "name": "해송",
+      "sourceSystem": "pettour",
+      "sourceId": "2569129",
+      "sourceNaturalId": "2569129",
+      "datasetId": "TOURAPI-GUNSAN-PET-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/pet_tour.csv",
+      "cleanRowId": "2569129",
+      "cleanRowSha1": "8e7b2e317280504c35018b038c3c6f1757a007c7"
+    },
+    {
+      "@id": "source/pettour/2605528",
+      "@type": "SourceRecord",
+      "identifier": "pettour:2605528",
+      "name": "경암동 철길마을",
+      "sourceSystem": "pettour",
+      "sourceId": "2605528",
+      "sourceNaturalId": "2605528",
+      "datasetId": "TOURAPI-GUNSAN-PET-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/pet_tour.csv",
+      "cleanRowId": "2605528",
+      "cleanRowSha1": "0139a254a988305bc743faa1bba0a1661e62fe38"
+    },
+    {
+      "@id": "source/pettour/2606117",
+      "@type": "SourceRecord",
+      "identifier": "pettour:2606117",
+      "name": "금강습지생태공원",
+      "sourceSystem": "pettour",
+      "sourceId": "2606117",
+      "sourceNaturalId": "2606117",
+      "datasetId": "TOURAPI-GUNSAN-PET-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/pet_tour.csv",
+      "cleanRowId": "2606117",
+      "cleanRowSha1": "56660636229fc7aa7b47ed94e951e28876344709"
+    },
+    {
+      "@id": "source/tourapi/1034132",
+      "@type": "SourceRecord",
+      "identifier": "tourapi:1034132",
+      "name": "[군산 구불길] 구불1길 비단강길",
+      "sourceSystem": "tourapi",
+      "sourceId": "1034132",
+      "sourceNaturalId": "1034132",
+      "datasetId": "TOURAPI-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/tour_spots.csv",
+      "cleanRowId": "1034132",
+      "cleanRowSha1": "f530af418f5b9af4ddb7e794fd45f0666d346275"
+    },
+    {
+      "@id": "source/tourapi/129509",
+      "@type": "SourceRecord",
+      "identifier": "tourapi:129509",
+      "name": "동국사(군산)",
+      "sourceSystem": "tourapi",
+      "sourceId": "129509",
+      "sourceNaturalId": "129509",
+      "datasetId": "TOURAPI-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/tour_spots.csv",
+      "cleanRowId": "129509",
+      "cleanRowSha1": "d5c120add4c6184da6fb8073f53a46ac6b18a486"
+    },
+    {
+      "@id": "source/tourapi/1305903",
+      "@type": "SourceRecord",
+      "identifier": "tourapi:1305903",
+      "name": "등대로",
+      "sourceSystem": "tourapi",
+      "sourceId": "1305903",
+      "sourceNaturalId": "1305903",
+      "datasetId": "TOURAPI-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/tour_spots.csv",
+      "cleanRowId": "1305903",
+      "cleanRowSha1": "2dd6fe28b84a086fef8cea3891eea98df15e6961"
+    },
+    {
+      "@id": "source/tourapi/1624685",
+      "@type": "SourceRecord",
+      "identifier": "tourapi:1624685",
+      "name": "금강호 관광지",
+      "sourceSystem": "tourapi",
+      "sourceId": "1624685",
+      "sourceNaturalId": "1624685",
+      "datasetId": "TOURAPI-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/tour_spots.csv",
+      "cleanRowId": "1624685",
+      "cleanRowSha1": "cb0a7d870dbf8ffaeb387b6dd9b61ec176b7e567"
+    },
+    {
+      "@id": "source/tourapi/2568786",
+      "@type": "SourceRecord",
+      "identifier": "tourapi:2568786",
+      "name": "새만금횟집",
+      "sourceSystem": "tourapi",
+      "sourceId": "2568786",
+      "sourceNaturalId": "2568786",
+      "datasetId": "TOURAPI-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/tour_spots.csv",
+      "cleanRowId": "2568786",
+      "cleanRowSha1": "17a773c95b4900456fda2a18badff5195a5eaab0"
+    },
+    {
+      "@id": "source/tourapi/2569129",
+      "@type": "SourceRecord",
+      "identifier": "tourapi:2569129",
+      "name": "해송",
+      "sourceSystem": "tourapi",
+      "sourceId": "2569129",
+      "sourceNaturalId": "2569129",
+      "datasetId": "TOURAPI-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/tour_spots.csv",
+      "cleanRowId": "2569129",
+      "cleanRowSha1": "7445ccb670f6c338ae7dc78409ce5a1f4d22d150"
+    },
+    {
+      "@id": "source/tourapi/2605528",
+      "@type": "SourceRecord",
+      "identifier": "tourapi:2605528",
+      "name": "경암동 철길마을",
+      "sourceSystem": "tourapi",
+      "sourceId": "2605528",
+      "sourceNaturalId": "2605528",
+      "datasetId": "TOURAPI-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/tour_spots.csv",
+      "cleanRowId": "2605528",
+      "cleanRowSha1": "4ddcf6c9b9171f3cc03c82e171352e6be030f742"
+    },
+    {
+      "@id": "source/tourapi/2606117",
+      "@type": "SourceRecord",
+      "identifier": "tourapi:2606117",
+      "name": "금강습지생태공원",
+      "sourceSystem": "tourapi",
+      "sourceId": "2606117",
+      "sourceNaturalId": "2606117",
+      "datasetId": "TOURAPI-KR-20261006",
+      "lifecycle": "PRESENT",
+      "cleanFile": "data/clean/tour_spots.csv",
+      "cleanRowId": "2606117",
+      "cleanRowSha1": "104e6ad107fea7b7bdb9df9fb4aefd6bf09cefe4"
+    },
+    {
+      "@id": "admin/5213000000",
+      "@type": "AdminArea",
+      "identifier": "5213000000",
+      "adminLevel": "sigungu"
+    },
+    {
+      "@id": "admin/5213010400",
+      "@type": "AdminArea",
+      "identifier": "5213010400",
+      "adminLevel": "dong"
+    },
+    {
+      "@id": "admin/5213010700",
+      "@type": "AdminArea",
+      "identifier": "5213010700",
+      "adminLevel": "dong"
+    },
+    {
+      "@id": "admin/5213011500",
+      "@type": "AdminArea",
+      "identifier": "5213011500",
+      "adminLevel": "dong"
+    },
+    {
+      "@id": "admin/5213013600",
+      "@type": "AdminArea",
+      "identifier": "5213013600",
+      "adminLevel": "dong"
+    },
+    {
+      "@id": "admin/5213013800",
+      "@type": "AdminArea",
+      "identifier": "5213013800",
+      "adminLevel": "dong"
+    },
+    {
+      "@id": "admin/5213014800",
+      "@type": "AdminArea",
+      "identifier": "5213014800",
+      "adminLevel": "dong"
+    },
+    {
+      "@id": "admin/5213037021",
+      "@type": "AdminArea",
+      "identifier": "5213037021",
+      "adminLevel": "ri"
+    },
+    {
+      "@id": "concept/food",
+      "@type": "Concept",
+      "notation": "JDT:food",
+      "prefLabel": "음식점"
+    },
+    {
+      "@id": "concept/leisure_sports",
+      "@type": "Concept",
+      "notation": "JDT:leisure_sports",
+      "prefLabel": "레저/스포츠"
+    },
+    {
+      "@id": "concept/parking_off_street",
+      "@type": "Concept",
+      "notation": "JDT:parking_off_street",
+      "prefLabel": "노외주차장"
+    },
+    {
+      "@id": "concept/parking_on_street",
+      "@type": "Concept",
+      "notation": "JDT:parking_on_street",
+      "prefLabel": "노상주차장"
+    },
+    {
+      "@id": "concept/tourist_attraction",
+      "@type": "Concept",
+      "notation": "JDT:tourist_attraction",
+      "prefLabel": "관광지"
+    },
+    {
+      "@id": "relation/566306de5b1fbc66",
+      "@type": "SpatialRelation",
+      "identifier": "566306de5b1fbc66",
+      "relationKind": "SPATIAL_NEARBY",
+      "relationType": "NEARBY_PARKING",
+      "relationStatus": "CANDIDATE",
+      "relationSubject": "place/tourapi/129509",
+      "relationObject": "place/parking/PARK-0090",
+      "distanceM": "230.6",
+      "rank": 3,
+      "radiusM": 300,
+      "crsStatus": "crs_unverified",
+      "evidence": "반경 300m 안 공영주차장 중 직선거리 3위(장소당 최대 3곳). 전용·이용 가능 여부 미확인",
+      "wasGeneratedBy": "_:spatial-nearby-parking",
+      "wasDerivedFrom": [
+        "source/parking/PARK-0090",
+        "source/tourapi/129509"
+      ]
+    },
+    {
+      "@id": "relation/a0eef954adcdc4f3",
+      "@type": "SpatialRelation",
+      "identifier": "a0eef954adcdc4f3",
+      "relationKind": "SPATIAL_NEARBY",
+      "relationType": "NEARBY_PARKING",
+      "relationStatus": "CANDIDATE",
+      "relationSubject": "place/tourapi/129509",
+      "relationObject": "place/parking/PARK-0162",
+      "distanceM": "206.9",
+      "rank": 2,
+      "radiusM": 300,
+      "crsStatus": "crs_unverified",
+      "evidence": "반경 300m 안 공영주차장 중 직선거리 2위(장소당 최대 3곳). 전용·이용 가능 여부 미확인",
+      "wasGeneratedBy": "_:spatial-nearby-parking",
+      "wasDerivedFrom": [
+        "source/parking/PARK-0162",
+        "source/tourapi/129509"
+      ]
+    },
+    {
+      "@id": "relation/dfa8695395e5a2b0",
+      "@type": "SpatialRelation",
+      "identifier": "dfa8695395e5a2b0",
+      "relationKind": "SPATIAL_NEARBY",
+      "relationType": "NEARBY_PARKING",
+      "relationStatus": "CANDIDATE",
+      "relationSubject": "place/tourapi/129509",
+      "relationObject": "place/parking/PARK-0040",
+      "distanceM": "51.6",
+      "rank": 1,
+      "radiusM": 300,
+      "crsStatus": "crs_unverified",
+      "evidence": "반경 300m 안 공영주차장 중 직선거리 1위(장소당 최대 3곳). 전용·이용 가능 여부 미확인",
+      "wasGeneratedBy": "_:spatial-nearby-parking",
+      "wasDerivedFrom": [
+        "source/parking/PARK-0040",
+        "source/tourapi/129509"
+      ]
+    },
+    {
+      "@id": "_:spatial-nearby-parking",
+      "@type": "Activity",
+      "distanceMethod": "haversine 대원거리(R=6,371,008.8m), 정제본 lat·lng(소수 6자리) 사용",
+      "producer": "scripts/clean/07_link_candidates.py",
+      "sourceFile": "data/mapped/parking_nearby_candidates.csv"
+    },
+    {
+      "@id": "candidate/02cabbc568bad817",
+      "@type": "MatchCandidate",
+      "identifier": "02cabbc568bad817",
+      "relationKind": "IDENTITY_CANDIDATE",
+      "candidateLeft": "source/tourapi/2569129",
+      "candidateRight": "source/foodservice/2008001002180707",
+      "matchBasis": "NAME_DISTANCE_HEURISTIC",
+      "confidenceGrade": "HIGH",
+      "ambiguous": false,
+      "identityDecision": "UNDECIDED",
+      "decisionSource": "NONE",
+      "reviewState": "NOT_REVIEWED",
+      "distanceM": "2.1",
+      "nameSimilarity": "1.0",
+      "wasDerivedFrom": [
+        "source/foodservice/2008001002180707",
+        "source/tourapi/2569129"
+      ]
+    },
+    {
+      "@id": "candidate/a59e81269264c1ff",
+      "@type": "MatchCandidate",
+      "identifier": "a59e81269264c1ff",
+      "relationKind": "IDENTITY_CANDIDATE",
+      "candidateLeft": "source/tourapi/2568786",
+      "candidateRight": "source/foodservice/2008001002180648",
+      "matchBasis": "NAME_DISTANCE_HEURISTIC",
+      "confidenceGrade": "MEDIUM",
+      "ambiguous": true,
+      "identityDecision": "UNDECIDED",
+      "decisionSource": "NONE",
+      "reviewState": "NOT_REVIEWED",
+      "distanceM": "2.5",
+      "nameSimilarity": "1.0",
+      "wasDerivedFrom": [
+        "source/foodservice/2008001002180648",
+        "source/tourapi/2568786"
+      ]
+    }
+  ]
+}

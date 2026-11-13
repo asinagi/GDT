@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>JDT 데이터 통합 및 연결키 검수</title>
+<style>body{font-family:'Malgun Gothic',sans-serif;line-height:1.6;max-width:1100px;margin:24px auto;padding:0 16px}table{border-collapse:collapse;margin:12px 0}th,td{border:1px solid #999;padding:4px 8px;vertical-align:top}th{background:#eee}code{background:#f3f3f3;padding:0 3px}pre{background:#f3f3f3;padding:10px;overflow:auto}blockquote{border-left:4px solid #bbb;margin:12px 0;padding:4px 12px;color:#444}</style>
+</head>
+<body>
+<h1>실습 — JDT 데이터 통합 및 연결키 검수</h1>
+<p><strong>프로젝트</strong>: JDT (군산시 당일여행 추천 시스템)<br>
+<strong>작성일</strong>: 2026-10-13 (2026-11-02 S1-A 군산 범위 복구 결과로 1~14절 수치 갱신)<br>
+<strong>원천 수</strong>: 장소형 5종(TourAPI·무장애·식품접객업·반려동물·주차장) | <strong>고유 장소(병합 전)</strong>: 6,481곳</p>
+<hr>
+<h2>1. 데이터 규모</h2>
+<table>
+<thead><tr><th>데이터셋</th><th>제공 기관</th><th>전국 원본</th><th>군산 범위</th><th>정제(Clean)</th><th>컬럼 수(정규화)</th><th>고유 식별자</th></tr></thead>
+<tbody>
+<tr><td><strong>TourAPI</strong></td><td>한국관광공사</td><td>49,613건</td><td>330건</td><td>330건</td><td>25</td><td><code>source_id</code> (=contentid)</td></tr>
+<tr><td><strong>Accessibility</strong></td><td>한국관광공사</td><td>9,629건</td><td>72건 (상세 27건)</td><td>72건</td><td>85</td><td><code>source_id</code> (=contentid)</td></tr>
+<tr><td><strong>Foodservice</strong></td><td>식품의약품안전처</td><td>3,160,064건</td><td>원시 18,404건</td><td>5,975건 (영업 중·서비스 업종, 좌표 유효 5,967)</td><td>22/21</td><td><code>BSN_LCNS_LEDG_NO</code></td></tr>
+<tr><td><strong>Pet Tour</strong></td><td>한국관광공사</td><td>군산 조회 115건</td><td>조회 115건 중 군산 114건</td><td>114건 (정보 있음 4)</td><td>28</td><td><code>contentid</code></td></tr>
+<tr><td><strong>주차장</strong></td><td>군산시</td><td>제공 파일 176건</td><td>176건</td><td>176건</td><td>41</td><td><code>parking_id</code></td></tr>
+</tbody>
+</table>
+<blockquote>정제 레코드 합계 6,667건은 같은 장소를 여러 원천에서 센 값이다. 무장애·반려동물은 TourAPI와 같은 contentid를 쓰므로 고유 장소는 TourAPI 330 + Foodservice 5,975 + 주차장 176 = <strong>6,481곳</strong>이다. TourAPI 음식점과 Foodservice 사이의 같은 업소는 아직 확정하지 않았다.<br>
+<br>
+군산 범위는 법정동 코드·주소·구 지역코드 세 근거로 판정한다(2026-11-02). 예전 구 지역코드 규칙은 TourAPI 216건, 무장애 46건을 빠뜨렸다. 근거가 충돌한 1건(새만금무궁화공원, 주소 김제시)은 <code>data/review/gunsan_scope_review.csv</code>로 뺐다.</blockquote>
+<hr>
+<h2>2. TourAPI 컬럼 명세</h2>
+<p><strong>파일</strong>: <code>data/normalized/tourapi_normalized.csv</code> (전국 49,613행, 25컬럼)</p>
+<table>
+<thead><tr><th>컬럼명</th><th>의미</th><th>K역할</th></tr></thead>
+<tbody>
+<tr><td><code>source_id</code></td><td>TourAPI contentid</td><td><strong>PK</strong></td></tr>
+<tr><td><code>area_code</code></td><td>광역시도 코드 (군산=37)</td><td>K1 행정구역</td></tr>
+<tr><td><code>sigungu_code</code></td><td>시군구 코드 (군산=2)</td><td>K1 행정구역</td></tr>
+<tr><td><code>latitude</code></td><td>위도 WGS84</td><td>K2 좌표</td></tr>
+<tr><td><code>longitude</code></td><td>경도 WGS84</td><td>K2 좌표</td></tr>
+<tr><td><code>address</code></td><td>도로명주소</td><td>K3 주소</td></tr>
+<tr><td><code>created_time</code> / <code>modified_time</code></td><td>등록·수정 일시 (YYYYMMDDHHmmss)</td><td>K4 시간</td></tr>
+<tr><td><code>normalized_category</code></td><td>정규화 분류 (8개 값)</td><td>K5 분류</td></tr>
+<tr><td><code>name</code> / <code>normalized_name</code></td><td>장소명 / 정규화명</td><td>서비스 속성</td></tr>
+<tr><td><code>cat1</code> ~ <code>cat3</code></td><td>TourAPI 계층 분류 코드</td><td>K5 분류 (보조)</td></tr>
+<tr><td><code>first_image</code></td><td>대표 이미지 URL</td><td>서비스 속성</td></tr>
+</tbody>
+</table>
+<blockquote><code>K1_name</code>, <code>K2_address</code>, <code>K3_latitude</code>, <code>K4_longitude</code>, <code>K5_category</code> — 구 임시 컬럼 (수업 K번호와 다름)</blockquote>
+<hr>
+<h2>3. Accessibility 컬럼 명세</h2>
+<p><strong>파일</strong>: <code>data/normalized/accessibility_normalized.csv</code> (전국 9,629행, 85컬럼)<br>
+<strong>군산</strong>: <code>data/filtered/gunsan/accessibility_gunsan.csv</code> (72건, 무장애 상세 <strong>27/72 수집</strong>, 45건은 API 수집 대기)</p>
+<table>
+<thead><tr><th>컬럼명</th><th>의미</th><th>K역할</th></tr></thead>
+<tbody>
+<tr><td><code>source_id</code></td><td>TourAPI contentid (동일)</td><td><strong>PK</strong> / TourAPI 직접 연결</td></tr>
+<tr><td><code>area_code</code> / <code>sigungu_code</code></td><td>행정구역 코드 (전국 0% 결측)</td><td>K1 행정구역</td></tr>
+<tr><td><code>latitude</code> / <code>longitude</code></td><td>좌표 WGS84</td><td>K2 좌표</td></tr>
+<tr><td><code>address</code></td><td>도로명주소</td><td>K3 주소</td></tr>
+<tr><td><code>created_time</code> / <code>modified_time</code></td><td>등록·수정 일시</td><td>K4 시간</td></tr>
+<tr><td><code>normalized_category</code></td><td>정규화 분류 (7개 값)</td><td>K5 분류</td></tr>
+<tr><td><code>lclsSystm1</code>~<code>3</code></td><td>KorWithService2 자체 분류</td><td>K5 분류 (보조, 별도 체계)</td></tr>
+<tr><td><code>detail_status</code></td><td>무장애 상세 수집 상태</td><td>—</td></tr>
+<tr><td><code>acc_*_raw</code> (28개)</td><td>무장애 항목 원문</td><td>서비스 속성</td></tr>
+<tr><td><code>acc_*_available</code> (28개)</td><td>무장애 항목 유무 (True/False/None)</td><td>서비스 속성</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Foodservice 컬럼 명세</h2>
+<p><strong>파일</strong>: <code>data/raw/foodservice/foodservice_gunsan_raw.csv</code> (군산 18,404행 원시, 22컬럼)<br>
+<strong>정규화</strong>: <code>data/normalized/foodservice_gunsan_normalized.csv</code> (활성 5,975건, 21컬럼)</p>
+<table>
+<thead><tr><th>컬럼명</th><th>의미</th><th>K역할</th></tr></thead>
+<tbody>
+<tr><td><code>BSN_LCNS_LEDG_NO</code> / <code>source_id</code></td><td>식품접객업 고유번호</td><td><strong>PK</strong> (TourAPI와 다른 체계)</td></tr>
+<tr><td><code>SITE_Y</code> / <code>latitude</code></td><td>위도 (WGS84 범위 호환, 공식 CRS 미확인)</td><td>K2 좌표</td></tr>
+<tr><td><code>SITE_X</code> / <code>longitude</code></td><td>경도 (WGS84 범위 호환)</td><td>K2 좌표</td></tr>
+<tr><td><code>LOCP_ADDR</code> / <code>address</code></td><td>소재지 주소 (품질 불균일)</td><td>K3 주소</td></tr>
+<tr><td><code>PRMS_DT</code> / <code>license_date</code></td><td>허가일 (YYYYMMDD)</td><td>K4 시간</td></tr>
+<tr><td><code>INDUTY_NM</code> / <code>business_type</code></td><td>업종 (일반음식점/휴게음식점/제과점)</td><td>K5 분류</td></tr>
+<tr><td><code>BSSH_NM</code> / <code>name</code></td><td>업소명</td><td>서비스 속성</td></tr>
+<tr><td><strong>K1 없음</strong></td><td>area_code/sigungu_code 부재</td><td>K1 해당 없음</td></tr>
+</tbody>
+</table>
+<blockquote>주요 결측: TELNO 100% / PRSDNT_NM 100% / PET_OUTIN_YN 97.2%</blockquote>
+<hr>
+<h2>5. Pet Tour 컬럼 명세</h2>
+<p><strong>파일</strong>: <code>data/normalized/tourapi_gunsan_pet_normalized.json</code> (2026-10-06 조회 115건, 28컬럼. 군산 범위 114건, 범위 밖 1건)</p>
+<table>
+<thead><tr><th>컬럼명</th><th>의미</th><th>K역할</th></tr></thead>
+<tbody>
+<tr><td><code>contentid</code> / <code>source_id</code></td><td>TourAPI contentid (동일)</td><td><strong>PK</strong> / TourAPI 직접 연결</td></tr>
+<tr><td><code>latitude</code> / <code>longitude</code></td><td>좌표 (TourAPI에서 복사)</td><td>K2 좌표</td></tr>
+<tr><td><code>address</code></td><td>주소 (TourAPI에서 복사)</td><td>K3 주소</td></tr>
+<tr><td><code>normalized_category</code></td><td>정규화 분류</td><td>K5 분류</td></tr>
+<tr><td><code>pet_data_status</code></td><td>군산 범위 114건: AVAILABLE(4) / NO_DATA(110)</td><td>서비스 속성</td></tr>
+<tr><td><code>pet_allowed</code></td><td>동반 허용 여부 (군산 범위 96.5% 결측)</td><td>서비스 속성</td></tr>
+<tr><td><code>acmpy_type</code> ~ <code>etc_acmpy_info</code></td><td>동반 상세 정보</td><td>서비스 속성</td></tr>
+<tr><td><strong>K1 없음</strong></td><td>area_code/sigungu_code 부재</td><td>K1 해당 없음</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>6. 4종 통합 데이터 컬럼명세</h2>
+<h3>데이터셋 카탈로그 (<code>data/metadata/datasets.csv</code>)</h3>
+<p>11컬럼 고정: <code>dataset_id</code>, <code>title</code>, <code>provider</code>, <code>portal_url</code>, <code>api_or_file</code>, <code>license</code>, <code>retrieved_at</code>, <code>row_count</code>, <code>key_columns</code>, <code>linking_keys</code>, <code>notes</code></p>
+<h3>K1~K5 컬럼 비교</h3>
+<table>
+<thead><tr><th>연결키</th><th>TourAPI</th><th>Accessibility</th><th>Foodservice</th><th>Pet</th></tr></thead>
+<tbody>
+<tr><td>K1 행정구역</td><td><code>area_code</code>+<code>sigungu_code</code></td><td><code>area_code</code>+<code>sigungu_code</code></td><td><strong>없음</strong></td><td><strong>없음</strong></td></tr>
+<tr><td>K2 좌표</td><td><code>latitude</code>, <code>longitude</code></td><td><code>latitude</code>, <code>longitude</code></td><td><code>SITE_Y</code>, <code>SITE_X</code></td><td><code>latitude</code>, <code>longitude</code></td></tr>
+<tr><td>K3 주소</td><td><code>address</code></td><td><code>address</code></td><td><code>LOCP_ADDR</code></td><td><code>address</code></td></tr>
+<tr><td>K4 시간</td><td><code>created_time</code>, <code>modified_time</code></td><td><code>created_time</code>, <code>modified_time</code></td><td><code>PRMS_DT</code>, <code>LAST_UPDT_DTM</code></td><td>—</td></tr>
+<tr><td>K5 분류</td><td><code>normalized_category</code></td><td><code>normalized_category</code></td><td><code>INDUTY_NM</code></td><td><code>normalized_category</code></td></tr>
+</tbody>
+</table>
+<hr>
+<h2>7. 통합 목적과 기본 원칙</h2>
+<p><strong>목적</strong>: 군산 방문객에게 관광지·맛집·무장애시설·반려동물 동반 가능 여부를 통합 제공.</p>
+<p><strong>핵심 연결 구조</strong>:</p>
+<pre><code>TourAPI ←→ Accessibility  (contentid exact, 100% 일치)
+TourAPI ←→ Pet            (contentid exact, 100% 일치)
+TourAPI ←→ Foodservice    (이름+좌표 heuristic — 다른 식별자 체계)</code></pre>
+<p><strong>기본 원칙</strong>:</p>
+<ul>
+<li>Raw 원본 보존 / Source ID 유지 / Provenance 기록</li>
+<li>이름만으로 병합 금지 / 주소만으로 병합 금지 / 좌표만으로 병합 금지</li>
+<li>불확실한 후보 → REVIEW 유지 (자동 승격 금지)</li>
+<li>서로 다른 분류 체계 동일 취급 금지</li>
+<li>전국 / 군산 scope 항상 구분</li>
+</ul>
+<hr>
+<h2>8. 식별자와 PK 통합 규칙</h2>
+<table>
+<thead><tr><th>데이터셋</th><th>원천 식별자</th><th>통합 연결 방법</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td><code>source_id</code> (contentid)</td><td>Accessibility/Pet와 exact match</td></tr>
+<tr><td>Accessibility</td><td><code>source_id</code> (=TourAPI contentid)</td><td>TourAPI와 100% 직접 연결</td></tr>
+<tr><td>Foodservice</td><td><code>BSN_LCNS_LEDG_NO</code></td><td>TourAPI와 이름+좌표 heuristic</td></tr>
+<tr><td>Pet Tour</td><td><code>contentid</code> (=TourAPI source_id)</td><td>TourAPI와 100% 직접 연결</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>9. K1~K5 연결키별 통합 방법</h2>
+<table>
+<thead><tr><th>연결키</th><th>활용</th></tr></thead>
+<tbody>
+<tr><td>K1</td><td>군산 범위 판정(법정동 코드·주소·구 지역코드); Foodservice는 주소가 시군구까지라 시군구 수준만</td></tr>
+<tr><td>K2</td><td>좌표 거리(m) 계산 → Foodservice 매칭 보조; Foodservice CRS 추정 주의</td></tr>
+<tr><td>K3</td><td>주소 유사도 매칭 (보조); Foodservice 품질 불균일 주의</td></tr>
+<tr><td>K4</td><td>시간 정보는 freshness 판단용; Foodservice <code>LAST_UPDT_DTM</code> 일괄값 주의</td></tr>
+<tr><td>K5</td><td>분류 체계 상이 — 직접 매핑 불가; normalized_category 중심</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>10. 통합 테이블 구성</h2>
+<table>
+<thead><tr><th>테이블</th><th>역할</th><th>현황</th></tr></thead>
+<tbody>
+<tr><td><code>datasets</code></td><td>데이터셋 카탈로그</td><td><code>data/metadata/datasets.csv</code> (구현)</td></tr>
+<tr><td><code>source_records</code></td><td>정규화 원천 레코드</td><td><code>data/normalized/*.csv,*.json</code> (구현)</td></tr>
+<tr><td><code>places</code></td><td>통합 장소 Master</td><td><strong>설계안</strong> (미구현)</td></tr>
+<tr><td><code>place_source_links</code></td><td>장소-원천 연결</td><td><code>data/mapped/*.csv</code> (부분 구현)</td></tr>
+<tr><td><code>place_match_candidates</code></td><td>Entity Resolution 후보</td><td><code>docs/data_audit/place_match_candidates.csv</code> (192건 구현)</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>11. 통합 처리 흐름</h2>
+<pre><code>Raw 수집 → 원본 보존 → Dataset Inventory → 컬럼/결측 검사
+→ K1~K5 검사 → 군산 subset 생성 → 정규화
+→ contentid exact match (CONFIRMED 141건)
+→ Foodservice heuristic match (HIGH_CONFIDENCE 40 / REVIEW 6 / ...)
+→ place_match_candidates.csv (192건)
+→ [설계안] Place Master → Knowledge Graph</code></pre>
+<hr>
+<h2>12. 실제 연결 결과</h2>
+<table>
+<thead><tr><th>상태</th><th>건수</th><th>방법</th><th>데이터셋 쌍</th></tr></thead>
+<tbody>
+<tr><td><strong>CONFIRMED</strong></td><td><strong>141</strong></td><td>contentid 직접 일치</td><td>TourAPI ↔ Accessibility (26) + TourAPI ↔ Pet (115, 정보 있음 4)</td></tr>
+<tr><td><strong>HIGH_CONFIDENCE</strong></td><td><strong>40</strong></td><td>이름+좌표 heuristic</td><td>TourAPI ↔ Foodservice</td></tr>
+<tr><td><strong>REVIEW</strong></td><td><strong>6</strong></td><td>이름 유사 + 거리 조건 부분 충족</td><td>TourAPI ↔ Foodservice</td></tr>
+<tr><td><strong>NO_MATCH</strong></td><td><strong>4</strong></td><td>기준 미충족</td><td>TourAPI ↔ Foodservice</td></tr>
+<tr><td><strong>AMBIGUOUS</strong></td><td><strong>1</strong></td><td>복수 후보</td><td>TourAPI ↔ Foodservice</td></tr>
+<tr><td><strong>합계</strong></td><td><strong>192</strong></td><td></td><td></td></tr>
+</tbody>
+</table>
+<blockquote>HIGH_CONFIDENCE = heuristic 결과, source ID 일치 아님 — 수동 검증 권장<br>
+<br>
+이 표는 2026-10-12에 만든 후보 파일(<code>docs/data_audit/place_match_candidates.csv</code>)이며 당시 군산 115곳 기준이다. 범위 복구로 늘어난 장소(TourAPI 216곳, 그중 음식점 74곳)는 아직 매칭하지 않았다. contentid가 같은 연결은 현재 TourAPI↔무장애 72쌍, TourAPI↔반려동물 조회 114쌍이다.</blockquote>
+<hr>
+<h2>13. 데이터 품질이 결과에 미치는 영향</h2>
+<table>
+<thead><tr><th>위험</th><th>실제 결과</th><th>영향</th><th>대응</th></tr></thead>
+<tbody>
+<tr><td>TourAPI 구 지역코드 전국 62.5% 결측</td><td>구 규칙만 쓰면 군산 216건 누락</td><td>범위 판정을 법정동 코드·주소로 교체(S1-A)</td><td>범위 완전성 검증 V17·V18</td></tr>
+<tr><td>무장애 상세 군산 45/72 미수집</td><td>군산 상세 27/72</td><td>무장애 필터는 27곳만 근거 있음</td><td>S1-B에서 detailWithTour2 45회</td></tr>
+<tr><td>Foodservice 전화번호 100% 결측</td><td>전체 없음</td><td>연락처 제공 불가</td><td>외부 보완 필요</td></tr>
+<tr><td>Foodservice PET_OUTIN_YN 97.2% 결측</td><td>사실상 불가</td><td>반려동물 허용 필터 불가</td><td>Pet Tour 4건으로 보완</td></tr>
+<tr><td>Foodservice CRS 미확정</td><td>WGS84 범위 호환 확인</td><td>거리 계산 오류 가능</td><td>가정 사용 + 이상치 모니터링</td></tr>
+<tr><td>HIGH_CONFIDENCE 수동 미검증</td><td>40건 heuristic</td><td>오연결 위험</td><td>서비스 전 검토 권장</td></tr>
+<tr><td>Pet NO_DATA 110건 (군산 범위 96.5%)</td><td>정보 미등록</td><td>"불가"로 오해 위험</td><td>"미확인" 표시 필요</td></tr>
+<tr><td>반려동물 상세 미조회 216곳</td><td>범위 복구로 추가된 장소</td><td>반려동물 조건 판단 불가</td><td>S1-B에서 detailPetTour2 216회</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>14. 다음 단계</h2>
+<table>
+<thead><tr><th>우선순위</th><th>작업</th></tr></thead>
+<tbody>
+<tr><td>높음</td><td>S1-B: 군산 무장애 상세 45곳·반려동물 상세 216곳 수집(키 재발급 후, <code>data/review/detail_collection_targets.csv</code>)</td></tr>
+<tr><td>높음</td><td>HIGH_CONFIDENCE 40건 + REVIEW 6건 수동 검토, 신규 음식점 74곳 매칭</td></tr>
+<tr><td>중간</td><td>Place Master (<code>place_id</code>) 생성 및 통합 레코드 구성</td></tr>
+<tr><td>중간</td><td>Pet Tour 전국 수집 확장</td></tr>
+<tr><td>낮음</td><td>Foodservice CRS 공식 확인</td></tr>
+<tr><td>낮음</td><td>카테고리 크로스 매핑 테이블 작성</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>15. P4 교안 충족 현황</h2>
+<blockquote>15절 이후는 <code>scripts/clean/10_build_reports.py</code>가 실행 로그에서 생성한다. 실행 시각 2026-11-04T11:25:23.</blockquote>
+<h3>7가지 데이터 품질 진단 결과</h3>
+<table>
+<thead><tr><th>품질 문제</th><th>TourAPI</th><th>Accessibility</th><th>Foodservice</th><th>Pet Tour</th><th>Parking</th></tr></thead>
+<tbody>
+<tr><td>결측</td><td>tel 100%</td><td>tel 100%</td><td>TELNO 100%, 상세주소 100%, 좌표 8건</td><td>pet_allowed 등(NO_DATA 110건)</td><td>좌표 1건, 장애인 구역 여부 2건, 요금 8개 컬럼 100%</td></tr>
+<tr><td>중복</td><td>0건</td><td>0건</td><td>PK 중복 0건</td><td>0건</td><td>관리번호 중복 8행(서로 다른 주차장)</td></tr>
+<tr><td>타입 불일치</td><td>좌표 문자열→숫자</td><td>동일</td><td>좌표 문자열→숫자, 소수 초 시각</td><td>JSON→CSV</td><td>구획수 문자열(전부 정수로 유효)</td></tr>
+<tr><td>표기 불일치</td><td>이름 공백·괄호</td><td>동일</td><td>법인격 표기 <code>(유)</code>·<code>(주)</code></td><td>동일</td><td>도로명 분절 의심 18건, 괄호 안 공백</td></tr>
+<tr><td>이상치</td><td>좌표 범위 밖 0건. 지역 근거 충돌 1건은 군산 범위에서 제외(review)</td><td>0건</td><td>좌표 범위 밖 0건</td><td>TourAPI와 동일</td><td>좌표 범위 밖 0건</td></tr>
+<tr><td>인코딩</td><td>UTF-8-SIG 정상</td><td>정상</td><td>정상</td><td>UTF-8 정상</td><td>UTF-8-SIG 정상</td></tr>
+<tr><td>구조 불일치</td><td>없음</td><td>없음</td><td>SITE_X/Y → lng/lat</td><td>JSON → 표</td><td>한글 컬럼명 → 영문 컬럼명</td></tr>
+</tbody>
+</table>
+<h3>K1 법정동코드 — 실제 부여 결과</h3>
+<p>기존 문서의 시군구 힌트 <code>4513000000</code>은 구 전라북도 코드로 잘못된 값이었다. 공식 코드표 기준 군산시는 <code>5213000000</code>(전북특별자치도, 2024-01-18)이며, 이는 시군구 수준 코드다. 장소별 코드는 주소에서 판정했다.</p>
+<table>
+<thead><tr><th>데이터셋</th><th>① 검증된 10자리 코드 보유(수준 무관)</th><th>② 상세 법정동 식별(동·리, EXACT)</th><th>리</th><th>동</th><th>읍·면까지</th><th>시군구까지</th><th>모호</th><th>매칭 실패</th><th>주소 결측</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td>329/330 (99.7%)</td><td>183/330 (55.5%)</td><td>22</td><td>161</td><td>59</td><td>87</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>Accessibility</td><td>72/72 (100.0%)</td><td>32/72 (44.4%)</td><td>2</td><td>30</td><td>6</td><td>34</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Foodservice</td><td>5,975/5,975 (100.0%)</td><td>0/5,975 (0.0%)</td><td>0</td><td>0</td><td>0</td><td>5975</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>PetTour</td><td>114/114 (100.0%)</td><td>55/114 (48.2%)</td><td>9</td><td>46</td><td>30</td><td>29</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Parking</td><td>176/176 (100.0%)</td><td>166/176 (94.3%)</td><td>30</td><td>136</td><td>1</td><td>9</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+<ul>
+<li>①과 ②는 다른 지표다. ①은 시군구 수준 코드를 포함한다.</li>
+<li>상세 법정동은 주소에 법정동명이 적힌 경우(지번주소, 도로명주소의 참고항목)에만 부여했다. 도로명만 있는 주소는 시군구 또는 읍·면까지만 기록했다.</li>
+<li>Foodservice 원천 주소는 전 건이 <code>전북특별자치도 군산시</code>까지만 있어 상세 식별이 0건이다.</li>
+<li>공식 주소 API 검증은 하지 않았다(인증키 없음).</li>
+</ul>
+<h3>K2 좌표 — 보유율과 좌표계 확인율</h3>
+<table>
+<thead><tr><th>데이터셋</th><th>좌표 보유</th><th>유효 범위</th><th>CRS 선언 확인</th><th>거리·경로 계산 가능</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td>330/330 (100.0%)</td><td>330/330 (100.0%)</td><td>330/330 (100.0%)</td><td>330/330 (100.0%)</td></tr>
+<tr><td>Accessibility</td><td>72/72 (100.0%)</td><td>72/72 (100.0%)</td><td>72/72 (100.0%)</td><td>72/72 (100.0%)</td></tr>
+<tr><td>Foodservice</td><td>5,967/5,975 (99.9%)</td><td>5,967/5,975 (99.9%)</td><td>0/5,975 (0.0%)</td><td>5,967/5,975 (99.9%)</td></tr>
+<tr><td>PetTour</td><td>114/114 (100.0%)</td><td>114/114 (100.0%)</td><td>114/114 (100.0%)</td><td>114/114 (100.0%)</td></tr>
+<tr><td>Parking</td><td>175/176 (99.4%)</td><td>175/176 (99.4%)</td><td>0/176 (0.0%)</td><td>175/176 (99.4%)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Foodservice와 주차장은 값 범위가 WGS84와 호환될 뿐, 원천의 좌표계 선언을 확인하지 못했다. 이 좌표로 계산한 거리는 <code>crs_unverified</code>로 표시한다.</li>
+</ul>
+<h3>K3 주소</h3>
+<table>
+<thead><tr><th>데이터셋</th><th>주소 문자열 보유</th><th>상세주소(도로명·지번)</th><th>도로명</th><th>지번</th><th>행정구역명만</th><th>시군구까지만</th><th>공식 주소 검증</th><th>품질 표시</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td>330/330 (100.0%)</td><td>326/330 (98.8%)</td><td>296</td><td>30</td><td>4</td><td>0</td><td>0/330 (0.0%)</td><td>0</td></tr>
+<tr><td>Accessibility</td><td>72/72 (100.0%)</td><td>71/72 (98.6%)</td><td>68</td><td>3</td><td>1</td><td>0</td><td>0/72 (0.0%)</td><td>0</td></tr>
+<tr><td>Foodservice</td><td>5,975/5,975 (100.0%)</td><td>0/5,975 (0.0%)</td><td>0</td><td>0</td><td>0</td><td>5975</td><td>0/5,975 (0.0%)</td><td>0</td></tr>
+<tr><td>PetTour</td><td>114/114 (100.0%)</td><td>111/114 (97.4%)</td><td>101</td><td>10</td><td>3</td><td>0</td><td>0/114 (0.0%)</td><td>0</td></tr>
+<tr><td>Parking</td><td>176/176 (100.0%)</td><td>176/176 (100.0%)</td><td>167</td><td>9</td><td>0</td><td>0</td><td>0/176 (0.0%)</td><td>18</td></tr>
+</tbody>
+</table>
+<ul>
+<li>수행한 것은 문자열 정규화(공백·괄호·쉼표)다. 공식 도로명주소 표준화는 하지 않았다.</li>
+</ul>
+<h3>K4 시간</h3>
+<table>
+<thead><tr><th>데이터셋</th><th>시간 속성</th><th>값 존재</th><th>ISO-8601 변환 성공(분모=값 있는 행)</th><th>의미·출처</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td>created_time</td><td>330/330 (100.0%)</td><td>330/330 (100.0%)</td><td>TourAPI 등록일시</td></tr>
+<tr><td>TourAPI</td><td>modified_time</td><td>330/330 (100.0%)</td><td>330/330 (100.0%)</td><td>TourAPI 수정일시</td></tr>
+<tr><td>Accessibility</td><td>created_time</td><td>72/72 (100.0%)</td><td>72/72 (100.0%)</td><td>등록일시</td></tr>
+<tr><td>Accessibility</td><td>modified_time</td><td>72/72 (100.0%)</td><td>72/72 (100.0%)</td><td>수정일시</td></tr>
+<tr><td>Foodservice</td><td>PRMS_DT</td><td>5,975/5,975 (100.0%)</td><td>5,975/5,975 (100.0%)</td><td>허가일</td></tr>
+<tr><td>Foodservice</td><td>CRET_DTM</td><td>5,975/5,975 (100.0%)</td><td>5,975/5,975 (100.0%)</td><td>레코드 생성시각(의미 미검증)</td></tr>
+<tr><td>Foodservice</td><td>LAST_UPDT_DTM</td><td>5,975/5,975 (100.0%)</td><td>5,975/5,975 (100.0%)</td><td>갱신시각; 일괄 갱신 행 별도 표시</td></tr>
+<tr><td>Parking</td><td>데이터기준일자</td><td>176/176 (100.0%)</td><td>176/176 (100.0%)</td><td>데이터 기준일(전 행 동일)</td></tr>
+<tr><td>Parking</td><td>운영시각 6종</td><td>176/176 (100.0%)</td><td>176/176 (100.0%)</td><td>HH:MM 형식 점검</td></tr>
+<tr><td>PetTour</td><td>(없음)</td><td>0/114 (0.0%)</td><td>해당 없음</td><td>원천에 시간 속성 없음</td></tr>
+</tbody>
+</table>
+<ul>
+<li><code>LAST_UPDT_DTM</code> 파싱 실패 5,967건은 소수 초 형식 누락이 원인이었고 수정 후 실패는 0건이다. 이 값 중 3,423건은 같은 일괄 갱신 시각이라 개별 업소 수정일로 쓰지 않는다.</li>
+<li>시간대는 원천에 없어 붙이지 않았다.</li>
+</ul>
+<h3>K5 분류</h3>
+<table>
+<thead><tr><th>데이터셋</th><th>실제 개념에 매핑</th><th>미매핑·기타</th><th>매핑표에 정의된 개념</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td>330/330 (100.0%)</td><td>0</td><td>330/330 (100.0%)</td></tr>
+<tr><td>Accessibility</td><td>72/72 (100.0%)</td><td>0</td><td>72/72 (100.0%)</td></tr>
+<tr><td>Foodservice</td><td>5,975/5,975 (100.0%)</td><td>0</td><td>5,975/5,975 (100.0%)</td></tr>
+<tr><td>PetTour</td><td>114/114 (100.0%)</td><td>0</td><td>114/114 (100.0%)</td></tr>
+<tr><td>Parking</td><td>176/176 (100.0%)</td><td>0</td><td>176/176 (100.0%)</td></tr>
+</tbody>
+</table>
+<ul>
+<li><code>JDT:unmapped</code>·<code>JDT:other</code>는 성공으로 세지 않는다. 개념은 프로젝트 자체 체계이며 외부 공식 분류와 연결하지 않았다.</li>
+</ul>
+<h3>데이터셋별 정제 전후 건수</h3>
+<table>
+<thead><tr><th>데이터셋</th><th>원본·정규화</th><th>군산 대상</th><th>정제(Clean)</th><th>범위 밖·제외(Review)</th><th>위치 계산 가능</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td>49,613 (전국 정규화)</td><td>330 (근거 충돌 검토 1)</td><td>330</td><td>0</td><td>330</td></tr>
+<tr><td>Accessibility</td><td>9,629 (전국 정규화)</td><td>72 (상세 수집 27)</td><td>72</td><td>0</td><td>72</td></tr>
+<tr><td>Foodservice</td><td>18,404 (군산 원시)</td><td>5,975 (영업 중·서비스 업종)</td><td>5,975</td><td>12,429 (폐업 12,051 + 업종 밖 378)</td><td>5,967 (좌표 없는 8건은 정제 결과에 남기고 위치 계산에서만 보류)</td></tr>
+<tr><td>Pet Tour</td><td>115 (2026-10-06 군산 조회분)</td><td>114 (정보 있음 4)</td><td>114</td><td>1 (군산 범위 밖)</td><td>114</td></tr>
+<tr><td>Parking</td><td>176 (제공된 정규화 파일; 원시 파일 없음)</td><td>176</td><td>176</td><td>0</td><td>175 (좌표 없는 1건 보존)</td></tr>
+</tbody>
+</table>
+<h3>군산 범위 판정</h3>
+<p>판정 규칙: 법정동 코드(lDongRegnCd·lDongSignguCd), 주소의 시군구, 구 지역코드(37·2)를 각각 판정한다. 군산 근거가 있고 다른 지역 근거가 없으면 포함하고, 근거가 충돌하면 원본은 두고 검토 대상으로 뺀다. 행별 근거는 <code>data/filtered/gunsan/gunsan_scope_*.csv</code>에 있다.</p>
+<table>
+<thead><tr><th>원천</th><th>전국 레코드</th><th>구 지역코드(37·2) 레코드</th><th>군산 범위</th><th>판정 신뢰 수준</th><th>구 규칙 대비 복구</th><th>근거 충돌 → 검토</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td>49,613</td><td>115</td><td>330</td><td>높음 328 · 중간 2 · 낮음 0</td><td>216</td><td>1</td></tr>
+<tr><td>Accessibility</td><td>9,629</td><td>26</td><td>72</td><td>높음 72 · 중간 0 · 낮음 0</td><td>46</td><td>0</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>데이터셋</th><th>contentid</th><th>이름</th><th>주소</th><th>판정 근거</th></tr></thead>
+<tbody>
+<tr><td>TourAPI</td><td>2743296</td><td>새만금무궁화공원</td><td>전북특별자치도 김제시 진봉면 새만금로 1502</td><td>근거 충돌: 군산=legacy, 다른 지역=legal+address</td></tr>
+</tbody>
+</table>
+<h3>건수 구분</h3>
+<table>
+<thead><tr><th>구분</th><th>건수</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>전국 레코드</td><td>TourAPI 49,613 · 무장애 9,629</td><td>전국 정규화본. 군산 판정의 모집단</td></tr>
+<tr><td>군산 범위 레코드</td><td>TourAPI 330 · 무장애 72 · 반려동물 조회 114 · Foodservice 5,975 · 주차장 176</td><td>합계 6,667건은 같은 장소를 여러 원천에서 센 값이다</td></tr>
+<tr><td>고유 장소(병합 전)</td><td>6,481</td><td>contentid 장소 330 + Foodservice 5,975 + 주차장 176. TourAPI와 Foodservice 사이 중복은 아직 확정하지 않았다</td></tr>
+<tr><td>contentid 동일 연결</td><td>TourAPI↔무장애 72 · TourAPI↔반려동물 조회 114(정보 있음 4)</td><td>같은 식별자이므로 확정 연결</td></tr>
+<tr><td>기존 매칭 후보 파일</td><td>192건(CONFIRMED 141 · 휴리스틱 51)</td><td>2026-10-12 생성. 당시 군산 115곳 기준이며 상태는 바꾸지 않았다. 신규 장소는 매칭하지 않았다</td></tr>
+<tr><td>주차장 근접 후보</td><td>8,499</td><td>반경 300m·최대 3곳, 전부 CANDIDATE</td></tr>
+<tr><td>정제에서 제외·보류</td><td>Foodservice 12,429 · 반려동물 범위 밖 1 · 지역 근거 충돌 1</td><td>원본에서 지우지 않고 data/review/에 남김</td></tr>
+<tr><td>상세정보 수집 대상</td><td>무장애 45 · 반려동물 216</td><td>API 호출이 필요해 수집하지 않음(data/review/detail_collection_targets.csv)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>장소형 정제 레코드 합계 <strong>6,667건</strong>(원천 간 중복 포함, 고유 장소 수 아님).</li>
+<li>Foodservice의 좌표 없는 8건은 지우지 않았다. 전체는 <code>foodservice.csv</code>, 좌표가 유효한 업소만 <code>foodservice_routable.csv</code>에 있다.</li>
+</ul>
+<hr>
+<h2>16. 추가 데이터셋</h2>
+<h3>법정동코드 (K1 참조 데이터)</h3>
+<table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>원본</td><td><code>data/raw/beopjeongdong/국토교통부_전국 법정동_20260630.csv</code> (국토교통부, 기준 2026-06-30)</td></tr>
+<tr><td>정규화</td><td><code>data/normalized/beopjeongdong_normalized.csv</code> 20,561행 / 군산 <code>data/filtered/gunsan/beopjeongdong_gunsan.csv</code> 140행(시군구 1, 읍면동 63, 리 76)</td></tr>
+<tr><td>PK</td><td><code>beopjeong_code</code> (10자리 문자열)</td></tr>
+<tr><td>주요 컬럼</td><td><code>full_name</code>, <code>level</code>, <code>sido_name</code>, <code>sigungu_name</code>, <code>eupmyeondong_name</code>, <code>ri_name</code>, <code>parent_code</code>, <code>code_status</code>, <code>created_date</code>, <code>source_row_no</code></td></tr>
+<tr><td>한계</td><td>원천에 폐지여부가 없어 <code>code_status=active_presumed</code>. 상세 URL·라이선스는 파일에 없어 미확인</td></tr>
+</tbody>
+</table>
+<h3>지역별 관광명소 500건</h3>
+<table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>파일</td><td><code>data/normalized/tourist_spots_all_normalized.csv</code>, 메타데이터 <code>data/metadata/tourist_spots_all_metadata.json</code></td></tr>
+<tr><td>원천</td><td>한국관광공사 TourAPI <code>areaBasedList2</code> (기존 TourAPI와 같은 원천, PK <code>contentid</code>)</td></tr>
+<tr><td>대조 결과</td><td>기존과 중복 499건, 신규 1건(서울 송파구), 군산 신규 0건</td></tr>
+<tr><td>반영</td><td>장소로 등록하지 않음. 행별 판정은 <code>data/review/tourist_spots_all_dedup.csv</code></td></tr>
+</tbody>
+</table>
+<h3>군산시 공영주차장</h3>
+<table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>파일</td><td>입력 <code>data/normalized/parking_gunsan_normalized.csv</code> → 정제 <code>data/clean/parking.csv</code> (176행)</td></tr>
+<tr><td>PK</td><td><code>content_id</code>(=<code>parking_id</code>). <code>source_id</code>(주차장관리번호)는 4개 번호가 중복되어 PK로 쓰지 않음</td></tr>
+<tr><td>연결키</td><td>K1 <code>area_code</code>, K2 <code>lat</code>·<code>lng</code>, K3 <code>addr</code>, K4 <code>k4_data_ref_date_iso</code>·운영시각, K5 <code>k5_skos_concept_id</code>(노외·노상)</td></tr>
+<tr><td>서비스 속성</td><td><code>parking_type</code>, <code>capacity</code>, <code>fee_type</code>, <code>open_days</code>, 운영시각 6종, <code>disabled_parking</code>, <code>manager_name</code>, <code>tel</code></td></tr>
+<tr><td>한계</td><td>원시 파일·좌표계 선언·라이선스 없음. 요금은 유료 2곳도 비어 있음. 실시간 주차 대수 없음</td></tr>
+<tr><td>관계 후보</td><td><code>data/mapped/parking_nearby_candidates.csv</code>: 장소별 반경 300m 이내 최대 3곳. 직선거리 후보일 뿐 전용 주차장이 아님</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>17. 재현성 및 검증 결과</h2>
+<pre><code>py -I -X utf8 scripts/clean/run_all.py
+py -I -X utf8 scripts/clean/09_validate.py
+py -I -X utf8 scripts/clean/10_build_reports.py</code></pre>
+<p>검증 25개 항목: PASS 20, FAIL 0, BLOCKED 5.</p>
+<table>
+<thead><tr><th>ID</th><th>검증 항목</th><th>결과</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td>V01</td><td>Raw·입력 파일 SHA-256 불변</td><td>PASS</td><td>실행 전후 해시 동일 18/18; git 추적 원본·정규화·매핑 변경 0건(P4 산출물 3개 제외) []</td></tr>
+<tr><td>V02</td><td>법정동코드 10자리·원본 일치</td><td>PASS</td><td>정규화 20561행, 고유 20561, 원본 20561행; 군산 140행</td></tr>
+<tr><td>V03</td><td>현존·폐지 코드 구분</td><td>BLOCKED</td><td>원천에 폐지여부 컬럼이 없어 폐지 코드 이력을 확인할 수 없음. code_status={'active_presumed': 20561}</td></tr>
+<tr><td>V04</td><td>구 전라북도 군산 코드(4513…) 제거</td><td>PASS</td><td>정제 셀 0건, 코드 대입 스크립트 [], 코드표 45계열 0건</td></tr>
+<tr><td>V05</td><td>K1 매칭 수준·성공률 산출</td><td>PASS</td><td>코드표에 없는 area_code 0건; EXACT↔상세코드 불일치 0건; 매처 단위시험 17/17 통과 []</td></tr>
+<tr><td>V06</td><td>K2 좌표 보유율과 CRS 확인율 분리</td><td>PASS</td><td>Foodservice CRS 선언 확인 0건(미확인이므로 0이어야 함); routable 범위 밖 0건</td></tr>
+<tr><td>V07</td><td>K3 주소 정규화·실패 로그</td><td>PASS</td><td>주소 유형 미분류 0건; K1 상세 미확정 로그 6553행(장소 6231)</td></tr>
+<tr><td>V08</td><td>K4 Foodservice 날짜 파싱 수정</td><td>PASS</td><td>LAST_UPDT_DTM 실패 0/5975(수정 전 5,967/5,967); 원본과 값 불일치 0건; ISO 형식 위반 0건; 임의 시간대 0건; 파서 회귀시험 10/10</td></tr>
+<tr><td>V09</td><td>K5 실제 분류 매핑</td><td>PASS</td><td>미매핑(JDT:unmapped/other) 0/6667; 매핑표에 없는 개념 0건</td></tr>
+<tr><td>V10</td><td>Foodservice 좌표 결측 업소 보존</td><td>PASS</td><td>원시 18404 = 정제 5975 + 범위 밖 12429; 위치계산 가능 5967; 좌표 보류 8건 전부 정제 결과에 존재</td></tr>
+<tr><td>V11</td><td>추가 관광명소 중복 검증</td><td>PASS</td><td>{'DUPLICATE_OF_TOURAPI': 499, 'NEW_OUT_OF_SCOPE': 1}; tour_spots 식별자 집합 = 군산 필터본 330건(관광명소 500건에서 장소 추가 없음)</td></tr>
+<tr><td>V12</td><td>주차장 PK·주소·좌표·분류</td><td>PASS</td><td>176행, PK 고유 176; 좌표 유효 175; 관리번호 중복 행 8</td></tr>
+<tr><td>V13</td><td>기존 192건 매칭 상태 보존</td><td>PASS</td><td>{'CONFIRMED': 141, 'HIGH_CONFIDENCE': 40, 'REVIEW': 6, 'NO_MATCH': 4, 'AMBIGUOUS': 1}; 원본 파일 git 변경 없음; 주차장 근접 8499행 전부 CANDIDATE</td></tr>
+<tr><td>V14</td><td>전체 건수 정합(입력=정제+제외)</td><td>PASS</td><td>TourAPI 330=330+0; Accessibility 72=72+0; Foodservice 18404=5975+12429; PetTour 115=114+1; Parking 176=176+0</td></tr>
+<tr><td>V15</td><td>동일 입력 재실행 결정론</td><td>PASS</td><td>산출물 23개 재실행 후 해시 동일 23개 []</td></tr>
+<tr><td>V16</td><td>기존 수집·정규화·매핑 회귀</td><td>PASS</td><td>스크립트 58개 컴파일 실패 []; 기존 검증기 종료코드 {'scripts/mapping/03_validate_mapping.py': 0, 'scripts/accessibility/04_validate_accessibility.py': 0}; 기존 산출물 변경 0건</td></tr>
+<tr><td>V17</td><td>TourAPI 군산 범위 완전성(원천→필터→정제 ID 대응)</td><td>PASS</td><td>독립 도출 군산 330건(법정동 근거: data/raw/tourapi/tourapi_all.json(전국 원천); 주소는 정규화본; 구 지역코드는 원천, 원천이 없으면 정규화본), 필터본 330건, 정제본 330건; 누락 0 [], 범위 밖 포함 0 [], 중복 0; 근거 충돌 1건 ['2743296']은 review와 일치; 판정 파일·필터본·정제본 집합 일치</td></tr>
+<tr><td>V18</td><td>Accessibility 군산 범위 완전성(원천→필터→정제 ID 대응)</td><td>PASS</td><td>독립 도출 군산 72건(법정동 근거: data/raw/accessibility/accessibility_list.json(전국 원천); 주소는 정규화본; 구 지역코드는 원천, 원천이 없으면 정규화본), 필터본 72건, 정제본 72건; 누락 0 [], 범위 밖 포함 0 [], 중복 0; 근거 충돌 0건 []은 review와 일치; 판정 파일·필터본·정제본 집합 일치</td></tr>
+<tr><td>V19</td><td>상세정보 미수집 상태 보존·수집 대상 목록</td><td>PASS</td><td>반려동물 조회 115건 = 정제 114 + 범위 밖 review 1(정보 있음 4); 무장애 상세 받은 곳 27/72, 정규화본과 값 일치 예; 수집 대상 무장애 45·반려동물 216(기대 45·216)</td></tr>
+<tr><td>V20</td><td>미검증 장소 자동 병합 0건</td><td>PASS</td><td>이번 실행의 신규 병합 0건(신규 TourAPI 216곳 중 병합 파일 등장 0); 기존 매칭 상태 변경 0건; 병합 파일 변경 없음; 참고: 기존 canonical_places.csv의 휴리스틱 병합 47건(그중 REVIEW·AMBIGUOUS 7건)은 사람 검토 전 상태로 남아 있으며 P4가 읽지 않음. S2-B2에서 감사용 LEGACY로 격리했고 공식 장소 마스터는 data/contract/places.csv</td></tr>
+<tr><td>V21</td><td>정제본 기본키 중복·결측 0건</td><td>PASS</td><td>tour_spots.csv 330행 중복·결측 0; accessibility.csv 72행 중복·결측 0; foodservice.csv 5975행 중복·결측 0; pet_tour.csv 114행 중복·결측 0; parking.csv 176행 중복·결측 0; foodservice_routable.csv -행 중복·결측 0</td></tr>
+<tr><td>B01</td><td>Foodservice 좌표계 공식 확인</td><td>BLOCKED</td><td>원천(식품안전나라) CRS 선언 문서 미확보. 값 범위와 이름 일치 쌍 거리로만 정합 확인</td></tr>
+<tr><td>B02</td><td>주차장 좌표계 공식 확인</td><td>BLOCKED</td><td>입력 파일·메타데이터에 CRS 선언 없음. 원시 파일과 표준데이터 명세 확인 필요</td></tr>
+<tr><td>B03</td><td>공식 도로명주소 검증(K3)</td><td>BLOCKED</td><td>주소 API 인증키 없음(.env에 관광·식품안전 키만 존재)</td></tr>
+<tr><td>B04</td><td>도로명만 있는 주소의 상세 법정동(K1)</td><td>BLOCKED</td><td>도로명→법정동은 주소 API 또는 경계 데이터가 있어야 확정 가능</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>18. 미완료 사항 및 후속 단계</h2>
+<table>
+<thead><tr><th>항목</th><th>상태</th><th>필요 조건</th></tr></thead>
+<tbody>
+<tr><td>도로명만 있는 주소의 상세 법정동(K1)</td><td>시군구·읍면까지만 기록</td><td>도로명주소 API 인증키 또는 법정동 경계 데이터</td></tr>
+<tr><td>Foodservice·주차장 좌표계</td><td>값 범위만 호환</td><td>원천의 좌표계 선언 문서</td></tr>
+<tr><td>공식 도로명주소 검증(K3)</td><td>미수행</td><td>도로명주소 API 인증키</td></tr>
+<tr><td>법정동코드 폐지 이력</td><td>확인 불가</td><td>폐지 코드가 포함된 코드표</td></tr>
+<tr><td>K5 외부 표준 연결</td><td>자체 체계만</td><td>외부 분류 코드표</td></tr>
+<tr><td>HIGH_CONFIDENCE 40 · REVIEW 6 · AMBIGUOUS 1</td><td>상태 유지(자동 승격 없음)</td><td>사람의 검토</td></tr>
+<tr><td>Place Master · Knowledge Graph</td><td>미구현</td><td>다음 주차</td></tr>
+</tbody>
+</table>
+<p>다음 단계에 넘기는 입력: <code>data/clean/</code> 6개 파일, <code>docs/data_audit/place_match_candidates.csv</code>(192건), <code>data/mapped/parking_nearby_candidates.csv</code>, <code>data/normalized/beopjeongdong_normalized.csv</code>, <code>data/metadata/datasets.csv</code>.</p>
+<hr>
+<p><strong>제출 파일</strong>: <code>docs/data_design/12_notion_submission_summary.md</code> · HTML <code>docs/data_design/12_notion_submission_summary.html</code><br>
+<strong>정제 규칙서</strong>: <code>docs/cleaning_rules.md</code> · <strong>조치 보고서</strong>: <code>docs/data_audit/p4_remediation_report_2026-10-13.md</code><br>
+<strong>파이프라인</strong>: <code>scripts/clean/run_all.py</code> · <strong>실행 절차</strong>: <code>.claude/skills/jdt-p4-clean/SKILL.md</code></p>
+</body>
+</html>

@@ -1,0 +1,319 @@
+{
+  "dataset_id": "DS-TOURAPI-GUNSAN",
+  "file_path": "D:\\JDT-data-audit\\data\\normalized\\tourapi_gunsan_normalized.csv",
+  "file_size_bytes": 50887,
+  "sha256": "ba0914a482f2122c82b95da50c307bc1165c6fa23d293fcb7ff8512049af15b1",
+  "row_count": 115,
+  "column_count": 25,
+  "column_names": [
+    "source",
+    "source_id",
+    "name",
+    "normalized_name",
+    "address",
+    "normalized_address",
+    "latitude",
+    "longitude",
+    "contenttypeid",
+    "cat1",
+    "cat2",
+    "cat3",
+    "normalized_category",
+    "area_code",
+    "sigungu_code",
+    "zipcode",
+    "created_time",
+    "modified_time",
+    "first_image",
+    "copyright_type",
+    "K1_name",
+    "K2_address",
+    "K3_latitude",
+    "K4_longitude",
+    "K5_category"
+  ],
+  "columns": [
+    {
+      "column": "source",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "TOUR_API",
+        "TOUR_API",
+        "TOUR_API"
+      ]
+    },
+    {
+      "column": "source_id",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2568281",
+        "2569871",
+        "2605528"
+      ]
+    },
+    {
+      "column": "name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "게스트하우스 소설여행",
+        "경암동 철길마을"
+      ]
+    },
+    {
+      "column": "normalized_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "게스트하우스소설여행",
+        "경암동철길마을"
+      ]
+    },
+    {
+      "column": "address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 월명로 516-1 (신흥동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)"
+      ]
+    },
+    {
+      "column": "normalized_address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 월명로 516-1 (신흥동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)"
+      ]
+    },
+    {
+      "column": "latitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "35.9679251522",
+        "35.9858398862",
+        "35.9813520474"
+      ]
+    },
+    {
+      "column": "longitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "126.6982062510",
+        "126.7047940872",
+        "126.7362330582"
+      ]
+    },
+    {
+      "column": "contenttypeid",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "39",
+        "32",
+        "12"
+      ]
+    },
+    {
+      "column": "cat1",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "A05",
+        "B02",
+        "A02"
+      ]
+    },
+    {
+      "column": "cat2",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "A0502",
+        "B0201",
+        "A0203"
+      ]
+    },
+    {
+      "column": "cat3",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "A05020100",
+        "B02011100",
+        "A02030100"
+      ]
+    },
+    {
+      "column": "normalized_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "food",
+        "accommodation",
+        "tourist_attraction"
+      ]
+    },
+    {
+      "column": "area_code",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "37",
+        "37",
+        "37"
+      ]
+    },
+    {
+      "column": "sigungu_code",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "2",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "column": "zipcode",
+      "null_count": 1,
+      "null_ratio": 0.0087,
+      "samples": [
+        "54131",
+        "54020",
+        "54033"
+      ]
+    },
+    {
+      "column": "created_time",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "20181121202811",
+        "20181127005828",
+        "20190610190116"
+      ]
+    },
+    {
+      "column": "modified_time",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "20250311140711",
+        "20250904153001",
+        "20250711100057"
+      ]
+    },
+    {
+      "column": "first_image",
+      "null_count": 33,
+      "null_ratio": 0.287,
+      "samples": [
+        "http://tong.visitkorea.or.kr/cms/resource/50/3080250_image2_1.JPG",
+        "http://tong.visitkorea.or.kr/cms/resource/70/3591470_image2_1.jpg",
+        "http://tong.visitkorea.or.kr/cms/resource/36/3426836_image2_1.jpg"
+      ]
+    },
+    {
+      "column": "copyright_type",
+      "null_count": 33,
+      "null_ratio": 0.287,
+      "samples": [
+        "Type3",
+        "Type3",
+        "Type1"
+      ]
+    },
+    {
+      "column": "K1_name",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "갈비스토리",
+        "게스트하우스소설여행",
+        "경암동철길마을"
+      ]
+    },
+    {
+      "column": "K2_address",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "전북특별자치도 군산시 월명로 516-1 (신흥동)",
+        "전북특별자치도 군산시 경촌4길 14 (경암동)"
+      ]
+    },
+    {
+      "column": "K3_latitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "35.9679251522",
+        "35.9858398862",
+        "35.9813520474"
+      ]
+    },
+    {
+      "column": "K4_longitude",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "126.6982062510",
+        "126.7047940872",
+        "126.7362330582"
+      ]
+    },
+    {
+      "column": "K5_category",
+      "null_count": 0,
+      "null_ratio": 0.0,
+      "samples": [
+        "food",
+        "accommodation",
+        "tourist_attraction"
+      ]
+    }
+  ],
+  "identifier_column": "source_id",
+  "unique_ids": 115,
+  "duplicate_id_count": 0,
+  "k_mapping": {
+    "address": "K2",
+    "normalized_address": "K2",
+    "latitude": "K3",
+    "longitude": "K4",
+    "contenttypeid": "K5",
+    "cat1": "K5",
+    "cat2": "K5",
+    "cat3": "K5",
+    "normalized_category": "K5",
+    "area_code": "K1",
+    "sigungu_code": "K1",
+    "created_time": "K4_temporal",
+    "modified_time": "K4_temporal",
+    "K1_name": "K1",
+    "K2_address": "K2",
+    "K3_latitude": "K3",
+    "K4_longitude": "K4",
+    "K5_category": "K5"
+  },
+  "coordinate_check": {
+    "lat_column": "latitude",
+    "lon_column": "longitude",
+    "checked": 115,
+    "missing": 0,
+    "out_of_range": 0,
+    "valid": 115
+  },
+  "inspected_at": "2026-10-12T11:44:10.768263"
+}

@@ -1,0 +1,8 @@
+﻿dataset,title,rows_before,rows_after,compared_records,out_of_scope_records,columns,columns_value_changed,columns_derived,columns_verified_only,columns_no_op,comparable_values,changed_values,change_rate_pct,quality_checked_values,valid_before,valid_after,valid_before_pct,valid_after_pct,improvement_pp
+tourapi,TourAPI 관광명소,330,330,330,0,54,4,34,4,12,6600,1296,19.64,2640,1320,2639,50.0,99.96,49.96
+accessibility,Accessibility 무장애 관광정보,72,72,72,0,105,4,30,5,66,5400,288,5.33,576,288,576,50.0,100.0,50.0
+foodservice,Foodservice 음식점·카페·제과점,18404,5975,5975,12429,48,5,32,10,1,95600,28715,30.04,53775,23892,53767,44.43,99.99,55.56
+pet_tour,Pet Tour 반려동물 동반 관광정보,115,114,114,1,52,2,31,14,5,2394,228,9.52,684,456,684,66.67,100.0,33.33
+parking,군산시 주차장,176,176,176,0,65,3,29,30,3,6336,283,4.47,1232,751,1231,60.96,99.92,38.96
+legal_dong,법정동코드,20561,20561,20561,0,19,0,11,5,3,164488,0,0.0,41122,41122,41122,100.0,100.0,0.0
+regional_tourism,지역별 관광명소,500,500,500,0,58,7,30,3,18,14000,2469,17.64,4000,1979,3968,49.48,99.2,49.72

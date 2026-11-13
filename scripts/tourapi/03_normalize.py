@@ -6,17 +6,13 @@ from pathlib import Path
 import pandas as pd
 
 
-INPUT_FILE = Path(
-    r"D:\JDT\data\raw\tourapi\tourapi_gunsan_all.json"
-)
-
-OUTPUT_DIR = Path(
-    r"D:\JDT\data\normalized"
-)
+ROOT = Path(__file__).resolve().parents[2]
+INPUT_FILE = ROOT / "data" / "raw" / "tourapi" / "tourapi_all.json"
+OUTPUT_DIR = ROOT / "data" / "normalized"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-OUTPUT_FILE = OUTPUT_DIR / "tourapi_gunsan_normalized.csv"
+OUTPUT_FILE = OUTPUT_DIR / "tourapi_normalized.csv"
 
 
 # TourAPI contentTypeId → 우리 프로젝트에서 사용할 넓은 분류
@@ -134,7 +130,7 @@ for item in items:
         "first_image": item.get("firstimage", ""),
         "copyright_type": item.get("cpyrhtDivCd", ""),
 
-        # 5대 연결키
+        # 5대 연결키 → 구형 호환 열(계약 LEGACY_K_COLUMNS, S2-B2 분류 B). 공식 K1~K5와 번호 의미가 다르며 새 코드는 읽지 않는다
         "K1_name": normalized_name,
         "K2_address": normalized_address,
         "K3_latitude": latitude,
