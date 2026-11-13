@@ -1,4 +1,4 @@
-// 단위 시험이 읽는 화면 데이터(scripts/ui/build_ui_data.py 산출물). 먼저 `npm run data`로 만든다.
+// 단위 시험이 읽는 화면 데이터(scripts/ui/build_ui_data.py 산출물). npm test 앞의 pretest가 없으면 만든다.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Meta, PlaceDetail, PlacesIndex } from '../../src/data/types';

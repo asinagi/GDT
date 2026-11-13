@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 // 실제 브라우저 시험. 시스템 Edge(channel msedge)를 쓰므로 브라우저를 따로 내려받지 않는다.
-// 먼저 `npm run data`(화면 데이터)와 `npm run build`를 해 둔다. 서버는 빌드 결과(vite preview)를 쓴다.
+// 먼저 `npm run build`를 해 둔다(화면 데이터는 prebuild가 준비한다). 서버는 빌드 결과(vite preview)를 쓴다.
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 90_000,
