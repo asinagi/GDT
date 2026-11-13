@@ -63,7 +63,11 @@ test.describe('표본 필터 결과(핸드오프 7.2)', () => {
     await page.getByLabel('동반 가능만').check();
     await expectCount(page, 2);
     await expect(chip).toContainText('반려동물: 동반 가능만');
-    await page.getByLabel(/전 구역만/).check();
+    // 선택 후 패널 제목에도 같은 문구가 생기므로 체크박스 역할로 한정한다.
+    const allAreas = page.getByRole('checkbox', { name: /^전 구역만/ });
+    await expect(allAreas).not.toBeChecked();
+    await allAreas.check();
+    await expect(allAreas).toBeChecked();
     await expectCount(page, 1);
     await page.keyboard.press('Escape');
     await expect(page.locator('.fpanel')).toHaveCount(0);
