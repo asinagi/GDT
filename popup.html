@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>군산 통합 축제 팝업</title>
+  <style>
+    /* 팝업 배경 */
+    .multi-popup-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(2px);
+      display: flex; justify-content: center; align-items: center;
+      z-index: 9999;
+    }
+
+    /* 팝업 본체 */
+    .multi-popup-box {
+      background: #ffffff; width: 90%; max-width: 560px;
+      border-radius: 16px; padding: 24px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      position: relative; font-family: 'Pretendard', -apple-system, sans-serif;
+    }
+
+    .multi-popup-close-btn {
+      position: absolute; top: 16px; right: 20px;
+      background: none; border: none; font-size: 24px;
+      cursor: pointer; color: #999;
+    }
+
+    .multi-popup-header { text-align: center; margin-bottom: 20px; }
+    .multi-popup-header h2 { margin: 0 0 8px 0; font-size: 22px; color: #111; }
+    .multi-popup-header p { margin: 0; font-size: 14px; color: #666; }
+
+    /* 두 축제를 나란히 배치하는 그리드 */
+    .festival-grid {
+      display: flex; gap: 16px; margin-bottom: 24px;
+    }
+    
+    /* 개별 축제 카드 */
+    .festival-card {
+      flex: 1; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 16px; background: #f9fafb;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .festival-card h3 { margin: 0 0 8px 0; font-size: 17px; color: #1f2937; }
+    .festival-card p { margin: 4px 0; font-size: 13px; color: #4b5563; line-height: 1.4; }
+    
+    /* 코스 추가 버튼 (수정됨) */
+    .add-course-btn {
+      margin-top: 16px; padding: 10px; width: 100%;
+      border: none; border-radius: 8px; font-weight: 600; font-size: 14px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-jjamppong { background: #fee2e2; color: #dc2626; }
+    .btn-jjamppong:hover { background: #fca5a5; }
+    .btn-time { background: #e0e7ff; color: #4f46e5; }
+    .btn-time:hover { background: #c7d2fe; }
+
+    /* 하단 오늘하루보지않기 */
+    .multi-popup-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid #f3f4f6; padding-top: 16px; font-size: 13px; color: #6b7280;
+    }
+    .multi-popup-footer label { display: flex; align-items: center; cursor: pointer; }
+    .multi-popup-footer input { margin-right: 6px; cursor: pointer; }
+    
+    .hidden { display: none !important; }
+
+    /* 모바일 대응 */
+    @media (max-width: 480px) {
+      .festival-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="multiFestivalPopup" class="multi-popup-overlay">
+    <div class="multi-popup-box">
+      <button class="multi-popup-close-btn" onclick="closePopup()">&#10005;</button>
+      
+      <div class="multi-popup-header">
+        <h2>🎉 이번 주 군산은 축제 중!</h2>
+        <p>방문할 축제를 선택하면 코스 추천에 반영됩니다.</p>
+      </div>
+
+      <div class="festival-grid">
+        <!-- 1번 축제: 짬뽕페스티벌 -->
+        <div class="festival-card">
+          <div>
+            <h3>🍜 짬뽕페스티벌</h3>
+            <p><strong>기간:</strong> 10.16(금) ~ 10.18(일)</p>
+            <p><strong>장소:</strong> 짬뽕특화거리</p>
+            <p style="margin-top:8px; font-size:12px; color:#888;">얼큰한 먹방과 이색 짬뽕 시식</p>
+          </div>
+          <!-- 버튼 문구 변경 -->
+          <button class="add-course-btn btn-jjamppong" onclick="addCourse('jjamppong')">코스에 추가하기</button>
+        </div>
+
+        <!-- 2번 축제: 시간여행축제 -->
+        <div class="festival-card">
+          <div>
+            <h3>⏳ 시간여행축제</h3>
+            <p><strong>기간:</strong> 10.09(금) ~ 10.11(일)</p>
+            <p><strong>장소:</strong> 시간여행마을 일원</p>
+            <p style="margin-top:8px; font-size:12px; color:#888;">근대역사박물관 주변 특별 이벤트</p>
+          </div>
+          <!-- 버튼 문구 변경 -->
+          <button class="add-course-btn btn-time" onclick="addCourse('time_travel')">코스에 추가하기</button>
+        </div>
+      </div>
+
+      <div class="multi-popup-footer">
+        <label>
+          <input type="checkbox" id="hideMultiToday"> 오늘 하루 보지 않기
+        </label>
+        <span style="cursor:pointer;" onclick="closePopup()">그냥 닫기</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const hideDate = localStorage.getItem("hideGunsanMultiPopup");
+      const today = new Date().toDateString();
+      if (hideDate === today) {
+        document.getElementById("multiFestivalPopup").classList.add("hidden");
+      }
+    });
+
+    function closePopup() {
+      if (document.getElementById("hideMultiToday").checked) {
+        localStorage.setItem("hideGunsanMultiPopup", new Date().toDateString());
+      }
+      document.getElementById("multiFestivalPopup").classList.add("hidden");
+    }
+
+    // 코스에 추가하기 로직
+    function addCourse(festivalType) {
+      if(festivalType === 'jjamppong') {
+        alert("🍜 짬뽕페스티벌이 코스 추천에 반영되었습니다!");
+        // TODO: 파이썬 알고리즘으로 jjamppong 키워드 점수 + 전달
+      } else if (festivalType === 'time_travel') {
+        alert("⏳ 시간여행축제가 코스 추천에 반영되었습니다!");
+        // TODO: 파이썬 알고리즘으로 time_travel 키워드 점수 + 전달
+      }
+      closePopup();
+    }
+  </script>
+
+</body>
+</html>
