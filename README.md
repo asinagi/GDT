@@ -73,6 +73,8 @@ Copy-Item .env.example .env                  # 그다음 .env에 발급받은 �
 
 ```powershell
 python -I -X utf8 scripts/security/check_secrets.py --all
+python -I -X utf8 scripts/security/check_secrets.py --tree HEAD    # 현재 커밋의 추적 파일
+python -I -X utf8 scripts/security/check_secrets.py --history      # 설치 의존성·생성물 없이 Git 이력만
 ```
 
 - 알려진 이력: 첫 커밋 `fcad983`부터 원격 `main`(2026-11-13 기준 `30edcfe`)까지 `.env`가 추적되어 있고, 그 안의 `TOUR_API_KEY`는 2026-11-13에도 쓰는 키와 같다. 통합 브랜치를 병합하면 `main` 트리에서는 `.env`가 빠지지만 과거 커밋에는 값이 그대로 남는다. 파일 삭제로는 해결되지 않으므로 키를 재발급(기존 키 폐기)해야 하며, 키 교체 전에는 공개 저장소로 푸시하지 않는다.
@@ -92,7 +94,7 @@ Git에서 제외한 파일과 다시 얻는 방법은 다음과 같다.
 | `data/normalized/foodservice_normalized.csv` | 약 992MB | `scripts/foodservice/02_normalize.py` | `scripts/filter/filter_gunsan.py`, 컬럼 명세 검사 |
 | `data/raw/accessibility/pages/`, `details/` | 약 13MB | `scripts/accessibility/01_collect_accessibility.py`(ACCESSIBLE_TOUR_API_KEY) | 무장애 재정규화. 목록·상세 캐시 JSON은 Git에 있음 |
 
-- `scripts/tourapi/03_normalize.py`는 입력 경로가 `D:\JDT\...` 절대경로로 적혀 있다. 다른 위치에 클론했다면 실행 전에 경로를 확인한다.
+- 수집·정규화 스크립트는 스크립트 파일에서 저장소 루트를 찾아 입력·출력과 `.env` 경로를 정한다. 다른 드라이브나 폴더에 클론해도 개인 PC 경로를 수정할 필요가 없다. 전국 재정규화에 필요한 대용량 원천은 별도로 재수집해야 한다.
 - `data/raw/foodservice/foodservice_gunsan_raw.csv`(군산 원천)는 Git에 있다. 지금 수집 스크립트는 전국을 받으므로 이 파일은 커밋 `950a547` 시점의 스크립트로 만든 고정 입력이다.
 - 군산 범위 재추출(`scripts/filter/filter_gunsan.py`)은 전국 TourAPI 원천 `tourapi_all.json`이 있어야 한다. 그 결과(`data/filtered/gunsan/`의 군산본, 판정 근거 `gunsan_scope_*.csv`, TourAPI 원천 항목 `tourapi_gunsan_source_items.json`)는 Git에 있으므로 정제에는 전국 원천이 필요 없다.
 - 주차장(`data/normalized/parking_gunsan_normalized.csv`), 지역별 관광명소 500건, 법정동코드 원본은 제공받은 파일이라 수집 스크립트가 없다. 주차장과 법정동코드는 출처 URL·라이선스가 파일에 적혀 있지 않다.
@@ -241,6 +243,8 @@ python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld
 
 ## 9. 웹 UI(UI-V0)
 
+**통합 상태(2026-11-13):** 이 실행 절차는 `integration/gdt-release`의 내용이다. 원격 `main`은 아직 `30edcfe`이며 UI가 포함되지 않았다. 노출된 키 폐기·재발급 확인 전에는 푸시·PR·main 병합을 하지 않는다. 아래 새 클론 절차는 통합 PR이 main에 병합된 뒤 팀원에게 전달한다. 검증 결과와 보류 사유는 [통합 보고서](docs/data_audit/release_integration_2026-11-13.md)에 있다.
+
 공식 계약 산출물(`data/contract/`)로 화면 데이터를 만든 뒤 React 웹 앱으로 본다. 화면 데이터(`data/export/ui/v0/`, 약 65MB·6,500여 개 파일)와 빌드 결과(`web/dist/`)는 Git에 넣지 않는다. 저장소에 있는 파일만으로 클론마다 같은 바이트로 다시 만들어진다. 자세한 설계와 검증은 [UI-V0 개발 보고서](docs/ui_design/ui_v0_report_2026-11-05.md)에 있다.
 
 UI만 실행할 때는 2장의 가상환경·`pip install`과 `.env`(API 키)가 필요 없다. 화면 데이터 생성기는 Python 표준 라이브러리만 쓴다.
@@ -261,12 +265,12 @@ git clone https://github.com/asinagi/JDT.git
 cd JDT
 git config core.hooksPath .githooks     # 이 PC에서 커밋할 거라면 켠다(3장)
 cd web
-npm ci --ignore-scripts                 # 의존성 설치(package-lock.json 그대로, 설치 스크립트 실행 안 함)
-npm run dev                             # 화면 데이터가 없으면 먼저 만든다(약 10초) → http://localhost:5173
+npm.cmd ci --ignore-scripts             # 의존성 설치(package-lock.json 그대로, 설치 스크립트 실행 안 함)
+npm.cmd run dev                         # 화면 데이터가 없으면 먼저 만든다(약 10초) → http://localhost:5173
 ```
 
 - 터미널에 `Local: http://localhost:5173/`이 나오면 브라우저로 연다. 홈에서 시작하고, 위쪽 **장소 찾기**에서 검색·필터·지도·상세를 본다. 끌 때는 터미널에서 `Ctrl+C`.
-- `npm run dev`·`npm run build`·`npm test`는 시작 전에 `web/scripts/ui-data.mjs`가 화면 데이터를 확인한다. 없거나 `git pull` 뒤 계약·생성기·입력이 바뀌었으면 Python으로 다시 만든다. 강제로 다시 만들 때는 `npm run data`, 확인만 할 때는 `npm run data:check`.
+- `npm run dev`·`npm run build`·`npm test`는 시작 전에 `web/scripts/ui-data.mjs`가 화면 데이터를 확인한다. 없거나 `git pull` 뒤 계약·생성기·입력이 바뀌었으면 Python으로 다시 만든다. 상세 JSON까지 파일 수·SHA-256을 확인하므로 일부 파일 누락·손상도 다시 생성한다. 강제로 다시 만들 때는 `npm run data`, 확인만 할 때는 `npm run data:check`.
 - 표본 16곳만 보려면 `http://localhost:5173/places?dataset=sample`(핸드오프 7장 인수 시험과 같은 장소). `?dataset=full`로 되돌린다.
 - 지도는 OpenFreeMap(키 없음)을 쓴다. 공급자는 `web/src/config.ts` 또는 `VITE_MAP_STYLE_URL`로 바꾼다. 비밀 키를 브라우저 코드에 넣지 않는다.
 
@@ -275,13 +279,15 @@ npm run dev                             # 화면 데이터가 없으면 먼저 �
 ```powershell
 # web 폴더에서
 npm test                                    # 단위 시험 26개
+npm run test:scripts                        # 상세 JSON 누락·손상·추가, 메타데이터 손상 검사
 npm run build                               # 형 검사 + 배포용 빌드(web/dist)
-npm run e2e                                 # 브라우저 시험 63개(시스템 Edge, 빌드 결과를 4173 포트로 띄운다)
+npm run e2e                                 # 자동 빌드 후 브라우저 시험 63개(시스템 Edge, 4173 포트)
 # 저장소 루트에서
 py -I -X utf8 scripts/ui/check_ui_data.py   # 화면 데이터 의미 검사 PASS 20(약 3분) → logs/ui_v0/ui_data_check.csv
 ```
 
 - 2026-11-13 새 클론에서 확인: 의미 검사 PASS 20, 단위 시험 26, 브라우저 시험 63.
+- 브라우저 시험은 자기 빌드의 서버를 새로 띄운다. 4173 포트를 쓰는 서버가 있으면 그 서버를 먼저 끈다.
 - `npm run e2e`는 검수 캡처(`docs/ui_design/review/ui_v0/*.jpg`)를, 의미 검사는 `logs/ui_v0/ui_data_check.csv`를 다시 쓴다. 바꿀 생각이 없으면 커밋 전에 `git restore docs/ui_design/review/ui_v0 logs/ui_v0`로 되돌린다.
 
 ### 9.4 문제 해결

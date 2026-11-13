@@ -25,7 +25,7 @@ API_KEY = os.getenv("TOUR_API_KEY")
 if not API_KEY:
     raise RuntimeError(
         "TOUR_API_KEY가 없습니다.\n"
-        "D:\\JDT\\.env에 TOUR_API_KEY=키값 형식으로 추가하세요."
+        "저장소 루트의 .env에 TOUR_API_KEY=키값 형식으로 추가하세요."
     )
 
 BASE_URL = "https://apis.data.go.kr/B551011/KorService2"

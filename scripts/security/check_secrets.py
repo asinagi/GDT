@@ -7,6 +7,8 @@ scripts/security/check_secrets.py
   py -I -X utf8 scripts/security/check_secrets.py --staged             # pre-commit 훅이 실행
   py -I -X utf8 scripts/security/check_secrets.py --pre-push REMOTE URL # pre-push 훅이 실행(표준입력: ref 목록)
   py -I -X utf8 scripts/security/check_secrets.py --all                # 작업 트리와 전체 Git 이력을 점검
+  py -I -X utf8 scripts/security/check_secrets.py --tree HEAD          # 지정 커밋의 추적 파일만 점검
+  py -I -X utf8 scripts/security/check_secrets.py --history            # 작업 트리 없이 전체 이력 점검
 
 막는 것
   1. 경로: .env, .env.* (단 .env.example은 허용), *.pdf (JDT_ALLOW_PDF=1일 때만 허용)
@@ -200,10 +202,34 @@ def check_pre_push(remote, secrets, lines):
     )
 
 
-def check_all(secrets):
+def check_tree(ref, secrets):
+    problems = []
+    entries = git("ls-tree", "-r", "-z", ref, binary=True).split(b"\0")
+    paths = []
+    for entry in entries:
+        if not entry:
+            continue
+        info, path = entry.split(b"\t", 1)
+        _, kind, sha = info.decode().split()
+        if kind == "blob":
+            paths.append((sha, path.decode("utf-8")))
+    blobs = read_blobs([sha for sha, _ in paths])
+    for sha, path in paths:
+        if is_env_path(path):
+            problems.append((path, ".env 파일"))
+        if is_blocked_pdf(path):
+            problems.append((path, "PDF(교안 업로드 방지)"))
+        for _, what in scan_bytes(blobs[sha], path, secrets):
+            problems.append((path, what))
+    print(f"[검사] {ref}: 추적 파일 {len(paths)}개, 발견 {len(problems)}건")
+    return report(problems, "[차단] 추적 파일에 비밀정보나 교안 PDF가 있습니다.",
+                  "이미 공개된 키는 파일 삭제와 별개로 폐기·재발급이 필요합니다.")
+
+
+def check_all(secrets, include_worktree=True):
     problems = []
     # 1) 작업 트리 전체(무시된 파일 포함, .git과 .env 자체 제외)
-    for dirpath, dirnames, filenames in os.walk(ROOT):
+    for dirpath, dirnames, filenames in (os.walk(ROOT) if include_worktree else []):
         dirnames[:] = [d for d in dirnames if d != ".git"]
         for fn in filenames:
             full = os.path.join(dirpath, fn)
@@ -254,11 +280,15 @@ def check_all(secrets):
 def main():
     args = sys.argv[1:]
     secrets = load_secret_values()
-    if not args or args[0] not in ("--staged", "--pre-push", "--all"):
+    if not args or args[0] not in ("--staged", "--pre-push", "--all", "--tree", "--history"):
         print(__doc__)
         return 2
     if args[0] == "--staged":
         return check_staged(secrets)
+    if args[0] == "--tree":
+        return check_tree(args[1] if len(args) > 1 else "HEAD", secrets)
+    if args[0] == "--history":
+        return check_all(secrets, include_worktree=False)
     if args[0] == "--pre-push":
         remote = args[1] if len(args) > 1 else ""
         return check_pre_push(remote, secrets, sys.stdin.read().splitlines())

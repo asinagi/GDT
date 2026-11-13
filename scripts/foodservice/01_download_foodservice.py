@@ -32,7 +32,7 @@ API_KEY = os.getenv("FOOD_SAFETY_API_KEY")
 if not API_KEY:
     raise RuntimeError(
         "FOOD_SAFETY_API_KEY가 없습니다.\n"
-        "D:\\JDT\\.env 파일에 다음 형식으로 추가하세요.\n"
+        "저장소 루트의 .env 파일에 다음 형식으로 추가하세요.\n"
         "FOOD_SAFETY_API_KEY=발급받은인증키"
     )
 

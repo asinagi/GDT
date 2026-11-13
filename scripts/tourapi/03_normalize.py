@@ -6,13 +6,9 @@ from pathlib import Path
 import pandas as pd
 
 
-INPUT_FILE = Path(
-    r"D:\JDT\data\raw\tourapi\tourapi_all.json"
-)
-
-OUTPUT_DIR = Path(
-    r"D:\JDT\data\normalized"
-)
+ROOT = Path(__file__).resolve().parents[2]
+INPUT_FILE = ROOT / "data" / "raw" / "tourapi" / "tourapi_all.json"
+OUTPUT_DIR = ROOT / "data" / "normalized"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 

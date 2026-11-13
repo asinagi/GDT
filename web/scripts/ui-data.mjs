@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { datasetIntact } from './ui-data-integrity.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = join(ROOT, 'data', 'export', 'ui', 'v0');
@@ -100,11 +101,11 @@ if (mode === 'force') reason = '다시 만들기(--force)';
 else if (!present()) reason = '화면 데이터가 없다';
 else {
   const stamp = readStamp();
-  if (stamp?.fingerprint === fingerprint()) {
+  if (DATASETS.every((ds) => datasetIntact(join(OUT, ds))) && stamp?.fingerprint === fingerprint()) {
     say(`화면 데이터가 최신이다(${stamp.generated_at}에 생성).`);
     process.exit(0);
   }
-  reason = stamp ? '생성 뒤 입력 파일이나 생성기가 바뀌었다' : '이 클론에서 이 스크립트로 만든 기록이 없다';
+  reason = stamp ? '입력·생성기가 바뀌었거나 화면 데이터가 누락·손상됐다' : '이 클론에서 이 스크립트로 만든 기록이 없다';
 }
 
 if (mode === 'check') fail(`${reason}. web 폴더에서 npm run data 를 실행한다.`);
@@ -129,6 +130,7 @@ const run = spawnSync(py.cmd, [...py.pre, '-I', '-X', 'utf8', join(ROOT, GENERAT
 });
 if (run.status !== 0) fail(`화면 데이터 생성 실패(종료 코드 ${run.status ?? run.signal}). 위 오류를 확인한다.`);
 if (!present()) fail(`생성기는 끝났지만 ${OUT}에 필요한 파일이 없다.`);
+if (!DATASETS.every((ds) => datasetIntact(join(OUT, ds)))) fail('생성된 화면 데이터의 파일 수·해시가 맞지 않는다.');
 
 mkdirSync(dirname(STAMP), { recursive: true });
 writeFileSync(

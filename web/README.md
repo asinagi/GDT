@@ -16,3 +16,6 @@ React 19 + TypeScript + Vite 8, 지도 MapLibre GL JS 6(OpenFreeMap Positron). �
 화면 데이터는 `../data/export/ui/v0/`에 있어야 한다. 개발 서버와 빌드가 그 폴더를 `/ui/v0/`로 제공한다(`vite.config.ts`의 `publicDir`).
 `npm run dev`·`build`·`test` 앞에서 `scripts/ui-data.mjs`가 자동으로 확인·생성하고, `npm run data`는 항상 다시 만든다.
 설치·실행 절차와 문제 해결은 저장소 [README 9장](../README.md#9-웹-uiui-v0)에 있다.
+
+생성물의 파일 수·SHA-256을 검사하며 상세 JSON 누락·손상도 자동 재생성한다. 이 동작의 회귀 검사는 `npm run test:scripts`로 실행한다.
+`npm run e2e`는 최신 화면 데이터를 포함해 자동 빌드한 뒤 전용 preview 서버를 띄운다. 4173 포트를 비워 둔다.

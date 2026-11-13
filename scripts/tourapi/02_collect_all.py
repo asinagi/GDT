@@ -5,7 +5,8 @@ import requests
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv(r"D:\JDT\.env")
+ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env")
 
 API_KEY = os.getenv("TOUR_API_KEY")
 
@@ -16,7 +17,7 @@ URL = f"{BASE_URL}/areaBasedList2"
 # KorService2 areaBasedList2는 areaCode 생략 시 전국 반환
 NUM_OF_ROWS = 1000
 
-RAW_DIR = Path(r"D:\JDT\data\raw\tourapi")
+RAW_DIR = ROOT / "data" / "raw" / "tourapi"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 all_items = []

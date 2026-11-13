@@ -18,6 +18,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "pretest": "node scripts/ui-data.mjs",
     "test": "vitest run",
+    "test:scripts": "node --test tests/scripts/*.test.mjs",
+    "pree2e": "npm run build",
     "e2e": "playwright test",
     "e2e:summary": "node tests/e2e/summary.mjs"
   },
