@@ -30,6 +30,9 @@ test('데이터 버전 불일치: 장소를 그리지 않고 버전을 밝힌다
   await page.goto('/places?dataset=sample');
   await expect(page.getByText('데이터 버전이 맞지 않아 표시하지 않습니다(계약 v9.9.9, 화면 v1.0.1).')).toBeVisible();
   await expect(page.locator('.pcard')).toHaveCount(0);
+  // 버전 오류 뒤 목록 읽기가 meta.json을 한 번 더 요청한다. 그 처리가 끝나기 전에 시험이 닫히면
+  // route.fetch() 응답이 버려져 "Response has been disposed"로 실패하므로 끝까지 기다린다.
+  await page.unrouteAll({ behavior: 'wait' });
 });
 
 test('장소 자료 실패: 다시 시도', async ({ page }) => {
