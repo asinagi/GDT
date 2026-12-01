@@ -113,6 +113,7 @@ function RouteCard({ r, selected, hoveredStop, openPlaceId, onSelect, onHoverSto
                   )}
                   <span className="cstop__cat">{s.category}</span>
                   {s.anchor && <span className="cstop__ask">요청한 곳</span>}
+                  {s.menu && <span className="cstop__ask">요청 메뉴: {s.menu}</span>}
                 </p>
                 {s.festival ? (
                   <p className="cstop__sub">
@@ -263,8 +264,18 @@ export default function CoursePanel(props: CoursePanelProps) {
           <span className="cpanel__filters"> 위쪽 필터(유형·반려동물·무장애·주차)가 그대로 적용됩니다.</span>
         </p>
       )}
-      {view?.anchors && (view.anchors.matched.length > 0 || view.anchors.unmatched.length > 0) && (
+      {view?.anchors && (view.anchors.matched.length > 0 || view.anchors.unmatched.length > 0 || view.anchors.menu || view.anchors.festival) && (
         <div className="canchors">
+          {view.anchors.festival && (
+            <p>
+              <strong>축제</strong>: 경로마다 다른 축제 한 곳을 넣고 그 근처로 짰습니다(지난 축제는 ‘종료’).
+            </p>
+          )}
+          {view.anchors.menu && (
+            <p>
+              <strong>원하는 메뉴</strong>: {view.anchors.menu} — 경로마다 가장 가까운 가게를 점심으로 넣었습니다.
+            </p>
+          )}
           {view.anchors.matched.length > 0 && (
             <p>
               <strong>꼭 들를 곳</strong>(말한 순서대로 고정{view.anchors.source === 'ai' ? ', AI가 문장에서 찾음' : ''}):{' '}

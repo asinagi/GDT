@@ -25,6 +25,8 @@ export interface CourseStop {
   place_id?: string;
   /** 검색어에 이름이 나와 코스에 고정한 장소 */
   anchor?: boolean;
+  /** 말한 메뉴로 고른 식당이면 그 메뉴(예: 대패삼겹살) */
+  menu?: string;
   /** 머무는 시간(분, 어림) */
   stay_minutes: number;
   /** 이전 경유지에서 이 장소까지 운전 구간. 첫 장소는 null */
@@ -64,7 +66,15 @@ export interface CourseResponse {
   /** 의도를 누가 읽었는지: ai = Gemini(Python 서버) + 단어 목록, keywords = 단어 목록만. 브라우저 계산은 항상 keywords */
   intent_source?: 'ai' | 'keywords';
   /** 검색어에서 찾은 장소(말한 순서)와 데이터에 없어 못 찾은 이름 */
-  anchors?: { matched: { text: string; name: string; place_id: string }[]; unmatched: string[]; source: 'ai' | 'rules' };
+  anchors?: {
+    matched: { text: string; name: string; place_id: string }[];
+    unmatched: string[];
+    source: 'ai' | 'rules';
+    /** 말한 메뉴(예: 대패삼겹살) */
+    menu?: string;
+    /** "축제"만 말해서 경로마다 축제를 넣었는지 */
+    festival?: boolean;
+  };
   /** Python 서버의 AI가 문장에서 뽑은 장소 이름(말한 순서) */
   ai_places?: string[];
   weights: Record<string, number>;
@@ -131,11 +141,20 @@ export async function fetchCourses(
   // Python 서버가 켜져 있으면 AI가 의도와 장소 이름을 먼저 읽고, 그 이름을 여기서 공공데이터 장소와 맞춘다.
   const api = await fromApi(params, signal);
   const anchors = resolveAnchors(q, data, ctx.places, fest, api?.ai_places);
-  const anchorInfo = { matched: anchors.matched, unmatched: anchors.unmatched, source: anchors.source };
-  if (api && !anchors.places.length) return { ...api, anchors: anchorInfo };
+  const anchorInfo = {
+    matched: anchors.matched,
+    unmatched: anchors.unmatched,
+    source: anchors.source,
+    menu: anchors.menu?.text,
+    festival: anchors.festivals.length > 0,
+  };
+  const needLocal = anchors.places.length > 0 || !!anchors.menu || anchors.festivals.length > 0;
+  if (api && !needLocal) return { ...api, anchors: anchorInfo };
   const f = { type: params.get('type') ?? '', acc: params.get('acc') ?? '', parking: params.get('parking') ?? '', pet: params.get('pet') ?? '' };
   const local = recommendLocal(data, q, f, Number(params.get('stops')) || undefined, 3, {
     anchors: anchors.places,
+    festivals: anchors.festivals,
+    menu: anchors.menu,
     intentKeys: api?.intent_source === 'ai' ? api.intents.map((i) => i.key) : [],
   });
   return { ...local, engine: 'browser', intent_source: api?.intent_source ?? 'keywords', anchors: anchorInfo };
