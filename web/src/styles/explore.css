@@ -414,27 +414,24 @@
 .pmk.is-hovered .pmk__tip {
   opacity: 1;
 }
+/* 장소 묶음: 숫자 없이 점 크기로만(누르면 확대). 누르기 쉽게 투명 테두리로 터치 영역을 넓힌다. */
 .pcl {
-  min-width: 34px;
-  height: 34px;
-  padding: 0 var(--s-2);
+  width: 16px;
+  height: 16px;
+  padding: 0;
   border: 2px solid #fff;
   border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 1px 3px rgb(31 48 56 / 0.3);
+  background: rgb(31 48 56 / 0.7);
+  box-shadow: 0 0 0 8px transparent, 0 1px 3px rgb(31 48 56 / 0.3);
   cursor: pointer;
 }
 .pcl--lg {
-  min-width: 42px;
-  height: 42px;
+  width: 20px;
+  height: 20px;
 }
 .pcl--xl {
-  min-width: 50px;
-  height: 50px;
+  width: 24px;
+  height: 24px;
 }
 .pcl.is-dim {
   opacity: 0.45;
@@ -549,4 +546,28 @@
     width: 72px;
     height: 54px;
   }
+}
+
+/* 코스 추천: 지도 왼쪽 위 "군산 축제" 버튼(축제 팝업 다시 열기). 코스 패널이 열리면 패널 안 칩을 쓴다. */
+.festbtn {
+  position: absolute;
+  top: var(--s-4);
+  left: var(--s-4);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--h-chip);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--g-card);
+  box-shadow: var(--shadow-map);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.festbtn:hover {
+  border-color: var(--line-strong);
 }

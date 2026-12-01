@@ -1,0 +1,5 @@
+id,content_id,name,emoji,start,end,venue,desc,lat,lng,note
+time_travel,1846797,군산시간여행축제,⏳,2026-10-09,2026-10-11,시간여행마을 일원,근대역사박물관 주변 특별 이벤트,,,기간·설명: popup.html 시안(커밋 30edcfe)
+jjamppong,3364857,군산짬뽕페스티벌,🍜,2026-10-16,2026-10-18,짬뽕특화거리,얼큰한 먹방과 이색 짬뽕 시식,,,기간·설명: popup.html 시안(커밋 30edcfe)
+beer_blues,2853719,군산 수제맥주&블루스 페스티벌,🍺,,,해망로 일원(장미동),,,,기간 미확인: start·end를 채운다
+cherry_night,3483210,2026 군산 은파벚꽃야시장,🌸,,,은파호수공원,,,,기간 미확인: start·end를 채운다

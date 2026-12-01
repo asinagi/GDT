@@ -34,9 +34,11 @@ export interface MapViewProps {
   onBackgroundClick?: () => void;
   /** 휴대폰 미리보기 카드처럼 지도 아래를 가리는 높이 */
   bottomInset?: number;
+  /** 지도가 준비되면 알려 준다(코스 추천 겹침 화면이 같은 지도에 경로 선을 그릴 때만 쓴다). */
+  onMapReady?: (map: MLMap, lib: ML) => void;
 }
 
-type ML = typeof import('maplibre-gl');
+export type ML = typeof import('maplibre-gl');
 type PointProps = { id: string; match: number };
 
 const RADIUS_SOURCE = 'jdt-radius';
@@ -119,6 +121,7 @@ export default function MapView(props: MapViewProps) {
           paint: { 'line-color': 'rgba(31,48,56,0.4)', 'line-width': 1.5, 'line-dasharray': [2, 2] },
         });
         report('ready');
+        latest.current.onMapReady?.(m, maplibre);
         rebuild();
         lastFit.current = latest.current.fitToken;
         // 처음 열 때 고른 장소가 있으면 그 장소로, 없으면 결과 전체로 맞춘다.

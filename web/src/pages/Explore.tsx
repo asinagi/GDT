@@ -18,8 +18,16 @@ import { PlaceDetailBody } from '../components/Detail';
 import { ActiveFilterChips, FilterBar, FilterButton, FilterSheet, ScopeNotice, SortMenu, TypeSegment } from '../components/Filters';
 import { PlaceList, PlaceStatusLines } from '../components/PlaceCard';
 import type { MapStatus } from '../map/MapView';
+import { parsePicks, serializePicks } from '../course/festival';
+import type { MapHandle } from '../course/courseLayer';
+import { preloadIntents, searchMode } from '../course/searchMode';
+import { hiddenToday } from '../course/popupPref';
 
 const MapView = lazy(() => import('../map/MapView'));
+// 코스 추천 패널은 문장 검색을 할 때만 불러온다(기존 화면의 첫 로딩에 더하지 않는다).
+const CoursePanel = lazy(() => import('../course/CoursePanel'));
+// 군산 축제 팝업: 장소 찾기에 들어오면 뜬다(데스크톱, "오늘 하루 보지 않기"면 생략).
+const FestivalEntry = lazy(() => import('../course/FestivalPopup'));
 
 type NavState = { fromList?: boolean; back?: { id: string; name: string } } | null;
 
@@ -45,14 +53,38 @@ function useExploreState() {
     return p ? `?${p}` : '';
   }, [state]);
   const update = useCallback(
-    (patch: Partial<FilterState>, replace = false) => setParams(serializeState({ ...state, ...patch }), { replace }),
-    [state, setParams],
+    (patch: Partial<FilterState>, replace = false) => {
+      const next = serializeState({ ...state, ...patch });
+      // 코스 추천 값(검색 문장·고른 경로·축제)은 필터를 바꿔도 남긴다.
+      for (const k of COURSE_PARAMS) {
+        const v = params.get(k);
+        if (v) next.set(k, v);
+      }
+      setParams(next, { replace });
+    },
+    [state, params, setParams],
   );
-  return { state, qs, update };
+  /** 코스 추천 값만 바꾼다(빈 값이면 지운다). */
+  const setCourse = useCallback(
+    (patch: Partial<Record<(typeof COURSE_PARAMS)[number], string>>, extra?: Partial<FilterState>) => {
+      const next = extra ? serializeState({ ...state, ...extra }) : new URLSearchParams(params);
+      if (extra) for (const k of COURSE_PARAMS) if (params.get(k)) next.set(k, params.get(k)!);
+      for (const [k, v] of Object.entries(patch)) {
+        if (v) next.set(k, v);
+        else next.delete(k);
+      }
+      setParams(next, { replace: false });
+    },
+    [state, params, setParams],
+  );
+  return { state, qs, update, params, setCourse };
 }
 
+/** 코스 추천 URL 값: cq = 검색창에 넣은 여행 문장, route = 고른 경로, fest = 넣은 축제(1:jjamppong). */
+const COURSE_PARAMS = ['cq', 'route', 'fest'] as const;
+
 export function ExplorePage({ placeId }: { placeId: string | null }) {
-  const { state, qs, update } = useExploreState();
+  const { state, qs, update, params, setCourse } = useExploreState();
   const navigate = useNavigate();
   const location = useLocation();
   const desktop = useMedia(DESKTOP);
@@ -67,6 +99,16 @@ export function ExplorePage({ placeId }: { placeId: string | null }) {
   const [preview, setPreview] = useState<string | null>(null);
   const [split, setSplit] = useState<'split' | 'list' | 'map'>('split');
   const [mapStatus, setMapStatus] = useState<MapStatus>('loading');
+  // 코스 추천(데스크톱): 위쪽 검색창에 여행 문장을 넣으면 지도 오른쪽에 경로 1~3 패널이 뜬다.
+  const [mapHandle, setMapHandle] = useState<MapHandle | null>(null);
+  const [courseHasRoutes, setCourseHasRoutes] = useState(false);
+  const cq = params.get('cq') ?? '';
+  const courseOpen = desktop && !!cq;
+  const picks = useMemo(() => parsePicks(params.get('fest')), [params]);
+  const [festOpen, setFestOpen] = useState(() => !hiddenToday());
+  useEffect(() => {
+    if (desktop) preloadIntents();
+  }, [desktop]);
 
   const all = places.data;
   const accFields = useMemo(() => meta.data?.acc_groups.flatMap((g) => g.items.map((i) => i.field)) ?? [], [meta.data]);
@@ -133,12 +175,24 @@ export function ExplorePage({ placeId }: { placeId: string | null }) {
     else openPlace(id);
   };
 
+  /** 검색창: 장소 이름이면 기존처럼 이름 찾기, 여행 문장이면 코스 추천으로 연다(데스크톱, course/searchMode.ts). */
+  const searchOrCourse = (q: string) => {
+    if (!desktop || searchMode(q, all) === 'name') {
+      if (cq) setCourse({ cq: '', route: '' }, { q, focus: '' });
+      else update({ q });
+      return;
+    }
+    // 장소 목록은 이름으로 거르지 않고(q 비움) 코스만 새로 만든다. 고른 축제는 남긴다.
+    setCourse({ cq: q, route: '' }, { q: '', focus: '' });
+  };
+
   const mapEl = (
-    <div className="explore__map" id="map-area">
+    <div className={`explore__map${courseOpen ? ' has-course' : ''}`} id="map-area">
       <Suspense fallback={<div className="mapview"><p className="mapview__state">지도를 불러오는 중입니다.</p></div>}>
         {ready && (
           <MapView
-            places={shown}
+            onMapReady={(map, lib) => setMapHandle({ map, lib })}
+            places={courseOpen && courseHasRoutes ? [] : shown}
             dimIds={focusPlace ? null : dimIds}
             selected={selected ?? null}
             candidates={candidates}
@@ -176,6 +230,41 @@ export function ExplorePage({ placeId }: { placeId: string | null }) {
       )}
       {mapStatus === 'ready' && <MapLegend selected={!!selected} candidates={candidates.length > 0} identity={identityIds.length > 0} />}
       {phone && preview && lookup.get(preview) && <MapPreviewCard p={lookup.get(preview)!} onOpen={() => openPlace(preview)} onClose={() => setPreview(null)} />}
+      {desktop && ready && !courseOpen && (
+        <button type="button" className="festbtn" onClick={() => setFestOpen(true)} aria-haspopup="dialog">
+          <span aria-hidden>🎉</span> 군산 축제{picks.length ? ` ${picks.length}` : ''}
+        </button>
+      )}
+      {desktop && ready && festOpen && (
+        <Suspense fallback={null}>
+          <FestivalEntry
+            picks={picks}
+            courseOpen={courseOpen}
+            onToggle={(id, add) => setCourse({ fest: serializePicks(add ? [...picks, id] : picks.filter((x) => x !== id)) })}
+            onClose={() => setFestOpen(false)}
+          />
+        </Suspense>
+      )}
+      {courseOpen && ready && (
+        <Suspense fallback={null}>
+          <CoursePanel
+            query={cq}
+            filters={state}
+            places={all}
+            picks={picks}
+            routeId={params.get('route')}
+            onRoute={(id) => setCourse({ route: id })}
+            onPicks={(p) => setCourse({ fest: serializePicks(p) })}
+            onClose={() => setCourse({ cq: '', route: '' })}
+            onOpenFestivals={() => setFestOpen(true)}
+            openPlaceId={placeId}
+            onOpenPlace={(id) => navigate(`/places/${encodeURIComponent(id)}${location.search}`, { state: { fromList: true } })}
+            onHasRoutes={setCourseHasRoutes}
+            map={mapStatus === 'ready' ? mapHandle : null}
+            reducedMotion={reduced}
+          />
+        </Suspense>
+      )}
       <span id="after-map" tabIndex={-1} className="sr-only">
         지도 끝
       </span>
@@ -218,9 +307,10 @@ export function ExplorePage({ placeId }: { placeId: string | null }) {
         {skip}
         <Header
           variant="explore"
-          query={state.q}
+          query={cq || state.q}
+          placeholder="장소 이름 또는 여행 문장(예: 아이와 산책)"
           onSearch={(q) => {
-            if (!placeId) return update({ q });
+            if (!placeId) return searchOrCourse(q);
             const s = serializeState({ ...state, q, focus: '' }).toString();
             navigate(`/places${s ? `?${s}` : ''}`);
           }}

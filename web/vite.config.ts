@@ -7,7 +7,8 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [react()],
   publicDir: fileURLToPath(new URL('../data/export', import.meta.url)),
-  server: { port: 5173, strictPort: true },
+  // /api 는 코스 추천 Python 서버(scripts/course/api_server.py, 8765)로 넘긴다.
+  server: { port: 5173, strictPort: true, proxy: { '/api': 'http://127.0.0.1:8765' } },
   preview: { port: 4173, strictPort: true },
   build: { outDir: 'dist', emptyOutDir: true, chunkSizeWarningLimit: 1200 },
 });

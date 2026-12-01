@@ -1,0 +1,543 @@
+/* 코스 추천 패널(장소 찾기 지도 오른쪽에 겹침). 기존 디자인 토큰(tokens.css)과 필터 패널·장소 카드 모양을 따른다.
+   초록 #16a34a는 지도 경로 선과 그에 맞춘 경유지 번호에만 쓴다. */
+:root {
+  --route: #16a34a;
+  /* 오른쪽 코스 패널 폭(화면이 넓을수록 넓게) */
+  --cpanel-w: clamp(460px, 36vw, 620px);
+}
+
+/* ── 패널: 필터 드롭다운(.fpanel)과 같은 카드 ── */
+.cpanel {
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: 7;
+  width: var(--cpanel-w);
+  max-width: calc(100% - 2 * var(--s-4));
+  display: flex;
+  flex-direction: column;
+  background: var(--g-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-map);
+  overflow: hidden;
+  animation: drop 200ms var(--ease);
+}
+.cpanel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+.cpanel__title {
+  flex: 1;
+  min-width: 0;
+}
+.cpanel__kicker {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.cpanel__q {
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cpanel__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s-3) var(--s-4) var(--s-4);
+}
+.cintent {
+  margin: 0;
+  padding: var(--s-3) var(--s-4) 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.cpanel__filters {
+  display: block;
+  font-size: 13px;
+}
+
+/* 지도 위 기존 조작 버튼·범례가 패널에 가리지 않게 */
+.explore__map.has-course .mapview__controls {
+  right: calc(var(--cpanel-w) + 2 * var(--s-4));
+}
+.explore__map.has-course .legend {
+  display: none;
+}
+
+/* ── 칩(축제 열기): 기존 필터 칩(.fchip)과 같은 모양 ── */
+.cchip--fest {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--h-chip);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--g-card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cchip--fest:hover {
+  border-color: var(--ink);
+}
+.cchip--fest.is-applied {
+  border-color: var(--action);
+  color: var(--action);
+  font-weight: 500;
+}
+
+/* ── 경로 카드: 장소 카드(.pcard)와 같은 모양 ── */
+.croutes {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.croute {
+  background: var(--g-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: border-color 180ms var(--ease);
+}
+.croute:hover {
+  border-color: var(--line-strong);
+}
+.croute.is-selected {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.croute__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--s-1) var(--s-3);
+  width: 100%;
+  padding: var(--s-4) var(--s-4) var(--s-2);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.croute__badge {
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 500;
+}
+.croute__meta {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.croute__total {
+  grid-column: 3;
+  font-size: 15px;
+  line-height: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.croute.is-selected .croute__total {
+  color: var(--action);
+}
+.croute__kind {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  background: var(--g-alt);
+  color: var(--muted);
+}
+.croute__kind.is-road {
+  color: var(--ink);
+}
+.croute__scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+  padding: 0 var(--s-4) var(--s-4);
+}
+.cscore {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cscore__bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--g-alt);
+  overflow: hidden;
+}
+.cscore__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--action);
+}
+.cscore__n {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 경유지 ── */
+.cstops {
+  margin: 0;
+  padding: var(--s-2) var(--s-4) var(--s-3);
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.cstop {
+  position: relative;
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+}
+.cstop + .cstop {
+  border-top: 1px dashed var(--line);
+}
+.cstop.is-hovered .cstop__link {
+  text-decoration: underline;
+}
+/* 왼쪽에 상세가 열려 있는 경유지 */
+.cstop.is-open {
+  margin: 0 calc(-1 * var(--s-2));
+  padding-left: var(--s-2);
+  padding-right: var(--s-2);
+  border-radius: var(--r-sm);
+  background: var(--g-main);
+  box-shadow: inset 3px 0 0 var(--action);
+}
+/* 경유지·주차장 이름: 누르면 왼쪽에 기존 상세 */
+.cstop__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.cstop__link:hover {
+  color: var(--action);
+  text-decoration-color: currentColor;
+}
+.cstop__n,
+.cmk {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--route);
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.cstop__n--food,
+.cmk--food {
+  background: #c2410c;
+}
+.cstop__n--fest,
+.cmk--fest {
+  background: #7e22ce;
+}
+.cstop__body {
+  min-width: 0;
+  flex: 1;
+}
+.cstop__leg {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 2px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.cstop__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.cstop__cat {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cstop__sub,
+.cstop__park {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.cstop__park {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cstop__warn {
+  color: var(--st-indet);
+}
+.cstop__remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+}
+.ctags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ctag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  background: var(--g-alt);
+  color: var(--ink);
+}
+.ctag--intent {
+  margin-right: 4px;
+}
+/* 검색어에서 찾은 장소·못 찾은 이름 */
+.canchors {
+  margin: var(--s-2) var(--s-4) 0;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--g-main);
+  font-size: 14px;
+  line-height: 22px;
+}
+.canchors strong {
+  font-weight: 500;
+}
+.canchors__miss {
+  color: var(--st-indet);
+}
+.cstop__ask {
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.cnote {
+  margin-top: var(--s-4);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.cmd {
+  display: block;
+  margin-top: var(--s-2);
+  padding: var(--s-2);
+  background: var(--g-alt);
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* 지도 순서 마커 */
+.cmk {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #fff;
+  box-shadow: var(--shadow-map);
+  cursor: pointer;
+}
+.cmk.is-hovered {
+  transform: scale(1.15);
+}
+
+/* ── 축제 상태 표시 ── */
+.fest-status {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  background: var(--g-alt);
+  color: var(--muted);
+}
+.fest-status--ongoing {
+  color: var(--st-met);
+}
+.fest-status--upcoming {
+  color: var(--action);
+}
+
+/* ── 축제 팝업: 기존 시트·패널과 같은 흰 카드 ── */
+.fest-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-4);
+  background: rgb(31 48 56 / 0.45);
+}
+.fest-box {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: var(--s-5);
+  background: var(--g-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-map);
+}
+.fest-close {
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.fest-close:hover {
+  background: var(--g-alt);
+}
+.fest-head {
+  margin-bottom: var(--s-4);
+  padding-right: var(--s-6);
+}
+.fest-head h2 {
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 600;
+}
+.fest-head p {
+  margin-top: var(--s-1);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.fest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-3);
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+}
+.fest-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--s-4);
+  background: var(--g-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.fest-card.is-added {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.fest-card h3 {
+  margin-bottom: var(--s-2);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.fest-card p {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--muted);
+}
+.fest-card strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+.fest-desc {
+  margin-top: var(--s-1);
+  font-size: 13px !important;
+}
+.fest-add {
+  width: 100%;
+  min-height: var(--h-btn);
+  margin-top: var(--s-3);
+  border: 1px solid var(--action);
+  border-radius: var(--r-sm);
+  background: var(--g-card);
+  color: var(--action);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.fest-add:hover {
+  background: var(--g-main);
+}
+.fest-add.is-added {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.fest-add[disabled] {
+  cursor: not-allowed;
+  border-color: var(--line);
+  color: var(--muted);
+}
+.fest-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.fest-foot label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .fest-grid {
+    grid-template-columns: 1fr;
+  }
+}

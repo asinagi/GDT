@@ -10,18 +10,19 @@
   "scripts": {
     "data": "node scripts/ui-data.mjs --force",
     "data:check": "node scripts/ui-data.mjs --check",
-    "predev": "node scripts/ui-data.mjs",
+    "predev": "node scripts/ui-data.mjs && node scripts/course-data.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/ui-data.mjs",
+    "prebuild": "node scripts/ui-data.mjs && node scripts/course-data.mjs",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "pretest": "node scripts/ui-data.mjs",
+    "pretest": "node scripts/ui-data.mjs && node scripts/course-data.mjs",
     "test": "vitest run",
     "test:scripts": "node --test tests/scripts/*.test.mjs",
     "pree2e": "npm run build",
     "e2e": "playwright test",
-    "e2e:summary": "node tests/e2e/summary.mjs"
+    "e2e:summary": "node tests/e2e/summary.mjs",
+    "data:course": "node scripts/course-data.mjs --force"
   },
   "dependencies": {
     "@tanstack/react-virtual": "3.14.21",

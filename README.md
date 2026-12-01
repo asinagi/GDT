@@ -23,7 +23,7 @@
 | `data/raw/` → `data/normalized/` → `data/filtered/gunsan/` → `data/clean/` | 원천 → 정규화 → 군산 추출 → 정제 |
 | `data/contract/` → `data/xml/`, `data/jsonld/`·`data/entities*.json` | 공식 계약 산출물 → XML, JSON-LD(context·매니페스트, 초안·전체) |
 | `scripts/ui/` → `data/export/ui/v0/` → `web/` | 웹 UI 화면 데이터 생성·검사(UI-V0) → 정적 JSON(Git 제외, 다시 만든다) → React 웹 앱(9장) |
-| `popup.html` | 축제 선택 팝업 시안(팀원 작업, 한 파일짜리 페이지, 9.5절) |
+| `popup.html` | 축제 선택 팝업 시안(팀원 작업, 한 파일짜리 페이지, 9.6절) |
 | `data/무장애데이터`, `data/disabled_restaurant.json`, `data/disabled_restaurant_gunsan.csv` | 군산 무장애 음식점 243곳(팀원 작업, 같은 데이터의 세 형식). 계약·UI에는 아직 넣지 않았다. 검토 노트 `data/metadata/disabled_restaurant_gunsan_notes.md` |
 | `data/review/`, `data/mapped/`, `data/metadata/` | 보류·제외 레코드, 연결 후보, 메타데이터·카탈로그 |
 | `logs/` | 정제 실행 로그(`wk05_*`) |
@@ -303,6 +303,29 @@ py -I -X utf8 scripts/ui/check_ui_data.py   # 화면 데이터 의미 검사 PAS
 | 지도 자리에 "지도를 불러오지 못했습니다" | 지도 타일 서버(OpenFreeMap)에 닿지 못했다(인터넷·방화벽). 목록·상세는 그대로 쓴다 |
 | `npm run e2e`에서 Edge를 찾지 못함 | `npx playwright install chromium` 뒤 `$env:JDT_E2E_CHANNEL = "chromium"`으로 실행한다 |
 
-### 9.5 축제 팝업 시안(`popup.html`)
+### 9.5 맞춤 코스 추천(장소 찾기 화면에 겹침)
+
+**자차 당일치기** 기준이다. 기존 장소 찾기 화면(`/places`, 데스크톱 1024px 이상)을 그대로 쓰고 그 위에 겹친다.
+
+1. 위쪽 기존 검색창에 **여행 문장**(예: "아이와 반려동물을 데리고 갈 수 있는 산책")을 넣는다. 장소 이름이면 지금처럼 이름 찾기, 여행 문장이면 코스 추천이다. 맞는 이름이 없거나, 띄어 쓴 여러 낱말에 여행 의도 단어(부모님·역사·산책 등)가 있고 어떤 장소 이름과도 거의 같지 않으면 문장으로 본다(예: "역사 박물관"은 코스, "경암동 철길마을"은 이름 찾기). 규칙은 `web/src/course/searchMode.ts`.
+2. 지도 오른쪽에 **경로 1·2·3** 패널(관광지 4곳 + 점심 1곳)이 뜬다. 기존 필터 칩(유형·반려동물·무장애·주차)이 그대로 추천에 들어간다.
+   - 문장에 **가게·장소 이름**이 있으면(예: "고래설렁탕 들렀다가 메가커피 가고 불꽃축제 가고싶어") 그 장소를 **말한 순서대로 모든 경로에 고정**하고 남은 자리를 근처 추천으로 채운다. 이름은 코스 후보·장소 찾기 데이터 6,481곳·축제 목록에서 찾고, 지점이 여럿이면(메가커피) 앞뒤에 말한 장소와 가장 가까운 지점을 고른다. 흔히 부르는 이름(메가커피 → 메가엠지씨커피)은 `web/src/course/anchors.ts`의 `ALIASES`에 더한다. 데이터에 없는 이름(불꽃축제)은 패널에 "찾지 못한 곳"으로 알린다. 이 고정 코스는 브라우저 엔진이 만들고, Python 서버가 켜져 있으면 AI가 읽은 의도만 받아 쓴다.
+3. 경로를 누르면 같은 지도에 자동차 도로를 따라 초록 선(`#16a34a`)과 경유지 순서가 그려지고, 구간별 운전 거리·시간과 경유지마다 댈 주차장이 나온다. 패널을 닫거나(✕) 장소 이름을 검색하면 원래 화면으로 돌아간다.
+4. 패널 안 **경유지 이름·주차장 이름**(또는 지도 순서 마커)을 누르면 왼쪽에 기존 장소 상세가 열린다(코스 패널은 그대로). 코스 장소는 관광정보 content_id, 주차장 id, 무장애 음식점은 이름·좌표로 장소 찾기 데이터와 잇는다. 장소 찾기 데이터에 같은 곳이 없는 일부 무장애 음식점은 누를 수 없다.
+
+URL 값: `cq`=여행 문장, `route`=고른 경로, `fest`=넣은 축제. 예전 주소 `/course?q=…`는 이 화면으로 넘긴다.
+
+- **축제 팝업**: 장소 찾기 화면에 들어오면 군산 축제 카드가 뜬다("오늘 하루 보지 않기"면 생략, 지도 왼쪽 위 **🎉 군산 축제** 버튼이나 코스 패널의 **축제** 칩으로 다시 연다). 팀 시안 `popup.html`의 모양을 옮겼고 "코스에 추가하기" TODO를 이었다. **코스에 추가하기**로 담은 축제는 검색으로 만든 경로 1~3에 모두, 각 경로에서 운전이 가장 덜 늘어나는 자리에 들어가고 도로 경로를 다시 받는다(`?fest=jjamppong`으로 URL에 남는다). 지난 축제는 '종료'로 표시하되 넣을 수 있다.
+- 축제 목록은 `data/festivals/gunsan_festivals.csv`에서 고친다(`start`·`end`는 YYYY-MM-DD, 좌표가 비면 TourAPI 행사 `content_id`의 좌표). 시간여행축제·짬뽕페스티벌 기간은 popup.html 시안 값이고, 수제맥주&블루스·은파벚꽃야시장은 기간 미확인이다. 불꽃축제처럼 데이터에 없는 축제는 `lat`·`lng`까지 넣으면 추가된다.
+
+- **추가 서버 없이 동작한다.** `npm run dev`·`npm run build`가 `scripts/course/recommender.py --export`로 `data/export/course/v1/places.json`(Git 제외)을 만들고, 브라우저가 같은 규칙(`web/src/course/engine.ts`)으로 경로를 계산한다. Live Server로 `web/dist`를 띄워도 된다.
+- Python 추천 서버를 쓰려면(개발 서버에서만 자동 사용) 저장소 루트에서 `py -3 -I -X utf8 scripts/course/api_server.py`를 켠다. Vite가 `/api`를 8765로 넘긴다.
+- **(선택) AI 문장 해석**: 저장소 루트 `.env`에 `GEMINI_API_KEY`(Google AI Studio 무료 등급 키)를 넣고 위 Python 추천 서버를 켜면, Gemini가 검색 문장에서 ① 의도(산책·무장애 등, "무릎이 안 좋으신데" 같은 표현도)와 ② 가고 싶은 장소 이름을 말한 순서대로(예: "은파 → 고래설렁탕 → 메가커피") 뽑는다. 의도는 단어 목록 결과와 합치고, 장소 이름은 웹이 공공데이터 장소와 맞춰 코스에 고정한다(AI가 데이터에 없는 이름을 말하면 "찾지 못한 곳"으로만 알리고 넣지 않는다). 패널에 "읽은 의도(AI)", "AI가 문장에서 찾음"으로 표시. 동선·거리 계산은 우리 규칙 그대로다. 키가 없거나 실패·한도 초과면 자동으로 단어 목록 방식. 키는 Python 서버만 읽고 브라우저 코드에는 들어가지 않으므로, Live Server로 띄운 화면은 늘 단어 목록 방식이다. 코드 `scripts/course/ai_intent.py`, 시험 `py -3 -I -X utf8 scripts/course/test_ai_intent.py -v`(실제 키·네트워크 없이 돈다).
+- 콘솔에서 확인: `py -3 -I -X utf8 scripts/course/recommender.py "문장" --acc first`. 두 구현이 같은 경로를 내는지는 `npm test`(course.test.ts)가 확인한다.
+- 도로 경로는 OSRM(OpenStreetMap 기반, 키 없음) 공개 데모 서버(`router.project-osrm.org`)에서 받는다. 소량·비상업 용도 서버라 시연용이며, 팀 서버로 바꿀 때는 `VITE_OSRM_URL`(웹)·`JDT_OSRM_URL`(Python)을 쓴다. 받지 못하면 직선과 어림 시간(직선 × 1.35, 시속 35km)으로 그린다. 실시간 교통은 반영하지 않는다.
+- 동선은 **한 동네로 묶는다**: 코스의 모든 장소를 출발 장소에서 직선 3km 안(`cluster_km`), 다음 장소까지 3km 안(무장애 동행 2.5km)에서 고르고, 1km당 감점으로 가까운 곳을 먼저 고른다. 3곳 미만으로 묶이는 동네는 코스로 내지 않는다. 문장 10개 기준 코스 운전 거리 평균 약 4km. 검색어에 이름을 말한 장소끼리는 멀어도 그대로 잇는다.
+- 조정값(동네 반경, 구간 최대 거리, 주차 가중치, 체류 시간 등)은 `scripts/course/recommender.py`의 `CAR` 한 곳에서 바꾼다. 브라우저 계산도 places.json으로 같은 값을 받는다. 점수는 공공데이터 원문 기반 참고값이다.
+
+### 9.6 축제 팝업 시안(`popup.html`)
 
 저장소 루트의 `popup.html`은 팀원이 만든 축제 선택 팝업 시안이다(커밋 `30edcfe`). React 앱과 별개인 한 파일짜리 페이지라 브라우저로 바로 연다(`start popup.html`). "코스에 추가하기" 버튼의 `addCourse()`는 아직 안내창만 띄우며, 추천 가중치 연결은 남은 작업이다(파일 안 TODO).

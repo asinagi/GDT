@@ -40,6 +40,13 @@ export const CONFIG = {
     label: '카카오맵',
     url: (env.VITE_ADDRESS_SEARCH_URL as string | undefined) ?? 'https://map.kakao.com/link/search/{q}',
   },
+  /** 코스 추천 자동차 도로 경로. OSRM(OpenStreetMap 기반, 키 없음) 공개 데모 서버는 소량·비상업 용도다.
+   * 팀 서버로 바꿀 때 VITE_OSRM_URL. 받지 못하면 경유지 사이 직선과 어림 시간으로 그린다. */
+  routing: {
+    osrmUrl: ((env.VITE_OSRM_URL as string | undefined) ?? 'https://router.project-osrm.org').replace(/\/+$/, ''),
+    provider: 'OSRM(OpenStreetMap)',
+    timeoutMs: 8000,
+  },
   serviceName: 'JDT 군산',
 } as const;
 

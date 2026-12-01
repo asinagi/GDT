@@ -56,7 +56,7 @@ export function SkipLinks({ links }: { links: { href: string; label: string }[] 
   );
 }
 
-export function Header({ variant, query = '', onSearch }: { variant: ShellVariant; query?: string; onSearch?: (q: string) => void }) {
+export function Header({ variant, query = '', onSearch, placeholder }: { variant: ShellVariant; query?: string; onSearch?: (q: string) => void; placeholder?: string }) {
   const navigate = useNavigate();
   const places = usePlaces();
   const explore = variant === 'explore';
@@ -70,6 +70,7 @@ export function Header({ variant, query = '', onSearch }: { variant: ShellVarian
               variant="header"
               places={places.data}
               query={query}
+              placeholder={placeholder}
               onSubmit={(q) => (onSearch ? onSearch(q) : navigate(q ? `/places?q=${encodeURIComponent(q)}` : '/places'))}
               onPick={(id) => navigate(`/places/${encodeURIComponent(id)}`)}
             />
