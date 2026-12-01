@@ -7,6 +7,7 @@ import HomePage from './pages/Home';
 
 const PlaceDataPage = lazy(() => import('./pages/PlaceData'));
 const GuidePage = lazy(() => import('./pages/Guide'));
+const CoursePage = lazy(() => import('./pages/Course'));
 const DataPages = () => import('./pages/Data');
 const DataLayout = lazy(() => DataPages().then((m) => ({ default: m.DataLayout })));
 const DataHome = lazy(() => DataPages().then((m) => ({ default: m.DataHome })));
@@ -67,6 +68,7 @@ const router = createBrowserRouter([
           { path: ':featureId', element: wait(<PlannedPage />) },
         ],
       },
+      { path: '/course', element: wait(<CoursePage />) },
       { path: '/guide', element: wait(<GuidePage />) },
       { path: '*', element: <NotFoundPage /> },
     ],

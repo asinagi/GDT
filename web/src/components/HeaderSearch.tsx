@@ -14,6 +14,7 @@ export function HeaderSearch({
   onSubmit,
   onPick,
   autoFocus,
+  placeholder,
 }: {
   places: PlaceSummary[] | undefined;
   query: string;
@@ -21,6 +22,8 @@ export function HeaderSearch({
   onSubmit: (q: string) => void;
   onPick: (placeId: string) => void;
   autoFocus?: boolean;
+  /** 코스 추천 모드에서 같은 검색창을 문장 입력으로 쓸 때만 바꾼다. 없으면 원래 문구. */
+  placeholder?: string;
 }) {
   const id = useId();
   const [value, setValue] = useState(query);
@@ -35,7 +38,8 @@ export function HeaderSearch({
   }, [value]);
   const items: Suggestion[] = useMemo(() => (places && debounced.trim() ? suggest(places, debounced) : []), [places, debounced]);
   useEffect(() => setActive(-1), [items]);
-  const showList = open && value.trim().length > 0 && debounced === value;
+  // 제안이 있을 때만 목록을 연다. 여행 문장(코스 추천)을 칠 때 "일치하는 장소 없음"이 계속 뜨지 않게.
+  const showList = open && value.trim().length > 0 && debounced === value && items.length > 0;
 
   const pick = (s: Suggestion) => {
     setOpen(false);
@@ -91,7 +95,7 @@ export function HeaderSearch({
             enterKeyHint="search"
             autoComplete="off"
             spellCheck={false}
-            placeholder={variant === 'header' ? '장소 이름' : '예: 경암동 철길마을'}
+            placeholder={placeholder ?? (variant === 'header' ? '장소 이름' : '예: 경암동 철길마을')}
             value={value}
             role="combobox"
             aria-expanded={showList}
@@ -130,11 +134,6 @@ export function HeaderSearch({
       </div>
       <div className="hsearch__pop" hidden={!showList}>
         <ul id={`${id}-list`} role="listbox" aria-label="장소 제안" className="hsearch__list">
-          {items.length === 0 && (
-            <li className="hsearch__empty" role="option" aria-disabled="true" aria-selected="false">
-              일치하는 장소 없음
-            </li>
-          )}
           {items.map((s, i) => {
             const g = s.match === 'address' ? '주소 일치' : GROUP_LABEL[s.place.category.group];
             const head = g !== lastGroup ? g : '';

@@ -55,7 +55,8 @@ export function clusterMarkerEl(count: number, dim: boolean): HTMLButtonElement 
   el.type = 'button';
   el.className = `pcl${count >= 1000 ? ' pcl--xl' : count >= 100 ? ' pcl--lg' : ''}${dim ? ' is-dim' : ''}`;
   el.setAttribute('aria-label', `장소 ${count.toLocaleString('ko-KR')}곳 묶음. 누르면 확대합니다.`);
-  el.textContent = count >= 10000 ? `${Math.floor(count / 1000)}k` : count.toLocaleString('ko-KR');
+  // 숫자는 화면에 쓰지 않는다(지도가 숫자로 어수선해 보여 코스 추천 작업 때 뺐다). 묶음 크기는 점 크기로만, 장소 수는 낭독 문장에 남긴다.
+  el.textContent = '';
   return el;
 }
 
