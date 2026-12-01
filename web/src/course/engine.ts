@@ -172,6 +172,8 @@ interface Scored {
   tags: string[];
   /** 검색어에 이름이 나와 코스에 고정한 장소 */
   anchor?: boolean;
+  /** 말한 메뉴로 고른 식당이면 그 메뉴 */
+  menu?: string;
 }
 
 /** recommender.py nearest_parking·score_parking과 같은 규칙: 600m 안 가장 가까운 공영주차장(장애인 구역이면 100m까지 양보). */
@@ -412,6 +414,10 @@ export interface RecommendOptions {
   anchors?: StaticPlace[];
   /** Python 서버의 AI가 읽은 의도 key */
   intentKeys?: string[];
+  /** "축제"만 말했을 때 경로마다 한 곳씩 넣을 축제(앞에서부터) */
+  festivals?: StaticPlace[];
+  /** 메뉴만 말했을 때(예: 대패삼겹살) 점심으로 넣을 식당 후보. pos = 그 앞에 말한 장소 수(말한 순서대로 넣는다) */
+  menu?: { text: string; words: string[]; pool: StaticPlace[]; pos: number | null } | null;
 }
 
 export function recommendLocal(
@@ -433,8 +439,7 @@ export function recommendLocal(
   const routeOpts = { maxRoutes: nRoutes, stops: nStops, legMaxKm: legMax, wantFood: keys.has('food') || f.type === 'all', type: f.type };
   const anchorPlaces = opts.anchors ?? [];
   let routes: Scored[][];
-  if (anchorPlaces.length) {
-    const anchors: Scored[] = anchorPlaces.map((p) => {
+  const makeAnchor = (p: StaticPlace, extra: Partial<Scored> = {}): Scored => {
       // 추천 후보에 있던 장소는 미리 계산한 주차 점수를, 아니면 공영주차장 목록으로 새로 계산한다.
       const pk = p.parking_info ? { score: p.parking, tags: p.parking_tags, info: p.parking_info } : parkingFor(p, data.lots ?? [], p.acc_tags.includes('장애인 주차'));
       const total = w.intent * 1 + w.acc * p.acc + w.parking * pk.score + (w.pet ?? 0) * (p.pet ? 1 : 0);
@@ -447,11 +452,68 @@ export function recommendLocal(
         total: round(total, 4),
         anchor: true,
         tags: [...new Set([...p.acc_tags, ...pk.tags, ...(p.pet ? ['반려동물 동반'] : [])])],
+        ...extra,
       };
-    });
+  };
+  const anchors = anchorPlaces.map((p) => makeAnchor(p));
+  const fests = opts.festivals ?? [];
+  if (fests.length && !anchorPlaces.some((p) => p.kind === 'festival')) {
+    // "축제"만 말했으면 경로마다 다른 축제 하나를 먼저 넣고 그 근처로 채운다
+    routes = fests
+      .slice(0, nRoutes)
+      .map((f) => buildAnchored(scored, [makeAnchor(f), ...anchors], car, { ...routeOpts, maxRoutes: 1 })[0])
+      .filter(Boolean);
+  } else if (anchors.length) {
     routes = buildAnchored(scored, anchors, car, routeOpts);
   } else {
     routes = buildRoutes(scored, car, routeOpts);
+  }
+  // 메뉴를 말했으면(예: 대패삼겹살) 경로마다 가장 가까운 그 메뉴 식당을 점심 자리에(없으면 넣는다)
+  const menu = opts.menu;
+  if (menu?.pool.length) {
+    routes = routes.map((route) => {
+      let r = route;
+      if (r.some((s) => s.menu)) return r;
+      // 말한 자리가 있으면(갈비탕 먹고 → 박물관) 그 앞뒤 고정 장소 근처에서, 아니면 코스 중심 근처에서 고른다
+      const anchorIdx = r.map((s, i) => (s.anchor ? i : -1)).filter((i) => i >= 0);
+      // 가게 이름을 직접 말한 경우에만 말한 순서 자리에 넣는다(축제만 말했으면 중간 점심 자리로)
+      const menuAt = menu.pos !== null && anchorPlaces.length && anchorIdx.length ? Math.min(menu.pos, anchorIdx.length) : null;
+      const near = menuAt === null ? null : r[anchorIdx[Math.min(menuAt, anchorIdx.length - 1)]];
+      const c: Pt = near
+        ? [near.p.lat, near.p.lng]
+        : [r.reduce((a, s) => a + s.p.lat, 0) / r.length, r.reduce((a, s) => a + s.p.lng, 0) / r.length];
+      const rank = (p: StaticPlace) => {
+        const i = menu.words.findIndex((w) => p.name.replace(/\s+/g, '').toLowerCase().includes(w));
+        return i < 0 ? 99 : i;
+      };
+      // 동네(3km) 안에서 이름이 가장 잘 맞는 집(대패삼겹살 → 대패 → 삼겹살 순), 그중 가장 가까운 곳.
+      // 3km 안에 하나도 없으면 8km까지 넓혀 같은 순서로.
+      const dist = (p: StaticPlace) => haversineKm(c, [p.lat, p.lng]);
+      const pick = (maxKm: number) =>
+        [...menu.pool].filter((p) => dist(p) <= maxKm && rank(p) < 99).sort((a, b) => rank(a) - rank(b) || dist(a) - dist(b))[0];
+      const best = pick(car.cluster_km) ?? pick(8);
+      if (!best) return r;
+      const m = makeAnchor(best, { anchor: false, menu: menu.text });
+      if (menuAt !== null) {
+        // 말한 순서 자리에 넣고, 채워 넣었던 다른 식당은 뺀다(점심이 두 번이 되지 않게)
+        const rest = r.filter((s) => !(s.p.kind === 'food' && !s.anchor));
+        const idx = rest.map((s, i) => (s.anchor ? i : -1)).filter((i) => i >= 0);
+        const at = menuAt < idx.length ? idx[menuAt] : idx[idx.length - 1] + 1;
+        return [...rest.slice(0, at), m, ...rest.slice(at)];
+      }
+      // 채워 넣었던 다른 식당은 빼고(점심 한 번), 메뉴 식당을 동선이 가장 덜 늘어나는 자리에(첫 장소 뒤)
+      r = r.filter((s) => !(s.p.kind === 'food' && !s.anchor));
+      let pos = 1;
+      let posV = Infinity;
+      for (let j = 1; j <= r.length; j++) {
+        const v = routeCost([...r.slice(0, j), m, ...r.slice(j)]);
+        if (v < posV - 1e-9) {
+          pos = j;
+          posV = v;
+        }
+      }
+      return [...r.slice(0, pos), m, ...r.slice(pos)];
+    });
   }
   const avg = (r: Scored[], k: 'total' | 'acc' | 'parking') => round(r.reduce((a, s) => a + s[k], 0) / r.length, 3);
   const stayOf = (s: Scored) => car.stay_min[s.p.kind] ?? (s.p.kind === 'festival' ? 90 : 60); // 축제는 festivals.json stay_minutes와 같게
@@ -486,6 +548,7 @@ export function recommendLocal(
         source: s.p.source,
         place_id: s.p.place_id,
         anchor: !!s.anchor,
+        menu: s.menu,
         festival: s.p.festival,
         stay_minutes: stayOf(s),
         leg: k > 0 ? legs[k - 1] : null,

@@ -28,12 +28,33 @@ const NOT_PLACE =
 const PLACEISH = /(축제|페스티벌|야시장|시장|공원|카페|커피|식당|해수욕장|박물관|미술관|기념관|마을|설렁탕|국밥|횟집|반점|짬뽕|빵집|제과|성당|사찰|호수|항|섬)$/;
 
 const GUNSAN: [number, number] = [35.967, 126.737];
+
+/** 메뉴 단어. "대패삼겹살이 좋을거 같아"처럼 메뉴만 말하면 그 메뉴 이름이 들어간 근처 식당을 점심으로 넣는다. */
+export const MENU_WORDS = [
+  '대패', '삼겹살', '오겹살', '목살', '갈비', '불고기', '고기', '짬뽕', '짜장', '탕수육', '국밥', '순대', '칼국수', '냉면', '막국수',
+  '횟집', '물회', '해물', '아구', '꽃게', '게장', '백반', '한정식', '비빔밥', '돈까스', '초밥', '스시', '라멘', '우동', '치킨',
+  '피자', '햄버거', '파스타', '빵', '베이커리', '떡볶이', '분식', '커피', '디저트', '설렁탕', '곰탕', '감자탕', '해장국',
+  '족발', '보쌈', '닭갈비', '삼계탕', '장어', '조개', '쭈꾸미', '낙지', '갈비탕', '육개장', '김치찌개', '된장찌개',
+];
+/** "축제"·"페스티벌"처럼 축제 이름 없이 축제에 가고 싶다는 말 */
+const FESTIVAL_WORD = /(축제|페스티벌|야시장)/;
+const STATUS_RANK = { ongoing: 0, upcoming: 1, unknown: 2, ended: 3 } as const;
 const MAX_CHAIN = 40;
 
 interface Entry {
   key: string;
   place: StaticPlace;
   rank: number; // 0 = 코스 후보(무장애·주차 점수 있음), 1 = 장소 찾기 데이터
+}
+
+/** name 안에 key와 한 글자만 다른 같은 길이 부분이 있는지(오타 한 글자) */
+function oneOff(key: string, name: string): boolean {
+  for (let i = 0; i + key.length <= name.length; i++) {
+    let diff = 0;
+    for (let j = 0; j < key.length && diff <= 1; j++) if (name[i + j] !== key[j]) diff++;
+    if (diff === 1) return true;
+  }
+  return false;
 }
 
 function stripSuffix(t: string): string {
@@ -80,6 +101,19 @@ export interface AnchorResult {
   unmatched: string[];
   /** 장소 이름을 누가 뽑았는지: ai = Gemini, rules = 말끝 떼기 규칙 */
   source: 'ai' | 'rules';
+  /** 메뉴만 말했을 때(예: 대패삼겹살): 그 메뉴 이름이 들어간 식당 후보. 경로마다 가장 가까운 곳을 점심으로 */
+  menu: { text: string; words: string[]; pool: StaticPlace[]; pos: number | null } | null;
+  /** 축제 이름 없이 "축제"만 말했을 때: 경로마다 한 곳씩 넣을 축제 후보(진행 중·예정·기간 미확인·종료 순) */
+  festivals: StaticPlace[];
+}
+
+/** 메뉴 단어로만 된 말인지("대패삼겹살" = 대패 + 삼겹살). 가게 이름("메가커피", "고래설렁탕")은 아니다. */
+function menuWordsIn(key: string): string[] {
+  const hits = MENU_WORDS.filter((w) => key.includes(w)).sort((a, b) => key.indexOf(a) - key.indexOf(b));
+  if (!hits.length) return [];
+  let rest = key;
+  for (const w of [...hits].sort((a, b) => b.length - a.length)) rest = rest.split(w).join('');
+  return rest.length < 2 ? hits : [];
 }
 
 /** mentions: AI(Gemini)가 문장에서 뽑은 장소 이름(말한 순서). 있으면 문장을 직접 쪼개지 않고 이 이름들을 데이터와 맞춘다.
@@ -109,23 +143,39 @@ export function resolveAnchors(
     return rest.length < 2 && key.length <= 5;
   };
 
+  const asPlace = (f: FestivalData['festivals'][number]): StaticPlace => {
+    const st = festivalStatus(f);
+    return {
+      id: f.id, name: f.name, kind: 'festival', category: '축제', lat: f.lat, lng: f.lng, addr: f.addr, lcls: '',
+      acc: 0, acc_tags: [], acc_has_data: false, pet: null, source: 'TourAPI 행사·축제',
+      parking: 0, parking_tags: [], parking_info: null, place_id: f.place_id,
+      festival: { emoji: f.emoji, period: festivalPeriod(f), status: st, venue: f.venue },
+    };
+  };
   const festPlace = (key: string): StaticPlace | null => {
     if (!fest || key.length < 3) return null; // 두 글자("은파")로는 축제를 찾지 않는다(지명일 때가 많다)
     const keys = [key, ...(ALIASES[key] ?? [])];
     const core = key.replace(/(축제|페스티벌)$/, '');
     for (const f of fest.festivals) {
       const fn = norm(f.name);
-      if (keys.some((k) => fn.includes(k)) || (core !== key && core.length >= 2 && fn.includes(core))) {
-        const st = festivalStatus(f);
-        return {
-          id: f.id, name: f.name, kind: 'festival', category: '축제', lat: f.lat, lng: f.lng, addr: f.addr, lcls: '',
-          acc: 0, acc_tags: [], acc_has_data: false, pet: null, source: 'TourAPI 행사·축제',
-          parking: 0, parking_tags: [], parking_info: null, place_id: f.place_id,
-          festival: { emoji: f.emoji, period: festivalPeriod(f), status: st, venue: f.venue },
-        };
-      }
+      if (keys.some((k) => fn.includes(k)) || (core !== key && core.length >= 2 && fn.includes(core))) return asPlace(f);
     }
     return null;
+  };
+  // 메뉴: 정확한 가게 이름이 아니고 메뉴 단어로만 된 말
+  let menuText = '';
+  let menuWords: string[] = [];
+  let menuPos: number | null = null; // 메뉴를 말한 자리: 그 앞에 말한 장소 수(갈비탕 먹고 → 박물관이면 0)
+  const takeMenu = (text: string, key: string, pos: number | null): boolean => {
+    if (pool.some((e) => e.key === key) || ALIASES[key]) return false;
+    const ws = menuWordsIn(key);
+    if (!ws.length) return false;
+    if (!menuWords.length) {
+      menuText = text;
+      menuWords = key.length > ws[0].length ? [key, ...ws] : ws;
+      menuPos = pos;
+    }
+    return true;
   };
 
   const candidates = (key: string): StaticPlace[] => {
@@ -142,7 +192,13 @@ export function resolveAnchors(
     if (exact.length) return exact.sort((a, b) => a.rank - b.rank).map((e) => e.place);
     if (key.length < 3 || isGeneric(key)) return [];
     const part = pool.filter((e) => keys.some((k) => e.key.includes(k)));
-    return part.length && part.length <= MAX_CHAIN ? part.sort((a, b) => a.rank - b.rank).map((e) => e.place) : [];
+    if (part.length && part.length <= MAX_CHAIN) return part.sort((a, b) => a.rank - b.rank).map((e) => e.place);
+    // 다섯 글자 이상이면 한 글자 틀린 것까지(예: "근대역사말물관" → 군산근대역사박물관)
+    if (key.length >= 5) {
+      const typo = pool.filter((e) => oneOff(key, e.key));
+      if (typo.length && typo.length <= MAX_CHAIN) return typo.sort((a, b) => a.rank - b.rank).map((e) => e.place);
+    }
+    return [];
   };
 
   const found: { text: string; cands: StaticPlace[] }[] = [];
@@ -150,6 +206,7 @@ export function resolveAnchors(
   const fromAi = !!mentions?.length;
   for (const m of fromAi ? mentions! : []) {
     const text = stripSuffix(m.trim()) || m.trim();
+    if (takeMenu(text, norm(text), found.length)) continue;
     const c = candidates(norm(text));
     if (c.length) found.push({ text, cands: c });
     else if (!triggers.has(norm(text))) unmatched.push(text);
@@ -170,6 +227,7 @@ export function resolveAnchors(
     }
     const text = stripSuffix(raw[i]);
     const key = norm(text);
+    if (takeMenu(text, key, found.length)) continue;
     if (NOT_PLACE.test(key) || triggers.has(key)) continue;
     const c = candidates(key);
     if (c.length) found.push({ text, cands: c });
@@ -192,5 +250,27 @@ export function resolveAnchors(
     places.push(p);
     matched.push({ text: found[i].text, name: p.name, place_id: p.place_id });
   });
-  return { places, matched, unmatched, source: fromAi ? 'ai' : 'rules' };
+  // AI가 메뉴를 장소로 안 뽑았어도 문장에서 메뉴를 찾는다
+  if (!menuWords.length) {
+    for (const t of query.split(/[\s,·/→>]+/)) {
+      const text = stripSuffix(t.trim());
+      if (text && takeMenu(text, norm(text), null)) break;
+    }
+  }
+  const menu = menuWords.length
+    ? {
+        text: menuText,
+        words: menuWords,
+        pool: pool.filter((e) => e.place.kind === 'food' && menuWords.some((w) => e.key.includes(w))).map((e) => e.place),
+        pos: menuPos,
+      }
+    : null;
+  // "축제"만 말하고 어떤 축제인지 안 말했으면 경로마다 한 곳씩
+  const festivals =
+    fest && FESTIVAL_WORD.test(norm(query)) && !places.some((p) => p.kind === 'festival')
+      ? [...fest.festivals]
+          .sort((a, b) => STATUS_RANK[festivalStatus(a)] - STATUS_RANK[festivalStatus(b)])
+          .map(asPlace)
+      : [];
+  return { places, matched, unmatched, source: fromAi ? 'ai' : 'rules', menu: menu && menu.pool.length ? menu : null, festivals };
 }

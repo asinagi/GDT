@@ -85,3 +85,37 @@ describe('AI가 뽑은 장소 이름', () => {
     expect(resolveAnchors('고래설렁탕 갔다가 이성당', data, ui, fest, []).source).toBe('rules');
   });
 });
+
+describe('메뉴·축제를 말한 문장', () => {
+  const run = (q: string) => {
+    const a = resolveAnchors(q, data, ui, fest);
+    const r = recommendLocal(data, q, {}, undefined, 3, { anchors: a.places, festivals: a.festivals, menu: a.menu });
+    return { a, r };
+  };
+
+  it('"축제"만 말하면 경로마다 다른 축제를, "대패삼겹살"이면 그 메뉴 가게를 넣는다', () => {
+    const { a, r } = run('장애가 잇는 아이와 함게 산책하며 즐길 축제를 가고싶어 음식은 대패삼겹살이 좋을거 같아');
+    expect(a.menu?.text).toBe('대패삼겹살');
+    expect(a.festivals.length).toBeGreaterThan(0);
+    expect(r.routes.length).toBeGreaterThanOrEqual(2);
+    const fests = r.routes.map((x) => x.stops.find((s) => s.kind === 'festival')?.name);
+    expect(fests.every(Boolean)).toBe(true);
+    expect(new Set(fests).size).toBe(fests.length); // 경로마다 다른 축제
+    for (const x of r.routes) {
+      const m = x.stops.find((s) => s.menu);
+      expect(m?.name).toMatch(/대패|삼겹살/);
+      expect(x.stops.filter((s) => s.kind === 'food').length).toBe(1); // 점심은 한 번
+    }
+  });
+
+  it('"갈비탕 먹고 근대역사말물관 가고 이성당": 오타를 바로잡고, 갈비탕집을 말한 순서(맨 앞)에 넣는다', () => {
+    const { a, r } = run('갈비탕 먹고 근대역사말물관 가고 이성당 가고싶어');
+    expect(a.matched.map((m) => m.name)).toEqual(['군산근대역사박물관', '이성당']);
+    expect(a.menu).toMatchObject({ text: '갈비탕', pos: 0 });
+    for (const x of r.routes) {
+      const order = x.stops.filter((s) => s.anchor || s.menu).map((s) => (s.menu ? 'menu' : s.name));
+      expect(order).toEqual(['menu', '군산근대역사박물관', '이성당']);
+      expect(x.stops.find((s) => s.menu)?.name).toMatch(/갈비/);
+    }
+  });
+});
