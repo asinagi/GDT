@@ -1,0 +1,160 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+
+<https://knowledgemap.kr/kogdt/def/AdminArea> a rdfs:Class ;
+    rdfs:subClassOf schema:AdministrativeArea .
+
+<https://knowledgemap.kr/kogdt/def/ConditionAssertion> a rdfs:Class ;
+    rdfs:subClassOf prov:Entity .
+
+<https://knowledgemap.kr/kogdt/def/LegalDong> a rdfs:Class ;
+    rdfs:subClassOf <https://knowledgemap.kr/kogdt/def/AdminArea> .
+
+<https://knowledgemap.kr/kogdt/def/MatchCandidate> a rdfs:Class ;
+    rdfs:subClassOf prov:Entity .
+
+<https://knowledgemap.kr/kogdt/def/Place> a rdfs:Class .
+
+<https://knowledgemap.kr/kogdt/def/SourceRecord> a rdfs:Class ;
+    rdfs:subClassOf prov:Entity .
+
+<https://knowledgemap.kr/kogdt/def/SpatialRelation> a rdfs:Class ;
+    rdfs:subClassOf prov:Entity .
+
+<https://knowledgemap.kr/kogdt/def/addressSimilarity> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/adminLevel> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/ambiguous> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/anchorSourceRecord> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/candidateLeft> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/candidateRight> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/category> a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf dcterms:type .
+
+<https://knowledgemap.kr/kogdt/def/cleanRowId> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/cleanRowSha1> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/conditionStatus> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/conditionType> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/confidenceGrade> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/conflict> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/crsStatus> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/decisionSource> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/distanceM> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/distanceMethod> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/evidence> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/hasCondition> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/hasSourceRecord> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/identityDecision> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/inAdminArea> a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf schema:containedInPlace .
+
+<https://knowledgemap.kr/kogdt/def/licenseDate> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/lifecycle> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/matchBasis> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/mergedInto> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/nameSimilarity> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/observationCount> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/observationId> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/placeStatus> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/qualifier> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/radiusM> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/rank> a rdf:Property,
+        owl:DatatypeProperty .
+
+<https://knowledgemap.kr/kogdt/def/reasonCode> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/relationKind> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/relationObject> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/relationStatus> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/relationSubject> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/relationType> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/resolutionRule> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/reviewState> a rdf:Property,
+        owl:ObjectProperty .
+
+<https://knowledgemap.kr/kogdt/def/sourceId> a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:subPropertyOf dcterms:identifier .
+
+<https://knowledgemap.kr/kogdt/def/sourceNaturalId> a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:subPropertyOf dcterms:identifier .
+

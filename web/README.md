@@ -1,5 +1,10 @@
 # JDT 웹 UI(UI-V0)
 
+현재 사실 원본은 `../data/entities.json`이다. `scripts/rdf-data.mjs`가 매핑어휘표·원천·생성기 해시를 확인한 뒤
+`scripts/ui-data.mjs`와 `scripts/course-data.mjs`가 기존 화면/코스용 JSON을 만든다.
+전체 JSON-LD는 개발/빌드 서버의 `/graph/gdt.jsonld`, 백엔드의 `/api/data/graph.jsonld`에서 읽을 수 있다.
+로컬 절대 경로: `D:\JDT\data\entities.json`. 생성 의존성은 루트 `requirements.txt`를 설치한다.
+
 React 19 + TypeScript + Vite 8, 지도 MapLibre GL JS 6(OpenFreeMap Positron). 설계 기준은 `docs/ui_design/jdt-ui-blueprint.md`·`jdt-ui-handoff.md`, 개발 보고는 `docs/ui_design/ui_v0_report_2026-11-05.md`.
 
 | 경로 | 내용 |

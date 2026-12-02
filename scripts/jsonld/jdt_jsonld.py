@@ -3,6 +3,10 @@ scripts/jsonld/jdt_jsonld.py
 -----------------------------
 S3-B JSON-LD 공통 정의와 읽기 도구. 생성기(build_jsonld.py)와 검사(check_jsonld.py)가 함께 쓴다.
 
+2026-12-01: 현재 산출물은 사용자 승인 knowledgemap BASE와 내장 context를 사용한다.
+to_graph()는 현재 로컬 context와 같은 내장 context도 허용하고 그 @base를 기본값으로 쓴다.
+아래 상대 IRI/미정 BASE 설명은 기존 계약 입력 어댑터에 대한 이력이다.
+
 IRI
   - 계약 v1.0.1 IRI 규칙(jdt_contract.IRI_TEMPLATES, iri())을 그대로 쓴다. 문서에는 `{BASE}/`를 뗀 상대 IRI 참조만 적는다
     (예: `place/tourapi/2605528`). BASE는 배포 도메인이 정해지지 않아 이번 단계에서 값을 정하지 않는다.
@@ -88,14 +92,15 @@ def _nested_contexts(value, path="$"):
 
 def inline_context(doc: dict, context: dict = None) -> dict:
     """문서의 @context 참조를 로컬 원본 내용으로 바꾼 사본(정적 문서 로더). 규칙 밖이면 JsonLdPolicyError."""
-    if not isinstance(doc, dict) or doc.get("@context") != CONTEXT_REF:
+    ctx = load_context() if context is None else context
+    inline = isinstance(doc, dict) and doc.get("@context") == ctx["@context"]
+    if not isinstance(doc, dict) or (doc.get("@context") != CONTEXT_REF and not inline):
         got = doc.get("@context") if isinstance(doc, dict) else type(doc).__name__
         raise JsonLdPolicyError(f"@context는 공통 원본 참조 {CONTEXT_REF!r} 하나여야 함: {got!r}")
     body = {k: v for k, v in doc.items() if k != "@context"}
     nested = list(_nested_contexts(body))
     if nested:
         raise JsonLdPolicyError(f"문서 안에 따로 둔 @context {len(nested)}곳: {nested[:3]}")
-    ctx = load_context() if context is None else context
     return {"@context": ctx["@context"], **body}
 
 
@@ -122,15 +127,16 @@ def check_base(base: str) -> None:
         raise ValueError(f"base는 '/'로 끝나는 절대 http(s) IRI여야 함(BASE + '/'): {base!r}")
 
 
-def to_graph(source, base: str, context: dict = None):
+def to_graph(source, base: str = None, context: dict = None):
     """JSON-LD 문서(경로·바이트·dict)를 rdflib 그래프로 읽는다. base를 반드시 받고, context는 로컬 원본만 쓰며 네트워크를 막는다."""
     from rdflib import Graph
 
-    check_base(base)
     if isinstance(source, (str, Path)):
         source = Path(source).read_bytes()
     doc = json.loads(source.decode("utf-8")) if isinstance(source, bytes) else source
     expanded = inline_context(doc, context)
+    base = base or expanded["@context"].get("@base")
+    check_base(base)
     g = Graph()
     with no_network():
         g.parse(data=json.dumps(expanded, ensure_ascii=False), format="json-ld", base=base)

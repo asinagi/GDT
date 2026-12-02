@@ -1,7 +1,8 @@
 """
 scripts/jsonld/check_jsonld.py
 -------------------------------
-S3-B JSON-LD 검사 J01~J23. 정상 문서와 일부러 망가뜨린 문서를 함께 시험한다. 기준을 낮춰 통과시키지 않는다.
+현행 CLI는 validate_mapping.main()으로 위임한다: 원천 전수 대조·매핑·자료형·네임스페이스·해시 검사.
+기존 J01~J23 검출기는 이전 urn:jdt 계약의 이력으로 보존한다. 현행 합격 판정에 재사용하지 않는다.
 기대값은 생성기 코드가 아니라 공식 계약 표(contract_data.py), 계약 규칙(jdt_contract.py), S3-A XML 되읽기
 (jdt_xml.read_tables), 이 파일에 따로 적은 어휘 대응표에서 만든다. RDF 해석은 rdflib가 한다. 생성기를 부르는 곳은
 J10의 시각 형식 단위 시험, J17·J18 재생성, J23 비용 측정뿐이다.
@@ -832,7 +833,7 @@ def j03_j04(docs, prs):
            + "; ".join(f"{n} {p.summary(['collision'])}" for n, p in prs.items()))
 
 
-def main():
+def legacy_main():
     LOG.mkdir(parents=True, exist_ok=True)
     d = CD.load()
     ctx_raw = J.CONTEXT_PATH.read_bytes()
@@ -1419,6 +1420,11 @@ def write_logs():
                            lineterminator="\n")
         w.writeheader()
         w.writerows(cases)
+
+
+def main():
+    from scripts.jsonld.validate_mapping import main as mapping_check
+    return mapping_check()
 
 
 if __name__ == "__main__":

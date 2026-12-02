@@ -1,4 +1,5 @@
 # Git 훅은 Windows에서도 LF 줄바꿈이어야 sh가 실행할 수 있다.
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 .githooks/* text eol=lf
 
 # 새로 추가하는 정제 산출물과 P4 입력은 줄바꿈 변환 없이 바이트 그대로 저장한다.
@@ -22,6 +23,23 @@ data/xml/** -text
 data/jsonld/** -text
 data/entities-draft.json -text
 data/entities.json -text
+# RDFLib's Turtle serializer ends with a valid separating blank line.
+data/rdf/*.ttl -text whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
+logs/rdf_migration/** -text
+
+# The canonical RDF manifest pins byte hashes. Preserve these build inputs on
+# every platform so a fresh checkout can use the published graph unchanged.
+data/disabled_restaurant_gunsan.csv -text
+data/festivals/gunsan_festivals.csv -text
+data/filtered/gunsan/tourapi_gunsan.csv -text
+data/metadata/datasets.csv -text
+data/normalized/beopjeongdong_normalized.csv -text
+docs/data_design/GDT_매핑어휘표.xlsx -text
+scripts/contract/contract_data.py -text
+scripts/contract/jdt_contract.py -text
+scripts/course/graph_places.py -text
+scripts/course/recommender.py -text
+scripts/jsonld/*.py -text
 
 # S2-A~S3-B 검사 로그는 검사 스크립트가 LF로 쓰고, scripts/ui/build_ui_data.py가 그 바이트 해시를 화면 데이터(meta.json·quality.json)에 남긴다.
 # core.autocrlf=true인 클론에서 CRLF로 바뀌면 화면 데이터 해시가 PC마다 달라지므로 변환하지 않는다(저장소에는 LF로 들어 있다).

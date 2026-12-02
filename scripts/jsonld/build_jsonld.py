@@ -1,7 +1,9 @@
 """
 scripts/jsonld/build_jsonld.py
 -------------------------------
-S3-B: 공식 계약 표(v1.0.1)를 JSON-LD로 만든다. 변환 전에 계약과 S3-A XML이 같은지 확인한다.
+현행 CLI: mapping_graph.main()이 매핑어휘표 기반 RDF를 생성·검증한 뒤 JSON-LD/Turtle로 저장한다.
+이 모듈의 build_nodes() 등은 기존 계약의 원천·조건·후보 구조를 재사용하는 입력 어댑터다.
+아래 S3-B 설명과 legacy_main()은 이전 형식의 이력이며 현행 실행 경로가 아니다.
 
   data/jsonld/jdt_context.jsonld   공통 @context 원본(손으로 관리한다. 이 스크립트는 읽고 대조만 한다)
   data/entities-draft.json          S3-A 표본 16곳(강의 실습 초안, 들여쓰기)
@@ -435,7 +437,7 @@ def scopes_for(d: dict, selection: list, outputs: dict) -> dict:
     return out
 
 
-def main():
+def legacy_main():
     d = CD.load()
     problems = context_problems(J.load_context())
     if problems:
@@ -456,6 +458,11 @@ def main():
         print(f"  {o['path']}: 노드 {o['nodes']}, 기대 트리플 {o['triples_expected']:,}")
     print(f"JSON-LD 생성 완료(계약 v{C.CONTRACT_VERSION}, 변환 전 계약·XML 일치 확인 통과)")
     return 0
+
+
+def main(argv=None):
+    from scripts.jsonld.mapping_graph import main as mapping_main
+    return mapping_main(argv)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,14 @@
+{
+  "base": "https://knowledgemap.kr/kogdt/",
+  "vocabulary": "https://knowledgemap.kr/kogdt/def/",
+  "schema": "https://schema.org/",
+  "koad": "http://vocab.datahub.kr/def/administrative-division/",
+  "mapping_workbook": "docs/data_design/GDT_매핑어휘표.xlsx",
+  "authority": "사용자 승인: 2026-12-01. example.org 임시주소 어휘표는 사용하지 않음",
+  "canonical_jsonld": "data/entities.json",
+  "canonical_turtle": "data/rdf/gdt.ttl",
+  "supplementary_sources": {
+    "barrierfree": "원격 main의 무장애 음식점 기능 보존. faclInfId를 원천 ID로 쓰고 이름·주소·좌표·출처만 공통 표준에 매핑. 개별 편의시설 존재를 추정하지 않음",
+    "festivals": "원격 main의 축제 기능 보존. 축제 ID, TourAPI 원천 레코드 출처 연결, 실제 입력된 시작/종료 날짜·설명·행사장 텍스트와 표시용 이모지를 schema:Event에 매핑. 빈 날짜를 채우지 않음"
+  }
+}

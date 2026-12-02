@@ -1,402 +1,1382 @@
 {
- "contract_version": "1.0.1",
- "generated_by": "scripts/jsonld/build_jsonld.py",
- "command": "py -I -X utf8 scripts/jsonld/build_jsonld.py",
- "inputs": [
-  {
-   "path": "data/contract/manifest.json",
-   "sha256": "f9fcf29046b9f9fe4c1003596ebee2dc3ae9bd43290e9526af3af428bdeba102",
-   "role": "공식 계약 산출물(값의 원천)"
-  },
-  {
-   "path": "data/xml/manifest.json",
-   "sha256": "77346c556d05874ba8f49aab5a984fe69369758cf72f788a68dd2a627dbf161c",
-   "role": "변환 전 계약·XML 일치 확인"
-  },
-  {
-   "path": "data/xml/jdt_places_sample.xml",
-   "sha256": "f020d976413d29d6b791618d2785ac866d3695dda1a5eefd670ba085ad511f43",
-   "role": "초안 16곳 선정 목록(S3-A 표본과 같은 장소)"
-  }
- ],
- "context": {
-  "path": "data/jsonld/jdt_context.jsonld",
-  "reference": "jsonld/jdt_context.jsonld",
-  "sha256": "1c92bd4a3a1aa48ae51775f4169a35af6cbbcb593cf627ff9e9076c58208cc84",
-  "bytes": 3706
- },
- "iri": {
-  "contract_template": "jdt_contract.IRI_TEMPLATES ({BASE}/place/{source}/{source_id} 등)",
-  "base": "{BASE}",
-  "base_status": "배포 도메인 미정. 문서·context에 BASE 값을 넣지 않는다",
-  "document_form": "계약 IRI에서 '{BASE}/'를 뗀 상대 IRI 참조",
-  "rdf_processing": "JSON-LD 처리 기준 IRI(base) = BASE + '/'. 기준 없이 읽으면 파일 위치가 기준이 되므로 금지",
-  "concept_name": "k5_skos_concept_id에서 'JDT:'를 뗀 이름(JDT:food → concept/food)",
-  "vocabulary": {
-   "jdt": "urn:jdt:vocab#",
-   "status": "임시 어휘 네임스페이스. P8에서 BASE와 함께 확정(context 한 곳만 바꾼다)"
-  },
-  "xml_namespace": "urn:jdt:place-data:1.0 (XML 요소 이름용. RDF IRI로 쓰지 않는다)"
- },
- "outputs": [
-  {
-   "path": "data/entities-draft.json",
-   "sha256": "024b30a44f786d1e75ee01b84baa9c9c3d6d96e3937ddc160e26112043555945",
-   "bytes": 124283,
-   "scope": "sample",
-   "selection": [
+  "schema": "gdt-mapping-rdf-v1",
+  "contract_version": "1.0.1",
+  "generated_by": "scripts/jsonld/mapping_graph.py",
+  "base": "https://knowledgemap.kr/kogdt/",
+  "vocabulary": "https://knowledgemap.kr/kogdt/def/",
+  "inputs": [
     {
-     "place_id": "P-foodservice-1973001002173391",
-     "reason": "좌표가 없어 근접 주차 판정이 NOT_COLLECTED(PARKING_NOT_ROUTABLE)인 장소"
+      "path": "data/contract/manifest.json",
+      "sha256": "f9fcf29046b9f9fe4c1003596ebee2dc3ae9bd43290e9526af3af428bdeba102"
     },
     {
-     "place_id": "P-foodservice-1989001002173857",
-     "reason": "Foodservice 반려동물 값(PET_OUTIN_YN)의 의미 미검증으로 INDETERMINATE인 업소"
+      "path": "data/clean/accessibility.csv",
+      "sha256": "b8bc2f71b3df08c9686eb6ccccb4b021f37e221ebcb82a47b0d3a251664ab38b"
     },
     {
-     "place_id": "P-foodservice-1999001002176924",
-     "reason": "이름에 &와 괄호가 든 장소(XML·HTML 이스케이프 확인)"
+      "path": "data/clean/foodservice.csv",
+      "sha256": "58aee1a0d7fb4a7c5018e3794a5396a8d1425757303ca4eb65f5ae72be1cf1ad"
     },
     {
-     "place_id": "P-foodservice-2008001002180648",
-     "reason": "복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 Foodservice 업소. 공식 마스터에서는 병합하지 않은 별도 장소"
+      "path": "data/clean/parking.csv",
+      "sha256": "73d6ba009dc8fac3e7d7af8c00bbc50d814d6592d001648eac3c968cfebcf24a"
     },
     {
-     "place_id": "P-foodservice-2008001002180707",
-     "reason": "동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 Foodservice 업소. 공식 마스터에서는 병합하지 않은 별도 장소"
+      "path": "data/clean/pet_tour.csv",
+      "sha256": "f295edbb2fe421012660fe22ac332587a873b276055a8fd0e355086b516d449f"
     },
     {
-     "place_id": "P-parking-PARK-0040",
-     "reason": "근접 관계 1순위 대상 주차장(운영시간은 INDETERMINATE)"
+      "path": "data/clean/tour_spots.csv",
+      "sha256": "904dfb55db93b544f5406b87de246b016c3e63bfb85650baf66d4a8a84b3b5f9"
     },
     {
-     "place_id": "P-parking-PARK-0090",
-     "reason": "근접 관계 3순위 대상 주차장(운영시간은 INDETERMINATE)"
+      "path": "data/disabled_restaurant_gunsan.csv",
+      "sha256": "b18cccb6cf7fa2d87687d1c496623425601f222390736931f339d2c619a07274"
     },
     {
-     "place_id": "P-parking-PARK-0162",
-     "reason": "근접 관계 2순위 대상 주차장(운영시간은 INDETERMINATE)"
+      "path": "data/festivals/gunsan_festivals.csv",
+      "sha256": "97c5406a24f9c4f7aec09f8aa758d661b9b174144c969d9637f43c70731a5377"
     },
     {
-     "place_id": "P-tourapi-1034132",
-     "reason": "반려동물 조회 결과 정보 없음(PET_NO_DATA). 동반 불가가 아니라 NO_INFORMATION"
+      "path": "data/filtered/gunsan/tourapi_gunsan.csv",
+      "sha256": "f1d360636c4738d2b329484af809972225ccf09dc3155526ca57a1cfdfb1e022"
     },
     {
-     "place_id": "P-tourapi-129509",
-     "reason": "300m 안 공영주차장 후보 3곳(좌표계 미확인이라 INDETERMINATE)이 있는 TourAPI 장소"
+      "path": "data/jsonld/namespace_config.json",
+      "sha256": "149ed044e210fd675e847d7a1d39754c9b13b85ebc06c8dd301afee629e6b7a2"
     },
     {
-     "place_id": "P-tourapi-1305903",
-     "reason": "범위 복구로 추가돼 매칭을 평가하지 않은(NOT_EVALUATED) TourAPI 음식점"
+      "path": "data/metadata/datasets.csv",
+      "sha256": "ac9bdeadab3564b59bbe8334c5535bdd5b4dae58902d5c647f890401ef65b0f7"
     },
     {
-     "place_id": "P-tourapi-1624685",
-     "reason": "무장애·반려동물 원천이 같은 contentid로 함께 연결된 TourAPI 장소(원천 레코드 3개)"
+      "path": "data/metadata/k5_category_skos_map.csv",
+      "sha256": "ac6c03fb8422f5bd90e3c4d4b54a3a72c18ff50bad9808d57c6da428860cf502"
     },
     {
-     "place_id": "P-tourapi-2568786",
-     "reason": "복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 TourAPI 음식점"
+      "path": "data/normalized/beopjeongdong_normalized.csv",
+      "sha256": "bb747a3c047594c7112522d45b1cb2f585cd9e8749eba52c1616c23b1ce3f8c1"
     },
     {
-     "place_id": "P-tourapi-2569129",
-     "reason": "동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 TourAPI 음식점"
+      "path": "docs/data_design/GDT_매핑어휘표.xlsx",
+      "sha256": "9624e29bb87e63e6b0861d98918aeaaf2e717b1b3b23c57280488ef2ecf5a952"
     },
     {
-     "place_id": "P-tourapi-2605528",
-     "reason": "반려동물 동반 MET·전 구역(ALL_AREAS)"
+      "path": "scripts/contract/contract_data.py",
+      "sha256": "5ffc29150687133d6b8cad4cd0269dfe358c7e153660153a78aaa215ff02529f"
     },
     {
-     "place_id": "P-tourapi-2606117",
-     "reason": "반려동물 동반 MET·일부 구역(PARTIAL_AREAS). 전 구역(ALL_AREAS) 요구를 만족하지 않는다"
+      "path": "scripts/contract/jdt_contract.py",
+      "sha256": "bf219f7fe45a5ee814d1bed3121fafe657035569f37aa9dff3d3204563731e9f"
+    },
+    {
+      "path": "scripts/course/graph_places.py",
+      "sha256": "e27b506deb894b1db9ae65626e27db7bb96d3e193f382e2e88e65aa5e0f1f19e"
+    },
+    {
+      "path": "scripts/course/recommender.py",
+      "sha256": "e87ede8ada4c138208fcfaee3e0fb2faa3bb8e2d39a4919ebfc019d996fbfc3e"
+    },
+    {
+      "path": "scripts/jsonld/__init__.py",
+      "sha256": "08217da09f40662544610bd662b520117d5987134428270b5eb821846ca86d19"
+    },
+    {
+      "path": "scripts/jsonld/build_jsonld.py",
+      "sha256": "686699f58e4a458756d2e293d9bf8b4b2e7b1428d6163fcfbf9695f4591c15f9"
+    },
+    {
+      "path": "scripts/jsonld/check_jsonld.py",
+      "sha256": "cbb2acd4cc11c29256ab7d7ce1bc72617ca4c307bb582d38e739e7e88b12d2c8"
+    },
+    {
+      "path": "scripts/jsonld/graph_data.py",
+      "sha256": "22e4049e6f685558c101d23f75321c9c80615f2d0f92c8a39ae79efc949e61da"
+    },
+    {
+      "path": "scripts/jsonld/jdt_jsonld.py",
+      "sha256": "ad7bce0c9b3cba25d174e334b053db3980f5f579cd2570b6ddf86a5ee07842cd"
+    },
+    {
+      "path": "scripts/jsonld/mapping_graph.py",
+      "sha256": "c7fca8641d1be9398a6ecebae294afd2eadd1c1bd730423b6137026bc1f9f633"
+    },
+    {
+      "path": "scripts/jsonld/test_mapping_runtime.py",
+      "sha256": "154eb4418a29ade8936e680b60f0a04aacf70dbe11898aad6daa294f410db92f"
+    },
+    {
+      "path": "scripts/jsonld/validate_mapping.py",
+      "sha256": "bdf3737a11604963d715e1db2a17f01a9730219174e18120cf42e1c20e4e3f7b"
     }
-   ],
-   "nodes": {
-    "Place": 16,
-    "SourceRecord": 27,
-    "AdminArea": 8,
-    "Concept": 5,
-    "SpatialRelation": 3,
-    "Activity": 1,
-    "MatchCandidate": 2,
-    "ConditionAssertion": 166
-   },
-   "links": {
-    "anchorSourceRecord": 16,
-    "candidateLeft": 2,
-    "candidateRight": 2,
-    "category": 16,
-    "hasCondition": 166,
-    "hasSourceRecord": 27,
-    "inAdminArea": 16,
-    "relationObject": 3,
-    "relationSubject": 3,
-    "sharedContentIdLinks": 11,
-    "wasDerivedFrom": 192,
-    "wasGeneratedBy": 3
-   },
-   "condition_assertions_by_status": {
-    "INDETERMINATE": 29,
-    "MET": 2,
-    "NOT_COLLECTED": 28,
-    "NO_INFORMATION": 107
-   },
-   "triples_expected": 2309
+  ],
+  "outputs": [
+    {
+      "path": "data/entities.json",
+      "sha256": "150d49dab3a8473d70c3b97a5e1feda28129a1f011a29043672188126d3a3975",
+      "bytes": 30948263
+    },
+    {
+      "path": "data/entities-draft.json",
+      "sha256": "382d8383b7a34092d5cd871374360c63a8b45c239e972990ad426ad90d0602b4",
+      "bytes": 188271,
+      "selection": [
+        {
+          "place_id": "P-foodservice-1973001002173391",
+          "reason": "좌표가 없어 근접 주차 판정이 NOT_COLLECTED(PARKING_NOT_ROUTABLE)인 장소"
+        },
+        {
+          "place_id": "P-foodservice-1989001002173857",
+          "reason": "Foodservice 반려동물 값(PET_OUTIN_YN)의 의미 미검증으로 INDETERMINATE인 업소"
+        },
+        {
+          "place_id": "P-foodservice-1999001002176924",
+          "reason": "이름에 &와 괄호가 든 장소(XML·HTML 이스케이프 확인)"
+        },
+        {
+          "place_id": "P-foodservice-2008001002180648",
+          "reason": "복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 Foodservice 업소. 공식 마스터에서는 병합하지 않은 별도 장소"
+        },
+        {
+          "place_id": "P-foodservice-2008001002180707",
+          "reason": "동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 Foodservice 업소. 공식 마스터에서는 병합하지 않은 별도 장소"
+        },
+        {
+          "place_id": "P-parking-PARK-0040",
+          "reason": "근접 관계 1순위 대상 주차장(운영시간은 INDETERMINATE)"
+        },
+        {
+          "place_id": "P-parking-PARK-0090",
+          "reason": "근접 관계 3순위 대상 주차장(운영시간은 INDETERMINATE)"
+        },
+        {
+          "place_id": "P-parking-PARK-0162",
+          "reason": "근접 관계 2순위 대상 주차장(운영시간은 INDETERMINATE)"
+        },
+        {
+          "place_id": "P-tourapi-1034132",
+          "reason": "반려동물 조회 결과 정보 없음(PET_NO_DATA). 동반 불가가 아니라 NO_INFORMATION"
+        },
+        {
+          "place_id": "P-tourapi-129509",
+          "reason": "300m 안 공영주차장 후보 3곳(좌표계 미확인이라 INDETERMINATE)이 있는 TourAPI 장소"
+        },
+        {
+          "place_id": "P-tourapi-1305903",
+          "reason": "범위 복구로 추가돼 매칭을 평가하지 않은(NOT_EVALUATED) TourAPI 음식점"
+        },
+        {
+          "place_id": "P-tourapi-1624685",
+          "reason": "무장애·반려동물 원천이 같은 contentid로 함께 연결된 TourAPI 장소(원천 레코드 3개)"
+        },
+        {
+          "place_id": "P-tourapi-2568786",
+          "reason": "복수 후보로 모호한 동일성 후보(AMBIGUOUS, UNDECIDED)의 TourAPI 음식점"
+        },
+        {
+          "place_id": "P-tourapi-2569129",
+          "reason": "동일성 후보 EXACT_MATCH(이름 일치+거리 휴리스틱, UNDECIDED)의 TourAPI 음식점"
+        },
+        {
+          "place_id": "P-tourapi-2605528",
+          "reason": "반려동물 동반 MET·전 구역(ALL_AREAS)"
+        },
+        {
+          "place_id": "P-tourapi-2606117",
+          "reason": "반려동물 동반 MET·일부 구역(PARTIAL_AREAS). 전 구역(ALL_AREAS) 요구를 만족하지 않는다"
+        }
+      ]
+    },
+    {
+      "path": "data/rdf/gdt.ttl",
+      "sha256": "526601769d230202fb32a0db9c2c939ad354bda1452c8620d8800f85a1f03210",
+      "bytes": 35124334
+    },
+    {
+      "path": "data/rdf/kogdt_ontology.ttl",
+      "sha256": "932c80e5024afb898f1670366492426c5fdd0848f45e755a0e3c5a3faa981f1e",
+      "bytes": 5286
+    },
+    {
+      "path": "data/jsonld/jdt_context.jsonld",
+      "sha256": "ed25d90692951bfc76ab861590adbdf717f4e1c9cf436b77933d1e074eec0b9b",
+      "bytes": 5063
+    }
+  ],
+  "triples": 467485,
+  "classes": {
+    "https://knowledgemap.kr/kogdt/def/Place": 6610,
+    "https://schema.org/FoodEstablishment": 6143,
+    "https://knowledgemap.kr/kogdt/def/ConditionAssertion": 14578,
+    "https://schema.org/Bakery": 86,
+    "https://schema.org/ParkingFacility": 176,
+    "https://schema.org/TouristAttraction": 115,
+    "https://schema.org/LodgingBusiness": 29,
+    "https://schema.org/Store": 56,
+    "https://schema.org/Event": 8,
+    "https://schema.org/TouristTrip": 1,
+    "https://knowledgemap.kr/kogdt/def/SourceRecord": 6796,
+    "http://www.w3.org/2004/02/skos/core#Concept": 86,
+    "https://knowledgemap.kr/kogdt/def/SpatialRelation": 8499,
+    "http://www.w3.org/ns/prov#Activity": 1,
+    "https://knowledgemap.kr/kogdt/def/MatchCandidate": 47,
+    "https://knowledgemap.kr/kogdt/def/AdminArea": 141,
+    "http://vocab.datahub.kr/def/administrative-division/SpecialSelfGoverningProvince": 1,
+    "http://vocab.datahub.kr/def/administrative-division/City": 1,
+    "https://knowledgemap.kr/kogdt/def/LegalDong": 139,
+    "https://schema.org/Dataset": 8,
+    "https://schema.org/PropertyValue": 6151,
+    "https://schema.org/LocationFeatureSpecification": 174,
+    "http://www.w3.org/ns/prov#Entity": 6,
+    "https://schema.org/Organization": 4,
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property": 43,
+    "http://www.w3.org/2000/01/rdf-schema#Class": 7,
+    "http://www.w3.org/2002/07/owl#ObjectProperty": 28,
+    "http://www.w3.org/2002/07/owl#DatatypeProperty": 15
   },
-  {
-   "path": "data/entities.json",
-   "sha256": "231aac9fd01a65aaa75c8fb7e23ffd23832e2a2d7835d1d91db2bd74bafe92af",
-   "bytes": 17282116,
-   "scope": "full",
-   "nodes": {
-    "Place": 6481,
-    "SourceRecord": 6667,
-    "AdminArea": 78,
-    "Concept": 12,
-    "SpatialRelation": 8499,
-    "Activity": 1,
-    "MatchCandidate": 47,
-    "ConditionAssertion": 14578
-   },
-   "links": {
-    "anchorSourceRecord": 6481,
-    "candidateLeft": 47,
-    "candidateRight": 47,
-    "category": 6481,
-    "hasCondition": 14578,
-    "hasSourceRecord": 6667,
-    "inAdminArea": 6480,
-    "relationObject": 8499,
-    "relationSubject": 8499,
-    "sharedContentIdLinks": 186,
-    "wasDerivedFrom": 38151,
-    "wasGeneratedBy": 8499
-   },
-   "condition_assertions_by_status": {
-    "INDETERMINATE": 4612,
-    "MET": 4,
-    "NOT_COLLECTED": 1260,
-    "NO_INFORMATION": 8702
-   },
-   "triples_expected": 438477
+  "supplementary": {
+    "barrierfree_places": 129,
+    "festival_events": 4
+  },
+  "validation": {
+    "errors": [],
+    "core_places": {
+      "tourapi": 330,
+      "foodservice": 5975,
+      "parking": 176
+    },
+    "foodservice_input_rows": 18404,
+    "foodservice_selected_rows": 5975,
+    "foodservice_excluded_rows": 12429,
+    "name_address_coordinate_id_category_license_checks": "PASS"
+  },
+  "mapping_rows": [
+    {
+      "row": 2,
+      "source": "TourAPI",
+      "column": "한국관광공사 TourAPI 전국 관광정보",
+      "vocabulary": "schema:Dataset",
+      "range": "—",
+      "rule": null,
+      "review": "DS_URI"
+    },
+    {
+      "row": 3,
+      "source": "TourAPI",
+      "column": "contentid",
+      "vocabulary": "kogdt:sourceId\n⊑ dcterms:identifier",
+      "range": "xsd:string\nrdfs:Literal",
+      "rule": "그대로(R01 PK 결측 검사)",
+      "review": "신규정의"
+    },
+    {
+      "row": 4,
+      "source": "TourAPI",
+      "column": "title",
+      "vocabulary": "schema:name",
+      "range": "xsd:string @ko",
+      "rule": "N1·N2 공백·NFC(원본 유지), N3~N6 파생 컬럼",
+      "review": "기반연계"
+    },
+    {
+      "row": 5,
+      "source": "TourAPI",
+      "column": "addr1+addr2",
+      "vocabulary": "schema:address",
+      "range": "xsd:string @ko (치역 PostalAddress 또는 Text)",
+      "rule": "addr1: addr1+addr2 결합(정규화 단계), R09 공백 정리\naddr2: addr1 뒤에 붙임(변경 = 정제 주소에 그대로 없는 행). 괄호 안 동 이름은 K1 근거",
+      "review": "기반연계"
+    },
+    {
+      "row": 6,
+      "source": "TourAPI",
+      "column": "zipcode",
+      "vocabulary": "schema:postalCode",
+      "range": "xsd:string",
+      "rule": "그대로",
+      "review": "기반연계"
+    },
+    {
+      "row": 7,
+      "source": "TourAPI",
+      "column": "tel",
+      "vocabulary": "schema:telephone",
+      "range": "xsd:string",
+      "rule": "공백 정리만",
+      "review": "기반연계"
+    },
+    {
+      "row": 8,
+      "source": "TourAPI",
+      "column": "mapy·mapx",
+      "vocabulary": "schema:latitude\nschema:longitude",
+      "range": "xsd:decimal\nxsd:decimal",
+      "rule": "범위 검사·소수 6자리 반올림",
+      "review": "기반연계"
+    },
+    {
+      "row": 9,
+      "source": "TourAPI",
+      "column": "(주소 → 법정동 판정)",
+      "vocabulary": "kogdt:inAdminArea\n⊑ schema:containedInPlace",
+      "range": "kogdt:AdminArea\nschema:Place",
+      "rule": "사전: scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조",
+      "review": "신규정의"
+    },
+    {
+      "row": 10,
+      "source": "TourAPI",
+      "column": "contenttypeid",
+      "vocabulary": "kogdt:category\n⊑ dcterms:type\nrdf:type",
+      "range": "skos:Concept\n—\nrdfs:Class (schema 클래스는 클래스 매핑 시트)",
+      "rule": "K5 개념 매핑(kogdt:*)",
+      "review": "신규정의"
+    },
+    {
+      "row": 11,
+      "source": "TourAPI",
+      "column": "cat1·cat2·cat3",
+      "vocabulary": "skos:notation\nskos:ConceptScheme",
+      "range": "xsd:string\n—",
+      "rule": "그대로",
+      "review": "값확인필요"
+    },
+    {
+      "row": 12,
+      "source": "TourAPI",
+      "column": "lclsSystm1·2·3",
+      "vocabulary": "skos:notation\nskos:broader\nskos:ConceptScheme",
+      "range": "xsd:string\nskos:Concept\n—",
+      "rule": "그대로",
+      "review": "값확인필요"
+    },
+    {
+      "row": 13,
+      "source": "TourAPI",
+      "column": "createdtime",
+      "vocabulary": "dcterms:created",
+      "range": "xsd:dateTime",
+      "rule": "YYYYMMDDhhmmss → ISO-8601 변환",
+      "review": "기반연계"
+    },
+    {
+      "row": 14,
+      "source": "TourAPI",
+      "column": "modifiedtime",
+      "vocabulary": "dcterms:modified",
+      "range": "xsd:dateTime",
+      "rule": "YYYYMMDDhhmmss → ISO-8601 변환",
+      "review": "기반연계"
+    },
+    {
+      "row": 15,
+      "source": "TourAPI",
+      "column": "firstimage",
+      "vocabulary": "schema:image\nschema:ImageObject",
+      "range": "schema:ImageObject 또는 URL\n—",
+      "rule": "그대로",
+      "review": "이슈사항"
+    },
+    {
+      "row": 16,
+      "source": "TourAPI",
+      "column": "cpyrhtDivCd",
+      "vocabulary": "schema:license",
+      "range": "schema:CreativeWork 또는 URL (공공누리 유형 IRI 필요)",
+      "rule": "정제본에 싣지 않음(화면 생성기는 필터본에서 따로 읽음)",
+      "review": "이슈사항"
+    },
+    {
+      "row": 17,
+      "source": "TourAPI",
+      "column": "(좌표 판정)",
+      "vocabulary": "kogdt:crsStatus",
+      "range": "skos:Concept (현재 값은 문자열)",
+      "rule": "사전: 좌표가 ok일 때만 기록",
+      "review": "신규정의"
+    },
+    {
+      "row": 18,
+      "source": "TourAPI",
+      "column": "areacode·sigungucode",
+      "vocabulary": null,
+      "range": null,
+      "rule": "법정동으로 쓰지 않고 별도 보존",
+      "review": "제외"
+    },
+    {
+      "row": 19,
+      "source": "TourAPI",
+      "column": "(파생)",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸",
+      "review": "제외"
+    },
+    {
+      "row": 20,
+      "source": "TourAPI",
+      "column": "lDongRegnCd",
+      "vocabulary": null,
+      "range": null,
+      "rule": "그대로 + 주소 판정과 교차 확인",
+      "review": "값확인필요"
+    },
+    {
+      "row": 21,
+      "source": "TourAPI",
+      "column": "lDongSignguCd",
+      "vocabulary": null,
+      "range": null,
+      "rule": "그대로 + 교차 확인",
+      "review": "값확인필요"
+    },
+    {
+      "row": 22,
+      "source": "Accessibility",
+      "column": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+      "vocabulary": "schema:Dataset",
+      "range": "—",
+      "rule": null,
+      "review": "DS_URI"
+    },
+    {
+      "row": 23,
+      "source": "Accessibility",
+      "column": "contentid",
+      "vocabulary": "kogdt:hasSourceRecord",
+      "range": "kogdt:SourceRecord",
+      "rule": "그대로",
+      "review": "신규정의"
+    },
+    {
+      "row": 24,
+      "source": "Accessibility",
+      "column": "title",
+      "vocabulary": "schema:name",
+      "range": "xsd:string @ko",
+      "rule": "N1·N2",
+      "review": "기반연계"
+    },
+    {
+      "row": 25,
+      "source": "Accessibility",
+      "column": "detail.<항목 28개>",
+      "vocabulary": "schema:amenityFeature\nschema:LocationFeatureSpecification",
+      "range": "schema:LocationFeatureSpecification\n—",
+      "rule": "원문 보존, 텍스트 있음 → *_available=True",
+      "review": "이슈사항"
+    },
+    {
+      "row": 26,
+      "source": "Accessibility",
+      "column": "createdtime·modifiedtime",
+      "vocabulary": "dcterms:created\ndcterms:modified",
+      "range": "xsd:dateTime\nxsd:dateTime",
+      "rule": "ISO-8601",
+      "review": "기반연계"
+    },
+    {
+      "row": 27,
+      "source": "Accessibility",
+      "column": "(상세 수집 여부)",
+      "vocabulary": "kogdt:reasonCode",
+      "range": "skos:Concept (현재 값은 문자열)",
+      "rule": "fetched / not_collected",
+      "review": "신규정의"
+    },
+    {
+      "row": 28,
+      "source": "Accessibility",
+      "column": "addr1",
+      "vocabulary": null,
+      "range": null,
+      "rule": "addr1+addr2, R09",
+      "review": "값확인필요"
+    },
+    {
+      "row": 29,
+      "source": "Accessibility",
+      "column": "tel",
+      "vocabulary": null,
+      "range": null,
+      "rule": "공백 정리",
+      "review": "값확인필요"
+    },
+    {
+      "row": 30,
+      "source": "Accessibility",
+      "column": "mapy",
+      "vocabulary": null,
+      "range": null,
+      "rule": "범위 검사·반올림",
+      "review": "값확인필요"
+    },
+    {
+      "row": 31,
+      "source": "Accessibility",
+      "column": "mapx",
+      "vocabulary": null,
+      "range": null,
+      "rule": "범위 검사·반올림",
+      "review": "값확인필요"
+    },
+    {
+      "row": 32,
+      "source": "Accessibility",
+      "column": "areacode",
+      "vocabulary": null,
+      "range": null,
+      "rule": "원천 값 별도 보존(S2-B2 혼용 정리)",
+      "review": "값확인필요"
+    },
+    {
+      "row": 33,
+      "source": "PetTour",
+      "column": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+      "vocabulary": "schema:Dataset",
+      "range": "—",
+      "rule": null,
+      "review": "DS_URI"
+    },
+    {
+      "row": 34,
+      "source": "PetTour",
+      "column": "contentid",
+      "vocabulary": "kogdt:hasSourceRecord",
+      "range": "kogdt:SourceRecord",
+      "rule": "군산 330곳에 없으면 review",
+      "review": "신규정의"
+    },
+    {
+      "row": 35,
+      "source": "PetTour",
+      "column": "acmpyTypeCd",
+      "vocabulary": "kogdt:conditionStatus\nkogdt:qualifier\nschema:amenityFeature",
+      "range": "skos:Concept (현재 값은 문자열)\nskos:Concept (현재 값은 문자열)\nschema:LocationFeatureSpecification",
+      "rule": "HTML 제거·공백 정리(정규화 단계)",
+      "review": "이슈사항"
+    },
+    {
+      "row": 36,
+      "source": "PetTour",
+      "column": "acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo",
+      "vocabulary": "schema:description",
+      "range": "xsd:string @ko",
+      "rule": "HTML 제거·공백 정리(정규화 단계)",
+      "review": "기반연계"
+    },
+    {
+      "row": 37,
+      "source": "PetTour",
+      "column": "status (조회 결과)",
+      "vocabulary": "kogdt:reasonCode",
+      "range": "skos:Concept (현재 값은 문자열)",
+      "rule": "그대로, NO_DATA에 메모",
+      "review": "신규정의"
+    },
+    {
+      "row": 38,
+      "source": "PetTour",
+      "column": "acmpyPsblCpam",
+      "vocabulary": null,
+      "range": null,
+      "rule": "HTML 제거·공백 정리(정규화 단계)",
+      "review": "값확인필요"
+    },
+    {
+      "row": 39,
+      "source": "PetTour",
+      "column": "etcAcmpyInfo",
+      "vocabulary": null,
+      "range": null,
+      "rule": "HTML 제거·공백 정리(정규화 단계)",
+      "review": "값확인필요"
+    },
+    {
+      "row": 40,
+      "source": "Foodservice",
+      "column": "식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터",
+      "vocabulary": "schema:Dataset",
+      "range": "—",
+      "rule": null,
+      "review": "DS_URI"
+    },
+    {
+      "row": 41,
+      "source": "Foodservice",
+      "column": "BSN_LCNS_LEDG_NO",
+      "vocabulary": "kogdt:sourceId\n⊑ dcterms:identifier",
+      "range": "xsd:string\nrdfs:Literal",
+      "rule": "그대로(R01·R06)",
+      "review": "신규정의"
+    },
+    {
+      "row": 42,
+      "source": "Foodservice",
+      "column": "LCNS_NO",
+      "vocabulary": "schema:identifier\nschema:PropertyValue\nschema:propertyID\nschema:value",
+      "range": "schema:PropertyValue\n—\nxsd:string (\"LCNS_NO\")\nxsd:string (선행 0 보존)",
+      "rule": "공백 정리",
+      "review": "기반연계"
+    },
+    {
+      "row": 43,
+      "source": "Foodservice",
+      "column": "BSSH_NM",
+      "vocabulary": "schema:name",
+      "range": "xsd:string @ko",
+      "rule": "N1·N2, N3~N6 파생",
+      "review": "기반연계"
+    },
+    {
+      "row": 44,
+      "source": "Foodservice",
+      "column": "INDUTY_NM",
+      "vocabulary": "kogdt:category\n⊑ dcterms:type\nrdf:type\nschema:FoodEstablishment\nschema:Bakery",
+      "range": "skos:Concept\n—\nrdfs:Class\n—\n— (제과점영업만)",
+      "rule": "서비스 업종 3종 외 제외, K5 매핑",
+      "review": "신규정의"
+    },
+    {
+      "row": 45,
+      "source": "Foodservice",
+      "column": "LOCP_ADDR",
+      "vocabulary": "schema:address",
+      "range": "xsd:string @ko",
+      "rule": "R09, K1 판정",
+      "review": "기반연계"
+    },
+    {
+      "row": 46,
+      "source": "Foodservice",
+      "column": "SITE_Y·SITE_X",
+      "vocabulary": "schema:latitude\nschema:longitude",
+      "range": "xsd:decimal\nxsd:decimal",
+      "rule": "범위 검사·반올림, 결측 보존(R02)",
+      "review": "이슈사항"
+    },
+    {
+      "row": 47,
+      "source": "Foodservice",
+      "column": "PRMS_DT",
+      "vocabulary": "kogdt:licenseDate",
+      "range": "xsd:date",
+      "rule": "ISO 날짜",
+      "review": "신규정의"
+    },
+    {
+      "row": 48,
+      "source": "Foodservice",
+      "column": "HG_LV(+ASGN_GIGAN_FROM·TO)",
+      "vocabulary": "schema:hasCertification\nschema:Certification",
+      "range": "schema:Certification\n—",
+      "rule": "공백 정리",
+      "review": "값확인필요"
+    },
+    {
+      "row": 49,
+      "source": "Foodservice",
+      "column": "PET_OUTIN_YN",
+      "vocabulary": "kogdt:conditionStatus",
+      "range": "skos:Concept (원천은 enum Y/N)",
+      "rule": "공백 정리",
+      "review": "값확인필요"
+    },
+    {
+      "row": 50,
+      "source": "Foodservice",
+      "column": "CRET_DTM",
+      "vocabulary": "dcterms:created",
+      "range": "xsd:dateTime",
+      "rule": "ISO 변환",
+      "review": "값확인필요"
+    },
+    {
+      "row": 51,
+      "source": "Foodservice",
+      "column": "LAST_UPDT_DTM",
+      "vocabulary": "dcterms:modified",
+      "range": "xsd:dateTime",
+      "rule": "ISO 변환, 일괄 갱신 표시(R07b)",
+      "review": "이슈사항"
+    },
+    {
+      "row": 52,
+      "source": "Foodservice",
+      "column": "TELNO",
+      "vocabulary": "schema:telephone",
+      "range": "xsd:string",
+      "rule": "공백 정리",
+      "review": "제외"
+    },
+    {
+      "row": 53,
+      "source": "Foodservice",
+      "column": "PRSDNT_NM",
+      "vocabulary": null,
+      "range": null,
+      "rule": "정제본에 싣지 않음",
+      "review": "제외"
+    },
+    {
+      "row": 54,
+      "source": "Foodservice",
+      "column": "CLSBIZ_DT",
+      "vocabulary": null,
+      "range": null,
+      "rule": "값이 있으면 SCOPE_closed 제외",
+      "review": "제외"
+    },
+    {
+      "row": 55,
+      "source": "Foodservice",
+      "column": "INSTT_NM",
+      "vocabulary": null,
+      "range": null,
+      "rule": "정제본에 싣지 않음(원천 추출 조건에는 쓰임)",
+      "review": "값확인필요"
+    },
+    {
+      "row": 56,
+      "source": "Parking",
+      "column": "군산시 공영주차장 정보 (제공된 정규화 파일)",
+      "vocabulary": "schema:Dataset",
+      "range": "—",
+      "rule": null,
+      "review": "DS_URI"
+    },
+    {
+      "row": 57,
+      "source": "Parking",
+      "column": "parking_id (등록부)",
+      "vocabulary": "kogdt:sourceId\n⊑ dcterms:identifier",
+      "range": "xsd:string\nrdfs:Literal",
+      "rule": "PK로 사용, 등록부로 고정",
+      "review": "신규정의"
+    },
+    {
+      "row": 58,
+      "source": "Parking",
+      "column": "주차장관리번호 (source_id)",
+      "vocabulary": "kogdt:sourceNaturalId\n⊑ dcterms:identifier",
+      "range": "xsd:string\nrdfs:Literal",
+      "rule": "중복이면 표시(R11)",
+      "review": "신규정의"
+    },
+    {
+      "row": 59,
+      "source": "Parking",
+      "column": "주차장명 (name)",
+      "vocabulary": "schema:name",
+      "range": "xsd:string @ko",
+      "rule": "N1·N2, N3~N6",
+      "review": "기반연계"
+    },
+    {
+      "row": 60,
+      "source": "Parking",
+      "column": "소재지주소 (address)",
+      "vocabulary": "schema:address",
+      "range": "xsd:string @ko",
+      "rule": "R09(addr_norm), 분절 의심 표시(R09b)",
+      "review": "기반연계"
+    },
+    {
+      "row": 61,
+      "source": "Parking",
+      "column": "위도·경도 (latitude·longitude)",
+      "vocabulary": "schema:latitude\nschema:longitude",
+      "range": "xsd:decimal\nxsd:decimal",
+      "rule": "범위 검사·반올림",
+      "review": "이슈사항"
+    },
+    {
+      "row": 62,
+      "source": "Parking",
+      "column": "주차장유형",
+      "vocabulary": "kogdt:category\n⊑ dcterms:type\nrdf:type\nschema:ParkingFacility",
+      "range": "skos:Concept\n—\nrdfs:Class\n—",
+      "rule": "이름만 변경, K5 매핑",
+      "review": "신규정의"
+    },
+    {
+      "row": 63,
+      "source": "Parking",
+      "column": "주차장구분",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: 공백 정리 후 값 그대로",
+      "review": "값확인필요"
+    },
+    {
+      "row": 64,
+      "source": "Parking",
+      "column": "주차구획수",
+      "vocabulary": "schema:additionalProperty\nschema:PropertyValue\nschema:value",
+      "range": "schema:PropertyValue\n—\nxsd:nonNegativeInteger",
+      "rule": "이름만 변경, 0 이하 표시",
+      "review": "기반연계"
+    },
+    {
+      "row": 65,
+      "source": "Parking",
+      "column": "운영요일·운영시각 (평일운영시작시각 외)",
+      "vocabulary": "schema:openingHoursSpecification\nschema:OpeningHoursSpecification",
+      "range": "schema:OpeningHoursSpecification\n— (시각 값은 xsd:time)",
+      "rule": "HH:MM 형식 검사",
+      "review": "값확인필요"
+    },
+    {
+      "row": 66,
+      "source": "Parking",
+      "column": "요금정보",
+      "vocabulary": "schema:isAccessibleForFree",
+      "range": "xsd:boolean",
+      "rule": "이름만 변경, 유료+요금 없음 표시\n무료/유료 문자열 → 참/거짓 변환 필요",
+      "review": "기반연계"
+    },
+    {
+      "row": 67,
+      "source": "Parking",
+      "column": "주차기본요금 등",
+      "vocabulary": null,
+      "range": null,
+      "rule": "이름만 변경",
+      "review": "제외"
+    },
+    {
+      "row": 68,
+      "source": "Parking",
+      "column": "결제방법",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: 공백 정리 후 값 그대로",
+      "review": "제외"
+    },
+    {
+      "row": 69,
+      "source": "Parking",
+      "column": "전화번호",
+      "vocabulary": "schema:telephone",
+      "range": "xsd:string",
+      "rule": "공백 정리",
+      "review": "값확인필요"
+    },
+    {
+      "row": 70,
+      "source": "Parking",
+      "column": "관리기관명",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: 공백 정리 후 값 그대로",
+      "review": "제외"
+    },
+    {
+      "row": 71,
+      "source": "Parking",
+      "column": "장애인전용주차구역보유여부",
+      "vocabulary": "schema:amenityFeature\nschema:LocationFeatureSpecification\nschema:value",
+      "range": "schema:LocationFeatureSpecification\n—\nxsd:boolean",
+      "rule": "빈 값이면 표시\nY/N → xsd:boolean(schema:value)",
+      "review": "기반연계"
+    },
+    {
+      "row": 72,
+      "source": "Parking",
+      "column": "데이터기준일자",
+      "vocabulary": "schema:dateModified",
+      "range": "xsd:date",
+      "rule": "ISO 날짜",
+      "review": "기반연계"
+    },
+    {
+      "row": 73,
+      "source": "Parking",
+      "column": "급지구분",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: 공백 정리 후 값 그대로",
+      "review": "제외"
+    },
+    {
+      "row": 74,
+      "source": "Parking",
+      "column": "운영요일",
+      "vocabulary": null,
+      "range": null,
+      "rule": "이름만 변경",
+      "review": "값확인필요"
+    },
+    {
+      "row": 75,
+      "source": "Beopjeongdong",
+      "column": "국토교통부 전국 법정동 코드 (K1 참조 데이터)",
+      "vocabulary": "schema:Dataset",
+      "range": "—",
+      "rule": null,
+      "review": "DS_URI"
+    },
+    {
+      "row": 76,
+      "source": "Beopjeongdong",
+      "column": "법정동코드",
+      "vocabulary": "kogdt:AdminArea\n⊑ schema:AdministrativeArea\nkoad:SpecialSelfGoverningProvince\nkoad:City\nkogdt:LegalDong\n⊑ kogdt:AdminArea\ndcterms:identifier",
+      "range": "—\n—\n— (시도 수준: 전북특별자치도)\n— (시군구 수준: 군산시)\n— (읍면동·리 수준)\n—\nxsd:string (10자리, 선행 0 보존)",
+      "rule": "값 변경 없음, 형식·중복 검사",
+      "review": "신규정의"
+    },
+    {
+      "row": 77,
+      "source": "Beopjeongdong",
+      "column": "시도명·시군구명·읍면동명·리명",
+      "vocabulary": "schema:name",
+      "range": "xsd:string @ko",
+      "rule": "그대로",
+      "review": "기반연계"
+    },
+    {
+      "row": 78,
+      "source": "Beopjeongdong",
+      "column": "(코드 구조 → 상위 코드)",
+      "vocabulary": "schema:containedInPlace\nkoad:isCityOf",
+      "range": "schema:Place (상위 kogdt:AdminArea)\nkoad:SpecialSelfGoverningProvince (시군구 → 시도만)",
+      "rule": "사전: 계층에 따라 하위 자리를 0으로 채움 (파생)",
+      "review": "기반연계"
+    },
+    {
+      "row": 79,
+      "source": "Beopjeongdong",
+      "column": "생성일자",
+      "vocabulary": "dcterms:created",
+      "range": "xsd:date",
+      "rule": "그대로",
+      "review": "기반연계"
+    },
+    {
+      "row": 80,
+      "source": "Catalog",
+      "column": "데이터셋 목록 (data/metadata/datasets.csv)",
+      "vocabulary": "schema:Dataset",
+      "range": "—",
+      "rule": null,
+      "review": "DS_URI"
+    },
+    {
+      "row": 81,
+      "source": "Catalog",
+      "column": "dataset_id",
+      "vocabulary": "dcterms:isPartOf\nschema:Dataset",
+      "range": "schema:Dataset\n—",
+      "rule": null,
+      "review": "기반연계"
+    },
+    {
+      "row": 82,
+      "source": "Catalog",
+      "column": "title",
+      "vocabulary": "schema:name",
+      "range": "xsd:string @ko",
+      "rule": null,
+      "review": "기반연계"
+    },
+    {
+      "row": 83,
+      "source": "Catalog",
+      "column": "provider",
+      "vocabulary": "schema:publisher\nschema:Organization",
+      "range": "schema:Organization\n—",
+      "rule": null,
+      "review": "기반연계"
+    },
+    {
+      "row": 84,
+      "source": "Catalog",
+      "column": "license",
+      "vocabulary": "schema:license",
+      "range": "schema:CreativeWork 또는 URL",
+      "rule": null,
+      "review": "이슈사항"
+    },
+    {
+      "row": 85,
+      "source": "Catalog",
+      "column": "portal_url",
+      "vocabulary": "schema:url",
+      "range": "xsd:anyURI",
+      "rule": null,
+      "review": "기반연계"
+    },
+    {
+      "row": 86,
+      "source": "Catalog",
+      "column": "retrieved_at",
+      "vocabulary": "prov:generatedAtTime",
+      "range": "xsd:dateTime",
+      "rule": null,
+      "review": "기반연계"
+    },
+    {
+      "row": 87,
+      "source": "TouristSpots500",
+      "column": "한국관광공사 TourAPI 전국 관광정보 500건 표본 (검증용, 장소 미등록)",
+      "vocabulary": "schema:Dataset",
+      "range": "—",
+      "rule": null,
+      "review": "DS_URI"
+    },
+    {
+      "row": 88,
+      "source": "TouristSpots500",
+      "column": "(전체)",
+      "vocabulary": null,
+      "range": null,
+      "rule": null,
+      "review": "제외"
+    }
+  ],
+  "held_rules": [
+    {
+      "row": 11,
+      "source": "TourAPI",
+      "column": "cat1·cat2·cat3",
+      "vocabulary": "skos:notation\nskos:ConceptScheme",
+      "range": "xsd:string\n—",
+      "rule": "그대로",
+      "review": "값확인필요"
+    },
+    {
+      "row": 12,
+      "source": "TourAPI",
+      "column": "lclsSystm1·2·3",
+      "vocabulary": "skos:notation\nskos:broader\nskos:ConceptScheme",
+      "range": "xsd:string\nskos:Concept\n—",
+      "rule": "그대로",
+      "review": "값확인필요"
+    },
+    {
+      "row": 15,
+      "source": "TourAPI",
+      "column": "firstimage",
+      "vocabulary": "schema:image\nschema:ImageObject",
+      "range": "schema:ImageObject 또는 URL\n—",
+      "rule": "그대로",
+      "review": "이슈사항"
+    },
+    {
+      "row": 16,
+      "source": "TourAPI",
+      "column": "cpyrhtDivCd",
+      "vocabulary": "schema:license",
+      "range": "schema:CreativeWork 또는 URL (공공누리 유형 IRI 필요)",
+      "rule": "정제본에 싣지 않음(화면 생성기는 필터본에서 따로 읽음)",
+      "review": "이슈사항"
+    },
+    {
+      "row": 18,
+      "source": "TourAPI",
+      "column": "areacode·sigungucode",
+      "vocabulary": null,
+      "range": null,
+      "rule": "법정동으로 쓰지 않고 별도 보존",
+      "review": "제외"
+    },
+    {
+      "row": 19,
+      "source": "TourAPI",
+      "column": "(파생)",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸",
+      "review": "제외"
+    },
+    {
+      "row": 20,
+      "source": "TourAPI",
+      "column": "lDongRegnCd",
+      "vocabulary": null,
+      "range": null,
+      "rule": "그대로 + 주소 판정과 교차 확인",
+      "review": "값확인필요"
+    },
+    {
+      "row": 21,
+      "source": "TourAPI",
+      "column": "lDongSignguCd",
+      "vocabulary": null,
+      "range": null,
+      "rule": "그대로 + 교차 확인",
+      "review": "값확인필요"
+    },
+    {
+      "row": 25,
+      "source": "Accessibility",
+      "column": "detail.<항목 28개>",
+      "vocabulary": "schema:amenityFeature\nschema:LocationFeatureSpecification",
+      "range": "schema:LocationFeatureSpecification\n—",
+      "rule": "원문 보존, 텍스트 있음 → *_available=True",
+      "review": "이슈사항"
+    },
+    {
+      "row": 28,
+      "source": "Accessibility",
+      "column": "addr1",
+      "vocabulary": null,
+      "range": null,
+      "rule": "addr1+addr2, R09",
+      "review": "값확인필요"
+    },
+    {
+      "row": 29,
+      "source": "Accessibility",
+      "column": "tel",
+      "vocabulary": null,
+      "range": null,
+      "rule": "공백 정리",
+      "review": "값확인필요"
+    },
+    {
+      "row": 30,
+      "source": "Accessibility",
+      "column": "mapy",
+      "vocabulary": null,
+      "range": null,
+      "rule": "범위 검사·반올림",
+      "review": "값확인필요"
+    },
+    {
+      "row": 31,
+      "source": "Accessibility",
+      "column": "mapx",
+      "vocabulary": null,
+      "range": null,
+      "rule": "범위 검사·반올림",
+      "review": "값확인필요"
+    },
+    {
+      "row": 32,
+      "source": "Accessibility",
+      "column": "areacode",
+      "vocabulary": null,
+      "range": null,
+      "rule": "원천 값 별도 보존(S2-B2 혼용 정리)",
+      "review": "값확인필요"
+    },
+    {
+      "row": 35,
+      "source": "PetTour",
+      "column": "acmpyTypeCd",
+      "vocabulary": "kogdt:conditionStatus\nkogdt:qualifier\nschema:amenityFeature",
+      "range": "skos:Concept (현재 값은 문자열)\nskos:Concept (현재 값은 문자열)\nschema:LocationFeatureSpecification",
+      "rule": "HTML 제거·공백 정리(정규화 단계)",
+      "review": "이슈사항"
+    },
+    {
+      "row": 38,
+      "source": "PetTour",
+      "column": "acmpyPsblCpam",
+      "vocabulary": null,
+      "range": null,
+      "rule": "HTML 제거·공백 정리(정규화 단계)",
+      "review": "값확인필요"
+    },
+    {
+      "row": 39,
+      "source": "PetTour",
+      "column": "etcAcmpyInfo",
+      "vocabulary": null,
+      "range": null,
+      "rule": "HTML 제거·공백 정리(정규화 단계)",
+      "review": "값확인필요"
+    },
+    {
+      "row": 46,
+      "source": "Foodservice",
+      "column": "SITE_Y·SITE_X",
+      "vocabulary": "schema:latitude\nschema:longitude",
+      "range": "xsd:decimal\nxsd:decimal",
+      "rule": "범위 검사·반올림, 결측 보존(R02)",
+      "review": "이슈사항"
+    },
+    {
+      "row": 48,
+      "source": "Foodservice",
+      "column": "HG_LV(+ASGN_GIGAN_FROM·TO)",
+      "vocabulary": "schema:hasCertification\nschema:Certification",
+      "range": "schema:Certification\n—",
+      "rule": "공백 정리",
+      "review": "값확인필요"
+    },
+    {
+      "row": 49,
+      "source": "Foodservice",
+      "column": "PET_OUTIN_YN",
+      "vocabulary": "kogdt:conditionStatus",
+      "range": "skos:Concept (원천은 enum Y/N)",
+      "rule": "공백 정리",
+      "review": "값확인필요"
+    },
+    {
+      "row": 50,
+      "source": "Foodservice",
+      "column": "CRET_DTM",
+      "vocabulary": "dcterms:created",
+      "range": "xsd:dateTime",
+      "rule": "ISO 변환",
+      "review": "값확인필요"
+    },
+    {
+      "row": 51,
+      "source": "Foodservice",
+      "column": "LAST_UPDT_DTM",
+      "vocabulary": "dcterms:modified",
+      "range": "xsd:dateTime",
+      "rule": "ISO 변환, 일괄 갱신 표시(R07b)",
+      "review": "이슈사항"
+    },
+    {
+      "row": 52,
+      "source": "Foodservice",
+      "column": "TELNO",
+      "vocabulary": "schema:telephone",
+      "range": "xsd:string",
+      "rule": "공백 정리",
+      "review": "제외"
+    },
+    {
+      "row": 53,
+      "source": "Foodservice",
+      "column": "PRSDNT_NM",
+      "vocabulary": null,
+      "range": null,
+      "rule": "정제본에 싣지 않음",
+      "review": "제외"
+    },
+    {
+      "row": 54,
+      "source": "Foodservice",
+      "column": "CLSBIZ_DT",
+      "vocabulary": null,
+      "range": null,
+      "rule": "값이 있으면 SCOPE_closed 제외",
+      "review": "제외"
+    },
+    {
+      "row": 55,
+      "source": "Foodservice",
+      "column": "INSTT_NM",
+      "vocabulary": null,
+      "range": null,
+      "rule": "정제본에 싣지 않음(원천 추출 조건에는 쓰임)",
+      "review": "값확인필요"
+    },
+    {
+      "row": 61,
+      "source": "Parking",
+      "column": "위도·경도 (latitude·longitude)",
+      "vocabulary": "schema:latitude\nschema:longitude",
+      "range": "xsd:decimal\nxsd:decimal",
+      "rule": "범위 검사·반올림",
+      "review": "이슈사항"
+    },
+    {
+      "row": 63,
+      "source": "Parking",
+      "column": "주차장구분",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: 공백 정리 후 값 그대로",
+      "review": "값확인필요"
+    },
+    {
+      "row": 65,
+      "source": "Parking",
+      "column": "운영요일·운영시각 (평일운영시작시각 외)",
+      "vocabulary": "schema:openingHoursSpecification\nschema:OpeningHoursSpecification",
+      "range": "schema:OpeningHoursSpecification\n— (시각 값은 xsd:time)",
+      "rule": "HH:MM 형식 검사",
+      "review": "값확인필요"
+    },
+    {
+      "row": 67,
+      "source": "Parking",
+      "column": "주차기본요금 등",
+      "vocabulary": null,
+      "range": null,
+      "rule": "이름만 변경",
+      "review": "제외"
+    },
+    {
+      "row": 68,
+      "source": "Parking",
+      "column": "결제방법",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: 공백 정리 후 값 그대로",
+      "review": "제외"
+    },
+    {
+      "row": 69,
+      "source": "Parking",
+      "column": "전화번호",
+      "vocabulary": "schema:telephone",
+      "range": "xsd:string",
+      "rule": "공백 정리",
+      "review": "값확인필요"
+    },
+    {
+      "row": 70,
+      "source": "Parking",
+      "column": "관리기관명",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: 공백 정리 후 값 그대로",
+      "review": "제외"
+    },
+    {
+      "row": 73,
+      "source": "Parking",
+      "column": "급지구분",
+      "vocabulary": null,
+      "range": null,
+      "rule": "사전: 공백 정리 후 값 그대로",
+      "review": "제외"
+    },
+    {
+      "row": 74,
+      "source": "Parking",
+      "column": "운영요일",
+      "vocabulary": null,
+      "range": null,
+      "rule": "이름만 변경",
+      "review": "값확인필요"
+    },
+    {
+      "row": 84,
+      "source": "Catalog",
+      "column": "license",
+      "vocabulary": "schema:license",
+      "range": "schema:CreativeWork 또는 URL",
+      "rule": null,
+      "review": "이슈사항"
+    },
+    {
+      "row": 88,
+      "source": "TouristSpots500",
+      "column": "(전체)",
+      "vocabulary": null,
+      "range": null,
+      "rule": null,
+      "review": "제외"
+    }
+  ],
+  "precision_notes": [
+    "retrieved_at는 날짜만 있어 prov:generatedAtTime 날짜시각을 추정하지 않음",
+    "Foodservice·Parking CRS는 원천 미선언 상태를 유지",
+    "무장애·반려동물 미확인 값을 MET/true로 승격하지 않음"
+  ],
+  "supplementary_mapping_policy": {
+    "barrierfree": "원격 main의 무장애 음식점 기능 보존. faclInfId를 원천 ID로 쓰고 이름·주소·좌표·출처만 공통 표준에 매핑. 개별 편의시설 존재를 추정하지 않음",
+    "festivals": "원격 main의 축제 기능 보존. 축제 ID, TourAPI 원천 레코드 출처 연결, 실제 입력된 시작/종료 날짜·설명·행사장 텍스트와 표시용 이모지를 schema:Event에 매핑. 빈 날짜를 채우지 않음"
   }
- ],
- "representation": {
-  "explicit": [
-   {
-    "table": "places",
-    "rows": 6481,
-    "as": "jdt:Place",
-    "columns": "place_id→identifier, name→name, place_status→placeStatus, k5_skos_concept_id→category(IRI), area_code→inAdminArea(IRI), addr→address, lat·lng→latitude·longitude(xsd:decimal), k2_crs_status→crsStatus, routable→routable(xsd:boolean), anchor_source_record_key→anchorSourceRecord·wasDerivedFrom(IRI)"
-   },
-   {
-    "table": "place_source_links",
-    "rows": 6667,
-    "as": "jdt:hasSourceRecord(IRI)"
-   },
-   {
-    "table": "source_records",
-    "rows": 6667,
-    "as": "jdt:SourceRecord",
-    "columns": "전체 10열"
-   },
-   {
-    "table": "places(area_code·k1_code_level)",
-    "as": "jdt:AdminArea",
-    "columns": "identifier, adminLevel"
-   },
-   {
-    "table": "places(k5_skos_concept_id·k5_skos_label_ko)",
-    "as": "skos:Concept",
-    "columns": "notation, prefLabel"
-   },
-   {
-    "table": "condition_assertions(관측 있음)",
-    "rows": 14578,
-    "as": "jdt:ConditionAssertion",
-    "columns": "전체 9열(observation_ids→observationId), 근거 관측의 원천 레코드→wasDerivedFrom(IRI)"
-   },
-   {
-    "table": "spatial_relations",
-    "rows": 8499,
-    "as": "jdt:SpatialRelation",
-    "columns": "전체 14열. distance_method·producer·source_file은 wasGeneratedBy가 가리키는 prov:Activity 하나에 둔다. relation_status=CANDIDATE 그대로"
-   },
-   {
-    "table": "match_candidates",
-    "rows": 47,
-    "as": "jdt:MatchCandidate",
-    "columns": "evaluation_id·legacy_* 6열을 뺀 15열. identity_decision=UNDECIDED 그대로, owl:sameAs 없음"
-   }
-  ],
-  "computable_by_contract_rule": [
-   {
-    "what": "관측 없는 조건 판정",
-    "rows": 181053,
-    "rule": "jdt_contract.CONDITION_APPLICABILITY의 적용 대상 장소·조건 중 관측이 없는 쌍 → resolve_condition([], NO_OBSERVATION_REASON[(조건 종류, 장소 유형)])",
-    "defaults": [
-     {
-      "condition_group": "ACCESSIBILITY",
-      "place_type": "foodservice",
-      "status": "NOT_COLLECTED",
-      "reason": "ACC_NOT_IN_SOURCE",
-      "resolution_rule": "NO_OBSERVATION"
-     },
-     {
-      "condition_group": "ACCESSIBILITY",
-      "place_type": "tourapi",
-      "status": "NOT_COLLECTED",
-      "reason": "ACC_NOT_IN_SOURCE",
-      "resolution_rule": "NO_OBSERVATION"
-     },
-     {
-      "condition_group": "OPERATING_HOURS",
-      "place_type": "foodservice",
-      "status": "NOT_COLLECTED",
-      "reason": "HOURS_NO_SOURCE_FIELD",
-      "resolution_rule": "NO_OBSERVATION"
-     },
-     {
-      "condition_group": "OPERATING_HOURS",
-      "place_type": "parking",
-      "status": "NOT_COLLECTED",
-      "reason": "HOURS_NO_SOURCE_FIELD",
-      "resolution_rule": "NO_OBSERVATION"
-     },
-     {
-      "condition_group": "OPERATING_HOURS",
-      "place_type": "tourapi",
-      "status": "NOT_COLLECTED",
-      "reason": "HOURS_NO_SOURCE_FIELD",
-      "resolution_rule": "NO_OBSERVATION"
-     },
-     {
-      "condition_group": "PET_ACCOMPANY",
-      "place_type": "tourapi",
-      "status": "NOT_COLLECTED",
-      "reason": "PET_NOT_QUERIED",
-      "resolution_rule": "NO_OBSERVATION"
-     },
-     {
-      "condition_group": "PUBLIC_PARKING_WITHIN_300M",
-      "place_type": "foodservice",
-      "status": "NOT_COLLECTED",
-      "reason": "PARKING_NOT_ROUTABLE",
-      "resolution_rule": "NO_OBSERVATION"
-     },
-     {
-      "condition_group": "PUBLIC_PARKING_WITHIN_300M",
-      "place_type": "tourapi",
-      "status": "NOT_COLLECTED",
-      "reason": "PARKING_NOT_ROUTABLE",
-      "resolution_rule": "NO_OBSERVATION"
-     }
-    ],
-    "rdf": "장소별 트리플이 없다. 진술이 없는 것을 NOT_COLLECTED 진술로 보지 않는다. 필요하면 규칙으로 만든다"
-   },
-   {
-    "what": "장소–원천 연결의 근거·결정·상태·근거 문구",
-    "rows": 6667,
-    "columns": [
-     "link_basis",
-     "decision_source",
-     "link_status",
-     "evidence"
-    ],
-    "rule": "anchorSourceRecord와 같으면 ANCHOR, 아니면 SHARED_CONTENT_ID. 결정 ID_RULE, 상태 ACTIVE(생성기가 확인). 근거 문구 {'ANCHOR': '기준 원천 레코드', 'SHARED_CONTENT_ID': '{anchor_source} contentid {anchor_id}와 같은 식별자'}"
-   },
-   {
-    "what": "장소의 파생 열",
-    "columns": [
-     "anchor_source",
-     "source_record_count",
-     "k5_skos_label_ko",
-     "k1_code_level",
-     "place_iri"
-    ],
-    "rule": "기준 레코드의 sourceSystem, hasSourceRecord 수, 개념의 prefLabel, 행정구역의 adminLevel, BASE + '/' + @id"
-   },
-   {
-    "what": "판정의 근거 관측(관측 1건 판정)",
-    "rows": 14578,
-    "columns": [
-     "observation_id",
-     "place_id",
-     "condition",
-     "source_record_key",
-     "status",
-     "reason",
-     "qualifier"
-    ],
-    "rule": "observationId, 판정을 가진 장소, conditionType, wasDerivedFrom, 판정의 상태·사유·한정어(관측 1건이면 같다)"
-   }
-  ],
-  "excluded": [
-   {
-    "table": "condition_observations",
-    "columns": [
-     "source_field",
-     "raw_value"
-    ],
-    "rows": 14578,
-    "reason": "관측 원문은 해석하지 않은 값이다. 판정에는 observationId를 두어 계약 표에서 찾게 한다"
-   },
-   {
-    "table": "match_candidates",
-    "columns": [
-     "evaluation_id",
-     "legacy_score",
-     "legacy_mapping_status",
-     "legacy_candidate_status",
-     "legacy_method",
-     "legacy_status_note",
-     "legacy_canonical_place_id"
-    ],
-    "reason": "평가 이력·구형 매칭 열(S2-B2에서 감사용으로 격리)"
-   },
-   {
-    "table": "match_evaluations",
-    "rows": 125,
-    "reason": "평가 이력(이번 단계 클래스 밖)"
-   },
-   {
-    "table": "match_reviews",
-    "rows": 0,
-    "reason": "검토 0건. 후보의 reviewState로 대신한다"
-   },
-   {
-    "table": "condition_coverage",
-    "rows": 31,
-    "reason": "판정에서 계산되는 집계"
-   },
-   {
-    "table": "parking_id_registry",
-    "rows": 176,
-    "reason": "주차장 ID 고정용 등록부. 원천 ID 대응은 SourceRecord의 sourceNaturalId에 있다"
-   },
-   {
-    "table": "source_records_out_of_scope",
-    "rows": 2,
-    "reason": "활성 장소에 연결하지 않는 범위 밖 레코드(감사용)"
-   },
-   {
-    "table": "id_repair_log",
-    "rows": 376,
-    "reason": "식별자 복구 감사 기록"
-   },
-   {
-    "table": "legacy_canonical_place_id_map",
-    "rows": 98,
-    "reason": "구형 canonical ID 대응(감사용)"
-   },
-   {
-    "what": "분류 개념 체계(skos:broader·ConceptScheme), 행정구역 이름",
-    "reason": "P8(S5-2)에서 만든다. 계약 표에 행정구역 이름이 없다"
-   }
-  ]
- },
- "notes": [
-  "실행 시각을 기록하지 않는다(같은 입력이면 같은 출력).",
-  "출력은 UTF-8(BOM 없음)·LF. .gitattributes에서 줄바꿈 변환을 끈다.",
-  "triples_expected는 생성기가 JSON 값 수로 센 기대값이다. 검사(check_jsonld.py)가 rdflib 해석 결과와 대조한다."
- ]
 }

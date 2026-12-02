@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.contract import contract_data as CD  # noqa: E402
 from scripts.contract import jdt_contract as C  # noqa: E402
 from scripts.ui import build_ui_data as B  # noqa: E402
+from scripts.jsonld import graph_data as GD  # noqa: E402
 
 OUT = B.DEFAULT_OUT
 LOG = ROOT / "logs" / "ui_v0" / "ui_data_check.csv"
@@ -112,8 +113,9 @@ def main(argv=None):
     args = ap.parse_args(argv)
     ck = Checks()
     print("UI-V0 화면 데이터 검사")
+    protected_before = official_hashes()
     try:
-        data = CD.load()
+        data = GD.contract_view(CD.load())
         ck.add("U01", "계약 로더 검사·계약 버전", data is not None and CD.read_manifest()["contract_version"] == C.CONTRACT_VERSION,
                f"계약 v{C.CONTRACT_VERSION} 공식 표 검사 통과(버전·매니페스트 해시·기본키·정렬·참조)")
     except CD.ContractDataError as e:
@@ -292,7 +294,11 @@ def main(argv=None):
         same, detail = determinism()
         ck.add("U19", "재생성 바이트 동일(build.json 제외)", same, detail)
 
-    ck.add("U20", "공식 산출물 변경 0", git_clean(), "data/raw·data/contract·data/xml·data/jsonld·data/entities*.json·data/clean의 git 변경 없음")
+    protected_after = official_hashes()
+    changed_inputs = sorted(p for p in protected_before.keys() | protected_after.keys()
+                            if protected_before.get(p) != protected_after.get(p))
+    ck.add("U20", "검사 전후 공식 데이터 SHA-256 불변", not changed_inputs,
+           f"공식 입력/산출물 {len(protected_before):,}개 검사 전후 바이트 해시 비교; 변경 {changed_inputs[:5]}")
     return finish(ck)
 
 
@@ -318,11 +324,19 @@ def determinism():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def git_clean():
-    import subprocess
-    r = subprocess.run(["git", "status", "--porcelain", "--", "data/raw", "data/contract", "data/xml", "data/jsonld",
-                        "data/entities.json", "data/entities-draft.json", "data/clean"], capture_output=True, cwd=ROOT)
-    return r.returncode == 0 and not r.stdout.strip()
+def official_hashes():
+    """Detect mutations caused by this run even in an intentionally modified worktree."""
+    paths = {ROOT / "data/entities.json", ROOT / "data/entities-draft.json"}
+    for directory in ("raw", "contract", "xml", "jsonld", "clean", "rdf"):
+        paths.update(p for p in (ROOT / "data" / directory).rglob("*") if p.is_file())
+    out = {}
+    for p in sorted(paths):
+        h = hashlib.sha256()
+        with p.open("rb") as f:
+            for block in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(block)
+        out[p.relative_to(ROOT).as_posix()] = h.hexdigest()
+    return out
 
 
 def finish(ck):

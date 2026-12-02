@@ -16,11 +16,25 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recommender import load_places, recommend_courses  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.course import recommender as engine  # noqa: E402
+load_places, recommend_courses = engine.load_places, engine.recommend_courses
 import ai_intent  # noqa: E402
+from scripts.jsonld import graph_data as GD  # noqa: E402
 
 PATH = "/api/course/recommend"
 ALLOWED_ORIGINS = {"http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173"}
+_GRAPH_SIGNATURE = None
+
+
+def refresh_graph():
+    global _GRAPH_SIGNATURE
+    signature = (GD.PATH.stat().st_mtime_ns, GD.MANIFEST.stat().st_mtime_ns)
+    if signature != _GRAPH_SIGNATURE:
+        GD.load()
+        engine.load_places.cache_clear()
+        engine._ui_places.cache_clear()
+        _GRAPH_SIGNATURE = signature
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -49,6 +63,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _run(self, q: str, filters: dict, stops, routes, road=True) -> None:
         try:
+            refresh_graph()
             self._send(200, recommend_courses(q[:200], filters, stops=stops or None, max_routes=routes or 3,
                                                  road=str(road).lower() not in {"0", "false", "no"},
                                                  use_ai=ai_intent.available()))
@@ -57,8 +72,25 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         u = urlparse(self.path)
+        try:
+            refresh_graph()
+        except (OSError, ValueError) as e:
+            self._send(503, {"error": "RDF 데이터 파일을 검증하지 못했습니다.", "detail": str(e)})
+            return
+        if u.path in {"/api/data/graph", "/api/data/graph.jsonld", "/api/data/graph.ttl"}:
+            GD.load()  # Fail closed if the canonical file differs from its manifest.
+            path = GD.ROOT / ("data/rdf/gdt.ttl" if u.path.endswith(".ttl") else "data/entities.json")
+            data = path.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/turtle; charset=utf-8" if u.path.endswith(".ttl") else "application/ld+json; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if u.path == "/api/health":
-            self._send(200, {"ok": True, "ai": ai_intent.available(), "ai_error": ai_intent.last_error()})
+            self._send(200, {"ok": True, "ai": ai_intent.available(), "ai_error": ai_intent.last_error(),
+                             "data_source": str(GD.PATH.resolve()), "jsonld_url": "/api/data/graph.jsonld"})
             return
         if u.path != PATH:
             self._send(404, {"error": "not found"})

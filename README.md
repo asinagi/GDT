@@ -1,11 +1,38 @@
 # JDT — 군산시 조건형 당일치기 여행 코스 추천
 
+2026-12-01 데이터 기준: **`data/entities.json`**이 프로젝트 공통 JSON-LD 원본이다.
+절대 경로는 `D:\JDT\data\entities.json`이며, RDF 직렬화는 `data/rdf/gdt.ttl`에 있다.
+`docs/data_design/GDT_매핑어휘표.xlsx`를 기준으로 만들고 `example.org` 임시 파일은 사용하지 않는다.
+네임스페이스는 사용자 승인 `https://knowledgemap.kr/kogdt/`(개체), `https://knowledgemap.kr/kogdt/def/`(어휘)이며
+`data/jsonld/namespace_config.json`에서 관리한다. 이 IRI 지정은 원격 서버에 데이터를 게시하는 작업과 별개다.
+
+```powershell
+py -3.12 -m pip install -r requirements.txt
+py -3.12 -I -X utf8 scripts/clean/run_all.py
+py -3.12 -I -X utf8 scripts/contract/materialize_contract.py
+py -3.12 -I -X utf8 scripts/jsonld/build_jsonld.py
+py -3.12 -I -X utf8 scripts/jsonld/check_jsonld.py
+py -3.12 -I -X utf8 scripts/course/api_server.py
+# 별도 터미널, web 폴더에서 npm run dev
+```
+
+생성 순서는 정제 → 계약 입력 → **RDF 그래프 → JSON-LD/Turtle → RDF 재해석 전수 검증**이다.
+화면의 장소·조건·관계와 코스 추천은 이 JSON-LD를 읽는다. 화면의 원문 근거·검토 이력·사진 이용 조건은 기존 자료를 보조 사용한다.
+기존 원격의 코스·메뉴·축제 검색 동작은 유지하며, 추가 원격 자료의 매핑 정책은 namespace 설정과 manifest에 명시한다.
+값확인필요/제외 항목, CRS 미선언, 일정 미확인, 날짜만 있는 수집시각을 추정해 채우지 않는다.
+
+시각화에서 읽는 주소는 백엔드 실행 시 `http://127.0.0.1:8765/api/data/graph.jsonld`,
+Vite 실행 시 `/graph/gdt.jsonld`다. 두 주소는 공통 파일의 같은 바이트를 제공한다.
+전체 그래프에는 기본 장소 외에 원격에서 추가한 무장애 음식점과 축제 노드도 들어 있다.
+`npm run dev/build/test`는 RDF와 화면·추천 데이터를 순서대로 준비한다. 생성용 Python에는 requirements 패키지가 필요하다.
+OpenRefine 실습 자료는 제거했으며 기존 `GDT_매핑_보기.html`은 후속 시각화 편집을 위해 보존했다.
+
 군산시 공공데이터(관광정보, 무장애 정보, 식품접객업, 반려동물 동반 정보, 공영주차장, 법정동코드)를 모아 정제하고, 조건(무장애·반려동물·주차)에 맞는 당일치기 코스를 추천하는 팀 프로젝트다.
 
-- 현재 단계: P4 정제까지 동작한다. 2026-11-02 S1-A에서 군산 범위를 복구했다(TourAPI 330곳, 무장애 72곳). 결과는 [S1-A 완료 보고서](docs/data_audit/s1a_gunsan_scope_report_2026-11-02.md)에 있다.
-- 다음 단계: [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)의 S1-B(상세정보 수집, API 키 재발급 후)와 S2(데이터 계약)다.
+- 현재 단계: 정제·계약·매핑어휘표 RDF·JSON-LD 생성과 웹/코스 백엔드 연결이 동작한다. 기본 서비스 범위는 TourAPI 330곳, Foodservice 5,975곳, 주차장 176곳이다.
+- 다음 단계: 미수집 상세정보 보강과 새 공통 JSON-LD를 사용하는 후속 시각화다. 장기 계획은 [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)을 참고한다.
 - 남은 데이터 공백: 무장애 상세 45곳, 반려동물 상세 216곳은 API로 받아야 한다(`data/review/detail_collection_targets.csv`).
-- **웹 UI만 실행하려면** [9장](#9-웹-uiui-v0)으로 바로 간다. Node.js와 Python만 있으면 되고 API 키나 Python 패키지 설치는 필요 없다.
+- **웹 UI만 실행하려면** [9장](#9-웹-uiui-v0)으로 바로 간다. 생성에 필요한 Python 패키지는 위의 requirements 설치 명령으로 준비한다. API 키는 필수가 아니다.
 
 ---
 
@@ -182,14 +209,14 @@ python -I -X utf8 scripts/xml/check_xml.py       # X01~X20 → logs/s3a_xml/
 
 기대 결과는 세 명령 모두 종료코드 0이다. 다시 만든 XML·CSV·HTML은 커밋된 파일과 바이트 단위로 같고, 내보낸 CSV 2개는 `data/contract/`의 같은 이름 파일과 바이트가 같다. 검사는 PASS 20·FAIL 0이며, 일부러 망가뜨린 XML 26가지를 DTD·XSD·의미 검사가 설계대로 막는지도 본다. DTD·XSD 검증에는 `lxml`이 필요하다(`requirements.txt`).
 
-**JSON-LD 표현·RDF 해석 검증(S3-B)**: 공식 계약을 공통 `@context` 하나(`data/jsonld/jdt_context.jsonld`)로 JSON-LD로 만들고, rdflib로 RDF로 해석해 계약·XML과 대조한다. 문서의 `@id`는 계약 IRI에서 `{BASE}/`를 뗀 상대 IRI라서, RDF로 읽을 때 `BASE + "/"`를 처리 기준 IRI로 줘야 한다(`scripts/jsonld/jdt_jsonld.py`의 `to_graph`). 설계는 `docs/structure_validation.md` 7~8장에 있다.
+**현재 RDF·JSON-LD 생성**: 공식 정제/계약 입력과 최신 매핑어휘표로 RDF 그래프를 만든 뒤 JSON-LD와 Turtle로 직렬화한다. JSON-LD에는 승인된 `@base`와 공통 context를 내장한다. 허가일·허가번호·분류·자료형·원천값을 전수 대조하며, 클래스·상태·출처는 `kogdt` IRI를 사용한다. `docs/structure_validation.md`의 S3-B 장은 이전 임시 어휘 단계의 이력이다.
 
 ```powershell
 python -I -X utf8 scripts/jsonld/build_jsonld.py   # data/entities-draft.json, data/entities.json, data/jsonld/manifest.json
-python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld/ (약 2분, 최대 작업 메모리 약 1.2GB)
+python -I -X utf8 scripts/jsonld/check_jsonld.py   # 현재 매핑/원천/해시 검사 → logs/rdf_migration/validation.json
 ```
 
-기대 결과는 두 명령 모두 종료코드 0이다. 다시 만든 JSON-LD는 커밋된 파일과 바이트 단위로 같고, 전체 문서는 438,477트리플로 해석된다. 검사는 PASS 23·FAIL 0이며, 일부러 망가뜨린 문서·context 31가지를 기대한 검출기가 막는지도 본다. 관측 없는 조건 판정 181,053건은 RDF 진술이 아니라 계약 규칙으로 계산하는 값이다. RDF 해석에는 `rdflib`가 필요하다(`requirements.txt`).
+기대 결과는 두 명령 모두 종료코드 0이다. 생성기는 JSON-LD 재해석 후 RDF 그래프가 같은지 확인하고 저장한다. 현재 건수·검사·적용/보류 매핑은 `data/jsonld/manifest.json`에서 확인한다. 과거의 438,477트리플·J01~J23 로그는 이전 계약 그래프의 기록이다. 관측 없는 조건 판정은 계속 계약 규칙으로 계산하며 임의의 실제 관측으로 만들지 않는다.
 
 ---
 
@@ -197,7 +224,7 @@ python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld
 
 강의 산출물 번호(P0~P13)와 개발 우선순위는 다른 체계다. 개발 작업 순서와 우선순위는 [개발 로드맵](docs/planning/development_roadmap_2026-11-02.md)을 따른다.
 
-| 산출물 | 내용 | 상태(2026-11-05) |
+| 산출물 | 내용 | 상태(2026-12-01 갱신) |
 |---|---|---|
 | P0 | 실행 환경 | `requirements.txt`, 이 README, 보안 훅 마련. 새 클론·새 가상환경 재현 확인 |
 | P1 | 저장소 | 작업 브랜치(`s0-stabilization` → `s1a-gunsan-scope` → `s2a-data-contract` → `s2b1-contract-materialization` → `s2b2-legacy-migration` → `s3a-xml-structure` → `s3b-jsonld`)에 보존. 원격 푸시는 키 교체 후 |
@@ -207,8 +234,8 @@ python -I -X utf8 scripts/jsonld/check_jsonld.py   # J01~J23 → logs/s3b_jsonld
 | P5 | EDA·개체 관계 후보 | 공식 장소 마스터 `data/contract/places.csv`(미승인 병합 0)와 계약 산출물: 정확 ID 연결 186(현재 원천 기준), 동일성 후보 47(모두 미확정)·후보 없음 4·평가 안 함 74, 주차장 근접 8,499. 구형 `canonical_places.csv`는 감사용 LEGACY. EDA는 정제 품질 차트뿐 |
 | P6 | 대시보드 | 미구현 |
 | P7 | XML·HTML·JSON-LD | XML·DTD·XSD 구현과 검증, XML → CSV·HTML 변환(S3-A). JSON-LD 초안(16곳)·전체(6,481곳)와 RDF 해석 검증(S3-B) |
-| P8 | 온톨로지 | 미구현 |
-| P9 | RDF 그래프·중간발표 | 미구현 |
+| P8 | 온톨로지 | 매핑어휘표 기반 클래스·속성 정의 `data/rdf/kogdt_ontology.ttl`. 전역 Place 상속은 보류 유지 |
+| P9 | RDF 그래프·중간발표 | RDF 인스턴스 `data/rdf/gdt.ttl`, 공통 JSON-LD `data/entities.json` 생성·검증. 발표물은 별도 |
 | P10 | SPARQL | 미구현 |
 | P11 | 그래프 ML | 미구현 |
 | P12 | 그래프 병합·추론·GraphRAG | 미구현 |

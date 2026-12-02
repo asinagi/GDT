@@ -1,78 +1,212 @@
 {
   "@context": {
     "@version": 1.1,
-    "@protected": true,
-    "jdt": "urn:jdt:vocab#",
     "schema": "https://schema.org/",
     "prov": "http://www.w3.org/ns/prov#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "Place": "jdt:Place",
-    "SourceRecord": "jdt:SourceRecord",
-    "AdminArea": "jdt:AdminArea",
+    "Place": "kogdt:Place",
+    "SourceRecord": "kogdt:SourceRecord",
+    "AdminArea": "kogdt:AdminArea",
     "Concept": "skos:Concept",
-    "ConditionAssertion": "jdt:ConditionAssertion",
-    "MatchCandidate": "jdt:MatchCandidate",
-    "SpatialRelation": "jdt:SpatialRelation",
+    "ConditionAssertion": "kogdt:ConditionAssertion",
+    "MatchCandidate": "kogdt:MatchCandidate",
+    "SpatialRelation": "kogdt:SpatialRelation",
     "Activity": "prov:Activity",
     "identifier": "dcterms:identifier",
-    "name": {"@id": "schema:name", "@language": "ko"},
-    "wasDerivedFrom": {"@id": "prov:wasDerivedFrom", "@type": "@id", "@container": "@set"},
-    "wasGeneratedBy": {"@id": "prov:wasGeneratedBy", "@type": "@id"},
-    "placeStatus": "jdt:placeStatus",
-    "anchorSourceRecord": {"@id": "jdt:anchorSourceRecord", "@type": "@id"},
-    "hasSourceRecord": {"@id": "jdt:hasSourceRecord", "@type": "@id", "@container": "@set"},
-    "category": {"@id": "jdt:category", "@type": "@id"},
-    "inAdminArea": {"@id": "jdt:inAdminArea", "@type": "@id"},
-    "address": {"@id": "schema:address", "@language": "ko"},
-    "latitude": {"@id": "schema:latitude", "@type": "xsd:decimal"},
-    "longitude": {"@id": "schema:longitude", "@type": "xsd:decimal"},
-    "crsStatus": "jdt:crsStatus",
-    "routable": {"@id": "jdt:routable", "@type": "xsd:boolean"},
-    "hasCondition": {"@id": "jdt:hasCondition", "@type": "@id", "@container": "@set"},
-    "sourceSystem": "jdt:sourceSystem",
-    "sourceId": "jdt:sourceId",
-    "sourceNaturalId": "jdt:sourceNaturalId",
-    "datasetId": "jdt:datasetId",
-    "cleanFile": "jdt:cleanFile",
-    "cleanRowId": "jdt:cleanRowId",
-    "cleanRowSha1": "jdt:cleanRowSha1",
-    "lifecycle": "jdt:lifecycle",
-    "adminLevel": "jdt:adminLevel",
-    "prefLabel": {"@id": "skos:prefLabel", "@language": "ko"},
+    "name": {
+      "@id": "schema:name",
+      "@language": "ko"
+    },
+    "wasDerivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "wasGeneratedBy": {
+      "@id": "prov:wasGeneratedBy",
+      "@type": "@id"
+    },
+    "placeStatus": {
+      "@id": "kogdt:placeStatus",
+      "@type": "@id"
+    },
+    "anchorSourceRecord": {
+      "@id": "kogdt:anchorSourceRecord",
+      "@type": "@id"
+    },
+    "hasSourceRecord": {
+      "@id": "kogdt:hasSourceRecord",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "category": {
+      "@id": "kogdt:category",
+      "@type": "@id"
+    },
+    "inAdminArea": {
+      "@id": "kogdt:inAdminArea",
+      "@type": "@id"
+    },
+    "address": {
+      "@id": "schema:address",
+      "@language": "ko"
+    },
+    "latitude": {
+      "@id": "schema:latitude",
+      "@type": "xsd:decimal"
+    },
+    "longitude": {
+      "@id": "schema:longitude",
+      "@type": "xsd:decimal"
+    },
+    "crsStatus": {
+      "@id": "kogdt:crsStatus",
+      "@type": "@id"
+    },
+    "hasCondition": {
+      "@id": "kogdt:hasCondition",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "sourceId": "kogdt:sourceId",
+    "sourceNaturalId": "kogdt:sourceNaturalId",
+    "cleanRowId": "kogdt:cleanRowId",
+    "cleanRowSha1": "kogdt:cleanRowSha1",
+    "lifecycle": {
+      "@id": "kogdt:lifecycle",
+      "@type": "@id"
+    },
+    "adminLevel": {
+      "@id": "kogdt:adminLevel",
+      "@type": "@id"
+    },
+    "prefLabel": {
+      "@id": "skos:prefLabel",
+      "@language": "ko"
+    },
     "notation": "skos:notation",
-    "conditionType": "jdt:conditionType",
-    "conditionStatus": "jdt:conditionStatus",
-    "reasonCode": "jdt:reasonCode",
-    "qualifier": "jdt:qualifier",
-    "conflict": "jdt:conflict",
-    "resolutionRule": "jdt:resolutionRule",
-    "observationCount": {"@id": "jdt:observationCount", "@type": "xsd:integer"},
-    "observationId": {"@id": "jdt:observationId", "@container": "@set"},
-    "candidateLeft": {"@id": "jdt:candidateLeft", "@type": "@id"},
-    "candidateRight": {"@id": "jdt:candidateRight", "@type": "@id"},
-    "relationKind": "jdt:relationKind",
-    "matchBasis": "jdt:matchBasis",
-    "confidenceGrade": "jdt:confidenceGrade",
-    "ambiguous": {"@id": "jdt:ambiguous", "@type": "xsd:boolean"},
-    "identityDecision": "jdt:identityDecision",
-    "decisionSource": "jdt:decisionSource",
-    "reviewState": "jdt:reviewState",
-    "reviewer": "jdt:reviewer",
-    "reviewedAt": "jdt:reviewedAt",
-    "distanceM": {"@id": "jdt:distanceM", "@type": "xsd:decimal"},
-    "nameSimilarity": {"@id": "jdt:nameSimilarity", "@type": "xsd:decimal"},
-    "addressSimilarity": {"@id": "jdt:addressSimilarity", "@type": "xsd:decimal"},
-    "relationSubject": {"@id": "jdt:relationSubject", "@type": "@id"},
-    "relationObject": {"@id": "jdt:relationObject", "@type": "@id"},
-    "relationType": "jdt:relationType",
-    "relationStatus": "jdt:relationStatus",
-    "rank": {"@id": "jdt:rank", "@type": "xsd:integer"},
-    "radiusM": {"@id": "jdt:radiusM", "@type": "xsd:integer"},
-    "evidence": {"@id": "jdt:evidence", "@language": "ko"},
-    "distanceMethod": {"@id": "jdt:distanceMethod", "@language": "ko"},
-    "producer": "jdt:producer",
-    "sourceFile": "jdt:sourceFile"
+    "conditionType": {
+      "@id": "kogdt:conditionType",
+      "@type": "@id"
+    },
+    "conditionStatus": {
+      "@id": "kogdt:conditionStatus",
+      "@type": "@id"
+    },
+    "reasonCode": {
+      "@id": "kogdt:reasonCode",
+      "@type": "@id"
+    },
+    "qualifier": {
+      "@id": "kogdt:qualifier",
+      "@type": "@id"
+    },
+    "conflict": {
+      "@id": "kogdt:conflict",
+      "@type": "@id"
+    },
+    "resolutionRule": {
+      "@id": "kogdt:resolutionRule",
+      "@type": "@id"
+    },
+    "observationCount": {
+      "@id": "kogdt:observationCount",
+      "@type": "xsd:integer"
+    },
+    "observationId": {
+      "@id": "kogdt:observationId",
+      "@container": "@set"
+    },
+    "candidateLeft": {
+      "@id": "kogdt:candidateLeft",
+      "@type": "@id"
+    },
+    "candidateRight": {
+      "@id": "kogdt:candidateRight",
+      "@type": "@id"
+    },
+    "relationKind": {
+      "@id": "kogdt:relationKind",
+      "@type": "@id"
+    },
+    "matchBasis": {
+      "@id": "kogdt:matchBasis",
+      "@type": "@id"
+    },
+    "confidenceGrade": {
+      "@id": "kogdt:confidenceGrade",
+      "@type": "@id"
+    },
+    "ambiguous": {
+      "@id": "kogdt:ambiguous",
+      "@type": "xsd:boolean"
+    },
+    "identityDecision": {
+      "@id": "kogdt:identityDecision",
+      "@type": "@id"
+    },
+    "decisionSource": {
+      "@id": "kogdt:decisionSource",
+      "@type": "@id"
+    },
+    "reviewState": {
+      "@id": "kogdt:reviewState",
+      "@type": "@id"
+    },
+    "distanceM": {
+      "@id": "kogdt:distanceM",
+      "@type": "xsd:decimal"
+    },
+    "nameSimilarity": {
+      "@id": "kogdt:nameSimilarity",
+      "@type": "xsd:decimal"
+    },
+    "addressSimilarity": {
+      "@id": "kogdt:addressSimilarity",
+      "@type": "xsd:decimal"
+    },
+    "relationSubject": {
+      "@id": "kogdt:relationSubject",
+      "@type": "@id"
+    },
+    "relationObject": {
+      "@id": "kogdt:relationObject",
+      "@type": "@id"
+    },
+    "relationType": {
+      "@id": "kogdt:relationType",
+      "@type": "@id"
+    },
+    "relationStatus": {
+      "@id": "kogdt:relationStatus",
+      "@type": "@id"
+    },
+    "rank": {
+      "@id": "kogdt:rank",
+      "@type": "xsd:integer"
+    },
+    "radiusM": {
+      "@id": "kogdt:radiusM",
+      "@type": "xsd:integer"
+    },
+    "evidence": {
+      "@id": "kogdt:evidence",
+      "@language": "ko"
+    },
+    "distanceMethod": {
+      "@id": "kogdt:distanceMethod",
+      "@language": "ko"
+    },
+    "@base": "https://knowledgemap.kr/kogdt/",
+    "kogdt": "https://knowledgemap.kr/kogdt/def/",
+    "koad": "http://vocab.datahub.kr/def/administrative-division/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "licenseDate": {
+      "@id": "kogdt:licenseDate",
+      "@type": "xsd:date"
+    }
   }
 }

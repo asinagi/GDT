@@ -11,12 +11,10 @@ const OUT = join(ROOT, 'data', 'export', 'course', 'v1', 'festivals.json'); // p
 const SCRIPT = join(ROOT, 'scripts', 'course', 'recommender.py');
 const INPUTS = [
   SCRIPT,
-  'data/clean/tour_spots.csv',
-  'data/clean/accessibility.csv',
-  'data/clean/pet_tour.csv',
-  'data/clean/parking.csv',
-  'data/disabled_restaurant_gunsan.csv',
-  'data/festivals/gunsan_festivals.csv',
+  'scripts/course/graph_places.py',
+  'scripts/jsonld/graph_data.py',
+  'data/entities.json',
+  'data/jsonld/manifest.json',
   'data/export/ui/v0/full/places-index.json', // 장소 찾기 화면 id 연결(ui-data.mjs가 먼저 만든다)
 ].map((p) => (p.startsWith(ROOT) ? p : join(ROOT, p)));
 

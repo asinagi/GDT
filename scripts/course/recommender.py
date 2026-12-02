@@ -1,11 +1,8 @@
 """군산 맞춤형 코스 추천: 장소 점수(의도·무장애·주차) + 동선으로 경로 1~3을 만든다.
 
-표준 라이브러리만 쓴다(웹 UI 도구와 같은 조건). 입력:
-  data/clean/tour_spots.csv        관광정보 장소(관광지·문화시설·레저·쇼핑·음식점 등)
-  data/clean/accessibility.csv     무장애 상세(content_id로 tour_spots와 연결)
-  data/clean/pet_tour.csv          반려동물 동반 정보(content_id)
-  data/clean/parking.csv           공영주차장(장애인 주차 Y/N 포함)
-  data/disabled_restaurant_gunsan.csv  무장애 음식점 243곳(컬럼 이름이 다르다: faclNm·faclLat …)
+표준 라이브러리만 쓴다. 실행 시 사실 입력은 data/entities.json 한 파일이다.
+graph_places.py가 매핑어휘표 RDF의 장소·주차장·조건·축제를 기존 추천 모델로 읽는다.
+CSV는 scripts/jsonld/mapping_graph.py의 생성 입력이며 추천 런타임에서 읽지 않는다.
 
 컬럼이 없거나 값이 비어 있거나 'Y'·'있음'·'경사로' 같은 문자열이 섞여 있어도 점수는 0~1 범위로 안전하게 계산한다.
 
@@ -19,6 +16,7 @@ import json
 import math
 import os
 import re
+import sys
 import urllib.request
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -26,6 +24,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data"
 
 # ─────────────────────────── 안전한 파싱 ───────────────────────────
@@ -217,64 +216,9 @@ _JUNK_NAME = re.compile(r"(근린생활|근,생|약품|약국|의원|병원|^GS2
 
 @lru_cache(maxsize=1)
 def load_places() -> tuple[tuple[Place, ...], tuple[ParkingLot, ...]]:
-    """모든 원천을 읽어 장소·주차장 목록을 만든다(한 번만 읽고 기억한다)."""
-    acc_rows = {first_of(r, "content_id", "contentid", "source_id"): r for r in read_csv(DATA / "clean" / "accessibility.csv")}
-    pet_rows = {first_of(r, "content_id", "contentid"): r for r in read_csv(DATA / "clean" / "pet_tour.csv")}
-    skip_cats = {"숙박", "여행코스", "행사/공연"}
-
-    places: dict[str, Place] = {}
-    for r in read_csv(DATA / "clean" / "tour_spots.csv"):
-        if clean_str(r.get("k1_in_gunsan")).upper() == "N":
-            continue
-        lat, lng = to_float(first_of(r, "lat", "latitude", "mapy")), to_float(first_of(r, "lng", "longitude", "mapx"))
-        if not valid_coord(lat, lng):
-            continue
-        cat = first_of(r, "k5_skos_label_ko", "category") or "기타"
-        if cat in skip_cats:
-            continue
-        pid = first_of(r, "content_id", "contentid")
-        p = Place(
-            id=f"tour:{pid}", name=first_of(r, "name", "title"), kind=KIND_FOOD if cat == "음식점" else KIND_SPOT,
-            category=cat, lat=lat, lng=lng, addr=first_of(r, "addr", "address"),
-            lcls=first_of(r, "lclsSystm3", "lclsSystm2", "cat3"), source="TourAPI",
-        )
-        if pid in acc_rows:
-            p.acc_score, p.acc_tags, p.acc_has_data, p.acc_parking = score_accessibility(acc_rows[pid])
-        if pid in pet_rows:
-            pr = pet_rows[pid]
-            p.pet = to_bool(pr.get("pet_allowed")) or (True if "동반가능" in clean_str(pr.get("acmpy_type")).replace(" ", "") else None)
-        places[p.id] = p
-
-    # 무장애 음식점(컬럼 체계가 다르다). 영업 중인 곳만.
-    for r in read_csv(DATA / "disabled_restaurant_gunsan.csv"):
-        status = first_of(r, "salStaNm", "salStaDivCd")
-        if status and to_bool(status) is False or "폐업" in status:
-            continue
-        lat, lng = to_float(first_of(r, "faclLat", "lat")), to_float(first_of(r, "faclLng", "lng"))
-        if not valid_coord(lat, lng):
-            continue
-        name = first_of(r, "faclNm", "name")
-        if not name or _JUNK_NAME.search(name):
-            continue
-        pid = first_of(r, "faclInfId", "wfcltId")
-        places[f"bf:{pid}"] = Place(
-            id=f"bf:{pid}", name=name, kind=KIND_FOOD, category="음식점",
-            lat=lat, lng=lng, addr=first_of(r, "lcMnad", "addr"),
-            # 무장애 편의시설 조사 대상 음식점: 항목 상세는 없지만 기본 점수를 준다.
-            acc_score=0.55, acc_tags=["무장애 음식점"], acc_has_data=True, source="무장애 음식점",
-        )
-
-    lots: list[ParkingLot] = []
-    for r in read_csv(DATA / "clean" / "parking.csv"):
-        lat, lng = to_float(first_of(r, "lat", "latitude")), to_float(first_of(r, "lng", "longitude"))
-        if not valid_coord(lat, lng):
-            continue
-        lots.append(ParkingLot(
-            id=first_of(r, "content_id", "source_id"), name=first_of(r, "name"), lat=lat, lng=lng,
-            disabled=to_bool(first_of(r, "disabled_parking", "장애인전용주차구역")), capacity=to_float(r.get("capacity")),
-        ))
-    _link_ui_ids(places.values())
-    return tuple(places.values()), tuple(lots)
+    """추천의 사실 입력은 매핑어휘표로 만든 data/entities.json 하나다."""
+    from scripts.course.graph_places import load_models
+    return load_models(Place, ParkingLot)
 
 
 # ─────────────────────────── 장소 찾기 화면과 연결 ───────────────────────────
@@ -869,29 +813,8 @@ def _iso_date(v: Any) -> str:
 
 
 def export_festivals() -> dict[str, Any]:
-    tour = {first_of(r, "content_id"): r for r in read_csv(DATA / "clean" / "tour_spots.csv")}
-    _, lots = load_places()
-    out = []
-    for r in read_csv(FESTIVAL_CSV):
-        cid = first_of(r, "content_id")
-        src = tour.get(cid, {})
-        lat = to_float(first_of(r, "lat")) or to_float(first_of(src, "lat"))
-        lng = to_float(first_of(r, "lng")) or to_float(first_of(src, "lng"))
-        if not valid_coord(lat, lng):
-            continue  # 좌표 없는 축제는 경로에 넣을 수 없다
-        name = first_of(r, "name") or first_of(src, "name")
-        place = Place(id=f"fest:{first_of(r, 'id') or cid}", name=name, kind="festival", category="축제", lat=lat, lng=lng,
-                      addr=first_of(src, "addr"))
-        _, _, pinfo = score_parking(place, lots)
-        out.append({
-            "id": place.id, "content_id": cid, "name": name, "emoji": first_of(r, "emoji") or "🎉",
-            "start": _iso_date(r.get("start")), "end": _iso_date(r.get("end")) or _iso_date(r.get("start")),
-            "venue": first_of(r, "venue"), "addr": place.addr, "desc": first_of(r, "desc"),
-            "lat": lat, "lng": lng, "parking": pinfo,
-            "place_id": f"P-tourapi-{cid}" if f"P-tourapi-{cid}" in _ui_places()[0] else "",
-        })
-    return {"schema": "jdt-festivals-v1", "stay_minutes": FESTIVAL_STAY_MIN,
-            "detour": CAR["detour"], "speed_kmh": CAR["speed_kmh"], "festivals": out}
+    from scripts.course.graph_places import festivals
+    return festivals()
 
 
 def main() -> None:

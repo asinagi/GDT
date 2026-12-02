@@ -1,12 +1,12 @@
 """
 scripts/ui/build_ui_data.py
 ---------------------------
-UI-V0 화면 데이터 생성기. 공식 계약 산출물(data/contract/)을 계약 로더(scripts/contract/contract_data.py)로 읽어
+UI-V0 화면 데이터 생성기. 사실은 data/entities.json에서 읽고, 계약/정제본은 검토 이력과 원문 근거로 읽어
 브라우저가 그대로 쓰는 정적 JSON을 data/export/ui/v0/full/(6,481곳)과 data/export/ui/v0/sample/(XML·JSON-LD 표본 16곳)에 만든다.
 화면 데이터 모양은 docs/ui_design/jdt-ui-handoff.md 1~4장을 따른다.
 
 원칙
-  - 장소·원천·관계·조건은 공식 표에서만 가져온다. 로더 검사(계약 버전·매니페스트 해시·기본키·참조)에 실패하면 아무것도 만들지 않는다.
+  - 장소·원천·관계·조건은 매핑어휘표 기준 canonical RDF에서 가져온다. RDF/계약 무결성 검사에 실패하면 만들지 않는다.
   - 정제본 속성(사진 주소·정보 수정일·주소 종류·주차장·음식점 속성·반려동물 안내)은 source_records의 정제 파일·행 ID로 찾되,
     정제 파일의 입력 해시(계약 매니페스트 sha256_lf)와 행 해시(clean_row_sha1)가 맞을 때만 붙인다(핸드오프 2.2).
   - 사진 이용 조건(공공누리 유형)은 정제본에 없어 정규화본에서 군산 범위로 추출한 파일의 copyright_type(원천 cpyrhtDivCd)으로 확인한다.
@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.contract import contract_data as CD  # noqa: E402
 from scripts.contract import jdt_contract as C  # noqa: E402
+from scripts.jsonld import graph_data as GD  # noqa: E402
 
 SCHEMA = "jdt-ui-v0"
 SCHEMA_VERSION = "0.1.0"
@@ -70,7 +71,7 @@ CHECK_LOGS = [
      "py -I -X utf8 scripts/contract/check_materialization.py"),
     ("p4", "P4 정제 검증", "logs/wk05_validation.csv", "py -I -X utf8 scripts/clean/09_validate.py"),
     ("xml", "XML 구조 검사(S3-A)", "logs/s3a_xml/xml_check.csv", "py -I -X utf8 scripts/xml/check_xml.py"),
-    ("jsonld", "JSON-LD 검사(S3-B)", "logs/s3b_jsonld/jsonld_check.csv", "py -I -X utf8 scripts/jsonld/check_jsonld.py"),
+    ("legacy-jsonld", "이전 S3-B 검사 기록(현재 매핑 검증과 구분)", "logs/s3b_jsonld/jsonld_check.csv", "이전 계약 그래프 검사 기록"),
 ]
 # 품질 화면의 "보유율"과 "공식 검증률"(UI 초안 6.3: 다른 열로 둔다). 지표 이름은 logs/wk05_k_metrics.csv 그대로.
 K_METRIC_PAIRS = {
@@ -112,12 +113,12 @@ HOME_STATUS_EXAMPLES = [  # (상태, 장소, 조건) — 블루프린트 6.1 3�
 # 데이터 영역 기능 등록부(핸드오프 10장 FeatureEntry). 메뉴와 라우팅은 이 표만 읽는다.
 PLANNED_FEATURES = [
     {"id": "graph", "route": "/data/graph", "label": "지식그래프", "stage": "S5",
-     "purpose": "장소·원천 레코드·조건 판정·관계를 RDF 그래프로 만들어 연결을 따라가며 보게 됩니다.",
-     "needs": ["P8 온톨로지(jdt: 어휘 확정)", "P9 RDF 인스턴스(Turtle)", "SHACL 형상", "IRI 기준 주소({BASE}) 결정"],
+     "purpose": "공통 JSON-LD에 저장된 장소·원천 레코드·조건 판정·관계를 시각화해 연결을 따라가며 보게 됩니다.",
+     "needs": ["공통 JSON-LD를 사용하는 시각화 페이지", "SHACL 형상 검증"],
      "questions": ["무장애 정보가 있는 관광지 중 300m 안 공영주차장 후보가 있는 곳"]},
     {"id": "sparql", "route": "/data/sparql", "label": "SPARQL", "stage": "S5",
      "purpose": "역량 질문을 SPARQL 질의로 묻고 결과를 원천 레코드와 함께 보게 됩니다.",
-     "needs": ["P9 RDF 인스턴스(Turtle)", "SPARQL 질의 실행 환경", "역량 질문 질의 목록"],
+     "needs": ["SPARQL 질의 실행 환경", "역량 질문 질의 목록"],
      "questions": ["무장애 정보가 있는 관광지 중 300m 안 공영주차장 후보가 있는 곳",
                    "반려동물 동반 가능 장소에서 가까운 음식점"]},
     {"id": "reasoning", "route": "/data/reasoning", "label": "추론·질의응답", "stage": "S6",
@@ -179,7 +180,7 @@ def git_head() -> dict:
 # ───────────────────────── 입력 읽기 ─────────────────────────
 def load_context() -> dict:
     """계약 로더로 공식 표를 읽고 보조 입력의 해시·참조를 확인한다."""
-    data = CD.load()  # 버전·매니페스트 해시·기본키·정렬·참조 검사. 실패하면 ContractDataError
+    data = GD.contract_view(CD.load())  # 사실은 canonical RDF; 계약 CSV는 검토 이력·원문 근거
     manifest = CD.read_manifest()
     need(manifest.get("contract_version") == C.CONTRACT_VERSION, "계약 버전 불일치")
     ctx = {"data": data, "manifest": manifest, "contract_manifest_sha256": sha256_file(C.CONTRACT_MANIFEST)}
@@ -202,7 +203,8 @@ def load_context() -> dict:
     for sr in data["source_records"]:
         row = clean[sr["clean_file"]].get(sr["clean_row_id"])
         need(row is not None and row_sha1(row) == sr["clean_row_sha1"], f"정제본 행 해시 불일치: {sr['source_record_key']}")
-        rec_rows[sr["source_record_key"]] = row
+        record_iri = GD.load().base + "source/" + sr["source_record_key"].replace(":", "/", 1)
+        rec_rows[sr["source_record_key"]] = GD.load().clean_overlay(record_iri, row)
     ctx["rec_rows"] = rec_rows
 
     # 데이터셋 카탈로그(핸드오프 1.1)
@@ -270,6 +272,13 @@ def load_context() -> dict:
     for rel in (XML_SAMPLE, XML_FULL, XML_XSD, XML_DTD):
         need(xml_out.get(rel) == sha256_file(rel), f"XML 산출물 해시가 매니페스트와 다름: {rel}")
     jm = json.loads((ROOT / JSONLD_MANIFEST).read_text(encoding="utf-8"))
+    mapping_validation = jm.get("validation", {})
+    need(jm.get("schema") == "gdt-mapping-rdf-v1" and not mapping_validation.get("errors", ["missing"]),
+         "매핑어휘표 RDF 생성 검증이 통과하지 않음")
+    ctx["check_logs"].append({"id": "jsonld", "title": "현재 매핑어휘표 RDF 생성 검증", "path": JSONLD_MANIFEST,
+                             "sha256": sha256_file(JSONLD_MANIFEST), "command": "py -3.12 -I -X utf8 scripts/jsonld/check_jsonld.py",
+                             "rows": [{"check_id": "MAP01", "item": "원천·매핑·IRI·자료형 전수 대조", "result": "PASS",
+                                       "detail": json.dumps(mapping_validation, ensure_ascii=False)}]})
     need(jm["inputs"][0]["sha256"] == ctx["contract_manifest_sha256"], "JSON-LD 매니페스트의 계약 해시가 현재 계약과 다름")
     jl_out = {o["path"]: o["sha256"] for o in jm["outputs"]}
     for rel in (JSONLD_SAMPLE, JSONLD_FULL):
@@ -277,7 +286,10 @@ def load_context() -> dict:
     ctx["xml_manifest"], ctx["jsonld_manifest"] = xm, jm
     for rel, role in ((XML_MANIFEST, "XML 매니페스트(S3-A)"), (XML_SAMPLE, "XML 표본 16곳(표현 비교)"),
                       (XML_XSD, "XML 스키마(XSD)"), (XML_DTD, "XML 스키마(DTD)"), (JSONLD_MANIFEST, "JSON-LD 매니페스트(S3-B)"),
-                      (JSONLD_SAMPLE, "JSON-LD 표본 16곳(표현 비교)"), (JSONLD_CONTEXT, "JSON-LD context 원본")):
+                      (JSONLD_SAMPLE, "매핑어휘표 JSON-LD 표본 16곳(표현 비교)"), (JSONLD_CONTEXT, "JSON-LD context 원본"),
+                      (JSONLD_FULL, "프로젝트 공통 사실 원본: 매핑어휘표 기준 JSON-LD"),
+                      ("data/jsonld/namespace_config.json", "사용자 승인 네임스페이스 설정"),
+                      ("docs/data_design/GDT_매핑어휘표.xlsx", "기준 매핑어휘표")):
         inputs.append({"path": rel, "sha256": sha256_file(rel), "role": role})
     ctx["inputs"] = inputs
 
@@ -666,6 +678,11 @@ def json_key_span(lines, span, key, indent):
 
 
 def load_format_sources(ctx):
+    from scripts.ui.mapped_formats import load_sources
+    return load_sources(ctx)
+
+
+def legacy_load_format_sources(ctx):
     """XML·JSON-LD 표본을 읽고 장소마다 원본 줄 조각과 필드 대응표를 만든다."""
     from lxml import etree  # requirements.txt: lxml==6.1.3
 
@@ -987,7 +1004,7 @@ def build_dataset(ctx, dataset):
                                "logs": [{"check_id": r["check_id"], "result": r["result"], "item": r["item"], "detail": r["detail"],
                                          "log": lg["path"]}
                                         for lg in ctx["check_logs"] for r in lg["rows"]
-                                        if (lg["id"], r["check_id"]) in (("xml", "X03"), ("jsonld", "J20"))]}}
+                                        if (lg["id"], r["check_id"]) in (("xml", "X03"), ("jsonld", "MAP01"))]}}
     for pid in fmt_ids:
         files[f"formats/{pid}.json"] = {"schema": SCHEMA, "place_id": pid, "name": ctx["places_by_id"][pid]["name"],
                                         "xml": fs["fragments"][pid]["xml"], "jsonld": fs["fragments"][pid]["jsonld"],
@@ -1062,7 +1079,7 @@ def build_dataset(ctx, dataset):
                                                         for det in details.values()).items()))},
         "inputs": ctx["inputs"],
         "notes": [
-            "장소·조건·관계는 data/contract/의 공식 표를 계약 로더로 읽어 만든다. 판정 상태는 바꾸지 않는다.",
+            "장소·조건·관계의 사실 원본은 data/entities.json(매핑어휘표 RDF)이다. 계약·정제 CSV는 원문 근거와 검토 이력으로만 사용한다.",
             "derived=default는 관측이 없어 계약의 기본 규칙(resolution_rule=NO_OBSERVATION)으로 정한 판정이다.",
             "무장애 요약(summary)은 화면 표시용이다. 계약 판정은 항목별 ACCESSIBILITY.<항목>이다.",
             "사진은 https 주소이고 공공누리 유형(Type1·Type3)이 확인된 것만 보낸다. 나머지는 image=null, image_status에 사유.",

@@ -40,6 +40,7 @@ data/raw/accessibility/details/
 
 # UI-V0 화면 데이터: py -I -X utf8 scripts/ui/build_ui_data.py로 다시 만든다(같은 입력이면 같은 바이트).
 data/export/ui/
+data/export/graph/
 # 코스 추천 정적 데이터: py -I -X utf8 scripts/course/recommender.py --export로 다시 만든다(web predev·prebuild가 자동 실행).
 data/export/course/
 # UI-V0 웹 앱의 의존성·빌드·시험 결과

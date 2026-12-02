@@ -20,7 +20,7 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = join(ROOT, 'data', 'export', 'ui', 'v0');
 const STAMP = fileURLToPath(new URL('../node_modules/.cache/jdt-ui-data.json', import.meta.url));
 const GENERATOR = 'scripts/ui/build_ui_data.py';
-const GENERATOR_SOURCES = [GENERATOR, 'scripts/contract/contract_data.py', 'scripts/contract/jdt_contract.py'];
+const GENERATOR_SOURCES = [GENERATOR, 'scripts/ui/mapped_formats.py', 'scripts/jsonld/graph_data.py', 'scripts/contract/contract_data.py', 'scripts/contract/jdt_contract.py'];
 const DATASETS = ['full', 'sample'];
 const REQUIRED = ['meta.json', 'places-index.json', 'home.json'];
 const PY_MIN = [3, 10];
@@ -35,6 +35,7 @@ const fail = (msg) => {
 function sha256Lf(rel) {
   const p = join(ROOT, rel);
   if (!existsSync(p)) return 'MISSING';
+  if (rel.endsWith('.xlsx')) return createHash('sha256').update(readFileSync(p)).digest('hex');
   const text = readFileSync(p).toString('latin1').replaceAll('\r\n', '\n');
   return createHash('sha256').update(Buffer.from(text, 'latin1')).digest('hex');
 }
