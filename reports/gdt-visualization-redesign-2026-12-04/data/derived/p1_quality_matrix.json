@@ -1,0 +1,91 @@
+[
+ {
+  "src": "tourapi",
+  "label": "TourAPI",
+  "places": 330,
+  "records": 330,
+  "lanes": {
+   "PASS": 3303,
+   "PARTIAL": 330,
+   "EMPTY": 327
+  },
+  "wbRows": 19,
+  "wbUnverified": 8,
+  "crs": {
+   "declared_wgs84": 330
+  }
+ },
+ {
+  "src": "accessibility",
+  "label": "무장애(Accessibility)",
+  "places": 0,
+  "records": 72,
+  "lanes": {
+   "PASS": 216
+  },
+  "wbRows": 10,
+  "wbUnverified": 8,
+  "crs": {}
+ },
+ {
+  "src": "pettour",
+  "label": "반려동물(PetTour)",
+  "places": 0,
+  "records": 114,
+  "lanes": {
+   "EMPTY": 112,
+   "PASS": 2
+  },
+  "wbRows": 6,
+  "wbUnverified": 5,
+  "crs": {}
+ },
+ {
+  "src": "foodservice",
+  "label": "식품접객업(Foodservice)",
+  "places": 5975,
+  "records": 11950,
+  "lanes": {
+   "PASS": 53751,
+   "EMPTY": 24,
+   "PARTIAL": 5975
+  },
+  "wbRows": 15,
+  "wbUnverified": 8,
+  "crs": {
+   "assumed_wgs84_unverified": 5967,
+   "(없음)": 8
+  }
+ },
+ {
+  "src": "parking",
+  "label": "공영주차장(Parking)",
+  "places": 176,
+  "records": 176,
+  "lanes": {
+   "PASS": 2107,
+   "EMPTY": 5,
+   "PARTIAL": 176
+  },
+  "wbRows": 18,
+  "wbUnverified": 8,
+  "crs": {
+   "assumed_wgs84_unverified": 175,
+   "(없음)": 1
+  }
+ },
+ {
+  "src": "barrierfree",
+  "label": "무장애 음식점(보조)",
+  "places": 129,
+  "records": 129,
+  "lanes": {
+   "PASS": 516
+  },
+  "wbRows": 0,
+  "wbUnverified": 0,
+  "crs": {
+   "(없음)": 129
+  }
+ }
+]

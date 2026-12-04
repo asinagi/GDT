@@ -1,0 +1,508 @@
+{
+ "schema": "gdtr-ui-tasks-1",
+ "ranAt": "2026-12-04T10:24:00+0900",
+ "seconds": 31,
+ "browser": "Microsoft Edge (Playwright channel=msedge)",
+ "viewport": "1366×768 · 좁은 화면 420×860",
+ "kind": "자동화 과업 시나리오 — 실제 사용자 참여 평가가 아님",
+ "pass": 62,
+ "total": 62,
+ "results": [
+  {
+   "task": "T1",
+   "check": "첫 화면이 장면 A",
+   "ok": true,
+   "detail": "",
+   "clicks": 0,
+   "ms": null
+  },
+  {
+   "task": "T1",
+   "check": "답(170곳·51.5%)이 결론 문장에 있음",
+   "ok": true,
+   "detail": "TourAPI 장소 330곳 중 170곳(51.5%)은 무장애·반려동물 원천과 하나도 연결되지 않았다.",
+   "clicks": 0,
+   "ms": null
+  },
+  {
+   "task": "T1",
+   "check": "결론이 스크롤 없이 보임(1366×768)",
+   "ok": true,
+   "detail": "",
+   "clicks": 0,
+   "ms": null
+  },
+  {
+   "task": "T1",
+   "check": "주 차트(100% 막대)가 스크롤 없이 보임",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T2",
+   "check": "‘둘 다 26’이 기본 화면에 보임",
+   "ok": true,
+   "detail": "",
+   "clicks": 0,
+   "ms": null
+  },
+  {
+   "task": "T2",
+   "check": "막대 클릭 → 장소 ID 목록 26곳",
+   "ok": true,
+   "detail": "목록 26곳",
+   "clicks": 1,
+   "ms": null
+  },
+  {
+   "task": "T2",
+   "check": "모든 막대 조각: 목록 길이 = 표시 수치",
+   "ok": true,
+   "detail": "조합·무장애·반려 행 전부",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T2",
+   "check": "Esc로 근거 패널 닫힘",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T3",
+   "check": "검색 → 장면 B로 이동, 확정 동일성 0건 표시",
+   "ok": true,
+   "detail": "",
+   "clicks": 2,
+   "ms": null
+  },
+  {
+   "task": "T3",
+   "check": "후보 노드에 UNDECIDED(마름모·점선) 표시",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T3",
+   "check": "D-1 결론: UNDECIDED · 병합하지 않음",
+   "ok": true,
+   "detail": "",
+   "clicks": 3,
+   "ms": null
+  },
+  {
+   "task": "T3",
+   "check": "이유 3가지가 결론 아래에 문장으로",
+   "ok": true,
+   "detail": "갈비스토리(TourAPI) ↔ 갈비스토리(Foodservice)은 이름이 같고 원천 거리 2.2 m지만 UNDECIDED이다 — 병합하지 않았다. 주소: 한쪽이 시군구 수준이라 대조할 수 없음 · 좌표계: 한쪽 이상 미검증이라 거리는 추정치 · 법정동",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T3",
+   "check": "D-1 결론이 스크롤 없이 보임",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T3",
+   "check": "승인·병합 버튼 없음",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T3",
+   "check": "HIGH ≠ 동일성 증명 문구",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T4",
+   "check": "5단계 카드(원천→정제→어휘표→JSON-LD→대조)",
+   "ok": true,
+   "detail": "5단계",
+   "clicks": 2,
+   "ms": null
+  },
+  {
+   "task": "T4",
+   "check": "① 원천 값에 원천 파일 경로·키",
+   "ok": true,
+   "detail": "① 원천 값 갈비스토리 filtered/gunsan/tourapi_gunsan_source_items.json items[55] · 열 title · 키 cont",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T4",
+   "check": "⑤ 대조 판정 PASS",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T4",
+   "check": "5단계 경로가 스크롤 없이 보임",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T5",
+   "check": "D-2 첫 예외 = ‘기재 ≠ 실제’ 19행(영향 순 1위)",
+   "ok": true,
+   "detail": "",
+   "clicks": 2,
+   "ms": 342
+  },
+  {
+   "task": "T5",
+   "check": "첫 예외가 스크롤 없이 보임",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T5",
+   "check": "조작 2회 · 자동화 소요 < 10초",
+   "ok": true,
+   "detail": "342 ms(자동화 기준 — 사람 시간 아님)",
+   "clicks": 2,
+   "ms": 342
+  },
+  {
+   "task": "T5",
+   "check": "예외 행 표 = 19행",
+   "ok": true,
+   "detail": "19행",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T5",
+   "check": "행 클릭 → 설계(어휘표 행)와 실측 근거",
+   "ok": true,
+   "detail": "",
+   "clicks": 3,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "A: 보이는 본문에 표본·중간발표 수치 없음",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "A: 범위 꼬리표 ‘현행 전체 그래프 · 2026-12-01’",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "B: 보이는 본문에 표본·중간발표 수치 없음",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "B: 범위 꼬리표 ‘현행 전체 그래프 · 2026-12-01’",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "C: 보이는 본문에 표본·중간발표 수치 없음",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "C: 범위 꼬리표 ‘현행 전체 그래프 · 2026-12-01’",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "D1: 보이는 본문에 표본·중간발표 수치 없음",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "D1: 범위 꼬리표 ‘현행 전체 그래프 · 2026-12-01’",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "D2: 보이는 본문에 표본·중간발표 수치 없음",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "D2: 범위 꼬리표 ‘현행 전체 그래프 · 2026-12-01’",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "P1: 보이는 본문에 표본·중간발표 수치 없음",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "P1: 범위 꼬리표 ‘현행 전체 그래프 · 2026-12-01’",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "범위 대화상자에서만 세 스냅숏을 나란히",
+   "ok": true,
+   "detail": "",
+   "clicks": 1,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "C의 표본 값은 접힌 ‘11-24 표본’ 안에만",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "B",
+   "check": "확정=실선 · 동일성 후보=파선 · 근접=점선(색+선+글자 중복 부호화)",
+   "ok": true,
+   "detail": "확정 none · 후보 8px, 5px · 근접 0.1px, 5px",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "B",
+   "check": "범례에 ‘동일 장소 후보(미결정)’ 글자",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "B",
+   "check": "후보에 CONFIRMED·sameAs 확정 표기 없음",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "B",
+   "check": "기본은 1단계(2단계 레인 숨김)",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "B",
+   "check": "후보 클릭 → @id·근거 규칙·RDF 트리플",
+   "ok": true,
+   "detail": "",
+   "clicks": 1,
+   "ms": null
+  },
+  {
+   "task": "B",
+   "check": "2단계 펼침 → 반대편 레코드·장소",
+   "ok": true,
+   "detail": "",
+   "clicks": 2,
+   "ms": null
+  },
+  {
+   "task": "KB",
+   "check": "탭 목록 화살표 → 장면 B",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "KB",
+   "check": "노드에 Enter → 근거 패널",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "KB",
+   "check": "Esc → 패널 닫힘",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "KB",
+   "check": "예외 유형 행에 Enter → 선택 전환",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NAV",
+   "check": "브라우저 뒤로 가기: C → B → A",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NAV",
+   "check": "선택 칩 ‘선택 해제’ → 칩 사라지고 대표 사례로",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "EDGE",
+   "check": "주차장(역방향 근접 관계 많음): 상위 5 + ‘표시 생략’ 화면 요소",
+   "ok": true,
+   "detail": "삼학동 1(주차장)은 원천 레코드 1건과 확정 연결되어 있다 — 기준 레코드 하나뿐, 다른 데이터셋과 확정 연결 없음. 다른 장소와의 확정 동일성은 0건이고, 동",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "EDGE",
+   "check": "후보·근접 0인 장소: ‘0건’으로 명시(빈 화면 아님)",
+   "ok": true,
+   "detail": "[군산 구불길] 구불1길 비단강길(TourAPI)은 원천 레코드 2건과 확정 연결되어 있다 — 기준 레코드 + 같은 contentid의 반려동물. 다른 장소와의 ",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "EDGE",
+   "check": "계보 명세 없는 사실: NOT VERIFIED(지어내지 않음)",
+   "ok": true,
+   "detail": "",
+   "clicks": 1,
+   "ms": null
+  },
+  {
+   "task": "SWEEP",
+   "check": "장소 47곳 × 장면 B·C 렌더 오류 0",
+   "ok": true,
+   "detail": "데이터셋 ['barrierfree', 'foodservice', 'parking', 'tourapi']",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NARROW",
+   "check": "420px A: 페이지 가로 넘침 없음",
+   "ok": true,
+   "detail": "scrollWidth 420",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NARROW",
+   "check": "420px B: 페이지 가로 넘침 없음",
+   "ok": true,
+   "detail": "scrollWidth 420",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NARROW",
+   "check": "420px C: 페이지 가로 넘침 없음",
+   "ok": true,
+   "detail": "scrollWidth 420",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NARROW",
+   "check": "420px D1: 페이지 가로 넘침 없음",
+   "ok": true,
+   "detail": "scrollWidth 420",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NARROW",
+   "check": "420px D2: 페이지 가로 넘침 없음",
+   "ok": true,
+   "detail": "scrollWidth 420",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NARROW",
+   "check": "420px P1: 페이지 가로 넘침 없음",
+   "ok": true,
+   "detail": "scrollWidth 420",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "NARROW",
+   "check": "420px: 근거 패널이 하단 시트로",
+   "ok": true,
+   "detail": "{'x': 0, 'y': 326.8125, 'width': 420, 'height': 533.1875}",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "CONSOLE",
+   "check": "콘솔 오류·페이지 오류 0",
+   "ok": true,
+   "detail": "",
+   "clicks": null,
+   "ms": null
+  }
+ ]
+}

@@ -1,0 +1,750 @@
+{
+ "generatedAt": "2026-12-04T01:15:24+09:00",
+ "builder": "reports/gdt-visualization-redesign-2026-12-04/data/build_redesign_data.py",
+ "builderSha256": "b2fca4a480cdfa04e45e16757f51d78ca4f9be58b05e76d1e0909fac13cce406",
+ "engine": {
+  "file": "reports/gdt-rdf-visualization-2026-12-03/visualization/tools/build_viz_data.py",
+  "sha256": "9c4d6aca3f7141787c71453418b7dd868c818626611af4a0af49776a64c258e4",
+  "note": "수정 없이 불러 출력 위치만 data/_engine/으로 바꿔 실행"
+ },
+ "command": "py -3.12 -I -X utf8 reports/gdt-visualization-redesign-2026-12-04/data/build_redesign_data.py",
+ "inputs": [
+  {
+   "key": "jsonld",
+   "path": "data/entities.json",
+   "bytes": 30948263,
+   "sha256": "150d49dab3a8473d70c3b97a5e1feda28129a1f011a29043672188126d3a3975",
+   "modified": "2026-12-01T20:59:29+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "ttl",
+   "path": "data/rdf/gdt.ttl",
+   "bytes": 35124334,
+   "sha256": "526601769d230202fb32a0db9c2c939ad354bda1452c8620d8800f85a1f03210",
+   "modified": "2026-12-01T20:59:30+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "graph_manifest",
+   "path": "data/export/graph/manifest.json",
+   "bytes": 42411,
+   "sha256": "805df52c77476392af3d4656e2d843f7e27aa14c105b238c36c685282b5d8cc3",
+   "modified": "2026-12-01T20:59:30+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "validation",
+   "path": "logs/rdf_migration/validation.json",
+   "bytes": 313,
+   "sha256": "6b663209721a8fda28876b30f66cd6bc2c4cb6e1bf7ef6d644d6bd6115104dc2",
+   "modified": "2026-12-01T21:00:41+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "sample_jsonld",
+   "path": "docs/data_design/GDT_매핑_JSON-LD_표본.jsonld",
+   "bytes": 83195,
+   "sha256": "f63ee3653be99f1d73f2ec4608215cf4e2bccebed8f2c3dc9f0afd6cd2165b64",
+   "modified": "2026-11-24T17:29:40+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "workbook",
+   "path": "docs/data_design/GDT_매핑어휘표.xlsx",
+   "bytes": 71213,
+   "sha256": "9624e29bb87e63e6b0861d98918aeaaf2e717b1b3b23c57280488ef2ecf5a952",
+   "modified": "2026-12-01T17:12:10+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "clean_tourapi",
+   "path": "data/clean/tour_spots.csv",
+   "bytes": 199044,
+   "sha256": "904dfb55db93b544f5406b87de246b016c3e63bfb85650baf66d4a8a84b3b5f9",
+   "modified": "2026-12-01T20:29:30+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "clean_accessibility",
+   "path": "data/clean/accessibility.csv",
+   "bytes": 55554,
+   "sha256": "b8bc2f71b3df08c9686eb6ccccb4b021f37e221ebcb82a47b0d3a251664ab38b",
+   "modified": "2026-12-01T20:29:30+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "clean_foodservice",
+   "path": "data/clean/foodservice.csv",
+   "bytes": 3934633,
+   "sha256": "58aee1a0d7fb4a7c5018e3794a5396a8d1425757303ca4eb65f5ae72be1cf1ad",
+   "modified": "2026-12-01T20:29:30+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "clean_parking",
+   "path": "data/clean/parking.csv",
+   "bytes": 118203,
+   "sha256": "73d6ba009dc8fac3e7d7af8c00bbc50d814d6592d001648eac3c968cfebcf24a",
+   "modified": "2026-12-01T20:29:31+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "clean_pettour",
+   "path": "data/clean/pet_tour.csv",
+   "bytes": 64634,
+   "sha256": "f295edbb2fe421012660fe22ac332587a873b276055a8fd0e355086b516d449f",
+   "modified": "2026-12-01T20:29:30+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "places",
+   "path": "data/contract/places.csv",
+   "bytes": 1695224,
+   "sha256": "709f48349683a6d5822eb2ba886edea7c4559603e584d8a368ce23a61029cf82",
+   "modified": "2026-12-01T20:30:08+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "source_records",
+   "path": "data/contract/source_records.csv",
+   "bytes": 1376723,
+   "sha256": "092e52fdd96291f6224b81876be444e228cfb90d5eccebf3e244487f6a130588",
+   "modified": "2026-12-01T20:30:08+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "place_source_links",
+   "path": "data/contract/place_source_links.csv",
+   "bytes": 695845,
+   "sha256": "26208aabe2d3cdf8bfaee8483c9ff727f4ea1ad30926e9a00158f1fa4200470a",
+   "modified": "2026-12-01T20:30:08+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "match_candidates",
+   "path": "data/contract/match_candidates.csv",
+   "bytes": 15941,
+   "sha256": "36e2ed0c77f0577b38ab403f058d2d2981c69a1fff4ac704e961b6436404c004",
+   "modified": "2026-12-01T20:30:08+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "match_evaluations",
+   "path": "data/contract/match_evaluations.csv",
+   "bytes": 23049,
+   "sha256": "f2669779b2f9208a9aacb714dc9bb187d24b37382cd20081aec531a75817bd9d",
+   "modified": "2026-12-01T20:30:08+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "match_reviews",
+   "path": "data/contract/match_reviews.csv",
+   "bytes": 108,
+   "sha256": "e4fa38af07ab8cb28c2ccc4cf2632931df3e4bfd12187a12cf394f317cbf5456",
+   "modified": "2026-12-01T20:30:08+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "raw_foodservice",
+   "path": "data/raw/foodservice/foodservice_gunsan_raw.csv",
+   "bytes": 4225244,
+   "sha256": "64009f51ca52006e2fd1912c02d2561e89f5895b7a861ec03b5c2334c784a017",
+   "modified": "2026-10-06T18:27:03+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "raw_tourapi",
+   "path": "data/filtered/gunsan/tourapi_gunsan_source_items.json",
+   "bytes": 249935,
+   "sha256": "eb5229a08fcdfb09d418cb475a72ba4590345b0985ac9138ebed2d855e4a8d2f",
+   "modified": "2026-11-02T14:52:21+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "filtered_tourapi",
+   "path": "data/filtered/gunsan/tourapi_gunsan.csv",
+   "bytes": 144166,
+   "sha256": "f1d360636c4738d2b329484af809972225ccf09dc3155526ca57a1cfdfb1e022",
+   "modified": "2026-11-02T14:52:20+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "raw_accessibility",
+   "path": "data/raw/accessibility/accessibility_list.json",
+   "bytes": 8462862,
+   "sha256": "ff00424287bf7dc4d64f6a3860db5b8d2988524a336073e0942c20e7e2bc4bbf",
+   "modified": "2026-10-06T23:41:41+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "raw_pettour",
+   "path": "data/raw/tourapi/pet/pet_tour_gunsan_raw.json",
+   "bytes": 15131,
+   "sha256": "3addd07f703823634929d4ba88b2c034020b0ad027a181e5b7e55eeb17a24325",
+   "modified": "2026-10-06T18:58:09+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "raw_parking",
+   "path": "data/normalized/parking_gunsan_normalized.csv",
+   "bytes": 89319,
+   "sha256": "3db16141da2638067f545354dde3d034c64fa40b87be0645f08d47ec028710b5",
+   "modified": "2026-10-13T17:20:15+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "raw_barrierfree",
+   "path": "data/disabled_restaurant_gunsan.csv",
+   "bytes": 39129,
+   "sha256": "b18cccb6cf7fa2d87687d1c496623425601f222390736931f339d2c619a07274",
+   "modified": "2026-12-01T20:15:36+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "k5_map",
+   "path": "data/metadata/k5_category_skos_map.csv",
+   "bytes": 3519,
+   "sha256": "ac6c03fb8422f5bd90e3c4d4b54a3a72c18ff50bad9808d57c6da428860cf502",
+   "modified": "2026-10-13T17:47:02+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "filter_manifest",
+   "path": "data/filtered/gunsan/filter_manifest.json",
+   "bytes": 2445,
+   "sha256": "f14f77b39893667d8fefcde49ea062981b07f3cb14dbd7c88ddc5a90e9488680",
+   "modified": "2026-11-04T10:20:36+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "clean_log",
+   "path": "logs/wk05_clean_log.csv",
+   "bytes": 1874,
+   "sha256": "af0ef3643b40e0e457a263e0c631b655d20c0cb87c4183f7f1fb901861fb0033",
+   "modified": "2026-12-01T20:29:32+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "festivals",
+   "path": "data/festivals/gunsan_festivals.csv",
+   "bytes": 709,
+   "sha256": "97c5406a24f9c4f7aec09f8aa758d661b9b174144c969d9637f43c70731a5377",
+   "modified": "2026-12-01T20:15:36+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "key": "audit_kg",
+   "path": "audit/03_rdf_knowledge_graph_audit.md",
+   "bytes": 16366,
+   "sha256": "0ec9c90177c4bc8906918ba2c8d24ea2aecdca3c5a35b2412ad069309a12b560",
+   "modified": "2026-11-10T17:05:03+09:00",
+   "usedBy": "엔진(계보·색인)과 이 생성기"
+  },
+  {
+   "path": "data/review/detail_collection_targets.csv",
+   "exists": true,
+   "bytes": 41087,
+   "sha256": "826f656f9644e6367219fd4d6e2b93de645611bc2f51dcecabcd28f525bcbad3",
+   "modified": "2026-12-01T20:29:31+09:00",
+   "usedBy": "이 생성기"
+  },
+  {
+   "path": "data/normalized/tourapi_gunsan_pet_normalized.json",
+   "exists": true,
+   "bytes": 122995,
+   "sha256": "274166ed9061b3b8c32b5388c5f07a4b3d80ffb1acfba6c0f7194a2578d3b95e",
+   "modified": "2026-10-06T18:58:15+09:00",
+   "usedBy": "이 생성기"
+  },
+  {
+   "path": "data/review/foodservice_excluded.csv",
+   "exists": true,
+   "bytes": 3038326,
+   "sha256": "5e96a49a31850dd53b27e9280f6a090bfde0e991793e411ad1a270958d535815",
+   "modified": "2026-12-01T20:29:30+09:00",
+   "usedBy": "이 생성기"
+  },
+  {
+   "path": "data/review/place_match_k1_recheck.csv",
+   "exists": true,
+   "bytes": 37268,
+   "sha256": "dc888ccdf148dc5174764986260ad35ad58858d8f8882753874e9c953e0fcc10",
+   "modified": "2026-12-01T20:29:32+09:00",
+   "usedBy": "이 생성기"
+  },
+  {
+   "path": "docs/presentations/midterm_2026/captures/facts_check.md",
+   "exists": true,
+   "bytes": 11238,
+   "sha256": "e76b50a660dbb189e70a529c0c51a2351bb56bac5941d7e570025c699877a02a",
+   "modified": "2026-11-07T22:39:25+09:00",
+   "usedBy": "이 생성기"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/p1_foodservice_flow.csv",
+   "bytes": 376,
+   "sha256": "87c70f2f6ab75c98ba206d325de596e996c93b6133a6a7da9b8f83e37f296ca9"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/p1_quality_matrix.json",
+   "bytes": 1477,
+   "sha256": "aee66626d0f1e9a467572618c158695d4c1266202f3a553ffe4890cd30d8435a"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneA_by_type.csv",
+   "bytes": 277,
+   "sha256": "c6d2e5f6bf6dc9cb0869cdd5d1c5a4f8177cf1aa27b625f6a9bd2bca313298a8"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneA_segments.csv",
+   "bytes": 618,
+   "sha256": "d1eb3157f2b1f0803cd52249c922b33c76db24c42a1e32c50a8030fb71753f21"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneA_summary.json",
+   "bytes": 3152,
+   "sha256": "65ae9bdeb5cb9809c34411468c694c8d3cd107b4032f30e4e74fe68b42415063"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneA_tourapi_places.csv",
+   "bytes": 38882,
+   "sha256": "314c4bf7bbbc29639303b038bd3699ea7a3d97f5aba02a69283cbac41d131136"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneB_global.json",
+   "bytes": 2202,
+   "sha256": "19b73df1951bca5e2b5ca57f61e1d9e0ddf7b860ceaa97f73ee6d06c14eebb98"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneC_lineage_specs.csv",
+   "bytes": 12733,
+   "sha256": "a6a22b21ce2338224082dafb8fcf1c5252603ddd762ee19d3748db5d4afbbddc"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD1_candidates.csv",
+   "bytes": 8489,
+   "sha256": "09e2a0501f1f968b356f381bfa77b2ca8a5a8dab541565daba95c226b92461d0"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD1_summary.json",
+   "bytes": 217,
+   "sha256": "bf4dad337863876c00f4350f3dbf49f803259a50ac164d405e499ab675c71ab5"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_exceptions.csv",
+   "bytes": 494,
+   "sha256": "82b112fd233b7692a00a662ed4f8d46457a01a8f545f756ddc98a29aed71b87b"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_mapping_rows.csv",
+   "bytes": 8838,
+   "sha256": "2e35a36dc63291a8b6d75a82f21cff919dd8e9265dc8087edee24cc4b932311e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_summary.json",
+   "bytes": 3929,
+   "sha256": "7ad999953b566e68a8453b80a7adeb306a31d77ad365efd5e835f822b5a3161e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/scope.json",
+   "bytes": 2976,
+   "sha256": "8015896361ee6be8db92145fd72fc3cdb69ee95ff4ea13f3f8383e488c0715df"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/index.js",
+   "bytes": 657339,
+   "sha256": "2223df51655f57040955458df5ddbf674ee309d38b8bf93818323678bdd5001e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/meta.js",
+   "bytes": 51605,
+   "sha256": "4c3951c84ac9e2745386d8bd35744db3e76189399a9538736eddaab27d5e2222"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/p1.js",
+   "bytes": 2639,
+   "sha256": "c0295bf0d89e93dc46b1fe98cf12cd1d8c3383acb29139d2129cc6c2a9015b69"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p00.js",
+   "bytes": 369769,
+   "sha256": "1ebdb5a6da540e1634dfe4849ac276bb933b4f9d1a10bdf0b672fea6cbf64289"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p01.js",
+   "bytes": 346088,
+   "sha256": "8d17f9078735707fe01d0680289f57f40fa604a94837fc216869a1032e403d7c"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p02.js",
+   "bytes": 443878,
+   "sha256": "d8a232e0ad0a150fb9d22c60c210ee0f3b2a6811cba3c8f36bec5990af94754c"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p03.js",
+   "bytes": 424519,
+   "sha256": "45e978eaf1b14de12cfada59f677ee15ec9b9d3ca9d2fa0bb657c97373026379"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p04.js",
+   "bytes": 373189,
+   "sha256": "2ac8e75f104c120880785f7bd83ec7b1763ad3cfa9eec38a407f7f325739045a"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p05.js",
+   "bytes": 395809,
+   "sha256": "30456dd441bdf304e3ee6fc88c9751bb9f7d5ec11a997fda7f70d22e4873477e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p06.js",
+   "bytes": 403605,
+   "sha256": "000e22aa7ada6b4d321dbcafbd22c919535214e30730f7f08710b6b31ba2b7f9"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p07.js",
+   "bytes": 373978,
+   "sha256": "471ceb2dc565cd1cd89435a4639c61697c6a881515b7a3b3c7571fa60b8bf132"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p08.js",
+   "bytes": 405527,
+   "sha256": "ecf196dbf4f5976cf93e369664e62e5a24da29189218a9c02ec87252205900de"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p09.js",
+   "bytes": 363589,
+   "sha256": "81b3a1d866360e38bb5a8ceda72f7c68ddef8f96a768705267469341e64b586d"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p10.js",
+   "bytes": 417434,
+   "sha256": "5487e22f7c38f00aa28650ec8a25dee769d0fd1a2f8c7402c94cae407653d578"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p11.js",
+   "bytes": 332233,
+   "sha256": "0ade8e63ed61bc9d6c62cee6e51ad745bbf479213352873e4703af6057207542"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p12.js",
+   "bytes": 373240,
+   "sha256": "f408567d8bdcf60049d88f6a0a68bb6647e9388b494476b0f5ced75cd7e70ec9"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p13.js",
+   "bytes": 454847,
+   "sha256": "7c01aa9c7e4e050f0a53bc605b6d1658d55eaa4e33c07770c2aeae7e047461ec"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p14.js",
+   "bytes": 454717,
+   "sha256": "ccbb770397fd118172b16f320847171adc85d3455e21ad53f1124211eb4b3136"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p15.js",
+   "bytes": 437278,
+   "sha256": "85c52a98809a2b6ebd10170182834bee1418ececea42a453a1297d55624da95f"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p16.js",
+   "bytes": 422181,
+   "sha256": "84c540b587454a93f58f3931354b13d9e9f10ae269df680971134ca78f8e54eb"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p17.js",
+   "bytes": 429760,
+   "sha256": "7b4e0341ca333f7bcff7abc008fa309f42d28d8c0045ad42f16d9869b3560951"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p18.js",
+   "bytes": 366662,
+   "sha256": "9f09e1ee6073e7ac385e32441b6e5cbdd0c30c194e1663faf3d39d900026a9bf"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p19.js",
+   "bytes": 367695,
+   "sha256": "8b5c6d27830447527d0c9406a94e891c7f5ad9b3d288549a58e113e322b28580"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p20.js",
+   "bytes": 417525,
+   "sha256": "222be8896ddf72b492f5eb1e3493aafb8c9971afd82fecb04c1d3ccfd06a016c"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p21.js",
+   "bytes": 381802,
+   "sha256": "c078ed3b12452f156485b7e3244dcdb536d4c98ddb36add1b176aaadb7fbfaef"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p22.js",
+   "bytes": 301585,
+   "sha256": "afc1fe0af3a21a873c5f2f4bd79953ae4ea7957592932b8cba697d3adca99958"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p23.js",
+   "bytes": 407176,
+   "sha256": "db0719f239f2f24189cdfbb27cb309e4e594544fc1e6a97a93fd693d49a289f8"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p24.js",
+   "bytes": 438765,
+   "sha256": "ed9d0e07205448ed61c8170350e4e9561b93562aebeb45e05b813d29c14e9e5d"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p25.js",
+   "bytes": 383087,
+   "sha256": "c99ca9e4b670d075a3e971c6a7b6fd7b8db6c97b0608b6a9ebb91e7d0319891e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p26.js",
+   "bytes": 388027,
+   "sha256": "109bb4d783271d7cb420556406ccfc68b4388388d92a7c6dcb9c67052e7e589b"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p27.js",
+   "bytes": 349315,
+   "sha256": "01a168dbff7060e089bc64173a8e6784de27c9b58f9a5ca14c009084e3793d53"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p28.js",
+   "bytes": 372732,
+   "sha256": "be9754cd834bc2395fc560d06f3d63e05513a712de09ba9aeb10e070ef4278bd"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p29.js",
+   "bytes": 453922,
+   "sha256": "931a8ac2dc3e072be4d0dc101886a06b2e98050c2fff5666c8a6c7a8ec82e044"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p30.js",
+   "bytes": 417211,
+   "sha256": "5d63e8051b184c4d45cbd2277acc539abce7d41d4311f53a79d25e488c9e659e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p31.js",
+   "bytes": 419942,
+   "sha256": "9e00f60af6814005f349eff410d80935a7abdf7688652764ac8682e3276fddeb"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p32.js",
+   "bytes": 413453,
+   "sha256": "06af359cdf21e194b8ba8f8881fb06e047f1e1a51688bcf0353b7b195f50e2e7"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p33.js",
+   "bytes": 407120,
+   "sha256": "52f7b157bf4306bd728f89d0ce561c667f8c8cb2fb9f2b6e3f0a554e273f3fa7"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p34.js",
+   "bytes": 418846,
+   "sha256": "2953751a144aa7708023b2cb3946fbbb452ed9acca15995835c98dc570ae2261"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p35.js",
+   "bytes": 465572,
+   "sha256": "e00ab87823a30a1fad33fd4f79769e3557a56a1df53f8a6dd20c19fd815c17ce"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p36.js",
+   "bytes": 413844,
+   "sha256": "ad749d7df53e34387392c05fa4140f325315aa9191fdc470e9fc4cff2aa44382"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p37.js",
+   "bytes": 413304,
+   "sha256": "49c6b299481fb2e435360c6050586506e476572ce2037af73b50ec50debcf193"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p38.js",
+   "bytes": 389391,
+   "sha256": "ce6c9976aceb4b31125c3aba1665e5680f6dbba947ab731839007a4e68deff24"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p39.js",
+   "bytes": 374411,
+   "sha256": "74fd17b2cf9ef42536c60c97f4f89d98ec1fd789ab58db18122f9818c997d6b4"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p40.js",
+   "bytes": 350932,
+   "sha256": "a8b885f66673d7ad30b48677ee7ce02ab5a71c12112ba22d9b26f9c103816c06"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p41.js",
+   "bytes": 480302,
+   "sha256": "b3b1cb99cdb6560cd76b020aed9abea23bdc10c761b6c49286fb95c87bfd6eb8"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p42.js",
+   "bytes": 439255,
+   "sha256": "7c04e8bf852f6ea15284c304bf2b65f5a9db74ca7120e7636156aa835fb5207a"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p43.js",
+   "bytes": 400249,
+   "sha256": "1da6b0e3ac96f032d779c11aab7210303f703687b57908d8454c50d22438b82e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p44.js",
+   "bytes": 360853,
+   "sha256": "e37f93466cdc1e7cf4a3054c99fe23cefba745dab1809fdf68ee9e41e04c2635"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p45.js",
+   "bytes": 418060,
+   "sha256": "456a5f30805e6784c6393c6c99de367dc51bd421dcb24b5b5fa29e148e23f068"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p46.js",
+   "bytes": 372808,
+   "sha256": "47de9c3a71e66e0f0800d4b22d67e161cb069875b80907b1b7a586b9ddcb29b2"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p47.js",
+   "bytes": 417311,
+   "sha256": "d1abd86ea0f3a7ec5b47405a4e910c3a6815e8314430f346c15707773dd82d96"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p48.js",
+   "bytes": 367585,
+   "sha256": "283c613c99596719edd65725986b3566a85c0d9adebbd7c4fc34e4e708df8a2a"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p49.js",
+   "bytes": 338433,
+   "sha256": "f4ba994b821ee5ab4902a4b6da3db299eeeec8cd3ca637f6ee06acb6d65a08ea"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p50.js",
+   "bytes": 403771,
+   "sha256": "63693fe2380501f5f70d835c384183bd76484f00c1e0bcf00118afbb5023e428"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p51.js",
+   "bytes": 379697,
+   "sha256": "90c16ed3f6618a4900282e7e8b20c3c659896b69d4afcb448b49bfd8e16839fd"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p52.js",
+   "bytes": 336818,
+   "sha256": "42f83d2e47da9e2724e7a9c3b02210a2649c137641b25769c22b161cf393160e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p53.js",
+   "bytes": 419285,
+   "sha256": "ff0be1ae83c09e3440a54f0db76c45d5e43b77be2424d4389d8da5453bf823f5"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p54.js",
+   "bytes": 441167,
+   "sha256": "dcb6d99ff3d9413f0251f46a37b0e16af9b6d0e1eef340c5a30e50657b813308"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p55.js",
+   "bytes": 336199,
+   "sha256": "d88eff53d34868ada5c76316212b4a1c56332f0bbb6f2981ed469f28ce4f20e1"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p56.js",
+   "bytes": 431034,
+   "sha256": "9afdcf8d810ab239f74edcd8b79c12484a7f7e1bf73afef0ff49ab71b604e303"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p57.js",
+   "bytes": 464962,
+   "sha256": "6b2b15c5ea2ccd8516fdada57bf9d5824540c9d6b931ae5fbb929cf8a0e66b26"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p58.js",
+   "bytes": 377780,
+   "sha256": "3caf6e744a1313468f18c383b9e919289da6e5598ce77d8cd390ce0d36765faa"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p59.js",
+   "bytes": 405033,
+   "sha256": "e96bc1e71f4d85196f310088ac22776bbf0f74b5a6a7f35833b956e03e3d458b"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p60.js",
+   "bytes": 371056,
+   "sha256": "b97e93ea57e4c5c44492bd703bbaf31fe7f3b27ea4efce3fb6e83121464ec34e"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p61.js",
+   "bytes": 399742,
+   "sha256": "1835cae0f7c3800b7cb1c169a8765f22e99a6ec57ce1140999d469e0be8ab975"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p62.js",
+   "bytes": 411968,
+   "sha256": "f8965c7c17263ec5dc6ddeccd08672053b094ba3cb290838b20c371a1734ef4b"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p63.js",
+   "bytes": 412251,
+   "sha256": "a8cd7462516e11c525cd614ee00e850feff8a98422b7858b79979a196de810b7"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/sceneA.js",
+   "bytes": 36800,
+   "sha256": "2c9ea7b99a3346a1c6e1d627251b377b6350aa6d00738974d48a718a50e012d0"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/sceneB.js",
+   "bytes": 1779,
+   "sha256": "8dda7f24d730ba7395904c6bc8969f9175585d3627d9f3c0392647fd70e1877f"
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/sceneD.js",
+   "bytes": 282021,
+   "sha256": "cc707815c5820dd50855f9a0727d1881dd3d42db27f1853661fcb04c2df509b5"
+  }
+ ],
+ "notFound": [
+  "GDT_JSONLD_연결성_품질감사_대시보드.html",
+  "GDT_JSONLD_FieldChecks.csv",
+  "GDT_JSONLD_Mapping_Review.csv",
+  "GDT_JSONLD_Candidates.csv",
+  "GDT_JSONLD_Issues.csv",
+  "GDT_JSONLD_감사보고서.md"
+ ],
+ "engineOutputs": [
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/_engine/candidates.js",
+   "sha256": null
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/_engine/index.js",
+   "sha256": null
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/_engine/matrix.js",
+   "sha256": null
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/_engine/meta.js",
+   "sha256": null
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/_engine/shards/s000.js",
+   "sha256": null
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/_engine/shards/s001.js",
+   "sha256": null
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/_engine/shards/s002.js",
+   "sha256": null
+  },
+  {
+   "path": "reports/gdt-visualization-redesign-2026-12-04/data/_engine/shards/s003.js",
+   "sha256": null
+  }
+ ],
+ "readOnly": "입력 파일은 읽기만 했다. 쓰기는 viewer/data/, data/derived/, data/PROVENANCE.json, (임시) data/_engine/"
+}

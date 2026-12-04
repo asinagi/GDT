@@ -1,0 +1,174 @@
+{
+ "question": "어느 관광지에 무장애·반려동물 보완 정보가 있으며, 어디가 비어 있는가?",
+ "denominator": {
+  "n": 330,
+  "label": "TourAPI 장소(Place, /kogdt/place/tourapi/*)",
+  "scope": "full"
+ },
+ "headline": {
+  "noneN": 170,
+  "nonePct": 51.5,
+  "bothN": 26,
+  "linkedN": 160,
+  "petAllowed": 4,
+  "accText": 27,
+  "accMet": 0,
+  "petNotQueried": 216,
+  "accNotCollected": 45
+ },
+ "rows": [
+  {
+   "key": "combo",
+   "label": "연결 조합",
+   "sub": "같은 contentid로 연결된 보완 원천",
+   "segs": [
+    [
+     "none",
+     "연결 없음",
+     170,
+     51.5
+    ],
+    [
+     "pet",
+     "반려동물만",
+     88,
+     26.7
+    ],
+    [
+     "acc",
+     "무장애만",
+     46,
+     13.9
+    ],
+    [
+     "both",
+     "둘 다",
+     26,
+     7.9
+    ]
+   ]
+  },
+  {
+   "key": "acc",
+   "label": "무장애 정보",
+   "sub": "연결 → 상세 수집 → 내용",
+   "segs": [
+    [
+     "absent",
+     "무장애 목록에 없음",
+     258,
+     78.2
+    ],
+    [
+     "not_collected",
+     "목록에 있음 · 상세 미수집",
+     45,
+     13.6
+    ],
+    [
+     "fetched_empty",
+     "상세 수집 · 항목 모두 빈 값",
+     0,
+     0.0
+    ],
+    [
+     "text",
+     "상세에 서술 있음(판정 불가)",
+     27,
+     8.2
+    ],
+    [
+     "met",
+     "충족 명시",
+     0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "key": "pet",
+   "label": "반려동물 정보",
+   "sub": "조회 → 응답 → 내용",
+   "segs": [
+    [
+     "not_queried",
+     "조회하지 않음",
+     216,
+     65.5
+    ],
+    [
+     "queried_absent",
+     "조회 · 응답 없음",
+     0,
+     0.0
+    ],
+    [
+     "no_data",
+     "조회 · 동반 정보 없음",
+     110,
+     33.3
+    ],
+    [
+     "allowed",
+     "동반 가능 명시",
+     4,
+     1.2
+    ]
+   ]
+  }
+ ],
+ "linkNote": {
+  "records": 186,
+  "acc": 72,
+  "pet": 114,
+  "places": 160,
+  "both": 26
+ },
+ "checks": [
+  [
+   "조합 4개 합 = TourAPI 장소 수",
+   true,
+   "{'pet': 88, 'none': 170, 'acc': 46, 'both': 26} 합 330 / 330"
+  ],
+  [
+   "무장애 연결 장소 = 계약 SHARED_CONTENT_ID(accessibility)",
+   true,
+   "JSON-LD 72 · 계약 72"
+  ],
+  [
+   "반려 연결 장소 = 계약 SHARED_CONTENT_ID(pettour)",
+   true,
+   "JSON-LD 114 · 계약 114"
+  ],
+  [
+   "반려 미조회 = detail_collection_targets.csv PetTour 행",
+   true,
+   "216 · 대상 파일 216"
+  ],
+  [
+   "무장애 상세 미수집 = detail_collection_targets.csv Accessibility 행",
+   true,
+   "45 · 대상 파일 45"
+  ],
+  [
+   "무장애 상세 수집(fetched) = 조건 판정에 NOT_COLLECTED 없는 무장애 장소",
+   true,
+   "27 · 정제본 fetched 27"
+  ],
+  [
+   "반려 동반 가능(MET) = 정제본 pet_data_status AVAILABLE",
+   true,
+   "4 · 정제본 AVAILABLE 4"
+  ],
+  [
+   "원천 레코드 연결 186건 → 장소 수",
+   true,
+   "SHARED_CONTENT_ID 행 186 → 장소 160"
+  ],
+  [
+   "이상 사례 없음",
+   true,
+   ""
+  ]
+ ]
+}
