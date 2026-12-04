@@ -1,0 +1,193 @@
+{
+  "ranAt": "2026-12-04T00:11:13",
+  "seconds": 42.7,
+  "pass": 37,
+  "fail": 0,
+  "results": [
+    {
+      "test": "JSON-LD 트리플 수 = 화면 표시",
+      "result": "PASS",
+      "detail": "rdflib 467,485 / 화면 467,485"
+    },
+    {
+      "test": "Turtle과 JSON-LD가 같은 그래프",
+      "result": "PASS",
+      "detail": "ttl 467,485 · jsonld 467,485 (빈 노드 없음 → 트리플 집합 비교)"
+    },
+    {
+      "test": "생성 로그 validation.json 트리플 수와 일치",
+      "result": "PASS",
+      "detail": "log 467,485"
+    },
+    {
+      "test": "SpatialRelation 수",
+      "result": "PASS",
+      "detail": "8,499"
+    },
+    {
+      "test": "MatchCandidate 수",
+      "result": "PASS",
+      "detail": "47"
+    },
+    {
+      "test": "ConditionAssertion 수",
+      "result": "PASS",
+      "detail": "14,578"
+    },
+    {
+      "test": "Place 수 = 목록 행 수",
+      "result": "PASS",
+      "detail": "rdflib 6,610 · 화면 6,610 · 목록 6,610"
+    },
+    {
+      "test": "원천별 Place 수",
+      "result": "PASS",
+      "detail": "{\"foodservice\": 5975, \"tourapi\": 330, \"barrierfree\": 129, \"parking\": 176}"
+    },
+    {
+      "test": "노드 간 IRI 관계 수(rdf:type 제외)",
+      "result": "PASS",
+      "detail": "251,841"
+    },
+    {
+      "test": "rdf:type 트리플 수",
+      "result": "PASS",
+      "detail": "49,949"
+    },
+    {
+      "test": "장소→장소 직접 술어 수",
+      "result": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "술어 kogdt:hasSourceRecord 건수",
+      "result": "PASS",
+      "detail": "6,796"
+    },
+    {
+      "test": "술어 kogdt:category 건수",
+      "result": "PASS",
+      "detail": "6,610"
+    },
+    {
+      "test": "술어 kogdt:inAdminArea 건수",
+      "result": "PASS",
+      "detail": "6,480"
+    },
+    {
+      "test": "술어 kogdt:candidateLeft 건수",
+      "result": "PASS",
+      "detail": "47"
+    },
+    {
+      "test": "술어 kogdt:relationSubject 건수",
+      "result": "PASS",
+      "detail": "8,499"
+    },
+    {
+      "test": "owl:sameAs 0건(자동 확정 없음)",
+      "result": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "표본 트리플 수(별도 모집단)",
+      "result": "PASS",
+      "detail": "735"
+    },
+    {
+      "test": "표본 IRI 관계 수",
+      "result": "PASS",
+      "detail": "159"
+    },
+    {
+      "test": "표본 장소 21곳이 모두 현행 그래프에 존재",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "후보 판정값 = JSON-LD 원문",
+      "result": "PASS",
+      "detail": "Counter({'UNDECIDED': 47})"
+    },
+    {
+      "test": "CONFIRMED 후보 0건",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "후보 거리 = 계약 표 distance_m(재계산 안 함)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "대표 후보 갈비스토리 2.2m UNDECIDED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "어휘표 컬럼 행 79 = 매트릭스 행",
+      "result": "PASS",
+      "detail": "79"
+    },
+    {
+      "test": "검토상황 분포 동일",
+      "result": "PASS",
+      "detail": "{\"신규정의\": 15, \"기반연계\": 27, \"값확인필요\": 19, \"이슈사항\": 8, \"제외\": 10}"
+    },
+    {
+      "test": "대조 연결 행 + 미검증 행 = 79",
+      "result": "PASS",
+      "detail": "대조 31 · 미검증 48"
+    },
+    {
+      "test": "사례1 Foodservice 갈비스토리 BSSH_NM→schema:name",
+      "result": "PASS",
+      "detail": "갈비스토리 → 갈비스토리"
+    },
+    {
+      "test": "사례1 LOCP_ADDR→schema:address",
+      "result": "PASS",
+      "detail": "전북특별자치도 군산시"
+    },
+    {
+      "test": "사례1 PRMS_DT→kogdt:licenseDate",
+      "result": "PASS",
+      "detail": "20100126 → 2010-01-26"
+    },
+    {
+      "test": "사례2 TourAPI 갈비스토리 title→schema:name",
+      "result": "PASS",
+      "detail": "갈비스토리"
+    },
+    {
+      "test": "사례2 같은 contentid 무장애 레코드 계보 포함",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "사례3 경암동 철길마을 반려동물 안내 → schema:description",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "사례4 주차장 PARK-0040 주차구획수 → PropertyValue",
+      "result": "PASS",
+      "detail": "27"
+    },
+    {
+      "test": "계보 판정 합계 = 샤드의 계보 줄 수",
+      "result": "PASS",
+      "detail": "66,844 줄 · {'PASS': 59895, 'EMPTY': 468, 'PARTIAL': 6481}"
+    },
+    {
+      "test": "화면 파일에 절대경로·사용자명·대표자명·API 키 없음",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "DATA_PROVENANCE.json에 절대경로 없음",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

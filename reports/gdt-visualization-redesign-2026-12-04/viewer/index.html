@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GDT 원천–연결–검증 보기 (2026-12-04 재설계)</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><b>GDT 원천–연결–검증</b><span class="sub">군산 당일여행 지식그래프 · 시각적 검증 도구</span></div>
+  <button id="scope-chip" type="button" aria-haspopup="dialog">범위</button>
+  <div id="sel-chip" hidden>선택: <b></b><button type="button" aria-label="선택 해제">선택 해제 ✕</button></div>
+  <div class="search">
+    <input type="search" id="q" placeholder="장소 검색 (이름, 6,610곳)" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" aria-label="장소 검색">
+    <ul id="q-list" role="listbox" hidden></ul>
+  </div>
+  <a class="old" href="../../../docs/data_design/GDT_매핑_보기.html#v=overview" title="12-03 다중 뷰(비교용으로 보존)">이전 화면(12-03) 열기</a>
+</header>
+<nav id="tabs" role="tablist" aria-label="분석 장면">
+  <button role="tab" type="button" data-scene="A" title="어느 관광지에 보완 정보가 있으며 어디가 비어 있는가?"><b>A</b>연결 공백</button>
+  <button role="tab" type="button" data-scene="B" title="이 장소는 무엇과 어떤 확실성으로 연결되는가?"><b>B</b>관계 확실성</button>
+  <button role="tab" type="button" data-scene="C" title="생성된 사실 하나를 원천까지 되짚을 수 있는가?"><b>C</b>사실 검증</button>
+  <button role="tab" type="button" data-scene="D" title="어디를 검토해야 하고 왜 판단을 보류했는가?"><b>D</b>판단 보류·불일치</button>
+  <button role="tab" type="button" data-scene="P" class="p1" title="보조(P1): 제외 흐름·품질 매트릭스"><b>P1</b>보조</button>
+</nav>
+<main id="main" tabindex="-1"></main>
+<aside id="drawer" hidden aria-label="근거 패널">
+  <div class="dh"><b id="dr-title"></b><button type="button" id="dr-close" class="btn">닫기 ✕</button></div>
+  <div class="db" id="dr-body"></div>
+</aside>
+<div id="scope-dlg" role="dialog" aria-modal="true" aria-label="데이터 범위" hidden><div class="box"></div></div>
+<script src="data/meta.js"></script>
+<script src="data/index.js"></script>
+<script src="data/sceneA.js"></script>
+<script src="data/sceneB.js"></script>
+<script src="data/sceneD.js"></script>
+<script src="data/p1.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

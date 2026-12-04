@@ -1,0 +1,17 @@
+{
+ "n": 47,
+ "decision": {
+  "UNDECIDED": 47
+ },
+ "grade": {
+  "HIGH": 40,
+  "MEDIUM": 7
+ },
+ "review": {
+  "NOT_REVIEWED": 47
+ },
+ "crsUnverified": 47,
+ "addrNA": 47,
+ "adminNA": 47,
+ "sampleN": 3
+}

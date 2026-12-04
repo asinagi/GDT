@@ -1,0 +1,39 @@
+PASS JSON-LD 트리플 수 = 화면 표시 — rdflib 467,485 / 화면 467,485
+PASS Turtle과 JSON-LD가 같은 그래프 — ttl 467,485 · jsonld 467,485 (빈 노드 없음 → 트리플 집합 비교)
+PASS 생성 로그 validation.json 트리플 수와 일치 — log 467,485
+PASS SpatialRelation 수 — 8,499
+PASS MatchCandidate 수 — 47
+PASS ConditionAssertion 수 — 14,578
+PASS Place 수 = 목록 행 수 — rdflib 6,610 · 화면 6,610 · 목록 6,610
+PASS 원천별 Place 수 — {"foodservice": 5975, "tourapi": 330, "barrierfree": 129, "parking": 176}
+PASS 노드 간 IRI 관계 수(rdf:type 제외) — 251,841
+PASS rdf:type 트리플 수 — 49,949
+PASS 장소→장소 직접 술어 수 — 0
+PASS 술어 kogdt:hasSourceRecord 건수 — 6,796
+PASS 술어 kogdt:category 건수 — 6,610
+PASS 술어 kogdt:inAdminArea 건수 — 6,480
+PASS 술어 kogdt:candidateLeft 건수 — 47
+PASS 술어 kogdt:relationSubject 건수 — 8,499
+PASS owl:sameAs 0건(자동 확정 없음) — 0
+PASS 표본 트리플 수(별도 모집단) — 735
+PASS 표본 IRI 관계 수 — 159
+PASS 표본 장소 21곳이 모두 현행 그래프에 존재
+PASS 후보 판정값 = JSON-LD 원문 — Counter({'UNDECIDED': 47})
+PASS CONFIRMED 후보 0건
+PASS 후보 거리 = 계약 표 distance_m(재계산 안 함)
+PASS 대표 후보 갈비스토리 2.2m UNDECIDED
+PASS 어휘표 컬럼 행 79 = 매트릭스 행 — 79
+PASS 검토상황 분포 동일 — {"신규정의": 15, "기반연계": 27, "값확인필요": 19, "이슈사항": 8, "제외": 10}
+PASS 대조 연결 행 + 미검증 행 = 79 — 대조 31 · 미검증 48
+PASS 사례1 Foodservice 갈비스토리 BSSH_NM→schema:name — 갈비스토리 → 갈비스토리
+PASS 사례1 LOCP_ADDR→schema:address — 전북특별자치도 군산시
+PASS 사례1 PRMS_DT→kogdt:licenseDate — 20100126 → 2010-01-26
+PASS 사례2 TourAPI 갈비스토리 title→schema:name — 갈비스토리
+PASS 사례2 같은 contentid 무장애 레코드 계보 포함
+PASS 사례3 경암동 철길마을 반려동물 안내 → schema:description
+PASS 사례4 주차장 PARK-0040 주차구획수 → PropertyValue — 27
+PASS 계보 판정 합계 = 샤드의 계보 줄 수 — 66,844 줄 · {'PASS': 59895, 'EMPTY': 468, 'PARTIAL': 6481}
+PASS 화면 파일에 절대경로·사용자명·대표자명·API 키 없음
+PASS DATA_PROVENANCE.json에 절대경로 없음
+
+합계 PASS 37 · FAIL 0 · 48.3s

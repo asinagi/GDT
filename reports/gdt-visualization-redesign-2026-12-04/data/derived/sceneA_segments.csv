@@ -1,0 +1,14 @@
+﻿row,segment,label,count,pct_of_330
+combo,none,연결 없음,170,51.5
+combo,pet,반려동물만,88,26.7
+combo,acc,무장애만,46,13.9
+combo,both,둘 다,26,7.9
+acc,absent,무장애 목록에 없음,258,78.2
+acc,not_collected,목록에 있음 · 상세 미수집,45,13.6
+acc,fetched_empty,상세 수집 · 항목 모두 빈 값,0,0.0
+acc,text,상세에 서술 있음(판정 불가),27,8.2
+acc,met,충족 명시,0,0.0
+pet,not_queried,조회하지 않음,216,65.5
+pet,queried_absent,조회 · 응답 없음,0,0.0
+pet,no_data,조회 · 동반 정보 없음,110,33.3
+pet,allowed,동반 가능 명시,4,1.2

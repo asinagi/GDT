@@ -1,0 +1,687 @@
+{
+ "schema": "gdtr-verify-1",
+ "ranAt": "2026-12-04T18:26:17+0900",
+ "seconds": 64,
+ "independence": "build_redesign_data.py·12-03 엔진을 import하지 않음. 원천·계약 CSV, xlsx, Turtle(rdflib)에서 재계산 후 화면 파생 파일과 비교.",
+ "pass": 67,
+ "total": 67,
+ "skipped": 0,
+ "results": [
+  {
+   "group": "A",
+   "check": "TourAPI 장소 수(분모)",
+   "expected": 330,
+   "actual": 330,
+   "ok": true,
+   "how": "places.csv anchor_source=tourapi"
+  },
+  {
+   "group": "A",
+   "check": "같은 contentid 연결 수",
+   "expected": 186,
+   "actual": 186,
+   "ok": true,
+   "how": "place_source_links.csv link_basis=SHARED_CONTENT_ID"
+  },
+  {
+   "group": "A",
+   "check": "연결이 붙은 장소 수",
+   "expected": 160,
+   "actual": 160,
+   "ok": true,
+   "how": "SHARED_CONTENT_ID 링크의 서로 다른 place_id"
+  },
+  {
+   "group": "A",
+   "check": "연결 장소가 모두 TourAPI 장소",
+   "expected": true,
+   "actual": true,
+   "ok": true,
+   "how": "place_id ⊂ TourAPI 330"
+  },
+  {
+   "group": "A",
+   "check": "조합(없음/반려만/무장애만/둘 다)",
+   "expected": [
+    170,
+    88,
+    46,
+    26
+   ],
+   "actual": [
+    170,
+    88,
+    46,
+    26
+   ],
+   "ok": true,
+   "how": "장소별 연결 데이터셋 집합"
+  },
+  {
+   "group": "A",
+   "check": "장소별 조합 ID 단위 일치(화면 CSV)",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "sceneA_tourapi_places.csv combo vs 재계산"
+  },
+  {
+   "group": "A",
+   "check": "화면 세그먼트 합(조합 행)",
+   "expected": 330,
+   "actual": 330,
+   "ok": true,
+   "how": "sceneA_segments.csv"
+  },
+  {
+   "group": "A",
+   "check": "무장애 연결 장소",
+   "expected": 72,
+   "actual": 72,
+   "ok": true,
+   "how": "무장애만 46 + 둘 다 26"
+  },
+  {
+   "group": "A",
+   "check": "무장애 상세 미수집(연결 장소 중)",
+   "expected": 45,
+   "actual": 45,
+   "ok": true,
+   "how": "detail_collection_targets Accessibility not_collected"
+  },
+  {
+   "group": "A",
+   "check": "무장애 서술 있음(판정 불가) 장소",
+   "expected": 27,
+   "actual": 27,
+   "ok": true,
+   "how": "condition_assertions ACC_TEXT_PRESENT 장소 수"
+  },
+  {
+   "group": "A",
+   "check": "무장애 '충족' 판정 장소",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "condition_assertions ACCESSIBILITY.* MET"
+  },
+  {
+   "group": "A",
+   "check": "무장애 상태 합 = 330",
+   "expected": 330,
+   "actual": 330,
+   "ok": true,
+   "how": "목록에 없음 + 미수집 + 서술 + 충족"
+  },
+  {
+   "group": "A",
+   "check": "반려동물 조회하지 않음",
+   "expected": 216,
+   "actual": 216,
+   "ok": true,
+   "how": "detail_collection_targets PetTour not_queried ∩ TourAPI"
+  },
+  {
+   "group": "A",
+   "check": "반려동물 상태(미조회/정보 없음/동반 가능)",
+   "expected": [
+    216,
+    110,
+    4
+   ],
+   "actual": [
+    216,
+    110,
+    4
+   ],
+   "ok": true,
+   "how": "condition_assertions PET_ACCOMPANY"
+  },
+  {
+   "group": "A",
+   "check": "반려동물 조회 응답 ∩ TourAPI",
+   "expected": 114,
+   "actual": 114,
+   "ok": true,
+   "how": "tourapi_gunsan_pet_normalized.json(115) ∩ TourAPI"
+  },
+  {
+   "group": "A",
+   "check": "조회했으나 응답 없음(queried_absent)",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "조회 응답 − 반려 연결 장소"
+  },
+  {
+   "group": "B",
+   "check": "전체 트리플",
+   "expected": 467485,
+   "actual": 467485,
+   "ok": true,
+   "how": "rdflib len(Graph) — data/rdf/gdt.ttl"
+  },
+  {
+   "group": "B",
+   "check": "Place 노드",
+   "expected": 6610,
+   "actual": 6610,
+   "ok": true,
+   "how": "rdf:type kogdt:Place"
+  },
+  {
+   "group": "B",
+   "check": "MatchCandidate",
+   "expected": 47,
+   "actual": 47,
+   "ok": true,
+   "how": "rdf:type kogdt:MatchCandidate"
+  },
+  {
+   "group": "B",
+   "check": "SpatialRelation",
+   "expected": 8499,
+   "actual": 8499,
+   "ok": true,
+   "how": "rdf:type kogdt:SpatialRelation"
+  },
+  {
+   "group": "B",
+   "check": "ConditionAssertion",
+   "expected": 14578,
+   "actual": 14578,
+   "ok": true,
+   "how": "rdf:type kogdt:ConditionAssertion"
+  },
+  {
+   "group": "B",
+   "check": "owl:sameAs 트리플",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "술어 owl:sameAs"
+  },
+  {
+   "group": "B",
+   "check": "장소→장소 직접 술어",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "주어·목적어가 모두 Place인 트리플"
+  },
+  {
+   "group": "B",
+   "check": "hasSourceRecord 중 무장애·반려동물 레코드",
+   "expected": 186,
+   "actual": 186,
+   "ok": true,
+   "how": "목적어 source/accessibility|pettour/"
+  },
+  {
+   "group": "B",
+   "check": "그 연결이 붙은 장소",
+   "expected": 160,
+   "actual": 160,
+   "ok": true,
+   "how": "서로 다른 주어"
+  },
+  {
+   "group": "B",
+   "check": "identityDecision 값",
+   "expected": {
+    "UNDECIDED": 47
+   },
+   "actual": {
+    "UNDECIDED": 47
+   },
+   "ok": true,
+   "how": "kogdt:identityDecision 목적어 분포"
+  },
+  {
+   "group": "B",
+   "check": "화면 상단 4개 수(186·0·47·8,499)",
+   "expected": [
+    186,
+    0,
+    47,
+    8499
+   ],
+   "actual": [
+    186,
+    0,
+    47,
+    8499
+   ],
+   "ok": true,
+   "how": "sceneB_global.json vs 위 재계산"
+  },
+  {
+   "group": "D1",
+   "check": "후보 수",
+   "expected": 47,
+   "actual": 47,
+   "ok": true,
+   "how": "match_candidates.csv"
+  },
+  {
+   "group": "D1",
+   "check": "판정 분포",
+   "expected": {
+    "UNDECIDED": 47
+   },
+   "actual": {
+    "UNDECIDED": 47
+   },
+   "ok": true,
+   "how": "identity_decision"
+  },
+  {
+   "group": "D1",
+   "check": "신뢰 등급",
+   "expected": {
+    "HIGH": 40,
+    "MEDIUM": 7
+   },
+   "actual": {
+    "HIGH": 40,
+    "MEDIUM": 7
+   },
+   "ok": true,
+   "how": "confidence_grade"
+  },
+  {
+   "group": "D1",
+   "check": "검토 상태",
+   "expected": {
+    "NOT_REVIEWED": 47
+   },
+   "actual": {
+    "NOT_REVIEWED": 47
+   },
+   "ok": true,
+   "how": "review_state"
+  },
+  {
+   "group": "D1",
+   "check": "사람 검토 기록",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "match_reviews.csv 데이터 행"
+  },
+  {
+   "group": "D1",
+   "check": "후보별 등급·판정·거리 일치(화면 CSV)",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "sceneD1_candidates.csv vs match_candidates.csv(거리는 재계산하지 않은 원천 값)"
+  },
+  {
+   "group": "D1",
+   "check": "오른쪽(식품접객업) 법정동이 시군구 수준",
+   "expected": 47,
+   "actual": 47,
+   "ok": true,
+   "how": "places.csv k1_code_level=sigungu"
+  },
+  {
+   "group": "D1",
+   "check": "좌표계 미검증이 한쪽 이상",
+   "expected": 47,
+   "actual": 47,
+   "ok": true,
+   "how": "places.csv k2_crs_status ≠ declared_wgs84"
+  },
+  {
+   "group": "D2",
+   "check": "어휘표 컬럼 행(분모)",
+   "expected": 79,
+   "actual": 79,
+   "ok": true,
+   "how": "주 시트 '번호'가 있는 행"
+  },
+  {
+   "group": "D2",
+   "check": "데이터셋 제목 행(분모 제외)",
+   "expected": 8,
+   "actual": 8,
+   "ok": true,
+   "how": "'번호'가 빈 행"
+  },
+  {
+   "group": "D2",
+   "check": "① 그래프 반영 기재(반영됨/미반영/기타)",
+   "expected": [
+    25,
+    21,
+    33
+   ],
+   "actual": [
+    25,
+    21,
+    33
+   ],
+   "ok": true,
+   "how": "'그래프 반영' 열"
+  },
+  {
+   "group": "D2",
+   "check": "검토 표시 행(이슈사항·값확인필요)",
+   "expected": 27,
+   "actual": 27,
+   "ok": true,
+   "how": "'검토상황' 열"
+  },
+  {
+   "group": "D2",
+   "check": "행별 생성 트리플 수 일치(화면 CSV)",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "Turtle 독립 귀속 vs sceneD2_mapping_rows.csv triples"
+  },
+  {
+   "group": "D2",
+   "check": "② 생성됨 행",
+   "expected": 45,
+   "actual": 45,
+   "ok": true,
+   "how": "트리플 > 0"
+  },
+  {
+   "group": "D2",
+   "check": "'기재≠실제' 행",
+   "expected": 19,
+   "actual": 19,
+   "ok": true,
+   "how": "(반영됨 ∧ 0) ∨ (미반영 ∧ >0)"
+  },
+  {
+   "group": "D2",
+   "check": "'기재≠실제' 행 번호 일치(화면 CSV)",
+   "expected": [
+    6,
+    7,
+    13,
+    14,
+    26,
+    36,
+    42,
+    47,
+    64,
+    66,
+    71,
+    72,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    85
+   ],
+   "actual": [
+    6,
+    7,
+    13,
+    14,
+    26,
+    36,
+    42,
+    47,
+    64,
+    66,
+    71,
+    72,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    85
+   ],
+   "ok": true,
+   "how": "행 번호 집합"
+  },
+  {
+   "group": "D2",
+   "check": "예외 표의 claim 행 수",
+   "expected": 19,
+   "actual": 19,
+   "ok": true,
+   "how": "sceneD2_exceptions.csv"
+  },
+  {
+   "group": "D2",
+   "check": "12-03 화면 '기재≠실제'(재구성)",
+   "expected": 18,
+   "actual": 18,
+   "ok": true,
+   "how": "gdtv.js graphClaim() 규칙을 matrix.js에 적용"
+  },
+  {
+   "group": "D2",
+   "check": "12-03 대비 오탐 행",
+   "expected": [
+    23,
+    27,
+    34,
+    35,
+    37,
+    76
+   ],
+   "actual": [
+    23,
+    27,
+    34,
+    35,
+    37,
+    76
+   ],
+   "ok": true,
+   "how": "12-03에만 있는 행"
+  },
+  {
+   "group": "D2",
+   "check": "12-03 대비 누락 행",
+   "expected": [
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    85
+   ],
+   "actual": [
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    85
+   ],
+   "ok": true,
+   "how": "이번에만 있는 행"
+  },
+  {
+   "group": "P1",
+   "check": "원천 행",
+   "expected": 18404,
+   "actual": 18404,
+   "ok": true,
+   "how": "data/raw/foodservice/foodservice_gunsan_raw.csv"
+  },
+  {
+   "group": "P1",
+   "check": "원천 키 중복 없음",
+   "expected": 18404,
+   "actual": 18404,
+   "ok": true,
+   "how": "BSN_LCNS_LEDG_NO 고유"
+  },
+  {
+   "group": "P1",
+   "check": "포함/폐업/업종 제외",
+   "expected": [
+    5975,
+    12051,
+    378
+   ],
+   "actual": [
+    5975,
+    12051,
+    378
+   ],
+   "ok": true,
+   "how": "정제본 source_id · 제외 파일 excl_reason"
+  },
+  {
+   "group": "P1",
+   "check": "포함 ∩ 제외 = ∅",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "키 교집합"
+  },
+  {
+   "group": "P1",
+   "check": "포함 ∪ 제외 = 원천",
+   "expected": true,
+   "actual": true,
+   "ok": true,
+   "how": "키 합집합"
+  },
+  {
+   "group": "P1",
+   "check": "제외 행 키 중복 없음",
+   "expected": 12429,
+   "actual": 12429,
+   "ok": true,
+   "how": "한 행에 사유 하나"
+  },
+  {
+   "group": "P1",
+   "check": "업종 제외 내역(값 분포)",
+   "expected": [
+    233,
+    89,
+    56
+   ],
+   "actual": [
+    233,
+    89,
+    56
+   ],
+   "ok": true,
+   "how": "INDUTY_NM 값별 행 수 — 이름: 유흥주점영업 233 · 위탁급식영업 89 · 단란주점 56"
+  },
+  {
+   "group": "P1",
+   "check": "화면 흐름 합 = 원천",
+   "expected": 18404,
+   "actual": 18404,
+   "ok": true,
+   "how": "p1_foodservice_flow.csv"
+  },
+  {
+   "group": "scope",
+   "check": "full · data/entities.json sha256",
+   "expected": "150d49dab3a8473d",
+   "actual": "150d49dab3a8473d",
+   "ok": true,
+   "how": "앞 16자리 비교"
+  },
+  {
+   "group": "scope",
+   "check": "full · data/rdf/gdt.ttl sha256",
+   "expected": "526601769d230202",
+   "actual": "526601769d230202",
+   "ok": true,
+   "how": "앞 16자리 비교"
+  },
+  {
+   "group": "scope",
+   "check": "sample · docs/data_design/GDT_매핑_JSON-LD_표본.jsonld sha256",
+   "expected": "f63ee3653be99f1d",
+   "actual": "f63ee3653be99f1d",
+   "ok": true,
+   "how": "앞 16자리 비교"
+  },
+  {
+   "group": "scope",
+   "check": "midterm · audit/03_rdf_knowledge_graph_audit.md sha256",
+   "expected": "0ec9c90177c4bc89",
+   "actual": "0ec9c90177c4bc89",
+   "ok": true,
+   "how": "앞 16자리 비교"
+  },
+  {
+   "group": "scope",
+   "check": "midterm · docs/presentations/midterm_2026/captures/facts_check.md sha256",
+   "expected": "e76b50a660dbb189",
+   "actual": "e76b50a660dbb189",
+   "ok": true,
+   "how": "앞 16자리 비교"
+  },
+  {
+   "group": "privacy",
+   "check": "로컬 절대경로 없음",
+   "expected": [],
+   "actual": [],
+   "ok": true,
+   "how": "드라이브:\\Users\\ · /home/ · /Users/ 패턴"
+  },
+  {
+   "group": "privacy",
+   "check": "로컬 사용자명 없음",
+   "expected": [],
+   "actual": [],
+   "ok": true,
+   "how": "환경변수에서 읽은 사용자명(파일에 적지 않음)"
+  },
+  {
+   "group": "privacy",
+   "check": "식품접객업 노드에 전화번호 형식 없음",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "0NN-NNNN-NNNN 패턴을 직전 @id 경로로 귀속 — 나머지는 JSON-LD에 이미 있는 공개 시설 연락처(schema:telephone): {\"tourapi\": 13, \"parking\": 7}"
+  },
+  {
+   "group": "privacy",
+   "check": "대표자명(PRSDNT_NM) 값이 화면 데이터의 문자열 값으로 없음",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "원천 PRSDNT_NM 값 집합 ∩ 화면 데이터 JSON 문자열 — 상호명이 우연히 같은 경우도 셈"
+  },
+  {
+   "group": "privacy",
+   "check": "전화(TELNO) 값이 화면 데이터에 없음",
+   "expected": 0,
+   "actual": 0,
+   "ok": true,
+   "how": "원천 TELNO 값 집합 ∩ 화면 데이터 문자열"
+  },
+  {
+   "group": "privacy",
+   "check": "API 키 형태 문자열 없음",
+   "expected": [],
+   "actual": [],
+   "ok": true,
+   "how": "service·Key= 쿼리 · api_key 할당 패턴"
+  },
+  {
+   "group": "privacy",
+   "check": ".env 값이 산출물에 없음",
+   "expected": [],
+   "actual": [],
+   "ok": true,
+   "how": ".env 각 값(12자 이상)이 산출물 문자열에 있는지 — 값은 출력하지 않음"
+  }
+ ]
+}

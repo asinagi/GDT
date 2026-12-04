@@ -47,3 +47,10 @@ logs/s2a_contract/** -text
 logs/s2b1_contract/** -text
 logs/s3a_xml/** -text
 logs/s3b_jsonld/** -text
+
+# 2026-12-03·12-04 GDT 시각화: PROVENANCE·scope 검증이 바이트 해시를 남기므로 줄바꿈을 바꾸지 않는다.
+docs/data_design/GDT_매핑_JSON-LD_표본.jsonld -text
+docs/data_design/GDT_매핑_보기.html -text
+docs/data_design/GDT_매핑_보기_assets/** -text
+reports/gdt-rdf-visualization-2026-12-03/** -text
+reports/gdt-visualization-redesign-2026-12-04/** -text

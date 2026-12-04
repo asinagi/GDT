@@ -1,0 +1,91 @@
+{
+ "scope": [
+  {
+   "key": "full",
+   "label": "현행 전체 그래프",
+   "role": "이 화면의 모든 차트",
+   "asOf": "2026-12-01 생성 · 커밋 11d81ff",
+   "files": [
+    {
+     "path": "data/entities.json",
+     "exists": true,
+     "bytes": 30948263,
+     "sha256": "150d49dab3a8473d70c3b97a5e1feda28129a1f011a29043672188126d3a3975",
+     "modified": "2026-12-01T20:59:29+09:00"
+    },
+    {
+     "path": "data/rdf/gdt.ttl",
+     "exists": true,
+     "bytes": 35124334,
+     "sha256": "526601769d230202fb32a0db9c2c939ad354bda1452c8620d8800f85a1f03210",
+     "modified": "2026-12-01T20:59:30+09:00"
+    }
+   ],
+   "counts": {
+    "triples": 467485,
+    "places": 6610,
+    "iriRelations": 251841,
+    "candidates": 47,
+    "sharedLinks": 186
+   },
+   "verification": "rdflib 재해석(JSON-LD = Turtle 트리플 집합 동일) · 생성 로그 validation.json과 일치 · 이 폴더 verify 스크립트로 재계산"
+  },
+  {
+   "key": "sample",
+   "label": "표본 21곳",
+   "role": "장면 C의 '표본 값'(접힘)과 D-1 '표본 후보' 표시에만",
+   "asOf": "2026-11-24",
+   "files": [
+    {
+     "path": "docs/data_design/GDT_매핑_JSON-LD_표본.jsonld",
+     "exists": true,
+     "bytes": 83195,
+     "sha256": "f63ee3653be99f1d73f2ec4608215cf4e2bccebed8f2c3dc9f0afd6cd2165b64",
+     "modified": "2026-11-24T17:29:40+09:00"
+    }
+   ],
+   "counts": {
+    "triples": 735,
+    "places": 21,
+    "iriRelations": 159,
+    "candidates": null
+   },
+   "verification": "rdflib 재해석. 다른 스냅샷(11-24) — 현행 수치와 합산·비교하지 않음"
+  },
+  {
+   "key": "midterm",
+   "label": "중간발표·감사 기록",
+   "role": "차트에 쓰지 않음(범위 표에만)",
+   "asOf": "2026-11-10 감사",
+   "files": [
+    {
+     "path": "audit/03_rdf_knowledge_graph_audit.md",
+     "exists": true,
+     "bytes": 16366,
+     "sha256": "0ec9c90177c4bc8906918ba2c8d24ea2aecdca3c5a35b2412ad069309a12b560",
+     "modified": "2026-11-10T17:05:03+09:00"
+    },
+    {
+     "path": "docs/presentations/midterm_2026/captures/facts_check.md",
+     "exists": true,
+     "bytes": 11238,
+     "sha256": "e76b50a660dbb189e70a529c0c51a2351bb56bac5941d7e570025c699877a02a",
+     "modified": "2026-11-07T22:39:25+09:00"
+    }
+   ],
+   "counts": {
+    "triples": 438477,
+    "places": 6481,
+    "sharedLinks": 186,
+    "candidates": 47
+   },
+   "verification": "기록값만 있음 — 당시 그래프 파일이 남아 있지 않아 재계산 불가. 중간발표 PPT 파일은 저장소에 없음"
+  }
+ ],
+ "iri": {
+  "base": "https://knowledgemap.kr/kogdt/",
+  "hostsFull": "knowledgemap.kr(장소·어휘) · schema.org · w3.org · purl.org · vocab.datahub.kr · data.go.kr(출처 URL)",
+  "excluded": "docs/data_design/GDT_매핑어휘표_example.org_임시주소.xlsx — example.org 임시 주소본, 사용하지 않음",
+  "localhost": "없음"
+ }
+}

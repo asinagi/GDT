@@ -1,0 +1,2611 @@
+{
+  "@context": {
+    "@base": "https://knowledgemap.kr/kogdt/",
+    "schema": "https://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "kogdt": "https://knowledgemap.kr/kogdt/def/"
+  },
+  "@graph": [
+    {
+      "@id": "place/tourapi/2568281",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "갈비스토리",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 하나운1길 15 (나운동)",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.967925",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.698206",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213014400",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213014400",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 나운동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/2568281",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2568281",
+          "dcterms:created": {
+            "@value": "2018-11-21T20:28:11",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-11T14:07:11",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          },
+          "@reverse": {
+            "kogdt:candidateLeft": [
+              {
+                "@id": "candidate/7c7a1c970c0563dc",
+                "@type": "kogdt:MatchCandidate",
+                "dcterms:identifier": "7c7a1c970c0563dc",
+                "kogdt:relationKind": "IDENTITY_CANDIDATE",
+                "kogdt:candidateRight": {
+                  "@id": "source/foodservice/2010001002181158"
+                },
+                "kogdt:matchBasis": "NAME_DISTANCE_HEURISTIC",
+                "kogdt:confidenceGrade": "HIGH",
+                "kogdt:ambiguous": false,
+                "kogdt:identityDecision": "UNDECIDED",
+                "kogdt:decisionSource": "NONE",
+                "kogdt:reviewState": "NOT_REVIEWED",
+                "kogdt:distanceM": {
+                  "@value": "2.2",
+                  "@type": "xsd:decimal"
+                },
+                "kogdt:nameSimilarity": {
+                  "@value": "1.0",
+                  "@type": "xsd:decimal"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@id": "source/accessibility/2568281",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2568281",
+          "schema:name": {
+            "@value": "갈비스토리",
+            "@language": "ko"
+          },
+          "dcterms:created": {
+            "@value": "2018-11-21T20:28:11",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-11T14:07:11",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/ACCESSIBILITY-KR-20261007",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101897/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/2568281",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2568281",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/2568281"
+      }
+    },
+    {
+      "@id": "place/foodservice/2010001002181158",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "갈비스토리",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.967944",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.698203",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "assumed_wgs84_unverified",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213000000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213000000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5200000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/foodservice/2010001002181158",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2010001002181158",
+          "schema:identifier": {
+            "@type": "schema:PropertyValue",
+            "schema:propertyID": "LCNS_NO",
+            "schema:value": "20100484037"
+          },
+          "kogdt:licenseDate": {
+            "@value": "2010-01-26",
+            "@type": "xsd:date"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/FOODSERVICE-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "식품의약품안전처 데이터활용서비스",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15064859/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          },
+          "@reverse": {
+            "kogdt:candidateRight": [
+              {
+                "@id": "candidate/7c7a1c970c0563dc",
+                "@type": "kogdt:MatchCandidate",
+                "dcterms:identifier": "7c7a1c970c0563dc",
+                "kogdt:relationKind": "IDENTITY_CANDIDATE",
+                "kogdt:candidateLeft": {
+                  "@id": "source/tourapi/2568281"
+                },
+                "kogdt:matchBasis": "NAME_DISTANCE_HEURISTIC",
+                "kogdt:confidenceGrade": "HIGH",
+                "kogdt:ambiguous": false,
+                "kogdt:identityDecision": "UNDECIDED",
+                "kogdt:decisionSource": "NONE",
+                "kogdt:reviewState": "NOT_REVIEWED",
+                "kogdt:distanceM": {
+                  "@value": "2.2",
+                  "@type": "xsd:decimal"
+                },
+                "kogdt:nameSimilarity": {
+                  "@value": "1.0",
+                  "@type": "xsd:decimal"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/foodservice/2010001002181158"
+      }
+    },
+    {
+      "@id": "place/tourapi/3532632",
+      "@type": [
+        "kogdt:Place",
+        "schema:LodgingBusiness"
+      ],
+      "schema:name": {
+        "@value": "등불의 집",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 구영신창길 64 (신창동)",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.987095",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.707524",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/accommodation",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "숙박",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:accommodation"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213010500",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213010500",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 신창동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/3532632",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "3532632",
+          "dcterms:created": {
+            "@value": "2025-09-08T10:50:57",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-09-21T21:49:46",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/3532632",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "3532632",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/3532632"
+      }
+    },
+    {
+      "@id": "place/tourapi/988466",
+      "@type": [
+        "kogdt:Place",
+        "schema:TouristAttraction"
+      ],
+      "schema:name": {
+        "@value": "군산항",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 임해로 378-14 (소룡동) 국제여객선터미널",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.978014",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.629273",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/tourist_attraction",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "관광지",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:tourist_attraction"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213014600",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213014600",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 소룡동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/988466",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "988466",
+          "dcterms:created": {
+            "@value": "2010-03-30T04:10:33",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-08-07T15:16:02",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/accessibility/988466",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "988466",
+          "schema:name": {
+            "@value": "군산항",
+            "@language": "ko"
+          },
+          "dcterms:created": {
+            "@value": "2010-03-30T04:10:33",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-08-07T15:16:02",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/ACCESSIBILITY-KR-20261007",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101897/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/988466",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "988466",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/988466"
+      }
+    },
+    {
+      "@id": "place/tourapi/226923",
+      "@type": [
+        "kogdt:Place",
+        "schema:TouristAttraction"
+      ],
+      "schema:name": {
+        "@value": "선유도",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 옥도면 선유남길 34-22",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.810205",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.412405",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/tourist_attraction",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "관광지",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:tourist_attraction"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213039000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213039000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 옥도면",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/226923",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "226923",
+          "dcterms:created": {
+            "@value": "2003-09-05T09:00:00",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-05T09:59:43",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/accessibility/226923",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "226923",
+          "schema:name": {
+            "@value": "선유도",
+            "@language": "ko"
+          },
+          "dcterms:created": {
+            "@value": "2003-09-05T09:00:00",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-05T09:59:43",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/ACCESSIBILITY-KR-20261007",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101897/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/226923",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "226923",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/226923"
+      }
+    },
+    {
+      "@id": "place/foodservice/1973001002173391",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "충남옥",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시",
+        "@language": "ko"
+      },
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213000000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213000000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5200000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/foodservice/1973001002173391",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1973001002173391",
+          "schema:identifier": {
+            "@type": "schema:PropertyValue",
+            "schema:propertyID": "LCNS_NO",
+            "schema:value": "19730484011"
+          },
+          "kogdt:licenseDate": {
+            "@value": "1973-05-12",
+            "@type": "xsd:date"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/FOODSERVICE-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "식품의약품안전처 데이터활용서비스",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15064859/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/foodservice/1973001002173391"
+      }
+    },
+    {
+      "@id": "place/foodservice/1989001002173857",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "발렌타인",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.986941",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.71398",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "assumed_wgs84_unverified",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213000000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213000000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5200000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/foodservice/1989001002173857",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1989001002173857",
+          "schema:identifier": {
+            "@type": "schema:PropertyValue",
+            "schema:propertyID": "LCNS_NO",
+            "schema:value": "19890484001"
+          },
+          "kogdt:licenseDate": {
+            "@value": "1989-01-10",
+            "@type": "xsd:date"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/FOODSERVICE-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "식품의약품안전처 데이터활용서비스",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15064859/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/foodservice/1989001002173857"
+      }
+    },
+    {
+      "@id": "place/foodservice/1999001002176924",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "씨앤와이컴퍼니(C&Y COMPANY)",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.97587",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.730967",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "assumed_wgs84_unverified",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213000000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213000000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5200000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/foodservice/1999001002176924",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1999001002176924",
+          "schema:identifier": {
+            "@type": "schema:PropertyValue",
+            "schema:propertyID": "LCNS_NO",
+            "schema:value": "19990484307"
+          },
+          "kogdt:licenseDate": {
+            "@value": "1999-06-07",
+            "@type": "xsd:date"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/FOODSERVICE-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "식품의약품안전처 데이터활용서비스",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15064859/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/foodservice/1999001002176924"
+      }
+    },
+    {
+      "@id": "place/foodservice/2008001002180648",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "새만금횟집",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.939349",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.532501",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "assumed_wgs84_unverified",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213000000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213000000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5200000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/foodservice/2008001002180648",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2008001002180648",
+          "schema:identifier": {
+            "@type": "schema:PropertyValue",
+            "schema:propertyID": "LCNS_NO",
+            "schema:value": "20080484439"
+          },
+          "kogdt:licenseDate": {
+            "@value": "2008-08-19",
+            "@type": "xsd:date"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/FOODSERVICE-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "식품의약품안전처 데이터활용서비스",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15064859/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          },
+          "@reverse": {
+            "kogdt:candidateRight": [
+              {
+                "@id": "candidate/a59e81269264c1ff",
+                "@type": "kogdt:MatchCandidate",
+                "dcterms:identifier": "a59e81269264c1ff",
+                "kogdt:relationKind": "IDENTITY_CANDIDATE",
+                "kogdt:candidateLeft": {
+                  "@id": "source/tourapi/2568786"
+                },
+                "kogdt:matchBasis": "NAME_DISTANCE_HEURISTIC",
+                "kogdt:confidenceGrade": "MEDIUM",
+                "kogdt:ambiguous": true,
+                "kogdt:identityDecision": "UNDECIDED",
+                "kogdt:decisionSource": "NONE",
+                "kogdt:reviewState": "NOT_REVIEWED",
+                "kogdt:distanceM": {
+                  "@value": "2.5",
+                  "@type": "xsd:decimal"
+                },
+                "kogdt:nameSimilarity": {
+                  "@value": "1.0",
+                  "@type": "xsd:decimal"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/foodservice/2008001002180648"
+      }
+    },
+    {
+      "@id": "place/foodservice/2008001002180707",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "해송",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.964856",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.709325",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "assumed_wgs84_unverified",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213000000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213000000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5200000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/foodservice/2008001002180707",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2008001002180707",
+          "schema:identifier": {
+            "@type": "schema:PropertyValue",
+            "schema:propertyID": "LCNS_NO",
+            "schema:value": "20080484541"
+          },
+          "kogdt:licenseDate": {
+            "@value": "2008-10-08",
+            "@type": "xsd:date"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/FOODSERVICE-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "식품의약품안전처 데이터활용서비스",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15064859/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          },
+          "@reverse": {
+            "kogdt:candidateRight": [
+              {
+                "@id": "candidate/02cabbc568bad817",
+                "@type": "kogdt:MatchCandidate",
+                "dcterms:identifier": "02cabbc568bad817",
+                "kogdt:relationKind": "IDENTITY_CANDIDATE",
+                "kogdt:candidateLeft": {
+                  "@id": "source/tourapi/2569129"
+                },
+                "kogdt:matchBasis": "NAME_DISTANCE_HEURISTIC",
+                "kogdt:confidenceGrade": "HIGH",
+                "kogdt:ambiguous": false,
+                "kogdt:identityDecision": "UNDECIDED",
+                "kogdt:decisionSource": "NONE",
+                "kogdt:reviewState": "NOT_REVIEWED",
+                "kogdt:distanceM": {
+                  "@value": "2.1",
+                  "@type": "xsd:decimal"
+                },
+                "kogdt:nameSimilarity": {
+                  "@value": "1.0",
+                  "@type": "xsd:decimal"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/foodservice/2008001002180707"
+      }
+    },
+    {
+      "@id": "place/parking/PARK-0040",
+      "@type": [
+        "kogdt:Place",
+        "schema:ParkingFacility"
+      ],
+      "schema:name": {
+        "@value": "삼학동 1",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 동 국사길19, (금광동 , 베르하임)",
+        "@language": "ko"
+      },
+      "schema:telephone": "063-454-3812",
+      "schema:latitude": {
+        "@value": "35.98249",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.707832",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "assumed_wgs84_unverified",
+      "kogdt:category": {
+        "@id": "concept/parking_off_street",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "노외주차장",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:parking_off_street"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213010700",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213010700",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 금광동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "schema:additionalProperty": {
+        "@type": "schema:PropertyValue",
+        "schema:name": {
+          "@value": "주차구획수",
+          "@language": "ko"
+        },
+        "schema:value": {
+          "@value": "27",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      },
+      "schema:isAccessibleForFree": true,
+      "schema:amenityFeature": {
+        "@type": "schema:LocationFeatureSpecification",
+        "schema:name": {
+          "@value": "장애인전용주차구역",
+          "@language": "ko"
+        },
+        "schema:value": false
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/parking/PARK-0040",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "PARK-0040",
+          "kogdt:sourceNaturalId": "307-2-000031",
+          "dcterms:isPartOf": {
+            "@id": "dataset/PARKING-GUNSAN-20260417",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "군산시 공영주차장 정보 (제공된 정규화 파일)",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "전북특별자치도 군산시청(관리기관명 기준)",
+                "@language": "ko"
+              }
+            },
+            "schema:dateModified": {
+              "@value": "2026-04-17",
+              "@type": "xsd:date"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/parking/PARK-0040"
+      }
+    },
+    {
+      "@id": "place/parking/PARK-0090",
+      "@type": [
+        "kogdt:Place",
+        "schema:ParkingFacility"
+      ],
+      "schema:name": {
+        "@value": "월명동 11",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 월명1길3, (월명동 , 클래시움)",
+        "@language": "ko"
+      },
+      "schema:telephone": "063-454-3812",
+      "schema:latitude": {
+        "@value": "35.984834",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.706635",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "assumed_wgs84_unverified",
+      "kogdt:category": {
+        "@id": "concept/parking_off_street",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "노외주차장",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:parking_off_street"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213010400",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213010400",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 월명동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "schema:additionalProperty": {
+        "@type": "schema:PropertyValue",
+        "schema:name": {
+          "@value": "주차구획수",
+          "@language": "ko"
+        },
+        "schema:value": {
+          "@value": "15",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      },
+      "schema:isAccessibleForFree": true,
+      "schema:amenityFeature": {
+        "@type": "schema:LocationFeatureSpecification",
+        "schema:name": {
+          "@value": "장애인전용주차구역",
+          "@language": "ko"
+        },
+        "schema:value": false
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/parking/PARK-0090",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "PARK-0090",
+          "kogdt:sourceNaturalId": "307-2-000081",
+          "dcterms:isPartOf": {
+            "@id": "dataset/PARKING-GUNSAN-20260417",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "군산시 공영주차장 정보 (제공된 정규화 파일)",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "전북특별자치도 군산시청(관리기관명 기준)",
+                "@language": "ko"
+              }
+            },
+            "schema:dateModified": {
+              "@value": "2026-04-17",
+              "@type": "xsd:date"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/parking/PARK-0090"
+      }
+    },
+    {
+      "@id": "place/parking/PARK-0162",
+      "@type": [
+        "kogdt:Place",
+        "schema:ParkingFacility"
+      ],
+      "schema:name": {
+        "@value": "월명동 2",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 오룡로 55-1 (명산동 )",
+        "@language": "ko"
+      },
+      "schema:telephone": "063-454-3812",
+      "schema:latitude": {
+        "@value": "35.982291",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.709743",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "assumed_wgs84_unverified",
+      "kogdt:category": {
+        "@id": "concept/parking_on_street",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "노상주차장",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:parking_on_street"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213011500",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213011500",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 명산동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "schema:additionalProperty": {
+        "@type": "schema:PropertyValue",
+        "schema:name": {
+          "@value": "주차구획수",
+          "@language": "ko"
+        },
+        "schema:value": {
+          "@value": "6",
+          "@type": "xsd:nonNegativeInteger"
+        }
+      },
+      "schema:isAccessibleForFree": true,
+      "schema:amenityFeature": {
+        "@type": "schema:LocationFeatureSpecification",
+        "schema:name": {
+          "@value": "장애인전용주차구역",
+          "@language": "ko"
+        },
+        "schema:value": false
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/parking/PARK-0162",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "PARK-0162",
+          "kogdt:sourceNaturalId": "307-1-000026",
+          "dcterms:isPartOf": {
+            "@id": "dataset/PARKING-GUNSAN-20260417",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "군산시 공영주차장 정보 (제공된 정규화 파일)",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "전북특별자치도 군산시청(관리기관명 기준)",
+                "@language": "ko"
+              }
+            },
+            "schema:dateModified": {
+              "@value": "2026-04-17",
+              "@type": "xsd:date"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/parking/PARK-0162"
+      }
+    },
+    {
+      "@id": "place/tourapi/1034132",
+      "@type": [
+        "kogdt:Place",
+        "schema:TouristAttraction"
+      ],
+      "schema:name": {
+        "@value": "[군산 구불길] 구불1길 비단강길",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 내흥2길 197 (내흥동)",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.998051",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.759228",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/leisure_sports",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "레저/스포츠",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:leisure_sports"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213013800",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213013800",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 내흥동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/1034132",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1034132",
+          "dcterms:created": {
+            "@value": "2010-05-28T22:21:17",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-11-05T18:21:12",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/1034132",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1034132",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/1034132"
+      }
+    },
+    {
+      "@id": "place/tourapi/129509",
+      "@type": [
+        "kogdt:Place",
+        "schema:TouristAttraction"
+      ],
+      "schema:name": {
+        "@value": "동국사(군산)",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 동국사길 16 (금광동)",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.982903",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.707571",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/tourist_attraction",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "관광지",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:tourist_attraction"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213010700",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213010700",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 금광동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/129509",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "129509",
+          "dcterms:created": {
+            "@value": "2007-04-09T09:00:00",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2026-07-21T14:24:31",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/129509"
+      }
+    },
+    {
+      "@id": "place/tourapi/1305903",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "등대로",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 비응로 71 (비응도동)",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.940735",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.529287",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213014800",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213014800",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 비응도동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/1305903",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1305903",
+          "dcterms:created": {
+            "@value": "2011-06-14T02:28:15",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2026-03-18T10:10:05",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/accessibility/1305903",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1305903",
+          "schema:name": {
+            "@value": "등대로",
+            "@language": "ko"
+          },
+          "dcterms:created": {
+            "@value": "2011-06-14T02:28:15",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2026-03-18T10:10:05",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/ACCESSIBILITY-KR-20261007",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101897/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/1305903"
+      }
+    },
+    {
+      "@id": "place/tourapi/1624685",
+      "@type": [
+        "kogdt:Place",
+        "schema:TouristAttraction"
+      ],
+      "schema:name": {
+        "@value": "금강호 관광지",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 성산면 성덕리",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "36.018882",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.761108",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/tourist_attraction",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "관광지",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:tourist_attraction"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213037021",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213037021",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 성산면 성덕리",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213037000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/1624685",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1624685",
+          "dcterms:created": {
+            "@value": "2012-05-08T19:58:22",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-06T09:45:54",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/accessibility/1624685",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1624685",
+          "schema:name": {
+            "@value": "금강호 관광지",
+            "@language": "ko"
+          },
+          "dcterms:created": {
+            "@value": "2012-05-08T19:58:22",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-06T09:45:54",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/ACCESSIBILITY-KR-20261007",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101897/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/1624685",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "1624685",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/1624685"
+      }
+    },
+    {
+      "@id": "place/tourapi/2568786",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "새만금횟집",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 비응안7길 13",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.939328",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.532511",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213000000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213000000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5200000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/2568786",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2568786",
+          "dcterms:created": {
+            "@value": "2018-11-22T19:23:56",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-11T13:53:33",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          },
+          "@reverse": {
+            "kogdt:candidateLeft": [
+              {
+                "@id": "candidate/a59e81269264c1ff",
+                "@type": "kogdt:MatchCandidate",
+                "dcterms:identifier": "a59e81269264c1ff",
+                "kogdt:relationKind": "IDENTITY_CANDIDATE",
+                "kogdt:candidateRight": {
+                  "@id": "source/foodservice/2008001002180648"
+                },
+                "kogdt:matchBasis": "NAME_DISTANCE_HEURISTIC",
+                "kogdt:confidenceGrade": "MEDIUM",
+                "kogdt:ambiguous": true,
+                "kogdt:identityDecision": "UNDECIDED",
+                "kogdt:decisionSource": "NONE",
+                "kogdt:reviewState": "NOT_REVIEWED",
+                "kogdt:distanceM": {
+                  "@value": "2.5",
+                  "@type": "xsd:decimal"
+                },
+                "kogdt:nameSimilarity": {
+                  "@value": "1.0",
+                  "@type": "xsd:decimal"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@id": "source/accessibility/2568786",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2568786",
+          "schema:name": {
+            "@value": "새만금횟집",
+            "@language": "ko"
+          },
+          "dcterms:created": {
+            "@value": "2018-11-22T19:23:56",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-11T13:53:33",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/ACCESSIBILITY-KR-20261007",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101897/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/2568786",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2568786",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/2568786"
+      }
+    },
+    {
+      "@id": "place/tourapi/2569129",
+      "@type": [
+        "kogdt:Place",
+        "schema:FoodEstablishment"
+      ],
+      "schema:name": {
+        "@value": "해송",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 서수송1길 12-5",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.964837",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.709328",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/food",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "음식점",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:food"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213000000",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213000000",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5200000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/2569129",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2569129",
+          "dcterms:created": {
+            "@value": "2018-11-23T02:48:18",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-03-18T19:47:25",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          },
+          "@reverse": {
+            "kogdt:candidateLeft": [
+              {
+                "@id": "candidate/02cabbc568bad817",
+                "@type": "kogdt:MatchCandidate",
+                "dcterms:identifier": "02cabbc568bad817",
+                "kogdt:relationKind": "IDENTITY_CANDIDATE",
+                "kogdt:candidateRight": {
+                  "@id": "source/foodservice/2008001002180707"
+                },
+                "kogdt:matchBasis": "NAME_DISTANCE_HEURISTIC",
+                "kogdt:confidenceGrade": "HIGH",
+                "kogdt:ambiguous": false,
+                "kogdt:identityDecision": "UNDECIDED",
+                "kogdt:decisionSource": "NONE",
+                "kogdt:reviewState": "NOT_REVIEWED",
+                "kogdt:distanceM": {
+                  "@value": "2.1",
+                  "@type": "xsd:decimal"
+                },
+                "kogdt:nameSimilarity": {
+                  "@value": "1.0",
+                  "@type": "xsd:decimal"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@id": "source/pettour/2569129",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2569129",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/2569129"
+      }
+    },
+    {
+      "@id": "place/tourapi/2605528",
+      "@type": [
+        "kogdt:Place",
+        "schema:TouristAttraction"
+      ],
+      "schema:name": {
+        "@value": "경암동 철길마을",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 경촌4길 14 (경암동)",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "35.981352",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.736233",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/tourist_attraction",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "관광지",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:tourist_attraction"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213013600",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213013600",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 경암동",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213000000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/2605528",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2605528",
+          "dcterms:created": {
+            "@value": "2019-06-10T19:01:16",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-07-11T10:00:57",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/accessibility/2605528",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2605528",
+          "schema:name": {
+            "@value": "경암동 철길마을",
+            "@language": "ko"
+          },
+          "dcterms:created": {
+            "@value": "2019-06-10T19:01:16",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-07-11T10:00:57",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/ACCESSIBILITY-KR-20261007",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101897/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/2605528",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2605528",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/2605528"
+      }
+    },
+    {
+      "@id": "place/tourapi/2606117",
+      "@type": [
+        "kogdt:Place",
+        "schema:TouristAttraction"
+      ],
+      "schema:name": {
+        "@value": "금강습지생태공원",
+        "@language": "ko"
+      },
+      "schema:address": {
+        "@value": "전북특별자치도 군산시 성산면 성덕리 181-1",
+        "@language": "ko"
+      },
+      "schema:latitude": {
+        "@value": "36.022428",
+        "@type": "xsd:decimal"
+      },
+      "schema:longitude": {
+        "@value": "126.767049",
+        "@type": "xsd:decimal"
+      },
+      "kogdt:crsStatus": "declared_wgs84",
+      "kogdt:category": {
+        "@id": "concept/tourist_attraction",
+        "@type": "skos:Concept",
+        "skos:prefLabel": {
+          "@value": "관광지",
+          "@language": "ko"
+        },
+        "skos:notation": "JDT:tourist_attraction"
+      },
+      "kogdt:inAdminArea": {
+        "@id": "admin/5213037021",
+        "@type": [
+          "kogdt:AdminArea",
+          "schema:AdministrativeArea"
+        ],
+        "dcterms:identifier": "5213037021",
+        "schema:name": {
+          "@value": "전북특별자치도 군산시 성산면 성덕리",
+          "@language": "ko"
+        },
+        "dcterms:created": {
+          "@value": "2024-01-18",
+          "@type": "xsd:date"
+        },
+        "schema:containedInPlace": {
+          "@id": "admin/5213037000"
+        }
+      },
+      "kogdt:hasSourceRecord": [
+        {
+          "@id": "source/tourapi/2606117",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2606117",
+          "dcterms:created": {
+            "@value": "2019-06-12T19:45:08",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-07-25T15:30:51",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-KR-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 전국 관광정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/accessibility/2606117",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2606117",
+          "schema:name": {
+            "@value": "금강습지생태공원",
+            "@language": "ko"
+          },
+          "dcterms:created": {
+            "@value": "2019-06-12T19:45:08",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:modified": {
+            "@value": "2025-07-25T15:30:51",
+            "@type": "xsd:dateTime"
+          },
+          "dcterms:isPartOf": {
+            "@id": "dataset/ACCESSIBILITY-KR-20261007",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101897/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        },
+        {
+          "@id": "source/pettour/2606117",
+          "@type": "kogdt:SourceRecord",
+          "kogdt:sourceId": "2606117",
+          "dcterms:isPartOf": {
+            "@id": "dataset/TOURAPI-GUNSAN-PET-20261006",
+            "@type": "schema:Dataset",
+            "schema:name": {
+              "@value": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+              "@language": "ko"
+            },
+            "schema:publisher": {
+              "@type": "schema:Organization",
+              "schema:name": {
+                "@value": "한국관광공사",
+                "@language": "ko"
+              }
+            },
+            "schema:url": {
+              "@value": "https://www.data.go.kr/data/15101578/openapi.do",
+              "@type": "xsd:anyURI"
+            }
+          }
+        }
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "source/tourapi/2606117"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+﻿stage_from,to,count,file
+"원천 18,404",서비스 포함 → Place,5975,data/clean/foodservice.csv → data/contract/places.csv → data/entities.json
+"원천 18,404",폐업(CLSBIZ_DT 있음),12051,"data/review/foodservice_excluded.csv (보존, 삭제 아님)"
+"원천 18,404",서비스 업종 아님,378,"data/review/foodservice_excluded.csv (보존, 삭제 아님)"
