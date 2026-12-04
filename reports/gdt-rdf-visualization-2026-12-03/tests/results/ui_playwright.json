@@ -1,0 +1,224 @@
+{
+  "ranAt": "2026-12-04T00:05:21",
+  "browser": "msedge",
+  "pass": 43,
+  "fail": 0,
+  "console": [],
+  "results": [
+    {
+      "test": "개요: 기본 화면이 개요 탭",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "개요: 현행·표본·중간발표 수치를 분리 표시",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "개요: 장소→장소 직접 술어 0건 명시",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "개요: 이름·좌표 후보를 교집합에서 분리",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "개요: 막대 클릭 → 수치 출처 표시",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "범위: 표본 21곳 전환 시 범위 문구 변경",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "범위: 표본 범위 목록 21곳",
+      "result": "PASS",
+      "detail": "21"
+    },
+    {
+      "test": "검색: 갈비스토리 2곳 이상",
+      "result": "PASS",
+      "detail": "5"
+    },
+    {
+      "test": "계보 사례1: 원천 BSSH_NM·LOCP_ADDR·PRMS_DT 칸 존재",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "계보 사례1: PRMS_DT 원천 증거(파일·키·행·값)",
+      "result": "PASS",
+      "detail": "계보 증거 · ① 원천\n인허가일 PASS\n파일\tdata/raw/foodservice/foodservice_gunsan_raw.csv\n키\tBSN_LCNS_LEDG_NO = 2010001002181158\n위치\t데이터 340행(머리글 제외)\n컬럼\tPRMS_DT\n원문 값\t20100126\n원천 "
+    },
+    {
+      "test": "계보 사례1: JSON-LD 칸 → 술어 kogdt:licenseDate · xsd:date · 원문 강조",
+      "result": "PASS",
+      "detail": "계보 증거 · ⑤ JSON-LD\n인허가일 PASS\n노드 IRI\thttps://knowledgemap.kr/kogdt/source/foodservice/2010001002181158\n술어\tkogdt:licenseDate\nhttps://knowledgemap.kr/kogdt/def/lice"
+    },
+    {
+      "test": "계보: 행정구역은 '부분 검증'으로 표시(판정 재현 안 함)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "계보 사례2: TourAPI 장소에 무장애 원천 레코드 줄 포함",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "계보 사례2: 원천 TourAPI 추출본 items[] 위치",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "계보 사례3: 경암동 철길마을 반려동물 안내 3개 컬럼 결합",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "그래프: 노드·엣지 그려짐",
+      "result": "PASS",
+      "detail": "노드 16 · 엣지 15"
+    },
+    {
+      "test": "그래프: 후보 노드 파선 + UNDECIDED 라벨",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "그래프: rdf:type ≠ 동일성 안내문",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "그래프: 전체 트리플·IRI 관계·장소 간 직접 술어 분리 표기",
+      "result": "PASS",
+      "detail": "전체 그래프: 트리플 467,485 · 그중 rdf:type 49,949 · 노드 간 IRI 관계 251,841(출처 73,660 · 분류·행정 13,384 · 조건 87,472 · 상태 개념 53,898 · 공간 후보 16,998 · 동일성 후보 94) · 장소→장소 직접 술어 0\n이 화면: 노드 16 · 엣지 15 (확정 출처 연계 7 · 분류·행정 참"
+    },
+    {
+      "test": "그래프: 후보 노드 클릭 → JSON-LD 원문·UNDECIDED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "그래프: 확대 버튼이 viewBox 변경",
+      "result": "PASS",
+      "detail": "-403.2667236277658 -375.77870824694014 1083.6973070089177 751.5574164938803 → -294.8969929268741 -300.62296659755214 866.9578456071342 601.2459331951043"
+    },
+    {
+      "test": "그래프: 다른 장소 1홉 확장 → 노드 증가",
+      "result": "PASS",
+      "detail": "16 → 20"
+    },
+    {
+      "test": "그래프: '동일 장소 후보' 필터 끄면 후보 노드 사라짐",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "그래프: 초기화 → 후보 다시 표시·확장 해제",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "뒤로 가기: 그래프 → 계보 복원(선택 유지)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "선택 해제: 빈 상태와 대표 사례 버튼",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "매트릭스: 설계 분모 79·대조 연결·미검증 수 표시",
+      "result": "PASS",
+      "detail": "설계 축 매핑어휘표 검토상황\n분모: 주 시트 컬럼 행 79 (데이터셋 제목 행 8개 제외)\n신규정의 15 · 기반연계 27 · 값확인필요 19 · 이슈사항 8 · 제외 10\n실측 축 원천→JSON-LD 대조(이 화면 계보 명세)\n같은 분모 79행 중 대조가 연결된 행 31 · 미검증 48\nPASS 30 · 부분 검증 1 · 대조 없음(미검증) 48\n두 축의"
+    },
+    {
+      "test": "매트릭스: 셀 클릭 → 어휘표 원래 행·실측·대표 증거",
+      "result": "PASS",
+      "detail": "매트릭스 셀 · 원천→JSON-LD 대조\nTourAPI · title\n설계 축 — 매핑어휘표 원래 행 (엑셀 4행)\n번호\t2\n컬럼 설명\t장소명(상호·시설명)\n원천 형식\ttext\n정제 컬럼\tname\n값 있음 / 전체\t"
+    },
+    {
+      "test": "매트릭스: '대조 없음(미검증)' 필터",
+      "result": "PASS",
+      "detail": "48"
+    },
+    {
+      "test": "매트릭스: 키워드 검색",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "매트릭스: 기재 '미반영' vs 실제 RDF 있음 차이 표시",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "후보: UNDECIDED·병합 안 함·신뢰등급≠확정",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "후보: 양쪽 원천 구분(TourAPI / Foodservice)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "후보: 좌표계 미검증·주소 시군구 수준 사유",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "후보: CONFIRMED 문구 없음",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "후보: 거리 재계산 안 함 명시",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "후보 → 오른쪽 장소 계보 이동",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "기존 매핑 보기 탭: 원래 화면 표시·21곳 목록",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "기존 화면에 선택 공유(갈비스토리 Foodservice)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "기존 → 확장 탭 복귀",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "좁은 화면(420px): 가로 넘침 없음",
+      "result": "PASS",
+      "detail": "넘침 0px"
+    },
+    {
+      "test": "좁은 화면: 후보 비교 가로 넘침 없음",
+      "result": "PASS",
+      "detail": "넘침 0px"
+    },
+    {
+      "test": "콘솔 오류·경고 없음",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}
