@@ -84,6 +84,9 @@ def main():
             add(ds, "K1", "source_sigungu_code_agree",
                 sum(1 for r in comparable if r["k1_source_sigungu_check"] == "agree"), len(comparable),
                 "TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정")
+            add(ds, "K1", "sigungu_from_source_ldong_code",
+                sum(1 for r in rows if r["k1_evidence"] == "source_ldong_code"), n,
+                "R04f: 주소로 시군구를 못 찾아 원천 법정동 시군구 코드로 시군구만 기록(상태는 주소 판정 그대로)")
         for (st, lv, ev), c in sorted(Counter(
                 (r["k1_match_status"], r["k1_code_level"], r["k1_evidence"]) for r in rows).items()):
             k1_summary.append({"dataset": ds, "k1_match_status": st, "k1_code_level": lv,
@@ -101,7 +104,7 @@ def main():
         k1_block(ds, rows, "content_id", "name")
         if "k1_in_gunsan" in rows[0]:
             add(ds, "K1", "address_in_gunsan", sum(1 for r in rows if r["k1_in_gunsan"] == "Y"), n,
-                "주소의 시군구가 군산시(5213000000)")
+                "시군구 코드가 군산시(5213000000). 주소로 판정, 주소로 못 찾은 TourAPI 계열은 원천 법정동 코드(R04f)")
 
         add(ds, "K2", "coord_present", sum(1 for r in rows if r["k2_status"] != "missing"), n)
         add(ds, "K2", "coord_valid_range", sum(1 for r in rows if r["k2_status"] == "ok"), n,
