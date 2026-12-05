@@ -76,7 +76,7 @@ K4_TIME_SEMANTICS = {
 
 # 표준 필드: (필드명, 연결키, 자료형, NULL 정책, 설명). 자료형은 CHECKERS의 키.
 STANDARD_FIELDS = [
-    ("area_code", "K1", "code10", "빈 값=코드 미확정", "주소로 확인한 가장 상세한 법정동코드. 수준은 k1_code_level"),
+    ("area_code", "K1", "code10", "빈 값=코드 미확정", "주소로 확인한 가장 상세한 법정동코드(주소로 시군구를 못 찾은 TourAPI 계열은 원천 법정동 시군구 코드, 정제 R04f). 수준은 k1_code_level"),
     ("k1_code_level", "K1", "enum:K1_CODE_LEVELS", "빈 값=판정 불가", "area_code의 행정 수준"),
     ("k1_match_status", "K1", "enum:K1_MATCH_STATUS", "필수", "주소→법정동 판정 결과"),
     ("k1_beopjeong_code", "K1", "code10", "EXACT일 때만 값", "동·리 수준으로 확정한 법정동코드"),
