@@ -1,0 +1,94 @@
+{
+ "triples": 480780,
+ "subjects": 49766,
+ "predicates": 72,
+ "types": {
+  "kogdt:ConditionAssertion": 14578,
+  "kogdt:SpatialRelation": 8499,
+  "kogdt:SourceRecord": 6796,
+  "schema:PostalAddress": 6610,
+  "kogdt:Place": 6610,
+  "schema:PropertyValue": 6151,
+  "schema:FoodEstablishment": 6143,
+  "schema:ParkingFacility": 176,
+  "schema:LocationFeatureSpecification": 174,
+  "kogdt:AdminArea": 141,
+  "kogdt:LegalDong": 139,
+  "schema:TouristAttraction": 115,
+  "skos:Concept": 87,
+  "schema:Bakery": 86,
+  "schema:Store": 56,
+  "kogdt:MatchCandidate": 47,
+  "rdf:Property": 43,
+  "schema:LodgingBusiness": 29,
+  "owl:ObjectProperty": 28,
+  "owl:DatatypeProperty": 15,
+  "schema:Event": 8,
+  "schema:Dataset": 8,
+  "rdfs:Class": 7,
+  "prov:Entity": 6,
+  "schema:Organization": 4,
+  "schema:TouristTrip": 1,
+  "prov:Activity": 1,
+  "koad:SpecialSelfGoverningProvince": 1,
+  "koad:City": 1
+ },
+ "places_by_dataset": {
+  "parking": 176,
+  "foodservice": 5975,
+  "barrierfree": 129,
+  "tourapi": 330
+ },
+ "place_class_combos": {
+  "barrierfree | schema:FoodEstablishment": 129,
+  "foodservice | schema:Bakery": 86,
+  "foodservice | schema:FoodEstablishment": 5889,
+  "parking | schema:ParkingFacility": 176,
+  "tourapi | schema:Event": 4,
+  "tourapi | schema:FoodEstablishment": 125,
+  "tourapi | schema:LodgingBusiness": 29,
+  "tourapi | schema:Store": 56,
+  "tourapi | schema:TouristAttraction": 115,
+  "tourapi | schema:TouristTrip": 1
+ },
+ "coordinates": {
+  "parking": {
+   "좌표 있음": 175,
+   "crsStatus=assumed_wgs84_unverified": 175,
+   "좌표 없음": 1
+  },
+  "foodservice": {
+   "좌표 있음": 5967,
+   "crsStatus=assumed_wgs84_unverified": 5967,
+   "좌표 없음": 8
+  },
+  "barrierfree": {
+   "좌표 있음": 129,
+   "crsStatus=assumed_wgs84_unverified": 129
+  },
+  "tourapi": {
+   "좌표 있음": 330,
+   "crsStatus=declared_wgs84": 330
+  }
+ },
+ "condition_status_by_source_reason": {
+  "accessibility | INDETERMINATE | ACC_TEXT_PRESENT": 114,
+  "accessibility | NOT_COLLECTED | ACC_DETAIL_NOT_COLLECTED": 1260,
+  "accessibility | NO_INFORMATION | ACC_FIELD_EMPTY_AFTER_FETCH": 642,
+  "foodservice | INDETERMINATE | PARKING_CANDIDATE_CRS_UNVERIFIED": 3711,
+  "foodservice | INDETERMINATE | PET_SOURCE_MEANING_UNVERIFIED": 409,
+  "foodservice | NO_INFORMATION | PARKING_NO_CANDIDATE": 2256,
+  "foodservice | NO_INFORMATION | PET_FIELD_EMPTY": 5566,
+  "parking | INDETERMINATE | HOURS_SOURCE_UNIFORM_UNVERIFIED": 176,
+  "pettour | MET | PET_EXPLICIT_ALLOWED": 4,
+  "pettour | NO_INFORMATION | PET_NO_DATA": 110,
+  "tourapi | INDETERMINATE | PARKING_CANDIDATE_CRS_UNVERIFIED": 202,
+  "tourapi | NO_INFORMATION | PARKING_NO_CANDIDATE": 128
+ },
+ "sample_boundary": {
+  "sample_triples": 735,
+  "boundary_refs": 2,
+  "resolved_in_full": 2,
+  "unresolved_examples": []
+ }
+}

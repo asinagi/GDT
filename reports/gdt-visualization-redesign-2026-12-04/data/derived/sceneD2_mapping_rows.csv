@@ -1,131 +1,131 @@
-﻿xlsxRow,ds,raw,terms,review,wbGraph,gen,triples,ver,flags,out_of_workbook
+﻿xlsxRow,ds,raw,terms,review,wbGraph,gen,triples,condN,ver,flags,out_of_workbook
 3,TourAPI,contentid,"kogdt:sourceId
-⊑ dcterms:identifier",신규정의,반영됨,yes,330,pass,,False
-4,TourAPI,title,schema:name,기반연계,반영됨,yes,660,pass,,False
-5,TourAPI,addr1+addr2,schema:address,기반연계,반영됨,yes,330,pass,,False
-6,TourAPI,zipcode,schema:postalCode,기반연계,미반영,yes,329,pass,claim,False
-7,TourAPI,tel,schema:telephone,기반연계,미반영,yes,4,pass,claim;sparse,False
+⊑ dcterms:identifier",신규정의,반영됨,yes,330,0,pass,,False
+4,TourAPI,title,schema:name,기반연계,반영됨,yes,664,0,pass,,False
+5,TourAPI,addr1+addr2,schema:address,기반연계,반영됨,yes,330,0,pass,,False
+6,TourAPI,zipcode,schema:postalCode,기반연계,반영됨,yes,329,0,pass,,False
+7,TourAPI,tel,schema:telephone,기반연계,반영됨,yes,4,0,pass,sparse,False
 8,TourAPI,mapy·mapx,"schema:latitude
-schema:longitude",기반연계,반영됨,yes,660,pass,,False
+schema:longitude",기반연계,반영됨,yes,660,0,pass,,False
 9,TourAPI,(주소 → 법정동 판정),"kogdt:inAdminArea
-⊑ schema:containedInPlace",신규정의,반영됨,yes,329,partial,partial,False
+⊑ schema:containedInPlace",신규정의,반영됨,yes,330,0,partial,partial,False
 10,TourAPI,contenttypeid,"kogdt:category
 ⊑ dcterms:type
-rdf:type",신규정의,반영됨,yes,330,pass,,False
+rdf:type",신규정의,반영됨,yes,330,0,pass,,False
 11,TourAPI,cat1·cat2·cat3,"skos:notation
-skos:ConceptScheme",값확인필요,비고 참조,no,0,none,sparse;review,False
+skos:ConceptScheme",값확인필요,비고 참조,no,0,0,none,sparse;review,False
 12,TourAPI,lclsSystm1·2·3,"skos:notation
 skos:broader
-skos:ConceptScheme",값확인필요,비고 참조,no,0,none,review,False
-13,TourAPI,createdtime,dcterms:created,기반연계,미반영,yes,330,pass,claim,False
-14,TourAPI,modifiedtime,dcterms:modified,기반연계,미반영,yes,330,pass,claim,False
+skos:ConceptScheme",값확인필요,비고 참조,no,0,0,none,review,False
+13,TourAPI,createdtime,dcterms:created,기반연계,반영됨,yes,330,0,pass,,False
+14,TourAPI,modifiedtime,dcterms:modified,기반연계,반영됨,yes,330,0,pass,,False
 15,TourAPI,firstimage,"schema:image
-schema:ImageObject",이슈사항,비고 참조,no,0,none,review,False
-16,TourAPI,cpyrhtDivCd,schema:license,이슈사항,비고 참조,no,0,none,review,False
-17,TourAPI,(좌표 판정),kogdt:crsStatus,신규정의,반영됨,yes,330,pass,,False
-18,TourAPI,areacode·sigungucode,,제외,—,no,0,none,,False
-19,TourAPI,(파생),,제외,—,no,0,none,,False
-20,TourAPI,lDongRegnCd,,값확인필요,—,no,0,none,review,False
-21,TourAPI,lDongSignguCd,,값확인필요,—,no,0,none,review,False
-23,Accessibility,contentid,kogdt:hasSourceRecord,신규정의,반영됨,yes,72,none,unverified,False
-24,Accessibility,title,schema:name,기반연계,반영됨,yes,72,pass,,False
+schema:ImageObject",이슈사항,비고 참조,no,0,0,none,review,False
+16,TourAPI,cpyrhtDivCd,schema:license,이슈사항,비고 참조,no,0,0,none,review,False
+17,TourAPI,(좌표 판정),kogdt:crsStatus,신규정의,반영됨,yes,330,0,pass,,False
+18,TourAPI,areacode·sigungucode,,제외,—,no,0,0,none,,False
+19,TourAPI,(파생),,제외,—,no,0,0,none,,False
+20,TourAPI,lDongRegnCd,,값확인필요,—,no,0,0,none,review,False
+21,TourAPI,lDongSignguCd,,값확인필요,—,no,0,0,none,review,False
+23,Accessibility,contentid,kogdt:hasSourceRecord,신규정의,반영됨,yes,72,0,audit,,False
+24,Accessibility,title,schema:name,기반연계,반영됨,yes,72,0,pass,,False
 25,Accessibility,detail.<항목 28개>,"schema:amenityFeature
-schema:LocationFeatureSpecification",이슈사항,비고 참조,no,0,none,review,False
+schema:LocationFeatureSpecification",이슈사항,비고 참조,cond,0,756,audit,review,False
 26,Accessibility,createdtime·modifiedtime,"dcterms:created
-dcterms:modified",기반연계,미반영,yes,144,pass,claim,False
-27,Accessibility,(상세 수집 여부),kogdt:reasonCode,신규정의,반영됨,yes,2016,none,unverified,False
-28,Accessibility,addr1,,값확인필요,—,no,0,none,review,False
-29,Accessibility,tel,,값확인필요,—,no,0,none,sparse;review,False
-30,Accessibility,mapy,,값확인필요,—,no,0,none,review,False
-31,Accessibility,mapx,,값확인필요,—,no,0,none,review,False
-32,Accessibility,areacode,,값확인필요,—,no,0,none,sparse;review,False
-34,PetTour,contentid,kogdt:hasSourceRecord,신규정의,반영됨,yes,114,none,unverified,False
+dcterms:modified",기반연계,반영됨,yes,144,0,pass,,False
+27,Accessibility,(상세 수집 여부),kogdt:reasonCode,신규정의,반영됨,yes,2016,0,audit,,False
+28,Accessibility,addr1,,값확인필요,—,no,0,0,none,review,False
+29,Accessibility,tel,,값확인필요,—,no,0,0,none,sparse;review,False
+30,Accessibility,mapy,,값확인필요,—,no,0,0,none,review,False
+31,Accessibility,mapx,,값확인필요,—,no,0,0,none,review,False
+32,Accessibility,areacode,,값확인필요,—,no,0,0,none,sparse;review,False
+34,PetTour,contentid,kogdt:hasSourceRecord,신규정의,반영됨,yes,114,0,audit,,False
 35,PetTour,acmpyTypeCd,"kogdt:conditionStatus
 kogdt:qualifier
-schema:amenityFeature",이슈사항,반영됨,yes,118,none,unverified;sparse;review,False
-36,PetTour,acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo,schema:description,기반연계,미반영,yes,2,pass,claim;sparse,False
-37,PetTour,status (조회 결과),kogdt:reasonCode,신규정의,반영됨,yes,114,none,unverified,False
-38,PetTour,acmpyPsblCpam,,값확인필요,—,no,0,none,sparse;review,False
-39,PetTour,etcAcmpyInfo,,값확인필요,—,no,0,none,sparse;review,False
+schema:amenityFeature",이슈사항,반영됨,yes,118,0,audit,sparse;review,False
+36,PetTour,acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo,schema:description,기반연계,반영됨,yes,2,0,pass,sparse,False
+37,PetTour,status (조회 결과),kogdt:reasonCode,신규정의,반영됨,yes,114,0,audit,,False
+38,PetTour,acmpyPsblCpam,,값확인필요,—,no,0,0,none,sparse;review,False
+39,PetTour,etcAcmpyInfo,,값확인필요,—,no,0,0,none,sparse;review,False
 41,Foodservice,BSN_LCNS_LEDG_NO,"kogdt:sourceId
-⊑ dcterms:identifier",신규정의,반영됨,yes,5975,pass,,False
+⊑ dcterms:identifier",신규정의,반영됨,yes,5975,0,pass,,False
 42,Foodservice,LCNS_NO,"schema:identifier
 schema:PropertyValue
 schema:propertyID
-schema:value",기반연계,미반영,yes,23900,pass,claim,False
-43,Foodservice,BSSH_NM,schema:name,기반연계,반영됨,yes,11950,pass,,False
+schema:value",기반연계,반영됨,yes,23900,0,pass,,False
+43,Foodservice,BSSH_NM,schema:name,기반연계,반영됨,yes,11950,0,pass,,False
 44,Foodservice,INDUTY_NM,"kogdt:category
 ⊑ dcterms:type
 rdf:type
 schema:FoodEstablishment
-schema:Bakery",신규정의,반영됨,yes,11950,pass,,False
-45,Foodservice,LOCP_ADDR,schema:address,기반연계,반영됨,yes,5975,pass,,False
+schema:Bakery",신규정의,반영됨,yes,11950,0,pass,,False
+45,Foodservice,LOCP_ADDR,schema:address,기반연계,반영됨,yes,5975,0,pass,,False
 46,Foodservice,SITE_Y·SITE_X,"schema:latitude
-schema:longitude",이슈사항,반영됨,yes,11934,pass,review,False
-47,Foodservice,PRMS_DT,kogdt:licenseDate,신규정의,미반영,yes,5975,pass,claim,False
+schema:longitude",이슈사항,반영됨,yes,11934,0,pass,review,False
+47,Foodservice,PRMS_DT,kogdt:licenseDate,신규정의,반영됨,yes,5975,0,pass,,False
 48,Foodservice,HG_LV(+ASGN_GIGAN_FROM·TO),"schema:hasCertification
-schema:Certification",값확인필요,비고 참조,no,0,none,sparse;review,False
-49,Foodservice,PET_OUTIN_YN,kogdt:conditionStatus,값확인필요,비고 참조,yes,11942,none,unverified;sparse;review,False
-50,Foodservice,CRET_DTM,dcterms:created,값확인필요,비고 참조,no,0,none,review,False
-51,Foodservice,LAST_UPDT_DTM,dcterms:modified,이슈사항,비고 참조,no,0,none,review,False
-52,Foodservice,TELNO,schema:telephone,제외,—,no,0,none,,False
-53,Foodservice,PRSDNT_NM,,제외,—,no,0,none,,False
-54,Foodservice,CLSBIZ_DT,,제외,—,no,0,none,,False
-55,Foodservice,INSTT_NM,,값확인필요,—,no,0,none,review,False
+schema:Certification",값확인필요,비고 참조,no,0,0,none,sparse;review,False
+49,Foodservice,PET_OUTIN_YN,kogdt:conditionStatus,값확인필요,비고 참조,yes,11942,0,audit,sparse;review,False
+50,Foodservice,CRET_DTM,dcterms:created,값확인필요,비고 참조,no,0,0,none,review,False
+51,Foodservice,LAST_UPDT_DTM,dcterms:modified,이슈사항,비고 참조,no,0,0,none,review,False
+52,Foodservice,TELNO,schema:telephone,제외,—,no,0,0,none,,False
+53,Foodservice,PRSDNT_NM,,제외,—,no,0,0,none,,False
+54,Foodservice,CLSBIZ_DT,,제외,—,no,0,0,none,,False
+55,Foodservice,INSTT_NM,,값확인필요,—,no,0,0,none,review,False
 57,Parking,parking_id (등록부),"kogdt:sourceId
-⊑ dcterms:identifier",신규정의,반영됨,yes,176,pass,,False
+⊑ dcterms:identifier",신규정의,반영됨,yes,176,0,pass,,False
 58,Parking,주차장관리번호 (source_id),"kogdt:sourceNaturalId
-⊑ dcterms:identifier",신규정의,반영됨,yes,176,pass,,False
-59,Parking,주차장명 (name),schema:name,기반연계,반영됨,yes,702,pass,,False
-60,Parking,소재지주소 (address),schema:address,기반연계,반영됨,yes,176,pass,,False
+⊑ dcterms:identifier",신규정의,반영됨,yes,176,0,pass,,False
+59,Parking,주차장명 (name),schema:name,기반연계,반영됨,yes,702,0,pass,,False
+60,Parking,소재지주소 (address),schema:address,기반연계,반영됨,yes,176,0,pass,,False
 61,Parking,위도·경도 (latitude·longitude),"schema:latitude
-schema:longitude",이슈사항,반영됨,yes,350,pass,review,False
+schema:longitude",이슈사항,반영됨,yes,350,0,pass,review,False
 62,Parking,주차장유형,"kogdt:category
 ⊑ dcterms:type
 rdf:type
-schema:ParkingFacility",신규정의,반영됨,yes,352,pass,,False
-63,Parking,주차장구분,,값확인필요,미반영,no,0,none,review,False
+schema:ParkingFacility",신규정의,반영됨,yes,352,0,pass,,False
+63,Parking,주차장구분,,값확인필요,미반영,no,0,0,none,review,False
 64,Parking,주차구획수,"schema:additionalProperty
 schema:PropertyValue
-schema:value",기반연계,미반영,yes,702,pass,claim,False
+schema:value",기반연계,반영됨,yes,702,0,pass,,False
 65,Parking,운영요일·운영시각 (평일운영시작시각 외),"schema:openingHoursSpecification
-schema:OpeningHoursSpecification",값확인필요,비고 참조,no,0,none,review,False
-66,Parking,요금정보,schema:isAccessibleForFree,기반연계,미반영,yes,176,pass,claim,False
-67,Parking,주차기본요금 등,,제외,—,no,0,none,,False
-68,Parking,결제방법,,제외,—,no,0,none,,False
-69,Parking,전화번호,schema:telephone,값확인필요,비고 참조,no,0,none,review,False
-70,Parking,관리기관명,,제외,—,no,0,none,,False
+schema:OpeningHoursSpecification",값확인필요,비고 참조,cond,0,176,audit,review,False
+66,Parking,요금정보,schema:isAccessibleForFree,기반연계,반영됨,yes,176,0,pass,,False
+67,Parking,주차기본요금 등,,제외,—,no,0,0,none,,False
+68,Parking,결제방법,,제외,—,no,0,0,none,,False
+69,Parking,전화번호,schema:telephone,값확인필요,비고 참조,no,0,0,none,review,False
+70,Parking,관리기관명,,제외,—,no,0,0,none,,False
 71,Parking,장애인전용주차구역보유여부,"schema:amenityFeature
 schema:LocationFeatureSpecification
-schema:value",기반연계,미반영,yes,698,pass,claim,False
-72,Parking,데이터기준일자,schema:dateModified,기반연계,미반영,yes,176,pass,claim,False
-73,Parking,급지구분,,제외,—,no,0,none,,False
-74,Parking,운영요일,,값확인필요,—,no,0,none,review,False
+schema:value",기반연계,반영됨,yes,698,0,pass,,False
+72,Parking,데이터기준일자,dcterms:modified,기반연계,반영됨,yes,1,0,pass,,False
+73,Parking,급지구분,,제외,—,no,0,0,none,,False
+74,Parking,운영요일,,값확인필요,—,no,0,0,none,review,False
 76,Beopjeongdong,법정동코드,"kogdt:AdminArea
 ⊑ schema:AdministrativeArea
 koad:SpecialSelfGoverningProvince
 koad:City
 kogdt:LegalDong
 ⊑ kogdt:AdminArea
-dcterms:identifier",신규정의,반영됨,yes,423,none,unverified,False
-77,Beopjeongdong,시도명·시군구명·읍면동명·리명,schema:name,기반연계,미반영,yes,141,none,claim;unverified,False
+dcterms:identifier",신규정의,반영됨,yes,423,0,audit,,False
+77,Beopjeongdong,시도명·시군구명·읍면동명·리명,schema:name,기반연계,반영됨,yes,141,0,audit,,False
 78,Beopjeongdong,(코드 구조 → 상위 코드),"schema:containedInPlace
-koad:isCityOf",기반연계,미반영,yes,141,none,claim;unverified,False
-79,Beopjeongdong,생성일자,dcterms:created,기반연계,미반영,yes,141,none,claim;unverified,False
+koad:isCityOf",기반연계,반영됨,yes,141,0,audit,,False
+79,Beopjeongdong,생성일자,dcterms:created,기반연계,반영됨,yes,141,0,audit,,False
 81,Catalog,dataset_id,"dcterms:isPartOf
-schema:Dataset",기반연계,미반영,yes,8,none,claim;unverified,False
-82,Catalog,title,schema:name,기반연계,미반영,yes,8,none,claim;unverified,False
+schema:Dataset",기반연계,반영됨,yes,8,0,audit,,False
+82,Catalog,title,schema:name,기반연계,반영됨,yes,8,0,audit,,False
 83,Catalog,provider,"schema:publisher
-schema:Organization",기반연계,미반영,yes,7,none,claim;unverified,False
-84,Catalog,license,schema:license,이슈사항,비고 참조,no,0,none,review,False
-85,Catalog,portal_url,schema:url,기반연계,미반영,yes,5,none,claim;unverified,False
-86,Catalog,retrieved_at,prov:generatedAtTime,기반연계,미반영,no,0,none,,False
-88,TouristSpots500,(전체),,제외,—,no,0,none,,False
-,Foodservice,LOCP_ADDR,kogdt:inAdminArea,(어휘표에 행 없음),,yes,5975,partial,partial;outside,True
-,Foodservice,(원천 컬럼 없음),kogdt:crsStatus,(어휘표에 행 없음),,yes,5967,pass,outside,True
-,Parking,address,kogdt:inAdminArea,(어휘표에 행 없음),,yes,176,partial,partial;outside,True
-,Parking,(원천 컬럼 없음),kogdt:crsStatus,(어휘표에 행 없음),,yes,175,pass,outside,True
-,BarrierFree(보조),faclNm,schema:name,(어휘표에 행 없음),,yes,129,pass,outside,True
-,BarrierFree(보조),lcMnad,schema:address,(어휘표에 행 없음),,yes,129,pass,outside,True
-,BarrierFree(보조),faclLat,schema:latitude,(어휘표에 행 없음),,yes,129,pass,outside,True
-,BarrierFree(보조),faclLng,schema:longitude,(어휘표에 행 없음),,yes,129,pass,outside,True
+schema:Organization",기반연계,반영됨,yes,7,0,audit,,False
+84,Catalog,license,schema:license,이슈사항,비고 참조,no,0,0,none,review,False
+85,Catalog,portal_url,schema:url,기반연계,반영됨,yes,5,0,audit,,False
+86,Catalog,retrieved_at,prov:generatedAtTime,기반연계,미반영,no,0,0,none,,False
+88,TouristSpots500,(전체),,제외,—,no,0,0,none,,False
+,Foodservice,LOCP_ADDR,kogdt:inAdminArea,(어휘표에 행 없음),,yes,5975,0,partial,partial;outside,True
+,Foodservice,(원천 컬럼 없음),kogdt:crsStatus,(어휘표에 행 없음),,yes,5967,0,pass,outside,True
+,Parking,address,kogdt:inAdminArea,(어휘표에 행 없음),,yes,176,0,partial,partial;outside,True
+,Parking,(원천 컬럼 없음),kogdt:crsStatus,(어휘표에 행 없음),,yes,175,0,pass,outside,True
+,BarrierFree(보조),faclNm,schema:name,(어휘표에 행 없음),,yes,129,0,pass,outside,True
+,BarrierFree(보조),lcMnad,schema:name,(어휘표에 행 없음),,yes,129,0,pass,outside,True
+,BarrierFree(보조),faclLat,schema:latitude,(어휘표에 행 없음),,yes,129,0,pass,outside,True
+,BarrierFree(보조),faclLng,schema:longitude,(어휘표에 행 없음),,yes,129,0,pass,outside,True

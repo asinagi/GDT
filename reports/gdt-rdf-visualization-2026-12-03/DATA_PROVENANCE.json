@@ -1,126 +1,126 @@
 {
-  "generatedAt": "2026-12-04T00:04:20+09:00",
+  "generatedAt": "2026-12-05T18:10:14+09:00",
   "builder": "reports/gdt-rdf-visualization-2026-12-03/visualization/tools/build_viz_data.py",
   "outputDir": "docs/data_design/GDT_매핑_보기_assets/data",
   "inputs": [
     {
       "key": "jsonld",
       "path": "data/entities.json",
-      "bytes": 30948263,
-      "sha256": "150d49dab3a8473d70c3b97a5e1feda28129a1f011a29043672188126d3a3975",
-      "modified": "2026-12-01T20:59:29+09:00"
+      "bytes": 32150372,
+      "sha256": "19df307d25eabe3c7245c1225387e4828ebf6269d122599f75bbdf1b41c0a5df",
+      "modified": "2026-12-05T17:28:06+09:00"
     },
     {
       "key": "ttl",
       "path": "data/rdf/gdt.ttl",
-      "bytes": 35124334,
-      "sha256": "526601769d230202fb32a0db9c2c939ad354bda1452c8620d8800f85a1f03210",
-      "modified": "2026-12-01T20:59:30+09:00"
+      "bytes": 36405458,
+      "sha256": "27585b639dd7cee4d2269377f659e95c283606b2d9a09f84a93824f57fd54509",
+      "modified": "2026-12-05T17:28:06+09:00"
     },
     {
       "key": "graph_manifest",
       "path": "data/export/graph/manifest.json",
-      "bytes": 42411,
-      "sha256": "805df52c77476392af3d4656e2d843f7e27aa14c105b238c36c685282b5d8cc3",
-      "modified": "2026-12-01T20:59:30+09:00"
+      "bytes": 60779,
+      "sha256": "181fc56bf2a0e6c570334db81ff7b2e7a4d3b14ae6208fa04602283f35369397",
+      "modified": "2026-12-05T16:35:13+09:00"
     },
     {
       "key": "validation",
       "path": "logs/rdf_migration/validation.json",
-      "bytes": 313,
-      "sha256": "6b663209721a8fda28876b30f66cd6bc2c4cb6e1bf7ef6d644d6bd6115104dc2",
-      "modified": "2026-12-01T21:00:41+09:00"
+      "bytes": 343,
+      "sha256": "b6aafb0fe3ce4746d4611ed15541dd80fcaf9e26255712d14cbdaecde670649b",
+      "modified": "2026-12-05T17:29:11+09:00"
     },
     {
       "key": "sample_jsonld",
       "path": "docs/data_design/GDT_매핑_JSON-LD_표본.jsonld",
       "bytes": 83195,
       "sha256": "f63ee3653be99f1d73f2ec4608215cf4e2bccebed8f2c3dc9f0afd6cd2165b64",
-      "modified": "2026-11-24T17:29:40+09:00"
+      "modified": "2026-12-04T18:29:02+09:00"
     },
     {
       "key": "workbook",
       "path": "docs/data_design/GDT_매핑어휘표.xlsx",
-      "bytes": 71213,
-      "sha256": "9624e29bb87e63e6b0861d98918aeaaf2e717b1b3b23c57280488ef2ecf5a952",
-      "modified": "2026-12-01T17:12:10+09:00"
+      "bytes": 72867,
+      "sha256": "e02e51fc15787aaa2f0190ab522ca561707856e2fbef3dad4b2b937249de4df5",
+      "modified": "2026-12-05T16:19:58+09:00"
     },
     {
       "key": "clean_tourapi",
       "path": "data/clean/tour_spots.csv",
-      "bytes": 199044,
-      "sha256": "904dfb55db93b544f5406b87de246b016c3e63bfb85650baf66d4a8a84b3b5f9",
-      "modified": "2026-12-01T20:29:30+09:00"
+      "bytes": 199211,
+      "sha256": "4af3a7d5f5d4498dcb30ae2adc85f27e5b9f9a36a6d729b595de5ea97b35aaf7",
+      "modified": "2026-12-05T17:21:02+09:00"
     },
     {
       "key": "clean_accessibility",
       "path": "data/clean/accessibility.csv",
       "bytes": 55554,
       "sha256": "b8bc2f71b3df08c9686eb6ccccb4b021f37e221ebcb82a47b0d3a251664ab38b",
-      "modified": "2026-12-01T20:29:30+09:00"
+      "modified": "2026-12-05T17:21:02+09:00"
     },
     {
       "key": "clean_foodservice",
       "path": "data/clean/foodservice.csv",
       "bytes": 3934633,
       "sha256": "58aee1a0d7fb4a7c5018e3794a5396a8d1425757303ca4eb65f5ae72be1cf1ad",
-      "modified": "2026-12-01T20:29:30+09:00"
+      "modified": "2026-12-05T17:21:02+09:00"
     },
     {
       "key": "clean_parking",
       "path": "data/clean/parking.csv",
       "bytes": 118203,
       "sha256": "73d6ba009dc8fac3e7d7af8c00bbc50d814d6592d001648eac3c968cfebcf24a",
-      "modified": "2026-12-01T20:29:31+09:00"
+      "modified": "2026-12-05T17:21:03+09:00"
     },
     {
       "key": "clean_pettour",
       "path": "data/clean/pet_tour.csv",
       "bytes": 64634,
       "sha256": "f295edbb2fe421012660fe22ac332587a873b276055a8fd0e355086b516d449f",
-      "modified": "2026-12-01T20:29:30+09:00"
+      "modified": "2026-12-05T17:21:03+09:00"
     },
     {
       "key": "places",
       "path": "data/contract/places.csv",
-      "bytes": 1695224,
-      "sha256": "709f48349683a6d5822eb2ba886edea7c4559603e584d8a368ce23a61029cf82",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "bytes": 1695241,
+      "sha256": "8c34d65cd789f86c970b251ccf995ab4937dc3de9741d31504686eee26bf037b",
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "source_records",
       "path": "data/contract/source_records.csv",
       "bytes": 1376723,
-      "sha256": "092e52fdd96291f6224b81876be444e228cfb90d5eccebf3e244487f6a130588",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "sha256": "ccb7f3ae790cdf0dbba16039f11ec288258f7752da06c38b1b3adcff9eb47743",
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "place_source_links",
       "path": "data/contract/place_source_links.csv",
       "bytes": 695845,
       "sha256": "26208aabe2d3cdf8bfaee8483c9ff727f4ea1ad30926e9a00158f1fa4200470a",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "match_candidates",
       "path": "data/contract/match_candidates.csv",
       "bytes": 15941,
       "sha256": "36e2ed0c77f0577b38ab403f058d2d2981c69a1fff4ac704e961b6436404c004",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "match_evaluations",
       "path": "data/contract/match_evaluations.csv",
       "bytes": 23049,
       "sha256": "f2669779b2f9208a9aacb714dc9bb187d24b37382cd20081aec531a75817bd9d",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "match_reviews",
       "path": "data/contract/match_reviews.csv",
       "bytes": 108,
       "sha256": "e4fa38af07ab8cb28c2ccc4cf2632931df3e4bfd12187a12cf394f317cbf5456",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "raw_foodservice",
@@ -188,9 +188,9 @@
     {
       "key": "clean_log",
       "path": "logs/wk05_clean_log.csv",
-      "bytes": 1874,
-      "sha256": "af0ef3643b40e0e457a263e0c631b655d20c0cb87c4183f7f1fb901861fb0033",
-      "modified": "2026-12-01T20:29:32+09:00"
+      "bytes": 1896,
+      "sha256": "84200b433eb3bcdc1ab7f2bea48d4ec6fcadc9bc22a4691f7d8c34d60a546721",
+      "modified": "2026-12-05T16:04:34+09:00"
     },
     {
       "key": "festivals",
@@ -214,527 +214,527 @@
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/index.js",
-      "bytes": 1141584
+      "bytes": 1141966
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/matrix.js",
-      "bytes": 112590
+      "bytes": 118130
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/meta.js",
-      "bytes": 116524
+      "bytes": 117363
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s000.js",
-      "bytes": 274783
+      "bytes": 276048
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s001.js",
-      "bytes": 255009
+      "bytes": 256138
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s002.js",
-      "bytes": 310087
+      "bytes": 311162
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s003.js",
-      "bytes": 257029
+      "bytes": 258140
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s004.js",
-      "bytes": 206024
+      "bytes": 207051
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s005.js",
-      "bytes": 210207
+      "bytes": 211197
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s006.js",
-      "bytes": 290197
+      "bytes": 290827
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s007.js",
-      "bytes": 236849
+      "bytes": 237941
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s008.js",
-      "bytes": 282949
+      "bytes": 284030
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s009.js",
-      "bytes": 247975
+      "bytes": 249123
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s010.js",
-      "bytes": 255735
+      "bytes": 256616
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s011.js",
-      "bytes": 228579
+      "bytes": 229895
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s012.js",
-      "bytes": 256135
+      "bytes": 257286
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s013.js",
-      "bytes": 320121
+      "bytes": 321720
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s014.js",
-      "bytes": 281013
+      "bytes": 282119
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s015.js",
-      "bytes": 307224
+      "bytes": 308501
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s016.js",
-      "bytes": 283215
+      "bytes": 284549
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s017.js",
-      "bytes": 293890
+      "bytes": 294868
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s018.js",
-      "bytes": 215249
+      "bytes": 216156
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s019.js",
-      "bytes": 256032
+      "bytes": 257883
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s020.js",
-      "bytes": 347682
+      "bytes": 349448
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s021.js",
-      "bytes": 270462
+      "bytes": 271782
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s022.js",
-      "bytes": 212920
+      "bytes": 213943
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s023.js",
-      "bytes": 261545
+      "bytes": 262752
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s024.js",
-      "bytes": 324372
+      "bytes": 325791
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s025.js",
-      "bytes": 209570
+      "bytes": 210429
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s026.js",
-      "bytes": 257868
+      "bytes": 259073
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s027.js",
-      "bytes": 196757
+      "bytes": 197809
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s028.js",
-      "bytes": 235618
+      "bytes": 236715
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s029.js",
-      "bytes": 290944
+      "bytes": 292048
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s030.js",
-      "bytes": 262463
+      "bytes": 263806
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s031.js",
-      "bytes": 288653
+      "bytes": 289905
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s032.js",
-      "bytes": 350755
+      "bytes": 352002
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s033.js",
-      "bytes": 313658
+      "bytes": 314688
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s034.js",
-      "bytes": 283953
+      "bytes": 285080
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s035.js",
-      "bytes": 290774
+      "bytes": 292177
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s036.js",
-      "bytes": 265579
+      "bytes": 267187
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s037.js",
-      "bytes": 286508
+      "bytes": 287724
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s038.js",
-      "bytes": 222653
+      "bytes": 223642
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s039.js",
-      "bytes": 215303
+      "bytes": 216606
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s040.js",
-      "bytes": 237511
+      "bytes": 238791
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s041.js",
-      "bytes": 342328
+      "bytes": 343871
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s042.js",
-      "bytes": 304190
+      "bytes": 305393
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s043.js",
-      "bytes": 256995
+      "bytes": 257888
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s044.js",
-      "bytes": 318995
+      "bytes": 320251
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s045.js",
-      "bytes": 236931
+      "bytes": 237653
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s046.js",
-      "bytes": 232779
+      "bytes": 233618
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s047.js",
-      "bytes": 241480
+      "bytes": 242535
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s048.js",
-      "bytes": 247480
+      "bytes": 248629
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s049.js",
-      "bytes": 217109
+      "bytes": 218154
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s050.js",
-      "bytes": 271888
+      "bytes": 272981
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s051.js",
-      "bytes": 191778
+      "bytes": 192669
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s052.js",
-      "bytes": 214170
+      "bytes": 215352
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s053.js",
-      "bytes": 285214
+      "bytes": 286487
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s054.js",
-      "bytes": 237739
+      "bytes": 238708
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s055.js",
-      "bytes": 240986
+      "bytes": 241865
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s056.js",
-      "bytes": 318796
+      "bytes": 320105
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s057.js",
-      "bytes": 303580
+      "bytes": 304563
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s058.js",
-      "bytes": 233363
+      "bytes": 234583
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s059.js",
-      "bytes": 277974
+      "bytes": 279085
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s060.js",
-      "bytes": 204125
+      "bytes": 205061
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s061.js",
-      "bytes": 208506
+      "bytes": 209453
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s062.js",
-      "bytes": 268080
+      "bytes": 268756
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s063.js",
-      "bytes": 292649
+      "bytes": 293981
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s064.js",
-      "bytes": 230793
+      "bytes": 231483
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s065.js",
-      "bytes": 218902
+      "bytes": 219753
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s066.js",
-      "bytes": 291403
+      "bytes": 292772
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s067.js",
-      "bytes": 360546
+      "bytes": 362075
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s068.js",
-      "bytes": 272104
+      "bytes": 273505
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s069.js",
-      "bytes": 318328
+      "bytes": 319831
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s070.js",
-      "bytes": 254559
+      "bytes": 255658
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s071.js",
-      "bytes": 256239
+      "bytes": 257260
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s072.js",
-      "bytes": 275484
+      "bytes": 276754
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s073.js",
-      "bytes": 242603
+      "bytes": 243648
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s074.js",
-      "bytes": 303854
+      "bytes": 305193
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s075.js",
-      "bytes": 192143
+      "bytes": 193068
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s076.js",
-      "bytes": 228926
+      "bytes": 229975
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s077.js",
-      "bytes": 272355
+      "bytes": 273367
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s078.js",
-      "bytes": 308563
+      "bytes": 310094
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s079.js",
-      "bytes": 256841
+      "bytes": 257853
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s080.js",
-      "bytes": 256621
+      "bytes": 257829
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s081.js",
-      "bytes": 305407
+      "bytes": 306690
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s082.js",
-      "bytes": 273161
+      "bytes": 273784
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s083.js",
-      "bytes": 210321
+      "bytes": 211081
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s084.js",
-      "bytes": 206846
+      "bytes": 207418
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s085.js",
-      "bytes": 229427
+      "bytes": 230642
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s086.js",
-      "bytes": 189787
+      "bytes": 190336
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s087.js",
-      "bytes": 296468
+      "bytes": 297245
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s088.js",
-      "bytes": 256518
+      "bytes": 257764
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s089.js",
-      "bytes": 304639
+      "bytes": 305750
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s090.js",
-      "bytes": 289794
+      "bytes": 291004
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s091.js",
-      "bytes": 256393
+      "bytes": 257372
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s092.js",
-      "bytes": 275844
+      "bytes": 276914
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s093.js",
-      "bytes": 299788
+      "bytes": 301323
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s094.js",
-      "bytes": 298069
+      "bytes": 299421
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s095.js",
-      "bytes": 269962
+      "bytes": 271185
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s096.js",
-      "bytes": 209829
+      "bytes": 210926
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s097.js",
-      "bytes": 248110
+      "bytes": 249079
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s098.js",
-      "bytes": 261175
+      "bytes": 262584
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s099.js",
-      "bytes": 315072
+      "bytes": 316333
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s100.js",
-      "bytes": 261015
+      "bytes": 262419
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s101.js",
-      "bytes": 281715
+      "bytes": 282829
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s102.js",
-      "bytes": 289180
+      "bytes": 290780
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s103.js",
-      "bytes": 272204
+      "bytes": 273438
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s104.js",
-      "bytes": 257057
+      "bytes": 257680
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s105.js",
-      "bytes": 303495
+      "bytes": 304751
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s106.js",
-      "bytes": 308870
+      "bytes": 309746
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s107.js",
-      "bytes": 342235
+      "bytes": 343673
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s108.js",
-      "bytes": 193286
+      "bytes": 194224
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s109.js",
-      "bytes": 324958
+      "bytes": 326422
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s110.js",
-      "bytes": 286371
+      "bytes": 287615
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s111.js",
-      "bytes": 287234
+      "bytes": 288567
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s112.js",
-      "bytes": 251273
+      "bytes": 252566
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s113.js",
-      "bytes": 227357
+      "bytes": 228554
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s114.js",
-      "bytes": 235986
+      "bytes": 236930
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s115.js",
-      "bytes": 297870
+      "bytes": 298912
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s116.js",
-      "bytes": 210069
+      "bytes": 211110
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s117.js",
-      "bytes": 320750
+      "bytes": 321740
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s118.js",
-      "bytes": 389334
+      "bytes": 390663
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s119.js",
-      "bytes": 236118
+      "bytes": 237178
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s120.js",
-      "bytes": 248554
+      "bytes": 249711
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s121.js",
-      "bytes": 313475
+      "bytes": 314973
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s122.js",
-      "bytes": 246037
+      "bytes": 247083
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s123.js",
-      "bytes": 258644
+      "bytes": 260015
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s124.js",
-      "bytes": 282653
+      "bytes": 283918
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s125.js",
-      "bytes": 295453
+      "bytes": 296813
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s126.js",
-      "bytes": 268812
+      "bytes": 270289
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s127.js",
-      "bytes": 259174
+      "bytes": 260527
     }
   ],
   "scopes": {
@@ -742,10 +742,10 @@
       "label": "전체 그래프",
       "file": "data/entities.json",
       "ttl": "data/rdf/gdt.ttl",
-      "asOf": "2026-12-01(생성) · 커밋 11d81ff(2026-12-03)",
-      "triples": 467485,
-      "triplesLogged": 467485,
-      "nodes": 43155,
+      "asOf": "2026-12-05 재생성(1~4차 정합성 수정 반영)",
+      "triples": 480811,
+      "triplesLogged": 480811,
+      "nodes": 49769,
       "placesBySrc": {
         "barrierfree": 129,
         "foodservice": 5975,
@@ -766,18 +766,19 @@
         "pettour": 114,
         "tourapi": 330
       },
-      "typeTriples": 49949,
-      "iriRelations": 251841,
-      "iriInternal": 251832,
+      "typeTriples": 56563,
+      "iriRelations": 258601,
+      "iriInternal": 258588,
       "relByCat": {
         "condition": 87472,
-        "enum": 53898,
-        "semantic": 13384,
-        "provenance": 73660,
+        "enum": 54027,
+        "other": 6615,
+        "provenance": 73665,
+        "semantic": 13387,
         "spatial": 16998,
-        "attribute": 6325,
+        "attribute": 6329,
         "identity": 94,
-        "ontology": 10
+        "ontology": 14
       },
       "directPlaceToPlace": 0,
       "spatialRelations": 8499,

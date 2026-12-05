@@ -4,7 +4,7 @@ TourAPI,EXACT,dong,road_ref_paren_dong,153
 TourAPI,EXACT,ri,jibun_ri_token,22
 TourAPI,PARTIAL,eupmyeon,eupmyeon_token,59
 TourAPI,PARTIAL,sigungu,sigungu_token,87
-TourAPI,UNMATCHED,,,1
+TourAPI,UNMATCHED,sigungu,source_ldong_code,1
 Accessibility,EXACT,dong,jibun_dong_token,1
 Accessibility,EXACT,dong,road_ref_paren_dong,29
 Accessibility,EXACT,ri,jibun_ri_token,2

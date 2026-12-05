@@ -1,0 +1,238 @@
+﻿subject_pattern,predicate,object_form,graph_triples,verified,unexpected,rules,dataset,verification_level,source_of_expected_value,note
+activity,dcterms:identifier,문자열,1,1,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+activity,kogdt:distanceMethod,@ko,1,1,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+activity,prov:used,IRI,1,1,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+activity,rdf:type,IRI,1,1,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+admin,dcterms:created,xsd:date,141,141,0,ADMIN,행정구역,값,data/normalized/beopjeongdong_normalized.csv,군산시 법정동 전체 + 장소가 가리키는 코드 + 상위
+admin,dcterms:identifier,문자열,141,141,0,ADMIN,행정구역,값,data/normalized/beopjeongdong_normalized.csv,군산시 법정동 전체 + 장소가 가리키는 코드 + 상위
+admin,koad:isCityOf,IRI,1,1,0,ADMIN,행정구역,값,data/normalized/beopjeongdong_normalized.csv,군산시 법정동 전체 + 장소가 가리키는 코드 + 상위
+admin,kogdt:adminLevel,IRI,141,141,0,ADMIN,행정구역,값,data/normalized/beopjeongdong_normalized.csv,군산시 법정동 전체 + 장소가 가리키는 코드 + 상위
+admin,rdf:type,IRI,282,282,0,ADMIN,행정구역,값,data/normalized/beopjeongdong_normalized.csv,군산시 법정동 전체 + 장소가 가리키는 코드 + 상위
+admin,schema:containedInPlace,IRI,140,140,0,ADMIN,행정구역,값,data/normalized/beopjeongdong_normalized.csv,군산시 법정동 전체 + 장소가 가리키는 코드 + 상위
+admin,schema:name,@ko,141,141,0,ADMIN,행정구역,값,data/normalized/beopjeongdong_normalized.csv,군산시 법정동 전체 + 장소가 가리키는 코드 + 상위
+artifact,dcterms:identifier,문자열,6,6,0,ARTIFACT,공통,구조,계약 clean_file·source_file 경로,정제 파일·후보 파일을 가리키는 prov:Entity
+artifact,rdf:type,IRI,6,6,0,ARTIFACT,공통,구조,계약 clean_file·source_file 경로,정제 파일·후보 파일을 가리키는 prov:Entity
+candidate,dcterms:identifier,문자열,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:ambiguous,xsd:boolean,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:candidateLeft,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:candidateRight,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:confidenceGrade,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:decisionSource,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:distanceM,xsd:decimal,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:identityDecision,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:matchBasis,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:nameSimilarity,xsd:decimal,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:relationKind,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,kogdt:reviewState,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,prov:wasDerivedFrom,IRI,94,94,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+candidate,rdf:type,IRI,47,47,0,CAND,동일성 후보,값,data/contract/match_candidates.csv,후보 노드 13개 속성
+concept,rdf:type,IRI,69,69,0,ENUM,공통,구조,(값을 쓰는 진술에서 파생),열거 값 개념: 쓰인 값마다 skos:Concept + skos:notation. 표기(prefLabel)는 원천이 없다
+concept,skos:notation,문자열,69,69,0,ENUM,공통,구조,(값을 쓰는 진술에서 파생),열거 값 개념: 쓰인 값마다 skos:Concept + skos:notation. 표기(prefLabel)는 원천이 없다
+dataset,dcterms:identifier,문자열,8,8,0,BF DATASET,데이터셋; 무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv; data/metadata/datasets.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋; 식별자·이름·제공 기관·URL
+dataset,dcterms:modified,xsd:date,1,1,0,PARK-REFDATE,주차장,값,data/clean/parking.csv k4_data_ref_date_iso,데이터셋 dcterms:modified(유일 값)
+dataset,rdf:type,IRI,8,8,0,BF DATASET,데이터셋; 무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv; data/metadata/datasets.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋; 식별자·이름·제공 기관·URL
+dataset,schema:name,@ko,8,8,0,BF DATASET,데이터셋; 무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv; data/metadata/datasets.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋; 식별자·이름·제공 기관·URL
+dataset,schema:publisher,IRI,7,7,0,DATASET,데이터셋,값,data/metadata/datasets.csv,식별자·이름·제공 기관·URL
+dataset,schema:url,xsd:anyURI,5,5,0,DATASET,데이터셋,값,data/metadata/datasets.csv,식별자·이름·제공 기관·URL
+def,rdf:type,IRI,109,109,0,BF CONCEPT ONT,무장애 음식점(보조); 분류 개념; 어휘 정의,값,data/disabled_restaurant_gunsan.csv; data/metadata/k5_category_skos_map.csv; 매핑어휘표 ‘신규정의(kogdt)’ 시트,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋; 개념·코드(notation)·이름·상위; 용어 유형 선언 + 상위 선언
+def,rdfs:subClassOf,IRI,7,7,0,ONT,어휘 정의,값,매핑어휘표 ‘신규정의(kogdt)’ 시트,용어 유형 선언 + 상위 선언
+def,rdfs:subPropertyOf,IRI,7,7,0,ONT,어휘 정의,값,매핑어휘표 ‘신규정의(kogdt)’ 시트,용어 유형 선언 + 상위 선언
+def,skos:broader,IRI,14,14,0,BF CONCEPT,무장애 음식점(보조); 분류 개념,값,data/disabled_restaurant_gunsan.csv; data/metadata/k5_category_skos_map.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋; 개념·코드(notation)·이름·상위
+def,skos:hiddenLabel,@ko,1,1,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+def,skos:notation,문자열,16,16,0,BF CONCEPT,무장애 음식점(보조); 분류 개념,값,data/disabled_restaurant_gunsan.csv; data/metadata/k5_category_skos_map.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋; 개념·코드(notation)·이름·상위
+def,skos:prefLabel,@ko,15,15,0,BF CONCEPT,무장애 음식점(보조); 분류 개념,값,data/disabled_restaurant_gunsan.csv; data/metadata/k5_category_skos_map.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋; 개념·코드(notation)·이름·상위
+event,dcterms:identifier,문자열,4,4,0,FEST,축제(보조),값,data/festivals/gunsan_festivals.csv id·name·content_id,이벤트 노드 4개(유형·식별자·이름·출처)
+event,prov:wasDerivedFrom,IRI,4,4,0,FEST,축제(보조),값,data/festivals/gunsan_festivals.csv id·name·content_id,이벤트 노드 4개(유형·식별자·이름·출처)
+event,rdf:type,IRI,4,4,0,FEST,축제(보조),값,data/festivals/gunsan_festivals.csv id·name·content_id,이벤트 노드 4개(유형·식별자·이름·출처)
+event,schema:location,IRI,4,4,0,EVENT-LOC,TourAPI 행사,값,data/clean/tour_spots.csv contenttypeid=15 + data/festivals/gunsan_festivals.csv content_id,행사 → schema:location → 같은 레코드의 장소 노드
+event,schema:name,@ko,4,4,0,FEST,축제(보조),값,data/festivals/gunsan_festivals.csv id·name·content_id,이벤트 노드 4개(유형·식별자·이름·출처)
+organization,rdf:type,IRI,4,4,0,DATASET,데이터셋,값,data/metadata/datasets.csv,식별자·이름·제공 기관·URL
+organization,schema:name,@ko,4,4,0,DATASET,데이터셋,값,data/metadata/datasets.csv,식별자·이름·제공 기관·URL
+place/barrierfree,dcterms:identifier,문자열,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,kogdt:anchorSourceRecord,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,kogdt:category,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,kogdt:crsStatus,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,kogdt:hasSourceRecord,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,prov:wasDerivedFrom,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,rdf:type,IRI,258,258,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,schema:address,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,schema:latitude,xsd:decimal,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,schema:longitude,xsd:decimal,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree,schema:name,@ko,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree/…/address,rdf:type,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/barrierfree/…/address,schema:name,@ko,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+place/foodservice,dcterms:identifier,문자열,5975,5975,0,PLACE-ID,핵심 장소,값,data/contract/places.csv place_id,dcterms:identifier
+place/foodservice,kogdt:anchorSourceRecord,IRI,5975,5975,0,PLACE-ANCHOR,핵심 장소,연결,data/contract/places.csv anchor_source_record_key,kogdt:anchorSourceRecord + prov:wasDerivedFrom
+place/foodservice,kogdt:category,IRI,5975,5975,0,PLACE-CAT,핵심 장소,값,data/contract/places.csv k5_skos_concept_id,kogdt:category
+place/foodservice,kogdt:crsStatus,IRI,5967,5967,0,PLACE-CRS,핵심 장소,값,data/contract/places.csv k2_crs_status,kogdt:crsStatus(좌표 있을 때만)
+place/foodservice,kogdt:hasCondition,IRI,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice,kogdt:hasSourceRecord,IRI,5975,5975,0,PLACE-LINK,핵심 장소,연결,data/contract/place_source_links.csv,kogdt:hasSourceRecord(연결 행마다)
+place/foodservice,kogdt:inAdminArea,IRI,5975,5975,0,PLACE-ADMIN,핵심 장소,값,data/contract/places.csv area_code,kogdt:inAdminArea
+place/foodservice,kogdt:placeStatus,IRI,5975,5975,0,PLACE-STATUS,핵심 장소,값,data/contract/places.csv place_status,kogdt:placeStatus
+place/foodservice,prov:wasDerivedFrom,IRI,5975,5975,0,PLACE-ANCHOR,핵심 장소,연결,data/contract/places.csv anchor_source_record_key,kogdt:anchorSourceRecord + prov:wasDerivedFrom
+place/foodservice,rdf:type,IRI,11950,11950,0,PLACE-TYPE,핵심 장소,값,data/contract/places.csv k5_skos_concept_id + 어휘표 클래스 매핑,kogdt:Place + 분류에 대응하는 schema 클래스
+place/foodservice,schema:address,IRI,5975,5975,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/foodservice,schema:latitude,xsd:decimal,5967,5967,0,PLACE-GEO,핵심 장소,값,data/contract/places.csv lat·lng,schema:latitude·longitude xsd:decimal(글자 그대로)
+place/foodservice,schema:longitude,xsd:decimal,5967,5967,0,PLACE-GEO,핵심 장소,값,data/contract/places.csv lat·lng,schema:latitude·longitude xsd:decimal(글자 그대로)
+place/foodservice,schema:name,@ko,5975,5975,0,PLACE-NAME,핵심 장소,값,data/contract/places.csv name,schema:name @ko
+place/foodservice/…/address,rdf:type,IRI,5975,5975,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/foodservice/…/address,schema:name,@ko,5975,5975,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/foodservice/…/condition,kogdt:conditionStatus,IRI,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice/…/condition,kogdt:conditionType,IRI,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice/…/condition,kogdt:conflict,IRI,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice/…/condition,kogdt:observationCount,xsd:integer,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice/…/condition,kogdt:observationId,문자열,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice/…/condition,kogdt:reasonCode,IRI,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice/…/condition,kogdt:resolutionRule,IRI,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice/…/condition,prov:wasDerivedFrom,IRI,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/foodservice/…/condition,rdf:type,IRI,11942,11942,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking,dcterms:identifier,문자열,176,176,0,PLACE-ID,핵심 장소,값,data/contract/places.csv place_id,dcterms:identifier
+place/parking,kogdt:anchorSourceRecord,IRI,176,176,0,PLACE-ANCHOR,핵심 장소,연결,data/contract/places.csv anchor_source_record_key,kogdt:anchorSourceRecord + prov:wasDerivedFrom
+place/parking,kogdt:category,IRI,176,176,0,PLACE-CAT,핵심 장소,값,data/contract/places.csv k5_skos_concept_id,kogdt:category
+place/parking,kogdt:crsStatus,IRI,175,175,0,PLACE-CRS,핵심 장소,값,data/contract/places.csv k2_crs_status,kogdt:crsStatus(좌표 있을 때만)
+place/parking,kogdt:hasCondition,IRI,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking,kogdt:hasSourceRecord,IRI,176,176,0,PLACE-LINK,핵심 장소,연결,data/contract/place_source_links.csv,kogdt:hasSourceRecord(연결 행마다)
+place/parking,kogdt:inAdminArea,IRI,176,176,0,PLACE-ADMIN,핵심 장소,값,data/contract/places.csv area_code,kogdt:inAdminArea
+place/parking,kogdt:placeStatus,IRI,176,176,0,PLACE-STATUS,핵심 장소,값,data/contract/places.csv place_status,kogdt:placeStatus
+place/parking,prov:wasDerivedFrom,IRI,176,176,0,PLACE-ANCHOR,핵심 장소,연결,data/contract/places.csv anchor_source_record_key,kogdt:anchorSourceRecord + prov:wasDerivedFrom
+place/parking,rdf:type,IRI,352,352,0,PLACE-TYPE,핵심 장소,값,data/contract/places.csv k5_skos_concept_id + 어휘표 클래스 매핑,kogdt:Place + 분류에 대응하는 schema 클래스
+place/parking,schema:additionalProperty,IRI,176,176,0,PARK-CAP,주차장,값,data/clean/parking.csv capacity,schema:additionalProperty → PropertyValue(주차구획수)
+place/parking,schema:address,IRI,176,176,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/parking,schema:amenityFeature,IRI,174,174,0,PARK-DIS,주차장,값,data/clean/parking.csv disabled_parking,schema:amenityFeature → LocationFeatureSpecification(장애인전용주차구역 Y/N)
+place/parking,schema:isAccessibleForFree,xsd:boolean,176,176,0,PARK-FEE,주차장,값,data/clean/parking.csv fee_type,"schema:isAccessibleForFree(무료=true, 유료=false)"
+place/parking,schema:latitude,xsd:decimal,175,175,0,PLACE-GEO,핵심 장소,값,data/contract/places.csv lat·lng,schema:latitude·longitude xsd:decimal(글자 그대로)
+place/parking,schema:longitude,xsd:decimal,175,175,0,PLACE-GEO,핵심 장소,값,data/contract/places.csv lat·lng,schema:latitude·longitude xsd:decimal(글자 그대로)
+place/parking,schema:name,@ko,176,176,0,PLACE-NAME,핵심 장소,값,data/contract/places.csv name,schema:name @ko
+place/parking/…/address,rdf:type,IRI,176,176,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/parking/…/address,schema:name,@ko,176,176,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/parking/…/condition,kogdt:conditionStatus,IRI,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/condition,kogdt:conditionType,IRI,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/condition,kogdt:conflict,IRI,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/condition,kogdt:observationCount,xsd:integer,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/condition,kogdt:observationId,문자열,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/condition,kogdt:reasonCode,IRI,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/condition,kogdt:resolutionRule,IRI,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/condition,prov:wasDerivedFrom,IRI,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/condition,rdf:type,IRI,176,176,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/parking/…/feature,rdf:type,IRI,174,174,0,PARK-DIS,주차장,값,data/clean/parking.csv disabled_parking,schema:amenityFeature → LocationFeatureSpecification(장애인전용주차구역 Y/N)
+place/parking/…/feature,schema:name,@ko,174,174,0,PARK-DIS,주차장,값,data/clean/parking.csv disabled_parking,schema:amenityFeature → LocationFeatureSpecification(장애인전용주차구역 Y/N)
+place/parking/…/feature,schema:value,xsd:boolean,174,174,0,PARK-DIS,주차장,값,data/clean/parking.csv disabled_parking,schema:amenityFeature → LocationFeatureSpecification(장애인전용주차구역 Y/N)
+place/parking/…/property,rdf:type,IRI,176,176,0,PARK-CAP,주차장,값,data/clean/parking.csv capacity,schema:additionalProperty → PropertyValue(주차구획수)
+place/parking/…/property,schema:name,@ko,176,176,0,PARK-CAP,주차장,값,data/clean/parking.csv capacity,schema:additionalProperty → PropertyValue(주차구획수)
+place/parking/…/property,schema:value,xsd:nonNegativeInteger,176,176,0,PARK-CAP,주차장,값,data/clean/parking.csv capacity,schema:additionalProperty → PropertyValue(주차구획수)
+place/tourapi,dcterms:identifier,문자열,330,330,0,PLACE-ID,핵심 장소,값,data/contract/places.csv place_id,dcterms:identifier
+place/tourapi,kogdt:anchorSourceRecord,IRI,330,330,0,PLACE-ANCHOR,핵심 장소,연결,data/contract/places.csv anchor_source_record_key,kogdt:anchorSourceRecord + prov:wasDerivedFrom
+place/tourapi,kogdt:category,IRI,330,330,0,PLACE-CAT,핵심 장소,값,data/contract/places.csv k5_skos_concept_id,kogdt:category
+place/tourapi,kogdt:crsStatus,IRI,330,330,0,PLACE-CRS,핵심 장소,값,data/contract/places.csv k2_crs_status,kogdt:crsStatus(좌표 있을 때만)
+place/tourapi,kogdt:hasCondition,IRI,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi,kogdt:hasSourceRecord,IRI,516,516,0,PLACE-LINK,핵심 장소,연결,data/contract/place_source_links.csv,kogdt:hasSourceRecord(연결 행마다)
+place/tourapi,kogdt:inAdminArea,IRI,330,330,0,PLACE-ADMIN,핵심 장소,값,data/contract/places.csv area_code,kogdt:inAdminArea
+place/tourapi,kogdt:placeStatus,IRI,330,330,0,PLACE-STATUS,핵심 장소,값,data/contract/places.csv place_status,kogdt:placeStatus
+place/tourapi,prov:wasDerivedFrom,IRI,330,330,0,PLACE-ANCHOR,핵심 장소,연결,data/contract/places.csv anchor_source_record_key,kogdt:anchorSourceRecord + prov:wasDerivedFrom
+place/tourapi,rdf:type,IRI,660,660,0,PLACE-TYPE,핵심 장소,값,data/contract/places.csv k5_skos_concept_id + 어휘표 클래스 매핑,kogdt:Place + 분류에 대응하는 schema 클래스
+place/tourapi,schema:address,IRI,330,330,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/tourapi,schema:amenityFeature,IRI,4,4,0,PET-FEATURE,반려동물,값,"data/contract/condition_assertions.csv(PET_ACCOMPANY, MET) qualifier",어휘표 31번: MET 판정만 schema:amenityFeature로 파생
+place/tourapi,schema:latitude,xsd:decimal,330,330,0,PLACE-GEO,핵심 장소,값,data/contract/places.csv lat·lng,schema:latitude·longitude xsd:decimal(글자 그대로)
+place/tourapi,schema:longitude,xsd:decimal,330,330,0,PLACE-GEO,핵심 장소,값,data/contract/places.csv lat·lng,schema:latitude·longitude xsd:decimal(글자 그대로)
+place/tourapi,schema:name,@ko,330,330,0,PLACE-NAME,핵심 장소,값,data/contract/places.csv name,schema:name @ko
+place/tourapi,schema:telephone,문자열,4,4,0,TOUR-TEL,TourAPI,값,data/clean/tour_spots.csv tel,schema:telephone(값 있는 곳만)
+place/tourapi/…/address,rdf:type,IRI,330,330,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/tourapi/…/address,schema:name,@ko,330,330,0,PLACE-ADDR,핵심 장소,값,data/contract/places.csv addr,schema:address → 주소 노드(유형 + schema:name @ko)
+place/tourapi/…/address,schema:postalCode,문자열,329,329,0,TOUR-ZIP,TourAPI,값,data/filtered/gunsan/tourapi_gunsan.csv zipcode,주소 노드의 schema:postalCode
+place/tourapi/…/condition,kogdt:conditionStatus,IRI,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,kogdt:conditionType,IRI,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,kogdt:conflict,IRI,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,kogdt:observationCount,xsd:integer,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,kogdt:observationId,문자열,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,kogdt:qualifier,IRI,4,4,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,kogdt:reasonCode,IRI,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,kogdt:resolutionRule,IRI,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,prov:wasDerivedFrom,IRI,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/condition,rdf:type,IRI,2460,2460,0,COND,조건 판정,값,data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv,"판정 노드와 그 9개 속성, 장소 → 판정 연결"
+place/tourapi/…/feature,prov:wasDerivedFrom,IRI,4,4,0,PET-FEATURE,반려동물,값,"data/contract/condition_assertions.csv(PET_ACCOMPANY, MET) qualifier",어휘표 31번: MET 판정만 schema:amenityFeature로 파생
+place/tourapi/…/feature,rdf:type,IRI,4,4,0,PET-FEATURE,반려동물,값,"data/contract/condition_assertions.csv(PET_ACCOMPANY, MET) qualifier",어휘표 31번: MET 판정만 schema:amenityFeature로 파생
+place/tourapi/…/feature,schema:name,@ko,4,4,0,PET-FEATURE,반려동물,값,"data/contract/condition_assertions.csv(PET_ACCOMPANY, MET) qualifier",어휘표 31번: MET 판정만 schema:amenityFeature로 파생
+place/tourapi/…/feature,schema:value,xsd:boolean,4,4,0,PET-FEATURE,반려동물,값,"data/contract/condition_assertions.csv(PET_ACCOMPANY, MET) qualifier",어휘표 31번: MET 판정만 schema:amenityFeature로 파생
+relation,dcterms:identifier,문자열,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:crsStatus,IRI,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:distanceM,xsd:decimal,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:evidence,@ko,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:radiusM,xsd:integer,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:rank,xsd:integer,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:relationKind,IRI,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:relationObject,IRI,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:relationStatus,IRI,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:relationSubject,IRI,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,kogdt:relationType,IRI,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,prov:wasDerivedFrom,IRI,16998,16998,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,prov:wasGeneratedBy,IRI,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+relation,rdf:type,IRI,8499,8499,0,REL,근접 주차 후보,값,data/contract/spatial_relations.csv,관계 노드 13개 속성 + 활동 노드
+source/accessibility,dcterms:created,xsd:dateTime,72,72,0,REC-DATES,원천 레코드,값,data/clean/tour_spots.csv·accessibility.csv k4_created_iso·k4_modified_iso,dcterms:created·modified xsd:dateTime
+source/accessibility,dcterms:identifier,문자열,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,dcterms:isPartOf,IRI,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,dcterms:modified,xsd:dateTime,72,72,0,REC-DATES,원천 레코드,값,data/clean/tour_spots.csv·accessibility.csv k4_created_iso·k4_modified_iso,dcterms:created·modified xsd:dateTime
+source/accessibility,kogdt:cleanRowId,문자열,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,kogdt:cleanRowSha1,문자열,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,kogdt:lifecycle,IRI,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,kogdt:sourceId,문자열,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,kogdt:sourceNaturalId,문자열,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,prov:wasDerivedFrom,IRI,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,rdf:type,IRI,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/accessibility,schema:name,@ko,72,72,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/barrierfree,dcterms:identifier,문자열,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+source/barrierfree,dcterms:isPartOf,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+source/barrierfree,kogdt:sourceId,문자열,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+source/barrierfree,rdf:type,IRI,129,129,0,BF,무장애 음식점(보조),값,data/disabled_restaurant_gunsan.csv,선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋
+source/foodservice,dcterms:identifier,문자열,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,dcterms:isPartOf,IRI,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,kogdt:cleanRowId,문자열,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,kogdt:cleanRowSha1,문자열,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,kogdt:licenseDate,xsd:date,5975,5975,0,REC-LICENSE,식품접객업,값,data/clean/foodservice.csv k4_license_date_iso·license_no,kogdt:licenseDate + schema:identifier → PropertyValue(LCNS_NO)
+source/foodservice,kogdt:lifecycle,IRI,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,kogdt:sourceId,문자열,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,kogdt:sourceNaturalId,문자열,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,prov:wasDerivedFrom,IRI,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,rdf:type,IRI,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice,schema:identifier,IRI,5975,5975,0,REC-LICENSE,식품접객업,값,data/clean/foodservice.csv k4_license_date_iso·license_no,kogdt:licenseDate + schema:identifier → PropertyValue(LCNS_NO)
+source/foodservice,schema:name,@ko,5975,5975,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/foodservice/…/identifier,rdf:type,IRI,5975,5975,0,REC-LICENSE,식품접객업,값,data/clean/foodservice.csv k4_license_date_iso·license_no,kogdt:licenseDate + schema:identifier → PropertyValue(LCNS_NO)
+source/foodservice/…/identifier,schema:propertyID,문자열,5975,5975,0,REC-LICENSE,식품접객업,값,data/clean/foodservice.csv k4_license_date_iso·license_no,kogdt:licenseDate + schema:identifier → PropertyValue(LCNS_NO)
+source/foodservice/…/identifier,schema:value,문자열,5975,5975,0,REC-LICENSE,식품접객업,값,data/clean/foodservice.csv k4_license_date_iso·license_no,kogdt:licenseDate + schema:identifier → PropertyValue(LCNS_NO)
+source/parking,dcterms:identifier,문자열,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,dcterms:isPartOf,IRI,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,kogdt:cleanRowId,문자열,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,kogdt:cleanRowSha1,문자열,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,kogdt:lifecycle,IRI,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,kogdt:sourceId,문자열,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,kogdt:sourceNaturalId,문자열,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,prov:wasDerivedFrom,IRI,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,rdf:type,IRI,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/parking,schema:name,@ko,176,176,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,dcterms:identifier,문자열,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,dcterms:isPartOf,IRI,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,kogdt:cleanRowId,문자열,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,kogdt:cleanRowSha1,문자열,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,kogdt:lifecycle,IRI,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,kogdt:sourceId,문자열,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,kogdt:sourceNaturalId,문자열,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,prov:wasDerivedFrom,IRI,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,rdf:type,IRI,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/pettour,schema:description,@ko,2,2,0,REC-PETDESC,반려동물,값,data/clean/pet_tour.csv acmpy_psbl_cpam·acmpy_need_mtr·etc_acmpy_info,schema:description @ko(값 있는 곳만)
+source/pettour,schema:name,@ko,114,114,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,dcterms:created,xsd:dateTime,330,330,0,REC-DATES,원천 레코드,값,data/clean/tour_spots.csv·accessibility.csv k4_created_iso·k4_modified_iso,dcterms:created·modified xsd:dateTime
+source/tourapi,dcterms:identifier,문자열,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,dcterms:isPartOf,IRI,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,dcterms:modified,xsd:dateTime,330,330,0,REC-DATES,원천 레코드,값,data/clean/tour_spots.csv·accessibility.csv k4_created_iso·k4_modified_iso,dcterms:created·modified xsd:dateTime
+source/tourapi,kogdt:cleanRowId,문자열,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,kogdt:cleanRowSha1,문자열,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,kogdt:lifecycle,IRI,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,kogdt:sourceId,문자열,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,kogdt:sourceNaturalId,문자열,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,prov:wasDerivedFrom,IRI,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,rdf:type,IRI,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+source/tourapi,schema:name,@ko,330,330,0,REC,원천 레코드,값,data/contract/source_records.csv,유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋
+trip,dcterms:identifier,문자열,1,1,0,TRIP,TourAPI 여행코스,값,data/clean/tour_spots.csv contenttypeid=25 의 content_id·name,여행코스 개체(유형·식별자·이름·출처·공간 참조)
+trip,dcterms:spatial,IRI,1,1,0,TRIP,TourAPI 여행코스,값,data/clean/tour_spots.csv contenttypeid=25 의 content_id·name,여행코스 개체(유형·식별자·이름·출처·공간 참조)
+trip,prov:wasDerivedFrom,IRI,1,1,0,TRIP,TourAPI 여행코스,값,data/clean/tour_spots.csv contenttypeid=25 의 content_id·name,여행코스 개체(유형·식별자·이름·출처·공간 참조)
+trip,rdf:type,IRI,1,1,0,TRIP,TourAPI 여행코스,값,data/clean/tour_spots.csv contenttypeid=25 의 content_id·name,여행코스 개체(유형·식별자·이름·출처·공간 참조)
+trip,schema:name,@ko,1,1,0,TRIP,TourAPI 여행코스,값,data/clean/tour_spots.csv contenttypeid=25 의 content_id·name,여행코스 개체(유형·식별자·이름·출처·공간 참조)

@@ -200,6 +200,37 @@ def main():
            f"코드표에 없는 area_code {bad_code}건; EXACT↔상세코드 불일치 {bad_exact}건; "
            f"매처 단위시험 {len(K1_CASES) - len(case_fail)}/{len(K1_CASES)} 통과 {case_fail}")
 
+    # V05b R04f 원천 법정동 코드 보완: 주소로 시군구를 못 찾은 TourAPI 계열 행에만, 시군구 수준만.
+    # 주소 판정은 매처로 다시 하고, 원천 코드는 필터본 원천 JSON에서 직접 읽는다(정제 모듈을 거치지 않음).
+    with open(ROOT / "data" / "filtered" / "gunsan" / "tourapi_gunsan_source_items.json", encoding="utf-8") as f:
+        raw_ld = {str(i["contentid"]): str(i.get("lDongRegnCd") or "") + str(i.get("lDongSignguCd") or "")
+                  for i in json.load(f)["items"]}
+    ref_level = {r["beopjeong_code"]: r["level"] for r in read_csv(ROOT / "data" / "normalized" / "beopjeongdong_normalized.csv")}
+    filled, bad_fill, bad_other, agree, disagree = [], [], [], 0, 0
+    for fname in ("tour_spots.csv", "accessibility.csv", "pet_tour.csv"):
+        for r in clean[fname]:
+            m = match_address(r["addr_norm"])
+            src5 = raw_ld.get(r["content_id"], "")
+            src5 = src5 if len(src5) == 5 else ""
+            if src5 and m["k1_sigungu_code"]:
+                agree += src5 == m["k1_sigungu_code"][:5]
+                disagree += src5 != m["k1_sigungu_code"][:5]
+            if r["k1_evidence"] == "source_ldong_code":
+                filled.append(r["content_id"])
+                code = src5 + "00000" if src5 else ""
+                if not (not m["k1_sigungu_code"] and code and ref_level.get(code) == "sigungu"
+                        and r["area_code"] == code == r["k1_sigungu_code"] and r["k1_code_level"] == "sigungu"
+                        and r["k1_match_status"] == m["k1_match_status"] and not r["k1_beopjeong_code"]):
+                    bad_fill.append(r["content_id"])
+            elif (r["area_code"], r["k1_sigungu_code"], r["k1_match_status"]) != (m["area_code"], m["k1_sigungu_code"], m["k1_match_status"]):
+                bad_other.append(r["content_id"])
+            elif not m["k1_sigungu_code"] and src5 and ref_level.get(src5 + "00000") == "sigungu":
+                bad_other.append(r["content_id"])  # 보완 대상인데 보완되지 않음
+    record("V05b", "R04f 원천 법정동 시군구 코드 보완 범위",
+           not bad_fill and not bad_other and disagree == 0,
+           f"보완 {len(filled)}행 {filled}; 조건 위반 {bad_fill}; 보완 밖 행의 주소 판정 불일치·누락 {bad_other}; "
+           f"주소·원천 시군구 비교 가능 행 일치 {agree} / 불일치 {disagree}")
+
     # V06 K2 지표 분리
     fs_crs = int(metrics[("Foodservice", "K2", "crs_declared_verified")]["numerator"])
     routable_ok = all((r["routable"] == "Y") == (r["k2_status"] == "ok") for rows in clean.values() for r in rows)
@@ -245,12 +276,17 @@ def main():
     # V10 Foodservice 좌표 결측 보존
     excluded = read_csv(REVIEW / "foodservice_excluded.csv")
     hold = read_csv(REVIEW / "foodservice_coord_hold.csv")
+    scope_hold_path = REVIEW / "foodservice_scope_hold.csv"
+    scope_hold = read_csv(scope_hold_path) if scope_hold_path.exists() else []
     routable = read_csv(CLEAN / "foodservice_routable.csv")
     fs_ids = {r["content_id"] for r in fs}
     record("V10", "Foodservice 좌표 결측 업소 보존",
-           len(raw_fs) == len(fs) + len(excluded) and len(fs) - len(routable) == len(hold)
-           and all(h["BSN_LCNS_LEDG_NO"] in fs_ids for h in hold),
-           f"원시 {len(raw_fs)} = 정제 {len(fs)} + 범위 밖 {len(excluded)}; 위치계산 가능 {len(routable)}; "
+           len(raw_fs) == len(fs) + len(excluded) + len(scope_hold) and len(fs) - len(routable) == len(hold)
+           and all(h["BSN_LCNS_LEDG_NO"] in fs_ids for h in hold)
+           and all("군산시" in r["addr"] for r in fs)
+           and not any(h["BSN_LCNS_LEDG_NO"] in fs_ids for h in scope_hold),
+           f"원시 {len(raw_fs)} = 정제 {len(fs)} + 범위 밖 {len(excluded)} + 주소 범위 보류 {len(scope_hold)}; "
+           f"정제 주소 전부 군산시; 위치계산 가능 {len(routable)}; "
            f"좌표 보류 {len(hold)}건 전부 정제 결과에 존재")
 
     # V11 관광명소 500건 중복

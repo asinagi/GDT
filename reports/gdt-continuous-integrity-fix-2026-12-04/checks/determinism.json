@@ -1,0 +1,79 @@
+{
+ "generated": "2026-12-04T23:53:55+09:00",
+ "status": "PASS",
+ "builds": [
+  {
+   "tag": "a",
+   "returncode": 0,
+   "seconds": 302.9,
+   "conditions": {
+    "PYTHONHASHSEED": "1",
+    "cwd": "저장소 루트"
+   },
+   "tail": []
+  },
+  {
+   "tag": "b",
+   "returncode": 0,
+   "seconds": 300.9,
+   "conditions": {
+    "PYTHONHASHSEED": "987654",
+    "TZ": "UTC",
+    "LC_ALL": "C",
+    "LANG": "C",
+    "cwd": "임시 폴더"
+   },
+   "tail": []
+  }
+ ],
+ "files": [
+  {
+   "file": "data/entities-draft.json",
+   "build_a": "0ef51b54daf969b4c9ec2d3dbe969f716777ac807a70b6d7db793d4c518152a0",
+   "build_b": "0ef51b54daf969b4c9ec2d3dbe969f716777ac807a70b6d7db793d4c518152a0",
+   "repository": "0ef51b54daf969b4c9ec2d3dbe969f716777ac807a70b6d7db793d4c518152a0",
+   "a_equals_b": true,
+   "equals_repository": true
+  },
+  {
+   "file": "data/entities.json",
+   "build_a": "7f8f346c0322c23587ed287d3fd6ab385cac340399c52e5b5f2b48fba8df3cdf",
+   "build_b": "7f8f346c0322c23587ed287d3fd6ab385cac340399c52e5b5f2b48fba8df3cdf",
+   "repository": "7f8f346c0322c23587ed287d3fd6ab385cac340399c52e5b5f2b48fba8df3cdf",
+   "a_equals_b": true,
+   "equals_repository": true
+  },
+  {
+   "file": "data/jsonld/jdt_context.jsonld",
+   "build_a": "98139ed152ab090d746d8e70eb7c361cab3cc798bb2a32c427c63b9891fa24bc",
+   "build_b": "98139ed152ab090d746d8e70eb7c361cab3cc798bb2a32c427c63b9891fa24bc",
+   "repository": "98139ed152ab090d746d8e70eb7c361cab3cc798bb2a32c427c63b9891fa24bc",
+   "a_equals_b": true,
+   "equals_repository": true
+  },
+  {
+   "file": "data/jsonld/manifest.json",
+   "build_a": "d5aacf29ec84cf48471808e3e5fd3623feb37cb349d738f33f8f44780858f091",
+   "build_b": "d5aacf29ec84cf48471808e3e5fd3623feb37cb349d738f33f8f44780858f091",
+   "repository": "d5aacf29ec84cf48471808e3e5fd3623feb37cb349d738f33f8f44780858f091",
+   "a_equals_b": true,
+   "equals_repository": true
+  },
+  {
+   "file": "data/rdf/gdt.ttl",
+   "build_a": "5d8e83e6399aeb444bbd10cbbb62d445c67488d1ea4ceabfb8d238d654f0f452",
+   "build_b": "5d8e83e6399aeb444bbd10cbbb62d445c67488d1ea4ceabfb8d238d654f0f452",
+   "repository": "5d8e83e6399aeb444bbd10cbbb62d445c67488d1ea4ceabfb8d238d654f0f452",
+   "a_equals_b": true,
+   "equals_repository": true
+  },
+  {
+   "file": "data/rdf/kogdt_ontology.ttl",
+   "build_a": "84a30bbb472ba4694107e848398f909a3d341ab9885add091927050577663cb6",
+   "build_b": "84a30bbb472ba4694107e848398f909a3d341ab9885add091927050577663cb6",
+   "repository": "84a30bbb472ba4694107e848398f909a3d341ab9885add091927050577663cb6",
+   "a_equals_b": true,
+   "equals_repository": true
+  }
+ ]
+}

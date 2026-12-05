@@ -24,7 +24,7 @@
    "PASS": 216
   },
   "wbRows": 10,
-  "wbUnverified": 8,
+  "wbUnverified": 5,
   "crs": {}
  },
  {
@@ -37,7 +37,7 @@
    "PASS": 2
   },
   "wbRows": 6,
-  "wbUnverified": 5,
+  "wbUnverified": 2,
   "crs": {}
  },
  {
@@ -51,7 +51,7 @@
    "PARTIAL": 5975
   },
   "wbRows": 15,
-  "wbUnverified": 8,
+  "wbUnverified": 7,
   "crs": {
    "assumed_wgs84_unverified": 5967,
    "(없음)": 8
@@ -68,7 +68,7 @@
    "PARTIAL": 176
   },
   "wbRows": 18,
-  "wbUnverified": 8,
+  "wbUnverified": 7,
   "crs": {
    "assumed_wgs84_unverified": 175,
    "(없음)": 1
@@ -85,7 +85,7 @@
   "wbRows": 0,
   "wbUnverified": 0,
   "crs": {
-   "(없음)": 129
+   "assumed_wgs84_unverified": 129
   }
  }
 ]

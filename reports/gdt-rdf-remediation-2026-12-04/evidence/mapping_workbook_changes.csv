@@ -1,0 +1,174 @@
+﻿sheet,cell,xlsx_row,no,dataset,raw_column,column_name,change_kind,old_value,new_value,issue,basis,applied
+매핑어휘표,O6,6,4,TourAPI,zipcode,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=6, D1)",Y
+매핑어휘표,R6,6,4,TourAPI,zipcode,비고,비고 덧붙임,"주소를 PostalAddress 노드로 만들 때 붙는다
+정의역: schema:postalCode on schema:PostalAddress: OK","주소를 PostalAddress 노드로 만들 때 붙는다
+정의역: schema:postalCode on schema:PostalAddress: OK
+그래프: 현재 그래프에 있음 — 장소의 주소 노드(schema:PostalAddress)에 schema:postalCode. 장소에는 직접 붙이지 않음(2026-12-04 수정)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=6, D1)",Y
+매핑어휘표,O7,7,5,TourAPI,tel,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=7, D1)",Y
+매핑어휘표,R7,7,5,TourAPI,tel,비고,비고 덧붙임,"값 있는 행이 매우 적다
+대부분 결측
+정의역: schema:telephone on schema:TouristAttraction: OK","값 있는 행이 매우 적다
+대부분 결측
+정의역: schema:telephone on schema:TouristAttraction: OK
+그래프: 현재 그래프에 있음 — 장소에 schema:telephone(값 있는 행만)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=7, D1)",Y
+매핑어휘표,O13,13,11,TourAPI,createdtime,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=13, D1)",Y
+매핑어휘표,R13,13,11,TourAPI,createdtime,비고,비고 덧붙임,"원천 콘텐츠 등록 시각(개업일 아님)
+시간대 정보 없음
+정의역: dcterms:created on kogdt:SourceRecord: FREE","원천 콘텐츠 등록 시각(개업일 아님)
+시간대 정보 없음
+정의역: dcterms:created on kogdt:SourceRecord: FREE
+그래프: 현재 그래프에 있음 — 원천 레코드에 dcterms:created",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=13, D1)",Y
+매핑어휘표,O14,14,12,TourAPI,modifiedtime,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=14, D1)",Y
+매핑어휘표,R14,14,12,TourAPI,modifiedtime,비고,비고 덧붙임,"콘텐츠 수정 시각(운영시간 아님)
+콘텐츠 수정일이지 운영시간이 아님
+정의역: dcterms:modified on kogdt:SourceRecord: FREE","콘텐츠 수정 시각(운영시간 아님)
+콘텐츠 수정일이지 운영시간이 아님
+정의역: dcterms:modified on kogdt:SourceRecord: FREE
+그래프: 현재 그래프에 있음 — 원천 레코드에 dcterms:modified",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=14, D1)",Y
+매핑어휘표,O26,26,23,Accessibility,createdtime·modifiedtime,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=26, D1)",Y
+매핑어휘표,R26,26,23,Accessibility,createdtime·modifiedtime,비고,비고 덧붙임,정의역: dcterms:created on kogdt:SourceRecord: FREE,"정의역: dcterms:created on kogdt:SourceRecord: FREE
+그래프: 현재 그래프에 있음 — 원천 레코드에 dcterms:created·dcterms:modified",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=26, D1)",Y
+매핑어휘표,O36,36,32,PetTour,acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=36, D1)",Y
+매핑어휘표,R36,36,32,PetTour,acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo,비고,비고 덧붙임,"값 있는 곳이 매우 적다
+자유 문구
+정의역: schema:description on schema:LocationFeatureSpecification: OK","값 있는 곳이 매우 적다
+자유 문구
+정의역: schema:description on schema:LocationFeatureSpecification: OK
+그래프: 현재 그래프에 있음 — 원천 레코드에 schema:description(세 문구를 줄바꿈으로 결합, 값 있는 행만)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=36, D1)",Y
+매핑어휘표,O42,42,37,Foodservice,LCNS_NO,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=42, D1)",Y
+매핑어휘표,R42,42,37,Foodservice,LCNS_NO,비고,비고 덧붙임,"인허가번호
+PK 아님(중복 가능)
+정의역: schema:identifier on schema:FoodEstablishment: OK","인허가번호
+PK 아님(중복 가능)
+정의역: schema:identifier on schema:FoodEstablishment: OK
+그래프: 현재 그래프에 있음 — 원천 레코드 → schema:identifier → schema:PropertyValue(propertyID LCNS_NO, value)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=42, D1)",Y
+매핑어휘표,O47,47,42,Foodservice,PRMS_DT,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=47, D1)",Y
+매핑어휘표,R47,47,42,Foodservice,PRMS_DT,비고,비고 덧붙임,"감사 상태 READY → 신규정의: 표준 대응이 없어 신규 용어(schema:foundingDate는 '설립일'이라 쓰지 않음). 그래프에는 아직 없음
+인허가일
+정의역: schema:foundingDate on schema:FoodEstablishment: OK","감사 상태 READY → 신규정의: 표준 대응이 없어 신규 용어(schema:foundingDate는 '설립일'이라 쓰지 않음). 그래프에는 아직 없음
+인허가일
+정의역: schema:foundingDate on schema:FoodEstablishment: OK
+그래프: 현재 그래프에 있음 — 원천 레코드에 kogdt:licenseDate",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=47, D1)",Y
+매핑어휘표,O64,64,58,Parking,주차구획수,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=64, D1)",Y
+매핑어휘표,R64,64,58,Parking,주차구획수,비고,비고 덧붙임,"schema.org에 주차면수 전용 속성이 없다
+정의역: schema:additionalProperty on schema:ParkingFacility: OK","schema.org에 주차면수 전용 속성이 없다
+정의역: schema:additionalProperty on schema:ParkingFacility: OK
+그래프: 현재 그래프에 있음 — 장소 → schema:additionalProperty → schema:PropertyValue(주차구획수)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=64, D1)",Y
+매핑어휘표,O66,66,60,Parking,요금정보,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=66, D1)",Y
+매핑어휘표,R66,66,60,Parking,요금정보,비고,비고 덧붙임,"무료/유료
+정의역: schema:isAccessibleForFree on schema:ParkingFacility: OK","무료/유료
+정의역: schema:isAccessibleForFree on schema:ParkingFacility: OK
+그래프: 현재 그래프에 있음 — 장소에 schema:isAccessibleForFree(무료·유료만)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=66, D1)",Y
+매핑어휘표,O71,71,65,Parking,장애인전용주차구역보유여부,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=71, D1)",Y
+매핑어휘표,R71,71,65,Parking,장애인전용주차구역보유여부,비고,비고 덧붙임,"Y/N 값
+정의역: schema:amenityFeature on schema:ParkingFacility: OK","Y/N 값
+정의역: schema:amenityFeature on schema:ParkingFacility: OK
+그래프: 현재 그래프에 있음 — 장소 → schema:amenityFeature → schema:LocationFeatureSpecification(Y·N만)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=71, D1)",Y
+매핑어휘표,O72,72,66,Parking,데이터기준일자,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=72, D1)",Y
+매핑어휘표,R72,72,66,Parking,데이터기준일자,비고,비고 덧붙임,"데이터셋 수준 값
+전 행 2026-04-17
+정의역: schema:dateModified on schema:Dataset: OK","데이터셋 수준 값
+전 행 2026-04-17
+정의역: schema:dateModified on schema:Dataset: OK
+그래프: 현재 그래프에 있음 — 데이터셋 노드에 dcterms:modified 1건. 장소에는 붙이지 않음(2026-12-04 수정: 장소의 schema:dateModified 176건 제거)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=72, D1)",Y
+매핑어휘표,O77,77,70,Beopjeongdong,시도명·시군구명·읍면동명·리명,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=77, D1)",Y
+매핑어휘표,R77,77,70,Beopjeongdong,시도명·시군구명·읍면동명·리명,비고,비고 덧붙임,"행정구역 노드에 이름이 없다(S3-B 11장 8번)
+정의역: schema:name on schema:AdministrativeArea: OK
+koad 범위(2026-11-30): 시도·시군구 노드 유형은 법정동코드 행(koad 클래스), 읍면동·리는 kogdt:LegalDong. 이름 속성은 schema:name 유지(교수님 koad 예시는 rdfs:label)","행정구역 노드에 이름이 없다(S3-B 11장 8번)
+정의역: schema:name on schema:AdministrativeArea: OK
+koad 범위(2026-11-30): 시도·시군구 노드 유형은 법정동코드 행(koad 클래스), 읍면동·리는 kogdt:LegalDong. 이름 속성은 schema:name 유지(교수님 koad 예시는 rdfs:label)
+그래프: 현재 그래프에 있음 — 행정구역 노드에 schema:name",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=77, D1)",Y
+매핑어휘표,O78,78,71,Beopjeongdong,(코드 구조 → 상위 코드),그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=78, D1)",Y
+매핑어휘표,R78,78,71,Beopjeongdong,(코드 구조 → 상위 코드),비고,비고 덧붙임,"법정동코드 자릿수 구조로 결정적 파생
+정의역: schema:containedInPlace on schema:AdministrativeArea: OK
+koad 범위(2026-11-30): 시군구 → 시도 관계만 koad:isCityOf를 함께 쓴다. 읍면동·리 → 상위는 schema:containedInPlace만(koad의 isTownOf·isNeighborhoodOf 등은 행정읍면동 기준)","법정동코드 자릿수 구조로 결정적 파생
+정의역: schema:containedInPlace on schema:AdministrativeArea: OK
+koad 범위(2026-11-30): 시군구 → 시도 관계만 koad:isCityOf를 함께 쓴다. 읍면동·리 → 상위는 schema:containedInPlace만(koad의 isTownOf·isNeighborhoodOf 등은 행정읍면동 기준)
+그래프: 현재 그래프에 있음 — 행정구역 노드에 schema:containedInPlace(시군구는 koad:isCityOf도)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=78, D1)",Y
+매핑어휘표,O79,79,72,Beopjeongdong,생성일자,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=79, D1)",Y
+매핑어휘표,R79,79,72,Beopjeongdong,생성일자,비고,비고 덧붙임,정의역: dcterms:created on kogdt:AdminArea: FREE,"정의역: dcterms:created on kogdt:AdminArea: FREE
+그래프: 현재 그래프에 있음 — 행정구역 노드에 dcterms:created",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=79, D1)",Y
+매핑어휘표,O81,81,73,Catalog,dataset_id,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=81, D1)",Y
+매핑어휘표,R81,81,73,Catalog,dataset_id,비고,비고 덧붙임,"감사 상태 CONNECTED_KOGDT → 기반연계: 현재 그래프의 datasetId(문자열)는 표준 dcterms:isPartOf로 교체 대상(context_terms 권고 REPLACE). 데이터셋 IRI 템플릿 필요
+문자열을 데이터셋 IRI로(IRI 템플릿 필요)
+정의역: dcterms:isPartOf on kogdt:SourceRecord: FREE","감사 상태 CONNECTED_KOGDT → 기반연계: 현재 그래프의 datasetId(문자열)는 표준 dcterms:isPartOf로 교체 대상(context_terms 권고 REPLACE). 데이터셋 IRI 템플릿 필요
+문자열을 데이터셋 IRI로(IRI 템플릿 필요)
+정의역: dcterms:isPartOf on kogdt:SourceRecord: FREE
+그래프: 현재 그래프에 있음 — 데이터셋 노드(schema:Dataset), 원천 레코드에 dcterms:isPartOf",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=81, D1)",Y
+매핑어휘표,O82,82,74,Catalog,title,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=82, D1)",Y
+매핑어휘표,R82,82,74,Catalog,title,비고,비고 덧붙임,정의역: schema:name on schema:Dataset: OK,"정의역: schema:name on schema:Dataset: OK
+그래프: 현재 그래프에 있음 — 데이터셋 노드에 schema:name",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=82, D1)",Y
+매핑어휘표,O83,83,75,Catalog,provider,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=83, D1)",Y
+매핑어휘표,R83,83,75,Catalog,provider,비고,비고 덧붙임,정의역: schema:publisher on schema:Dataset: OK,"정의역: schema:publisher on schema:Dataset: OK
+그래프: 현재 그래프에 있음 — 데이터셋 노드 → schema:publisher → schema:Organization",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=83, D1)",Y
+매핑어휘표,O85,85,77,Catalog,portal_url,그래프 반영,값 교체,미반영,반영됨,ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=85, D1)",Y
+매핑어휘표,R85,85,77,Catalog,portal_url,비고,비고 덧붙임,정의역: schema:url on schema:Dataset: OK,"정의역: schema:url on schema:Dataset: OK
+그래프: 현재 그래프에 있음 — 데이터셋 노드에 schema:url(URL 형식인 값만)",ISS-02,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=85, D1)",Y
+매핑어휘표,L5,5,3,TourAPI,addr1+addr2,유형,값 교체,Datatype Property,Object Property,ISS-03,결정 D-01(우편번호 구조),Y
+매핑어휘표,M5,5,3,TourAPI,addr1+addr2,자료형·치역,값 교체,xsd:string @ko (치역 PostalAddress 또는 Text),"schema:PostalAddress (주소 원문은 그 노드의 schema:name, xsd:string @ko)",ISS-03,결정 D-01,Y
+매핑어휘표,R5,5,3,TourAPI,addr1+addr2,비고,비고 덧붙임,"공식 도로명주소 검증 안 함(B03)
+한 칸에 동 이름·건물명·층·지번이 섞임
+정의역: schema:address on schema:TouristAttraction: OK
+후보: schema:address → schema:PostalAddress 노드(우편번호와 함께 진술)","공식 도로명주소 검증 안 함(B03)
+한 칸에 동 이름·건물명·층·지번이 섞임
+정의역: schema:address on schema:TouristAttraction: OK
+후보: schema:address → schema:PostalAddress 노드(우편번호와 함께 진술)
+그래프(2026-12-04 수정): 장소 → schema:address → schema:PostalAddress 노드. 주소 원문은 나누지 않고 그 노드의 schema:name에 그대로 둔다(도로명·번지·행정구역으로 분해하지 않음)",ISS-03,결정 D-01,Y
+매핑어휘표,L45,45,40,Foodservice,LOCP_ADDR,유형,값 교체,Datatype Property,Object Property,ISS-03,결정 D-01 · 예외 E-02(주소 구조를 모든 장소에 같게),Y
+매핑어휘표,M45,45,40,Foodservice,LOCP_ADDR,자료형·치역,값 교체,xsd:string @ko,"schema:PostalAddress (주소 원문은 그 노드의 schema:name, xsd:string @ko)",ISS-03,결정 D-01 · 예외 E-02,Y
+매핑어휘표,R45,45,40,Foodservice,LOCP_ADDR,비고,비고 덧붙임,"값이 시군구까지뿐(최빈값 열 참조)
+시군구까지만 있음 → 동 단위 0%
+정의역: schema:address on schema:FoodEstablishment: OK","값이 시군구까지뿐(최빈값 열 참조)
+시군구까지만 있음 → 동 단위 0%
+정의역: schema:address on schema:FoodEstablishment: OK
+그래프(2026-12-04 수정): 장소 → schema:address → schema:PostalAddress 노드의 schema:name에 주소 원문 그대로(분해 없음, 우편번호 없음)",ISS-03,결정 D-01 · 예외 E-02,Y
+매핑어휘표,L60,60,54,Parking,소재지주소 (address),유형,값 교체,Datatype Property,Object Property,ISS-03,결정 D-01 · 예외 E-02,Y
+매핑어휘표,M60,60,54,Parking,소재지주소 (address),자료형·치역,값 교체,xsd:string @ko,"schema:PostalAddress (주소 원문은 그 노드의 schema:name, xsd:string @ko)",ISS-03,결정 D-01 · 예외 E-02,Y
+매핑어휘표,R60,60,54,Parking,소재지주소 (address),비고,비고 덧붙임,"괄호 공백·도로명 분절
+정의역: schema:address on schema:ParkingFacility: OK","괄호 공백·도로명 분절
+정의역: schema:address on schema:ParkingFacility: OK
+그래프(2026-12-04 수정): 장소 → schema:address → schema:PostalAddress 노드의 schema:name에 주소 원문 그대로(분해 없음, 우편번호 없음)",ISS-03,결정 D-01 · 예외 E-02,Y
+매핑어휘표,J72,72,66,Parking,데이터기준일자,매핑 어휘,값 교체,schema:dateModified,dcterms:modified,ISS-07,결정 D-03(주차장 데이터 기준일) · 비고 '데이터셋 수준 값',Y
+매핑어휘표,K72,72,66,Parking,데이터기준일자,Full URI,값 교체,https://schema.org/dateModified,http://purl.org/dc/terms/modified,ISS-07,결정 D-03,Y
+매핑어휘표,R25,25,22,Accessibility,detail.<항목 28개>,비고,문장 교체,"감사 상태 WEAK → 이슈사항: 원문을 해석하는 규칙이 없어 amenityFeature 경로가 없다
+그래프: 현재 그래프에 있음
+원문을 해석하는 규칙이 없어 MET 경로가 없다. 항목별 수는 accessibility_items.csv
+원문을 해석하지 않음(충족 판정 없음)
+정의역: schema:amenityFeature on schema:TouristAttraction: OK","감사 상태 WEAK → 이슈사항: 원문을 해석하는 규칙이 없어 amenityFeature 경로가 없다
+그래프: 설계 어휘(schema:amenityFeature)는 그래프에 없음. 원천 값은 조건 판정(kogdt:ConditionAssertion)으로만 반영
+원문을 해석하는 규칙이 없어 MET 경로가 없다. 항목별 수는 accessibility_items.csv
+원문을 해석하지 않음(충족 판정 없음)
+정의역: schema:amenityFeature on schema:TouristAttraction: OK",ISS-08,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=25, D3)",Y
+매핑어휘표,R65,65,59,Parking,운영요일·운영시각 (평일운영시작시각 외),비고,문장 교체,"그래프: 현재 그래프에 있음
+모든 행이 같은 값(자리값인지 미확인, 계약 8장)
+전 행 00:00~23:59 → 실제 운영시간인지 미검증
+정의역: schema:openingHoursSpecification on schema:ParkingFacility: OK","그래프: 설계 어휘(schema:openingHoursSpecification)는 그래프에 없음. 원천 값은 조건 판정(kogdt:ConditionAssertion, INDETERMINATE)으로만 반영
+모든 행이 같은 값(자리값인지 미확인, 계약 8장)
+전 행 00:00~23:59 → 실제 운영시간인지 미검증
+정의역: schema:openingHoursSpecification on schema:ParkingFacility: OK",ISS-08,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=65, D3)",Y
+매핑어휘표,R35,35,31,PetTour,acmpyTypeCd,비고,비고 덧붙임,"감사 상태 CONDITION_ONLY → 이슈사항: schema:petsAllowed는 숙박류(Accommodation·LodgingBusiness 등)에만 쓸 수 있는 정의역 제한이 있다. 관광지·음식점은 MET 판정만 amenityFeature로 파생
+schema:petsAllowed는 정의역이 숙박류뿐(관광지·음식점 불가)
+문구로만 판정(전구역/일부구역)
+정의역: schema:amenityFeature on schema:TouristAttraction: OK","감사 상태 CONDITION_ONLY → 이슈사항: schema:petsAllowed는 숙박류(Accommodation·LodgingBusiness 등)에만 쓸 수 있는 정의역 제한이 있다. 관광지·음식점은 MET 판정만 amenityFeature로 파생
+schema:petsAllowed는 정의역이 숙박류뿐(관광지·음식점 불가)
+문구로만 판정(전구역/일부구역)
+정의역: schema:amenityFeature on schema:TouristAttraction: OK
+그래프(2026-12-04 확인): kogdt:conditionStatus·kogdt:qualifier만 반영. MET 판정을 schema:amenityFeature로 파생하는 경로는 구현하지 않았다(그래프에 없음) — 구현 여부는 팀 결정 대기",ISS-08,"reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv (xlsx_row=35, D2)",Y
+매핑어휘표,R88,88,79,TouristSpots500,(전체),비고,비고 덧붙임,계약 원천 5종에 없음(표본 파일). 그래프 범위 밖,"계약 원천 5종에 없음(표본 파일). 그래프 범위 밖
+그래프(2026-12-04 확인): 이 표본의 장소·원천 레코드는 그래프에 없다. 카탈로그 행에서 만든 데이터셋 노드(dataset/TOURAPI-ALL-SAMPLE-20261012) 하나만 있다",ISS-20,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_79_rows.csv (xlsx_row=88),Y
+매핑어휘표,R10,10,8,TourAPI,contenttypeid,비고,비고 덧붙임,"분류는 SKOS 개념, 유형은 클래스
+유형 8종만, 세부 분류는 cat3·lclsSystm3에 남음","분류는 SKOS 개념, 유형은 클래스
+유형 8종만, 세부 분류는 cat3·lclsSystm3에 남음
+참고(2026-12-04): 분류 개념의 skos:notation은 계약 코드 문자열 'JDT:…'를 그대로 쓴다. IRI 접두어가 아니다(IRI는 kogdt:…)",ISS-12,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/rdf_integrity_findings.csv (RDF-14),Y
+보조원천 매핑(신규),A3:H3,3,,무장애 음식점(보조 원천),(행 선별),(행 전체),행 추가,,— | — | 영업상태에 '폐업'이 있거나 이름이 없거나 편의점·약국 등 이름 패턴이거나 좌표가 군산 사각형 밖이면 제외 | 반영됨 | 선별 도우미는 scripts/course/recommender.py. 243행 중 선별 수는 재검증 보고서 참조,ISS-06,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A4:H4,4,,무장애 음식점(보조 원천),faclInfId,(행 전체),행 추가,,kogdt:sourceId | 원천 레코드 source/barrierfree/{id} | 그대로. 장소 IRI place/barrierfree/{id}에도 사용 | 반영됨 | ,ISS-06,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A5:H5,5,,무장애 음식점(보조 원천),faclNm,(행 전체),행 추가,,schema:name | 장소 | 그대로(@ko) | 반영됨 | ,ISS-06,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A6:H6,6,,무장애 음식점(보조 원천),lcMnad,(행 전체),행 추가,,schema:address → schema:PostalAddress(schema:name) | 장소 → 주소 노드 | 주소 원문을 나누지 않고 주소 노드의 schema:name에 둔다 | 반영됨 | 우편번호 없음,ISS-06,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A7:H7,7,,무장애 음식점(보조 원천),faclLat·faclLng,(행 전체),행 추가,,schema:latitude · schema:longitude · kogdt:crsStatus | 장소 | 실수 변환 값 그대로(xsd:decimal). 좌표계 상태는 assumed_wgs84_unverified | 반영됨 | 원천에 좌표계 선언이 없다. WGS84 확인으로 올리지 않는다,ISS-06,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A8:H8,8,,무장애 음식점(보조 원천),faclTyCd,(행 전체),행 추가,,kogdt:category · rdf:type schema:FoodEstablishment | 장소 | 일반음식점 → kogdt:food. '휴게음식점·제과점'·'휴게음식점·제과점 등' → kogdt:rest_or_bakery(skos:broader kogdt:food) | 반영됨 | 원천 코드가 휴게음식점과 제과점을 한데 묶는다. 카페/제과 중 하나로 나누지 않는다,ISS-06,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A9:H9,9,,무장애 음식점(보조 원천),(데이터셋),(행 전체),행 추가,,schema:Dataset · dcterms:isPartOf | dataset/BARRIERFREE-GUNSAN | 이름만. 제공 기관(publisher)은 저장소에 근거가 없어 진술하지 않음 | 일부 | data/metadata/datasets.csv에 미등록(제공 기관·수집일 확인 필요),ISS-06,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A10:H10,10,,축제(보조 원천),id,(행 전체),행 추가,,dcterms:identifier | event/{id} (schema:Event) | 그대로 | 반영됨 | ,ISS-01,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A11:H11,11,,축제(보조 원천),name,(행 전체),행 추가,,schema:name | event/{id} | 그대로(@ko) | 반영됨 | TourAPI 제목과 같음,ISS-01,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A12:H12,12,,축제(보조 원천),content_id,(행 전체),행 추가,,prov:wasDerivedFrom | event/{id} → source/tourapi/{content_id} | TourAPI 원천 레코드 연결 | 반영됨 | 이름의 출처일 뿐이다. TourAPI 항목에 행사 기간·장소 필드는 없다,ISS-01,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A13:H13,13,,축제(보조 원천),start·end·desc·venue·emoji,(행 전체),행 추가,,(진술하지 않음) | — | — | 제외 | CSV note 열: 'popup.html 시안'·'기간 미확인'. 공식 원천(TourAPI 행사 상세 또는 군산시 공고)을 붙인 뒤에만 진술한다. 2026-12-04 이전 그래프에는 14값이 있었고 제거했다,ISS-01,scripts/jsonld/mapping_graph.py add_supplementary(),Y
+보조원천 매핑(신규),A14:H14,14,,축제(보조 원천),(축제 ↔ 장소),(행 전체),행 추가,,(관계 없음) | — | — | 제외 | 행사장을 확인할 독립 근거가 없어 축제 노드와 장소 노드를 잇지 않는다,ISS-01,scripts/jsonld/mapping_graph.py add_supplementary(),Y

@@ -11,7 +11,7 @@ def load_models(Place, ParkingLot):
         if not R.valid_coord(lat, lng):
             continue
         src, sid = s[len(v.base + "place/"):].split("/", 1)
-        name, addr = str(v.literal(s, GD.SC + "name")), str(v.literal(s, GD.SC + "address"))
+        name, addr = str(v.literal(s, GD.SC + "name")), v.address(s)
         cat = str(v.literal(v.ref(s, v.kg + "category"), GD.SK + "prefLabel"))
         if src == "parking":
             features = v.refs(s, GD.SC + "amenityFeature")
@@ -57,8 +57,9 @@ def festivals():
     _, lots = R.load_places()
     out = []
     for s in v.subjects(GD.SC + "Event"):
-        # TourAPI event records provide the coordinates through provenance.
-        # An Event must not be asserted as a physical Place via schema:location.
+        # Coordinates come from the place node of the same TourAPI record, found through provenance.
+        # Since 2026-12-05 the graph also states event -> schema:location -> that same place node
+        # (the place is typed schema:Place, never schema:Event), so both routes give one node.
         if not s.startswith(v.base + "event/"):
             continue
         source = v.ref(s, GD.PV + "wasDerivedFrom")
@@ -69,13 +70,14 @@ def festivals():
         cid = location.rsplit("/", 1)[1]
         name = str(v.literal(s, GD.SC + "name"))
         p = R.Place(id="fest:" + str(v.literal(s, GD.DC + "identifier")), name=name, kind="festival",
-                    category="축제", lat=lat, lng=lng, addr=str(v.literal(location, GD.SC + "address")))
+                    category="축제", lat=lat, lng=lng, addr=v.address(location))
         _, _, parking = R.score_parking(p, lots)
+        # Period, description, venue and emoji are not in the graph: the only input was a UI mock-up,
+        # not an official source (remediation 2026-12-04, ISS-01). The DTO keeps the keys, empty,
+        # so the popup shows "기간 미확인" instead of an unverified date.
         out.append({"id": p.id, "content_id": cid, "name": name,
-                    "emoji": v.literal(s, GD.SC + "disambiguatingDescription", "🎉"),
-                    "start": v.literal(s, GD.SC + "startDate"), "end": v.literal(s, GD.SC + "endDate"),
-                    "venue": v.literal(s, GD.SC + "location"), "addr": p.addr,
-                    "desc": v.literal(s, GD.SC + "description"), "lat": lat, "lng": lng,
+                    "emoji": "🎉", "start": "", "end": "", "venue": "", "addr": p.addr,
+                    "desc": "", "schedule_status": "UNVERIFIED_NOT_PUBLISHED", "lat": lat, "lng": lng,
                     "parking": parking, "place_id": v.place_id(location)})
     return {"schema": "jdt-festivals-v1", "stay_minutes": R.FESTIVAL_STAY_MIN,
             "detour": R.CAR["detour"], "speed_kmh": R.CAR["speed_kmh"], "festivals": out}

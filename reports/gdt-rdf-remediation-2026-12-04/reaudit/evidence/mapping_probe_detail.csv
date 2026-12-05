@@ -1,0 +1,96 @@
+﻿xlsx_row,no,term,scope,path,n_scope,n_path,n_value_expected,n_value_match,present,example_subject,example_object
+3,1,kogdt:sourceId,S.t,kogdt:sourceId,330,330,330,330,True,<source/tourapi/2568281>,"""2568281"""
+4,2,schema:name,P.t,schema:name,330,330,330,330,True,<place/tourapi/2568281>,"""갈비스토리""@ko"
+4,2,schema:name,S.t,schema:name,330,330,330,330,True,<source/tourapi/2568281>,"""갈비스토리""@ko"
+5,3,schema:address,P.t,schema:address/schema:name,330,330,330,330,True,<place/tourapi/2568281>,"""전북특별자치도 군산시 하나운1길 15 (나운동)""@ko"
+6,4,schema:postalCode,P.t,schema:address/a:schema:PostalAddress/schema:postalCode,330,329,329,329,True,<place/tourapi/2568281>,"""54131"""
+7,5,schema:telephone,P.t,schema:telephone,330,4,4,4,True,<place/tourapi/2853719>,"""063-454-5252"""
+8,6,schema:latitude,P.t,schema:latitude,330,330,330,330,True,<place/tourapi/2568281>,"""35.967925""^^xsd:decimal"
+8,6,schema:longitude,P.t,schema:longitude,330,330,330,330,True,<place/tourapi/2568281>,"""126.698206""^^xsd:decimal"
+9,7,kogdt:inAdminArea,P.t,kogdt:inAdminArea,330,329,329,329,True,<place/tourapi/2568281>,<admin/5213014400>
+10,8,kogdt:category,P.t,kogdt:category,330,330,330,330,True,<place/tourapi/2568281>,kogdt:food
+10,8,rdf:type,P.t,rdf:type,330,330,,,True,<place/tourapi/2568281>,kogdt:Place
+11,9,skos:notation,P.t,kogdt:category/skos:notation,330,330,115,0,False,<place/tourapi/2568281>,"""JDT:food"""
+11,9,skos:ConceptScheme,P.t,kogdt:category/skos:inScheme/a:skos:ConceptScheme,330,0,,,False,,
+12,10,skos:notation,P.t,kogdt:category/skos:notation,330,330,330,0,False,<place/tourapi/2568281>,"""JDT:food"""
+12,10,skos:broader,P.t,kogdt:category/skos:broader,330,330,330,0,False,<place/tourapi/2568281>,kogdt:place
+12,10,skos:ConceptScheme,P.t,kogdt:category/skos:inScheme/a:skos:ConceptScheme,330,0,,,False,,
+13,11,dcterms:created,S.t,dcterms:created,330,330,330,330,True,<source/tourapi/2568281>,"""2018-11-21T20:28:11""^^xsd:dateTime"
+14,12,dcterms:modified,S.t,dcterms:modified,330,330,330,330,True,<source/tourapi/2568281>,"""2025-03-11T14:07:11""^^xsd:dateTime"
+15,13,schema:image,P.t,schema:image,330,0,236,0,False,,
+15,13,schema:ImageObject,P.t,schema:image/a:schema:ImageObject,330,0,,,False,,
+16,14,schema:license,P.t,schema:license,330,0,236,0,False,,
+16,14,schema:license,S.t,schema:license,330,0,236,0,False,,
+17,15,kogdt:crsStatus,P.t,kogdt:crsStatus,330,330,330,330,True,<place/tourapi/2568281>,<concept/crsStatus/declared_wgs84>
+23,20,kogdt:hasSourceRecord,PT.a,kogdt:hasSourceRecord,72,72,72,72,True,<place/tourapi/2568281>,<source/accessibility/2568281>
+24,21,schema:name,S.a,schema:name,72,72,72,72,True,<source/accessibility/2568281>,"""갈비스토리""@ko"
+25,22,schema:amenityFeature,PT.a,schema:amenityFeature,72,0,,,False,,
+25,22,schema:LocationFeatureSpecification,PT.a,schema:amenityFeature/a:schema:LocationFeatureSpecification,72,0,,,False,,
+26,23,dcterms:created,S.a,dcterms:created,72,72,72,72,True,<source/accessibility/2568281>,"""2018-11-21T20:28:11""^^xsd:dateTime"
+26,23,dcterms:modified,S.a,dcterms:modified,72,72,72,72,True,<source/accessibility/2568281>,"""2025-03-11T14:07:11""^^xsd:dateTime"
+27,24,kogdt:reasonCode,C.acc.nc,kogdt:reasonCode,1260,1260,1260,1260,True,<place/tourapi/2704650/condition/ACCESSIBILITY.auditorium>,<concept/reasonCode/ACC_DETAIL_NOT_COLLECTED>
+34,30,kogdt:hasSourceRecord,PT.p,kogdt:hasSourceRecord,114,114,114,114,True,<place/tourapi/2568281>,<source/accessibility/2568281>
+35,31,kogdt:conditionStatus,C.pet.type,kogdt:conditionStatus,4,4,,,True,<place/tourapi/2605528/condition/PET_ACCOMPANY>,<concept/conditionStatus/MET>
+35,31,kogdt:qualifier,C.pet.type,kogdt:qualifier,4,4,,,True,<place/tourapi/2605528/condition/PET_ACCOMPANY>,<concept/qualifier/ALL_AREAS>
+35,31,schema:amenityFeature,PT.p.met,schema:amenityFeature,4,0,,,False,,
+36,32,schema:description,S.p,schema:description,114,2,2,2,True,<source/pettour/2605528>,"""전 견종 동반 가능\n목줄 착용\n- 맹견의 경우, 입마개 착용 필수\n- 배변봉투 지참 및 배변처리 필수""@ko"
+37,33,kogdt:reasonCode,C.pet.status,kogdt:reasonCode,114,114,,,True,<place/tourapi/2568281/condition/PET_ACCOMPANY>,<concept/reasonCode/PET_NO_DATA>
+41,36,kogdt:sourceId,S.f,kogdt:sourceId,5975,5975,5975,5975,True,<source/foodservice/2002001002178711>,"""2002001002178711"""
+42,37,schema:identifier,S.f,schema:identifier,5975,5975,,,True,<source/foodservice/2002001002178711>,<source/foodservice/2002001002178711/identifier/LCNS_NO>
+42,37,schema:PropertyValue,S.f,schema:identifier/a:schema:PropertyValue,5975,5975,,,True,<source/foodservice/2002001002178711>,<source/foodservice/2002001002178711/identifier/LCNS_NO>
+42,37,schema:propertyID,S.f,schema:identifier/schema:propertyID,5975,5975,5975,5975,True,<source/foodservice/2002001002178711>,"""LCNS_NO"""
+42,37,schema:value,S.f,schema:identifier/schema:value,5975,5975,5975,5975,True,<source/foodservice/2002001002178711>,"""20020484416"""
+43,38,schema:name,P.f,schema:name,5975,5975,5975,5975,True,<place/foodservice/2002001002178711>,"""(유)금강장례예식장""@ko"
+43,38,schema:name,S.f,schema:name,5975,5975,5975,5975,True,<source/foodservice/2002001002178711>,"""(유)금강장례예식장""@ko"
+44,39,kogdt:category,P.f,kogdt:category,5975,5975,5975,5975,True,<place/foodservice/2002001002178711>,kogdt:food
+44,39,rdf:type,P.f,rdf:type,5975,5975,,,True,<place/foodservice/2002001002178711>,kogdt:Place
+44,39,schema:FoodEstablishment,P.f,a:schema:FoodEstablishment,5975,5889,,,True,<place/foodservice/2002001002178711>,<place/foodservice/2002001002178711>
+44,39,schema:Bakery,P.f,a:schema:Bakery,5975,86,,,True,<place/foodservice/2002001002189825>,<place/foodservice/2002001002189825>
+45,40,schema:address,P.f,schema:address/schema:name,5975,5975,5975,5975,True,<place/foodservice/2002001002178711>,"""전북특별자치도 군산시""@ko"
+46,41,schema:latitude,P.f,schema:latitude,5975,5967,5967,5967,True,<place/foodservice/2002001002178711>,"""35.983463""^^xsd:decimal"
+46,41,schema:longitude,P.f,schema:longitude,5975,5967,5967,5967,True,<place/foodservice/2002001002178711>,"""126.744269""^^xsd:decimal"
+47,42,kogdt:licenseDate,S.f,kogdt:licenseDate,5975,5975,5975,5975,True,<source/foodservice/2002001002178711>,"""2002-05-15""^^xsd:date"
+48,43,schema:hasCertification,P.f,schema:hasCertification,5975,0,,,False,,
+48,43,schema:Certification,P.f,schema:hasCertification/a:schema:Certification,5975,0,,,False,,
+49,44,kogdt:conditionStatus,C.fpet,kogdt:conditionStatus,5975,5975,,,True,<place/foodservice/2002001002178711/condition/PET_ACCOMPANY>,<concept/conditionStatus/NO_INFORMATION>
+50,45,dcterms:created,S.f,dcterms:created,5975,0,5975,0,False,,
+51,46,dcterms:modified,S.f,dcterms:modified,5975,0,5975,0,False,,
+52,47,schema:telephone,P.f,schema:telephone,5975,0,0,0,False,,
+57,51,kogdt:sourceId,S.k,kogdt:sourceId,176,176,176,176,True,<source/parking/PARK-0001>,"""PARK-0001"""
+58,52,kogdt:sourceNaturalId,S.k,kogdt:sourceNaturalId,176,176,176,176,True,<source/parking/PARK-0001>,"""307-1-000034"""
+59,53,schema:name,P.k,schema:name,176,176,176,176,True,<place/parking/PARK-0001>,"""조촌동 3""@ko"
+60,54,schema:address,P.k,schema:address/schema:name,176,176,176,176,True,<place/parking/PARK-0001>,"""전북특별자치도 군산시 진포로 142 (경장동 )""@ko"
+61,55,schema:latitude,P.k,schema:latitude,176,175,175,175,True,<place/parking/PARK-0001>,"""35.971243""^^xsd:decimal"
+61,55,schema:longitude,P.k,schema:longitude,176,175,175,175,True,<place/parking/PARK-0001>,"""126.733639""^^xsd:decimal"
+62,56,kogdt:category,P.k,kogdt:category,176,176,176,176,True,<place/parking/PARK-0001>,kogdt:parking_on_street
+62,56,rdf:type,P.k,rdf:type,176,176,,,True,<place/parking/PARK-0001>,schema:ParkingFacility
+62,56,schema:ParkingFacility,P.k,a:schema:ParkingFacility,176,176,,,True,<place/parking/PARK-0001>,<place/parking/PARK-0001>
+64,58,schema:additionalProperty,P.k,schema:additionalProperty,176,176,,,True,<place/parking/PARK-0001>,<place/parking/PARK-0001/property/capacity>
+64,58,schema:PropertyValue,P.k,schema:additionalProperty/a:schema:PropertyValue,176,176,,,True,<place/parking/PARK-0001>,<place/parking/PARK-0001/property/capacity>
+64,58,schema:value,P.k,schema:additionalProperty/schema:value,176,176,176,176,True,<place/parking/PARK-0001>,"""16""^^xsd:nonNegativeInteger"
+65,59,schema:openingHoursSpecification,P.k,schema:openingHoursSpecification,176,0,,,False,,
+65,59,schema:OpeningHoursSpecification,P.k,schema:openingHoursSpecification/a:schema:OpeningHoursSpecification,176,0,,,False,,
+66,60,schema:isAccessibleForFree,P.k,schema:isAccessibleForFree,176,176,176,176,True,<place/parking/PARK-0001>,"""true""^^xsd:boolean"
+69,63,schema:telephone,P.k,schema:telephone,176,0,176,0,False,,
+71,65,schema:amenityFeature,P.k,schema:amenityFeature,176,174,,,True,<place/parking/PARK-0001>,<place/parking/PARK-0001/feature/disabled-parking>
+71,65,schema:LocationFeatureSpecification,P.k,schema:amenityFeature/a:schema:LocationFeatureSpecification,176,174,,,True,<place/parking/PARK-0001>,<place/parking/PARK-0001/feature/disabled-parking>
+71,65,schema:value,P.k,schema:amenityFeature/schema:value,176,174,174,174,True,<place/parking/PARK-0001>,"""false""^^xsd:boolean"
+72,66,dcterms:modified,S.k,dcterms:isPartOf/dcterms:modified,176,176,176,176,True,<source/parking/PARK-0001>,"""2026-04-17""^^xsd:date"
+76,69,kogdt:AdminArea,ADM,a:kogdt:AdminArea,141,141,,,True,<admin/5213033000>,<admin/5213033000>
+76,69,koad:SpecialSelfGoverningProvince,ADM,a:koad:SpecialSelfGoverningProvince,141,1,,,True,<admin/5200000000>,<admin/5200000000>
+76,69,koad:City,ADM,a:koad:City,141,1,,,True,<admin/5213000000>,<admin/5213000000>
+76,69,kogdt:LegalDong,ADM,a:kogdt:LegalDong,141,139,,,True,<admin/5213033000>,<admin/5213033000>
+76,69,dcterms:identifier,ADM,dcterms:identifier,141,141,141,141,True,<admin/5213033000>,"""5213033000"""
+77,70,schema:name,ADM,schema:name,141,141,141,141,True,<admin/5213033000>,"""전북특별자치도 군산시 임피면""@ko"
+78,71,schema:containedInPlace,ADM,schema:containedInPlace,141,140,140,140,True,<admin/5213033000>,<admin/5213000000>
+78,71,koad:isCityOf,ADM,koad:isCityOf,141,1,,,True,<admin/5213000000>,<admin/5200000000>
+79,72,dcterms:created,ADM,dcterms:created,141,141,141,141,True,<admin/5213033000>,"""2024-01-18""^^xsd:date"
+81,73,dcterms:isPartOf,SR,dcterms:isPartOf,6667,6667,6667,6667,True,<source/accessibility/1161581>,<dataset/ACCESSIBILITY-KR-20261007>
+81,73,schema:Dataset,DS,a:schema:Dataset,8,8,,,True,<dataset/FOODSERVICE-KR-20261006>,<dataset/FOODSERVICE-KR-20261006>
+82,74,schema:name,DS,schema:name,8,8,7,7,True,<dataset/FOODSERVICE-KR-20261006>,"""식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터""@ko"
+83,75,schema:publisher,DS,schema:publisher,8,7,,,True,<dataset/FOODSERVICE-KR-20261006>,<organization/bc9902cdbbdfebf3>
+83,75,schema:Organization,DS,schema:publisher/a:schema:Organization,8,7,,,True,<dataset/FOODSERVICE-KR-20261006>,<organization/bc9902cdbbdfebf3>
+84,76,schema:license,DS,schema:license,8,0,7,0,False,,
+85,77,schema:url,DS,schema:url,8,5,7,5,True,<dataset/FOODSERVICE-KR-20261006>,"""https://www.data.go.kr/data/15064859/openapi.do""^^xsd:anyURI"
+86,78,prov:generatedAtTime,DS,prov:generatedAtTime,8,0,7,0,False,,
+88,79,(표본 데이터셋 원천 레코드),DS.sample,^dcterms:isPartOf,1,0,,,False,,

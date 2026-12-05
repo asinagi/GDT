@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE jdtData SYSTEM "schema/jdt_places.dtd">
-<jdtData xmlns="urn:jdt:place-data:1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:jdt:place-data:1.0 schema/jdt_places.xsd" contractVersion="1.0.1" scope="full" contractManifestSha256="f9fcf29046b9f9fe4c1003596ebee2dc3ae9bd43290e9526af3af428bdeba102">
-  <!-- JDT 군산 장소 데이터(전체). 공식 입력 data/contract/(계약 v1.0.1, 매니페스트 SHA-256 f9fcf29046b9…). 생성 py -I -X utf8 scripts/xml/build_xml.py. 손으로 고치지 않는다. -->
+<jdtData xmlns="urn:jdt:place-data:1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:jdt:place-data:1.0 schema/jdt_places.xsd" contractVersion="1.0.1" scope="full" contractManifestSha256="b3db769f4f1b33d2d2f3a120f73d17fdd7e33533dbd461085458576ab0155d27">
+  <!-- JDT 군산 장소 데이터(전체). 공식 입력 data/contract/(계약 v1.0.1, 매니페스트 SHA-256 b3db769f4f1b…). 생성 py -I -X utf8 scripts/xml/build_xml.py. 손으로 고치지 않는다. -->
   <sources>
     <source code="tourapi" dataset="TOURAPI-KR-20261006" cleanFile="data/clean/tour_spots.csv" idPattern="\d+" role="ANCHOR"/>
     <source code="accessibility" dataset="ACCESSIBILITY-KR-20261007" cleanFile="data/clean/accessibility.csv" idPattern="\d+" role="ATTRIBUTE" attachesTo="tourapi"/>
@@ -19861,7 +19861,7 @@
     <sourceRecord id="tourapi:2929407" source="tourapi" sourceId="2929407" lifecycle="PRESENT" cleanRowSha1="16c9ea12dfad0a58907b0f64b9759312864dafe6">
       <name>리즈리</name>
     </sourceRecord>
-    <sourceRecord id="tourapi:2929425" source="tourapi" sourceId="2929425" lifecycle="PRESENT" cleanRowSha1="7bd2727b3e4467851cbe424fbf7e33d770d421ab">
+    <sourceRecord id="tourapi:2929425" source="tourapi" sourceId="2929425" lifecycle="PRESENT" cleanRowSha1="e58d2feccb8f4130ba5f5e45fd002ed389de839c">
       <name>모트</name>
     </sourceRecord>
     <sourceRecord id="tourapi:2929521" source="tourapi" sourceId="2929521" lifecycle="PRESENT" cleanRowSha1="bbe51922fe7a351106ceedfe3135640f076ab422">
@@ -139368,6 +139368,7 @@
       <name>모트</name>
       <category concept="JDT:food">음식점</category>
       <address>전북특별자치시 군산시 미장안7길 9 1층</address>
+      <region code="5213000000" level="sigungu"/>
       <location lat="35.962592" lng="126.736069" crs="declared_wgs84"/>
       <sourceLinks>
         <sourceLink record="tourapi:2929425" basis="ANCHOR" decision="ID_RULE" status="ACTIVE" evidence="기준 원천 레코드"/>

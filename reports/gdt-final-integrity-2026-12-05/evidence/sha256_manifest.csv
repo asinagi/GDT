@@ -1,0 +1,168 @@
+﻿scope,path,bytes,sha256,git_status
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/01_backup_and_hashes.md,3120,43be461d3d1c3de9e1d8498d1942e7f0722152d66e4c56c5d4305055bc430cf4,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/02_issue_classification.md,6010,a9b461b82dac422d6d9a70620a04c22595d373af5d001cd031606afdfe92f732,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/03_fixes.md,7213,d9445ed53746f72ff9aca9e0a2e4301d2c0e939740b437bc005d7246cb44042f,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/04_regeneration_and_verification.md,12307,fbf74b86653be57b269f252e256cd1ea758bb8451a6aa704e0f1a3c659fd180b,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/05_FINAL_REPORT.md,9203,ffe19bb204f1e13c367bd796196ade5c2e80a343f63515f7955cc2af21bcb8e9,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/06_TEAM_HANDOFF.md,18187,f306db857a3f69f7816f1e8036a13fee9b78e044801b6b3fc1571b08348d26d8,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/capture_screens.json,1239,31895edc66e72e0c4321185f28267aa47499f42bd8802a869fde6be6ef5ef446,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/determinism.json,2563,b01ca11b111142fa43ae503bc4bf4a9608b509311b2d2a1b97c66260bb318504,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/full_population_check.json,8615,bea33242d7ada0f5a8f45714d86d0a9c2e4d73ad72c497cae1ad6bcdaa305902,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/independent_crosscheck.json,1704,1415ef7cfd361d0253b3f471933c3363aeddb8236e51867cf73a5de4164df69d,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/round4_checks.json,9979,b8ca6fdd2688f70b172913fa8bd9cf900b932ea7548d2ad7cbc3c756d4370b77,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/run_all_checks.json,13527,69de2ecc9834606f512d3274b1188a2169ba24b7de04b35723c9937f43e72405,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/run_all_checks.md,7353,5012a5c00a5572a777026e81e5aee22a9644dc958ebbfecb74f7fdaad4b77be8,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/verify_cumulative.json,23416,6269abafe1955b7f9bda320b4ea9ec89123815d9db58415c08908b2ea4993fea,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/checks/web_e2e.json,8073,f545110207adbdfe4cae455af9a55ce69e8fd8408a775a65988c9030ec109c94,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/cumulative/festival_assertions_removed.csv,5053,559ab10b08b8e9a306127182373a99926dba882e7c6af21c633c99cccadff188,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/cumulative/final_verification_results.csv,13199,eb33b7f9449f9d5f17bf0c5596e751de2b321621e115f5c38ef5e053f55d31ab,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/cumulative/input_files_before_after_sha256.csv,16516,922999e8e469d76a80f73e7c600599eb03c0cb6802a69271ecb50cb2e841c640,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/cumulative/rdf_triple_delta.csv,2966,ba60cfb19082b6313cfe80f4dd7adc2c9b8b15261857ceb3cae7fb66e10deb89,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/cumulative/source_value_diffs.csv,60,3925652ec3a9d791b7fd7a8f156dbb558687d3cf3569bd0705be416edfb3ec4f,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/full_population_diff.csv,76,2c23c970bf870d4cdc368da10a89d4692f2f042f358c1c46edaa4c47c3047846,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/issue_classification.csv,7975,5c2db0a1e8aa26931649ffe0c705ba6300585b2f9d192aa842c2623bcecf6241,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/linkage_recount.csv,941,2bdb9ad3cae6816960d21e2845f2b38299b93f3c485c30466542dbe24bfd92f7,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/mapping_workbook_changes_round4.csv,8867,978fc0390e0e391b2c71974eebb7666d79a8927f121bc972709e444e8062ed98,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/mutation_tests.csv,658,6931a80804dd266418c39e8e693fd72ea53fca2104bfdbe8c3de63a6ecacbab7,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/postal_code_warnings.csv,1443,20d27c8584ab859e395dadef808e1fdfdcbdd2fb27450225e5a1aeb8652845d3,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/rdf_delta.csv,655,f2d4b96263a64be3c2f71fd77365403176b76e52cbc5a4d60eb442fefa34b82a,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/remaining_issues_recheck.csv,6559,aa03070bfc88da27992d0d91f16cb749b3a68997780522d92ef61bef5d84eb66,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/semantic_predicate_class_matrix.csv,7193,054b87faa9b0b1f61a6577be9b2e14771539fe7b465b0e84c3d3730bd5e64b07,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/evidence/source_coverage.csv,46195,df8c6dc16db84bbffad50fbcd883ffa341d7ab55e1c65daab1010c666b61ca60,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/independent_audit/independent_raw_audit.py,73751,04006c4428138851e29a19f5186547336810d643d23da3e71e9b0c4d831bbfd9,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/independent_audit/mismatches.csv,167,b95e7b3c317212e9899aff3c2b72519aa62c22075f2189f525ec5f6f46b9631d,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/independent_audit/results.json,96651,b963ebec0bf729f09366fad23b0e88b3a0c90ad4d7155b082c6e55c5174f7715,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/README.md,3770,5439e5b0eb6e686e0da2a826dccbefa578562ccfb2bfa2597f260f7f4b57dca6,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/audit_admin_rederive.json,2337,22a778b66792f6f7121a061956f93cf63b155cbf97c20ae497e2e4821dbc3255,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/audit_foodservice_rows.json,6071,1d318fe2517394789052cf4f11cc4cc86a7c29234093c76d43a202931d98b157,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/audit_inventory.json,2047,d09fb7d0ac1d0b5faa4645b4573765bb05e2846c5393b35b090d3cbd1e3b0b9d,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/audit_linkage.json,7893,116e87ff16149e237ce9d936448c94a9b7504c264cacbb8685414845fb22fb70,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/audit_mapping.json,5467,d6158735fad72dd8a787676c916d3086a14f765a586669e483920bfffb9960c5,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/audit_rdf_integrity.json,11151,28a1f1ee11bd4ec29828b57fdc5a4d1f71f9e079b4708ca49046838140f51ac2,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/audit_source_values.json,25539,83f605c40091f16a6e52795eba2046693218bf7e70ac93b5ff06c0e629003e01,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/audit_viewer_claims.json,984,f1b21b346f6b6eccfdae800be95c138d247ee4215221eb5c5d5870d1d84dd51c,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/run_all.json,4151,204de74b0b5feb88f20af161bbe03bd608855dde3adbb138eb0e5092cf29cac3,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/checks/verification_results.md,32605,7545cdab227e6d43335a6d1adb1d1db417f7ca8fdb2db81c7a7fbef813c02250,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/admin_rederivation.csv,976168,d4bcd520833e9bc20e9c4dab6b5eb3af9abd86fcf101e77ef62d115dde7750e6,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/connected_components.csv,823,bdb4ba8951624936717b34cead554108c6662430ccdd454754305a2d5958aba8,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/entity_link_types.csv,2517,ae57e77a2ce47b9e0362c2cc89f87b4a7bd274f58a5c7eb14fc1797f33cfd478,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/file_manifest.csv,21092,dea1aba056c3a051594183817b5f9d957dac6fa20a2c70d9cba60812a5465fbd,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/foodservice_file_counts.csv,1687,111f1d17dad8c4c862765654eb8d70ec94b9ae2ef044a6f1a471a34e24426247,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/foodservice_partition.csv,979,1e676bd2dc39d9343b4bf807b92eda81285b11cbdfc8efa887219dbf0aded73e,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/foodservice_row_difference.csv,1494,1dbad7066137f356d98e3644bbb56cd699ed8b77fba757863729badb715899c6,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/generator_manifest_hash_check.csv,5493,9515291ee278addfeb7a3353bb36bfe7b9c5e783e77753a551037e87a91adae9,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/mapping_79_rows.csv,27278,757698110f9edbe2739ddd219ae3cc15e8b41f49ef2195c6ed253add68d7c2a8,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/mapping_coverage.csv,2258,ef3131ced5cd6e023060aeac0aa4b1de206a7493240a838d79248ec7fa9f8bcf,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/mapping_discrepancies.csv,255,40a9b072c9012f854880c7e795849a9011aa41c0121499cd0fc64461e0fcae0f,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/mapping_generator_manifest_compare.csv,67,ce178aa5507ebf89b3b7b2d8bc30704a6fae0addd031f92de04c71f6f1253f1c,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/mapping_prior_rules_compare.csv,134,26307e789b724c90f6dd87eee43f9551d35ca78224d213f4dcbd72e42da169d3,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/mapping_probe_detail.csv,11482,415fba976c2f3a3906b165ac6ecb03eae83efc4409b93ce78c406e2a00a51ae1,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/match_candidates_47_review.csv,31299,f07de9704d890d8ade0811b9a9360a697fed5f02e2395dfc9d7d31cc2df0b850,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/rdf_domain_range.csv,5910,614be4ea2bdceec456d3135fcf39425adc416361611c5770582e14a84e37abca,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/rdf_integrity_findings.csv,3518,ed9e0107cd7fe61951d6eb1608233461a0e074abeff6ea88441da0ccc5fff1ec,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/rdf_iri_namespaces.csv,2718,0ebb0e17fa9a81d5e2159fa79d857e8fce854745b148b8a1a6afbb0f1fbbc2a9,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/rdf_predicate_profile.csv,7057,fa9e37d60142c1064710ed9d9aa2a0d98be27528c3fc20947d17813edffe9de0,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/rdf_stats.json,2866,3d6816deb657a842af83718f9ba2c2411adbf919cb0c48d9b61078bcd08dbb35,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/shacl_results.csv,787,bc26e098a2fa65a08f256910d9ad0181a09a997857549370f06dc00a50f41343,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/source_check_coverage.csv,15574,d80c6aa3452ce1eece56f19f50c153d0e0be9e29b5b2d48852dae25cc2677303,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/source_links_186.csv,39289,03820279ec6677772adbcc7ecab9aca90dead52fc144c26fd7d158b96e177f24,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/source_value_checks.csv,67917,974fe62ae6371f374fb87d6c567823c4e7cb0292dd75bd8c9d27d1f8acb65db1,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/source_value_checks_all.csv.gz,2705803,41d15ff2ab58863d1babdca499a3ca4aec05172468b674393b90fea2b2795141,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/spatial_relation_profile.csv,741,515052e087bd013b0d91ae852f17ecc4bd4ec5d900d56065b74c0f4b68c602c6,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/viewer_corrections.csv,5211,c8ee91ccaaf59e4c8d2395673126d7dfd769319de2f23e8e51bc3df3efe16317,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/evidence/workbook_patch_proposal.csv,218,c8b83aef6ed0770b7c1fdc206b40ed9824cebe01aeba624753b62440a7fd57be,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/_common.py,11309,63ae3f9d1081c3b3a62a4e2241fb3c29781285451a1fac7a44628037b2428f65,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/audit_admin_rederive.py,8348,f601ae37029626b604a992122c9db930eeb3593c789b014748bf9fb82c959618,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/audit_foodservice_rows.py,21592,c62d806e56478bc0458db2c4b1e2b1d4021c7b88e190aa7a16c0af1b7178297c,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/audit_inventory.py,16913,6d09ae37e00550f22d12cde2ffa1759fd75f8edf9927df8e477bc5120895e1aa,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/audit_linkage.py,27458,0c25487d60696cefb3d02f8ff0245782c30dac815dfad87bc962baef5a8a7ab4,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/audit_mapping.py,47744,05ca60b01971661b1dc87c8c72fec9a708d232f428b23514f2eb75a0adc28cbb,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/audit_rdf_integrity.py,40438,c1f621a3679a374386a7d199512a74de38ced53e5ceb63a23888df4f0ecfaabc,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/audit_source_values.py,73501,e3562a810ec03e88f6c6292089b08678e318accb83eaeb2a4f209c0e8a3c91e8,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/audit_viewer_claims.py,13585,238b183a94226b34c8091140b42a1e04f70e3147e617a3a18c49b7aacc6fdb99,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/run_all.py,5347,749670d0b04594834faebbac183f3ce78e21037359411c8b5bd319eb1d0882cc,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/reaudit/scripts/test_audit_rules.py,5856,51bfcc371c015194cc1e8dc3e2cf53d41c7bfafd11a7511b75f76ac3bf3b322f,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/screenshots/after/desktop1366_1203_viewer.png,118252,e0516d1cd2e8e2c5ddd300c6262698aad032bd5c330ff920b2e25d5ffcb50b9a,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/screenshots/after/desktop1366_A_scope_chip.png,106596,28f4d3911d939895f040fe12f9c4a4d4bdb9aae2ad4df564334143b43a5d7b24,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/screenshots/after/desktop1366_B_pet_met_place.png,124800,58be5ac24ac8a170d39d72ba613eb7c286f1b05dab27b0a91789cecb8b151358,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/screenshots/after/narrow420_A_scope_chip.png,69213,20a198cea8de4dc5d1ea77e2939abce68df6315704678ef49f2131007bba1dbe,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/screenshots/after/narrow420_B_pet_met_place.png,76183,567108a7ab80b3fe7f92003462c45ce67b3ea95ddca6a4646da4280fb47f4782,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/capture_screens.py,3253,4c93bb91cfcea40bdbfad9877af6cac20f27cddf3de44771ab536198d903c6e9,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/check_determinism.py,3025,64544be5138956ba146ad20964aa17e7f754180821610c68300fc45768d4d66b,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/full_population_check.py,34320,1edbdd7532815832495478f996263cbbd9a062200117bf5cf5f703ec743eef69,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/independent_crosscheck.py,17247,b2a091b85003180ff8277c3d5b09be405f31a4ee5823ed0a2074de56ff2315ff,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/package.py,13994,6e99aa24ce2d98aa5bb60b7e168a5d4f446dc08d190ee6f8b11a9e6671d6c7fa,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/patch_workbook_round4.py,13975,4af70896e9f223cfcbf0a2e2fcf299028d8cc09f9e2609da7f68884997b1272a,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/remaining_issues_recheck.py,15473,9362aa38727a4767fefaa563892d6e344c5cbba851c1145bfa237741af97dd85,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/round4_checks.py,32721,0c483396372d5a440faf8ab365a6311ca6c974b10f8783353065af262cce1183,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/run_all_checks.py,12761,a24ed4b6c0e56ab3c3f5020dd70faac0e712f538a19ca83d83008323614e8bb9,새 파일
+이 폴더(ZIP에 포함),reports/gdt-final-integrity-2026-12-05/scripts/verify_cumulative.py,62917,13d1cdf535ecef2022c3a69a5b9d1cd4e15af41c2fcd8dd11368f0ec3c5dc7ae,새 파일
+저장소(ZIP에 없음),data/entities.json,32150372,19df307d25eabe3c7245c1225387e4828ebf6269d122599f75bbdf1b41c0a5df,수정
+저장소(ZIP에 없음),data/jsonld/manifest.json,60779,181fc56bf2a0e6c570334db81ff7b2e7a4d3b14ae6208fa04602283f35369397,수정
+저장소(ZIP에 없음),data/rdf/gdt.ttl,36405458,27585b639dd7cee4d2269377f659e95c283606b2d9a09f84a93824f57fd54509,수정
+저장소(ZIP에 없음),data/xml/export/places.csv,1695241,8c34d65cd789f86c970b251ccf995ab4937dc3de9741d31504686eee26bf037b,수정
+저장소(ZIP에 없음),data/xml/jdt_places_full.xml,12843314,468de4916d59c4ae9495b73e506e211df9e290a2d2818e73b71aa3847c279904,수정
+저장소(ZIP에 없음),data/xml/jdt_places_sample.xml,101592,6eaa853767b8b5533c1dd949a01a4cf98cac7b1a599200e0e364c60862e6144e,수정
+저장소(ZIP에 없음),data/xml/manifest.json,1176,b9207b7db8e6943ddc1df74752d5896878d4e6e474c779ad95206d3d918c426a,수정
+저장소(ZIP에 없음),docs/data_design/GDT_매핑_보기_assets/data/index.js,1141966,51640cbb607bee6475bdf42c25da69cb4d958ca1509f685a8e802140b4210cd5,수정
+저장소(ZIP에 없음),docs/data_design/GDT_매핑_보기_assets/data/matrix.js,118130,ba5e701dec920657a354c5a148b07d378c123ffa5cdc606b4292d6a306eacbc0,수정
+저장소(ZIP에 없음),docs/data_design/GDT_매핑_보기_assets/data/meta.js,117363,1da655617e3fde67e3534cfb4422c93245dadc54003e099c3f9c7cd72a99fdf4,수정
+저장소(ZIP에 없음),docs/data_design/GDT_매핑어휘표.xlsx,72867,e02e51fc15787aaa2f0190ab522ca561707856e2fbef3dad4b2b937249de4df5,수정
+저장소(ZIP에 없음),docs/ui_design/jdt-ui-handoff.md,59531,732f55a9aff73cc45046fb6af1e68d02a9d13287ed2c9dba33b30ac4f6e08a8c,수정
+저장소(ZIP에 없음),logs/rdf_migration/shacl_report.json,937,d71d2085540d7f23a638956906ed1196fbd25d217ea33923ae4c21e699545ed2,수정
+저장소(ZIP에 없음),logs/rdf_migration/shacl_report.ttl,2876,9f1b234d67e21b0ae495aa634cb78d1eb571c65accf109e80a9b96a5dc7d6e31,수정
+저장소(ZIP에 없음),logs/rdf_migration/validation.json,343,b6aafb0fe3ce4746d4611ed15541dd80fcaf9e26255712d14cbdaecde670649b,수정
+저장소(ZIP에 없음),logs/s3a_xml/xml_check.csv,6628,0352a8d1997e89d57ed496ff7587f0059197e245d3aff161b54bb91cdc1e97f5,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/DATA_PROVENANCE.json,25725,19dbbfe258e47573d42bb0ed30e93eb7fbbd864ff00fa81f6540fe5d7f3fd8a5,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/screenshots/01_overview.png,251238,2d9cad89201f969d9c88a92b3e653031af9cf418a430f12bc50fd095a626255e,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/screenshots/02_lineage.png,190712,2627582071128fb07f4dc917a5e9f9d0a5c8392f259a28e6a76c69c7c6ca9104,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/screenshots/03_rdf_graph.png,165905,357cd8e57ca6f7f416c7ab403ae9d93b68855157fdfb0219ef684f193a20a11f,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/screenshots/04_mapping_matrix.png,175702,422cb737affc80b8515155fb161688d6f2fbf52922da885c5d17899e4260572f,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/screenshots/05_entity_comparison.png,159088,d0a1cc56f6f99bdde155779bb7feaac53d3410a5be1a3ab125fbf93475eba23e,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/screenshots/06_legacy_view.png,122235,f5ddca5cf56b787e019f8fc559ebb424bc9a0f9e97392d4a1c59e08d8e4a25aa,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/screenshots/07_narrow_lineage.png,50099,2708fb57e06a2d413a121b5e5246395c9bc70aaf994f3cea04c71c96e2b31926,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/screenshots/08_rdf_graph_expanded.png,188671,56c69bc8942f7387b33fd905c9cb03958002225a0501bfa2ea099e1666f072c9,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/tests/results/data_consistency.json,5152,a50aaccba46e496d94b474d4947ca47f05838296c4417d3f5cfe94ca740b1d04,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/tests/results/ui_playwright.json,7626,7d97ae0d10abd830da47b0b16138a85c43b2ceb7ddba2dedaf9bb9d859943ad7,수정
+저장소(ZIP에 없음),reports/gdt-rdf-visualization-2026-12-03/visualization/tools/build_viz_data.py,77405,040793751fb2c9f64c1dc695462c033f5e12a4cd69f9f8789678679a012a784d,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/PROVENANCE.json,28743,419d4c7ef442751fe20122226afc2c7dc629a3cdd5e1ca07a2e9a3ba1bc31262,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/build_redesign_data.py,65403,7155174db38281d61caddc203b84f0fc52df6795c00ba31b0451a09da9b92f9a,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_exceptions.csv,484,c51dca8301febd6c0b7bdef78380bfc7afdd328555bff92d909a5868ef1aa9ef,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_mapping_rows.csv,8788,f6dbdc608eebae52ea542b31fd2841d46dd122de8fca81735833ceb77aecefaf,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_summary.json,4033,c4afe02c106048c36f455a78a5929d68a95dbd67f347eea96fbde81c89c538f5,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/derived/scope.json,2993,47c9ff2a9c076bbdb9ecb29e2a168d00ac7878d11ca4c86b889ab798e44eeb0e,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/verification/verify_report.md,8161,a32d277e4d30676fdf1152f4d4d43bd2bd72a92c4c795eb90720418d6bbacc3d,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/verification/verify_results.json,14263,7787b054694545edf6cc253859fb148a9751a9231eb4d9faa60966cf3c0cc75b,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/data/verify_redesign_data.py,30921,47fed183db25abdfa6b038e4c78bd628facb067825ba1c4eb074814accae5759,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/01_A_default.png,106596,28f4d3911d939895f040fe12f9c4a4d4bdb9aae2ad4df564334143b43a5d7b24,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/02_B_default.png,131683,caddb69d6417c87cec893617f943632c2d881a71683639a4854f7e3f8b5f3ccc,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/02_B_galbi_search.png,132830,f4ab4ad51a778a5dc6aad96c6e2442bdba174c0129ac022a7c63a85ed05895e9,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/03_C_default.png,120812,717c4b470405bb0875acd6b66d5f8e84c3b3052dd3a4f31ab5f624c3b4de228d,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/03_C_name_trace.png,122108,b9b3898d9acad13fabba8972d8378986358d3788df69afc12b8a8e0b6decc575,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/04_D1_default.png,120288,de23d0f324a9b8cc015d7179b614fd967fa2470cb6748d4196618d22599dbf17,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/05_D2_default.png,118491,402190e5a85b2041809d0467f57b8af6b4a3501d137df4c5c4eb1a72aa54a09e,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/05b_D2_claim_zero.png,118341,f316db81502663f93f2875ec6a62d705872a1ab664b7a152aa59231e1cdba997,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/06_P1_default.png,127113,a0b110d5d0bd99ef5be2faab7daf32a054531e29918ab8109ff369cdba171e2a,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/07_A_click_both_list.png,137146,af83e1384cdd893a05e6090bad5714d48c9bb76ffc4b4518941350eccf902d1a,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/08_B_candidate_evidence.png,169203,c2a094ba2f68f60ef676def8307c05e0f96af3c74f5a41265bb750f44050e71c,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/08b_B_expanded_2step.png,117645,ffa8ebec08f769100a9602716b5b0dea6fe7b25fb2cd5ee91fc76c1aef396f0e,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/09_D2_row_evidence.png,136028,1d05e686b0cbe8ffd1609a048c60bffbf6fa989b0af32a69d3278a078b4e0c96,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/10_scope_dialog.png,143089,63994826efb2223bc189aba79498fc2267a2af805ff0de9e7939cd32b93e1b2e,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/11_edge_parking_many_in.png,121772,5e00233f61469570bc6a75867b76bfa04a59ed947b7719862da60a8fa2e7db92,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/12_edge_no_candidates.png,114498,eb15da801b53fc330e858c979c9c6ea1cf51b703fc3882b85b707668cfebeff3,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/13_edge_not_verified.png,121141,318a00d8c0d1c5e554e55e9e75c67d986669f229416a4f6d77b0797ac8af8b04,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/14_narrow420_A.png,65582,2a254662aba553d711ea58694e355ed7dbb47d9f91f5f91bb07fbaec7e9bd009,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/14_narrow420_A_drawer.png,56752,4264700883648d5538ec5ad305c8db9f05f5a2280dc9b4ed01048b7abc2f04f0,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/14_narrow420_B.png,72373,c79217af5f244ca25eabee50cbcc1efbeb6476402b84fcdc736a4ed2ffac7959,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/14_narrow420_C.png,59768,0c28e4abe1858d4e18fd2d7fca47b096ab6bd40616e99e7d5b10889a850d4636,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/14_narrow420_D1.png,56333,45e08e49399999e78c75b0c8b9cc2ac8714f4947d6766d9191e97a34a4c68e5f,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/14_narrow420_D2.png,65900,d3922aeec1e9d116671fe588064699f3c2620846bd81992b0349a4de789b0614,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/screenshots/after/14_narrow420_P1.png,64173,bb8caa0f85add6d8aec52b4e2b33c873f7b50249553ae0eff464f0bf75ce95ab,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/tests/results/viewer_tasks.json,12643,0e709c9466fdc766574cc09d10ae4a5e485ea1c7fa6bd986bff058f0d530023f,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/tests/results/viewer_tasks.md,7022,a7919b253703fb741cc201acc77b76bfdaa6bbb8ad94992876b687a14e508a5e,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/tests/test_viewer_tasks.py,21766,b06015e189685bb09fbb3ae84c0b819c9b391011cd68ab12d11a07c502e287d7,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/viewer/data/meta.js,52587,09563989b73b55753aaedf40795260daca6f4aedc2792f26db6ff75c9ce04e81,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/viewer/data/p1.js,2906,d53c69a0131e9a708685421929b98ae95f46dd0006dc3084d81346d451205746,수정
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/viewer/data/sceneD.js,292797,b485b6f01f70bc301eb32c6ecbaefdba5196188e8414311fb3899d4711200eb7,수정
+저장소(ZIP에 없음),docs/data_design/GDT_매핑_보기_assets/data/shards/* (1개 파일),,5c8021e4bb75b107befbe74feb2ef5382f9b84fb5dcff110d927d82a686f200b (파일 해시를 정렬해 이은 값의 해시),재생성
+저장소(ZIP에 없음),reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/* (18개 파일),,f670b96071710f9e9401757b97d998836afdada33f0171c602bd67de1f8ca6c1 (파일 해시를 정렬해 이은 값의 해시),재생성

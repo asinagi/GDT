@@ -1,0 +1,19 @@
+{
+ "generated": "2026-12-05T01:42:53+09:00",
+ "files_checked": 39,
+ "same_as_head": 39,
+ "modified_now": 0,
+ "listed_modified_at_p2_start": 0,
+ "listed_changed_at_p1_end": 0,
+ "p2_start_status_lines": 974,
+ "untracked_files_in_those_folders_now": [],
+ "node_modules": {
+  "lockfile_or_package_json_modified": "변경 없음",
+  "npm_ls_problems": [],
+  "locked_packages": 126,
+  "installed_matching_lock": 82,
+  "version_differences": [],
+  "locked_but_not_installed": 44,
+  "of_which_not_optional": []
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "triples": 467485,
+  "triples": 480811,
   "errors": [],
   "core_places": {
     "tourapi": 330,
@@ -9,5 +9,6 @@
   "foodservice_input_rows": 18404,
   "foodservice_selected_rows": 5975,
   "foodservice_excluded_rows": 12429,
+  "pet_amenity_features": 4,
   "name_address_coordinate_id_category_license_checks": "PASS"
 }

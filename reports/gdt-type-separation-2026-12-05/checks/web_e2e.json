@@ -1,0 +1,9 @@
+{
+ "command": "cd web && npm run e2e",
+ "browser": "Edge (Playwright)",
+ "result": {"passed": 63, "failed": 0},
+ "tracked_files_overwritten_by_the_run": 38,
+ "restored_with": "git checkout -- docs/ui_design/review/ui_v0 logs/ui_v0/ui_data_check.csv",
+ "git_status_after_restore_equals_before": true,
+ "note": "시험 전 git status를 저장하고, 시험 뒤 달라진 줄이 모두 docs/ui_design/review/ui_v0·logs/ui_v0 안인지 확인한 다음 되돌렸다. 되돌린 뒤의 git status는 시험 전과 같다(이 보고 폴더에 복사한 캡처 1장만 더해짐)."
+}

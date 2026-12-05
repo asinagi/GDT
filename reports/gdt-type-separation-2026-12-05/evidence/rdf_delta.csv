@@ -1,0 +1,21 @@
+﻿change,subject,predicate,object,object_form,issue_id,category,intended
+삭제,place/tourapi/1846797,rdf:type,schema:Event,IRI,TS-01,행사·여행코스 레코드의 장소 노드에서 장소가 아닌 유형(schema:Event·schema:TouristTrip) 제거,Y
+삭제,place/tourapi/2786998,rdf:type,schema:TouristTrip,IRI,TS-01,행사·여행코스 레코드의 장소 노드에서 장소가 아닌 유형(schema:Event·schema:TouristTrip) 제거,Y
+삭제,place/tourapi/2853719,rdf:type,schema:Event,IRI,TS-01,행사·여행코스 레코드의 장소 노드에서 장소가 아닌 유형(schema:Event·schema:TouristTrip) 제거,Y
+삭제,place/tourapi/3364857,rdf:type,schema:Event,IRI,TS-01,행사·여행코스 레코드의 장소 노드에서 장소가 아닌 유형(schema:Event·schema:TouristTrip) 제거,Y
+삭제,place/tourapi/3483210,rdf:type,schema:Event,IRI,TS-01,행사·여행코스 레코드의 장소 노드에서 장소가 아닌 유형(schema:Event·schema:TouristTrip) 제거,Y
+추가,kogdt:Place,rdfs:subClassOf,schema:Place,IRI,TS-02,kogdt:Place ⊑ schema:Place 선언(분리로 보류 사유가 없어짐),Y
+추가,event/beer_blues,schema:location,place/tourapi/2853719,IRI,TS-01,행사 개체 → 같은 TourAPI 레코드의 장소 노드(schema:location),Y
+추가,event/cherry_night,schema:location,place/tourapi/3483210,IRI,TS-01,행사 개체 → 같은 TourAPI 레코드의 장소 노드(schema:location),Y
+추가,event/jjamppong,schema:location,place/tourapi/3364857,IRI,TS-01,행사 개체 → 같은 TourAPI 레코드의 장소 노드(schema:location),Y
+추가,event/time_travel,schema:location,place/tourapi/1846797,IRI,TS-01,행사 개체 → 같은 TourAPI 레코드의 장소 노드(schema:location),Y
+추가,place/tourapi/1846797,rdf:type,schema:Place,IRI,TS-01,그 장소 노드에 schema:Place 유형,Y
+추가,place/tourapi/2786998,rdf:type,schema:Place,IRI,TS-01,그 장소 노드에 schema:Place 유형,Y
+추가,place/tourapi/2853719,rdf:type,schema:Place,IRI,TS-01,그 장소 노드에 schema:Place 유형,Y
+추가,place/tourapi/3364857,rdf:type,schema:Place,IRI,TS-01,그 장소 노드에 schema:Place 유형,Y
+추가,place/tourapi/3483210,rdf:type,schema:Place,IRI,TS-01,그 장소 노드에 schema:Place 유형,Y
+추가,trip/tourapi/2786998,dcterms:identifier,2786998,문자열,TS-01,여행코스 개체 신설(유형·식별자·이름·출처·공간 참조),Y
+추가,trip/tourapi/2786998,dcterms:spatial,place/tourapi/2786998,IRI,TS-01,여행코스 개체 신설(유형·식별자·이름·출처·공간 참조),Y
+추가,trip/tourapi/2786998,rdf:type,schema:TouristTrip,IRI,TS-01,여행코스 개체 신설(유형·식별자·이름·출처·공간 참조),Y
+추가,trip/tourapi/2786998,prov:wasDerivedFrom,source/tourapi/2786998,IRI,TS-01,여행코스 개체 신설(유형·식별자·이름·출처·공간 참조),Y
+추가,trip/tourapi/2786998,schema:name,시간을 건너 군산에 빠지다,@ko,TS-01,여행코스 개체 신설(유형·식별자·이름·출처·공간 참조),Y

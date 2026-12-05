@@ -1,0 +1,98 @@
+{
+ "runs": [
+  {
+   "script": "audit_inventory",
+   "returncode": 0,
+   "seconds": 41.5,
+   "tail": [
+    "  PASS [INV-03] 생성 manifest의 입력·출력 해시 = 현재 파일 — 32/32 일치 (기대 32/32)",
+    "  INFO [INV-04] 생성 manifest 트리플 수 — 480811",
+    "  INFO [INV-05] 감사 시점 저장소 HEAD — c395c2d"
+   ]
+  },
+  {
+   "script": "audit_rdf_integrity",
+   "returncode": 0,
+   "seconds": 277.0,
+   "tail": [
+    "  PASS [RDF-32] 무장애 상세를 schema:amenityFeature로 진술하지 않음(어휘표 이슈사항 행 22) — 0 (기대 0)",
+    "  INFO [RDF-33] 식품접객업 schema:address의 정밀도 — 'https://knowledgemap.kr/kogdt/place/foodservice/2025001000255733/address' 1; 'https://knowledgemap.kr/kogdt/place/foodservice/2025001000059164/address' 1; 'https://knowledgemap.kr/kogdt/place/foodservice/2005001002179855/address' 1",
+    "  INFO [RDF-34] 11-24 표본의 경계 참조(표본 안에 정의 없음)를 전체 그래프에서 다시 확인 — 전체 그래프에 있음 2 · 없음 0"
+   ]
+  },
+  {
+   "script": "audit_source_values",
+   "returncode": 0,
+   "seconds": 35.1,
+   "tail": [
+    "  PASS [REL-DIST] [행 (어휘표 없음)] kogdt:distanceM = 하버사인 재계산(두 장소 RDF 좌표) — MATCH 8499",
+    "  PASS [REL-RADIUS] [행 (어휘표 없음)] 거리 ≤ kogdt:radiusM — MATCH 8499",
+    "  PASS [REL-RANK] [행 (어휘표 없음)] 주어 장소별 rank = 거리 순위 — MATCH 3913"
+   ]
+  },
+  {
+   "script": "audit_admin_rederive",
+   "returncode": 0,
+   "seconds": 4.7,
+   "tail": [
+    "  INFO [ADM-03] 재도출 수준 분포(기록) — sigungu 6135 · dong 373 · eupmyeon 96 · ri 63",
+    "  INFO [ADM-05] R04f 원천 법정동 코드로 시군구를 정한 행(기록) — 1행: tourapi:2929425",
+    "  INFO [ADM-04] 코드를 주지 못한 행(기록) — 0행:"
+   ]
+  },
+  {
+   "script": "audit_mapping",
+   "returncode": 0,
+   "seconds": 6.6,
+   "tail": [
+    "  PASS [MAP-11] 생성된 행 중 원천 대조 안 된 행 — 0 (기대 0)",
+    "  PASS [MAP-12] 생성된 행 중 원천 대조 불일치 행 — 0 (기대 0)",
+    "  PASS [MAP-13] 어휘표 ⊑ 상위 선언이 그래프 어휘에 있음 — 10 (기대 10)"
+   ]
+  },
+  {
+   "script": "audit_foodservice_rows",
+   "returncode": 0,
+   "seconds": 41.2,
+   "tail": [
+    "  PASS [FS-12] 계약 source_records(foodservice) = 정제본 키 — 5975 · 차이 0 (기대 5,975)",
+    "  PASS [FS-13] normalized/foodservice_gunsan_normalized.csv(10-06) = 정제본 키 — 5975 · 차이 0",
+    "  PASS [FS-14] 주소 범위 규칙: 정제본에 주소 비군산 행 0 · 보류 파일 = 규칙 재현 결과 — 정제본 주소 비군산 0 · 보류 파일 0행 · 재현 보류 0행 · 주소 비군산 원천 2건 중 폐업 아닌 행 0 (기대 정제본 0 · 보류 파일 = 재현)"
+   ]
+  },
+  {
+   "script": "audit_linkage",
+   "returncode": 0,
+   "seconds": 6.2,
+   "tail": [
+    "  INFO [LNK-15] 연결 요소 — 허브 포함(모든 IRI 연결) — 요소 1 · 고립 장소 0 · 2곳 이상 요소 1 · 최대 6610곳",
+    "  INFO [LNK-16] 연결 요소 — 허브 제외(행정구역·개념·데이터셋·산출물 노드 제외) — 요소 2558 · 고립 장소 2510 · 2곳 이상 요소 48 · 최대 3159곳",
+    "  INFO [LNK-17] 연결 요소 — 개체 연결만(원천 연결·후보·공간 관계) — 요소 2558 · 고립 장소 2510 · 2곳 이상 요소 48 · 최대 3159곳"
+   ]
+  },
+  {
+   "script": "audit_viewer_claims",
+   "returncode": 0,
+   "seconds": 4.9,
+   "tail": [
+    "PASS [VW-01] 뷰어 수치·문구 대조 — CONSISTENT 13, CONSISTENT_WITH_NOTE 2",
+    "  PASS [VW-02] 뷰어 핵심 수치(170/88/46/26·186·0·47·8,499·18,404 분할·후보 47 상세)가 독립 결과와 같음 — INCORRECT 0 (기대 0)"
+   ]
+  },
+  {
+   "script": "test_audit_rules",
+   "returncode": 0,
+   "seconds": 0.3,
+   "tail": [
+    "Ran 14 tests in 0.085s",
+    "",
+    "OK"
+   ]
+  }
+ ],
+ "totals": {
+  "PASS": 154,
+  "INFO": 22
+ },
+ "seconds": 418.5
+}

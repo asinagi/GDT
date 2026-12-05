@@ -1,0 +1,54 @@
+﻿direction,category,before,after,triples
+삭제,"R1 축제의 근거 없는 사실(P0, ISS-01)",,,14
+삭제,R2 장소의 주소 문자열 → 주소 노드로 이동(ISS-03),,,6610
+삭제,R3 장소의 우편번호 → 주소 노드로 이동(ISS-03),,,329
+삭제,R4 주차장 장소의 기준일 → 데이터셋으로 이동(ISS-07),,,176
+삭제,R5 무장애 음식점 분류 교체(ISS-04),,,21
+삭제,R6 아무도 가리키지 않던 행정구역 수준 개념 제거(2차 CI-04),,,4
+삭제,R7 행사·여행코스 레코드의 장소 노드에서 장소가 아닌 유형 제거(3차 TS-01),,,5
+삭제,R8 정제 행이 바뀐 레코드의 이전 정제 행 해시(4차 FX-01),,,1
+추가,A1 장소 → 주소 노드 연결(ISS-03),,,6610
+추가,A10 반려동물 MET 판정 4곳의 편의 시설 특징 파생(2차 CI-01),,,20
+추가,A11 어휘표가 선언한 상위 속성(2차 CI-03),,,3
+추가,A12 장소 없는 분류 개념의 상위 개념(2차 CI-02),,,1
+추가,A13 그 장소 노드의 schema:Place 유형(3차 TS-01),,,5
+추가,A14 행사 → 같은 레코드의 장소(3차 TS-01),,,4
+추가,A15 여행코스 개체(3차 TS-01),,,5
+추가,A16 kogdt:Place ⊑ schema:Place 선언(3차 TS-02),,,1
+추가,"A17 주소로 시군구를 못 찾은 장소 → 원천 법정동 시군구 코드의 행정구역(4차 FX-01, 정제 R04f)",,,1
+추가,A18 그 레코드의 새 정제 행 해시 = 계약 값(4차 FX-01),,,1
+추가,A2 주소 노드 유형 PostalAddress(ISS-03),,,6610
+추가,A3 주소 노드의 주소 원문(ISS-03),,,6610
+추가,A4 주소 노드의 우편번호(ISS-03),,,329
+추가,A5 무장애 음식점 좌표계 상태(ISS-05),,,129
+추가,A6 무장애 음식점 분류 교체(ISS-04),,,21
+추가,A7 ‘휴게음식점·제과점’ 개념 정의(ISS-04),,,5
+추가,A8 데이터셋 기준일(ISS-07),,,1
+추가,"A9 보조 원천 레코드·데이터셋 식별자(SHACL 발견, ISS-06)",,,130
+술어별,dcterms:identifier,21982,22113,131
+술어별,dcterms:modified,402,403,1
+술어별,dcterms:spatial,0,1,1
+술어별,rdf:type,49949,56563,6614
+술어별,rdfs:subClassOf,6,7,1
+술어별,rdfs:subPropertyOf,4,7,3
+술어별,skos:broader,12,14,2
+술어별,skos:hiddenLabel,0,1,1
+술어별,skos:notation,86,85,-1
+술어별,skos:prefLabel,14,15,1
+술어별,prov:wasDerivedFrom,44951,44956,5
+술어별,kogdt:crsStatus,14971,15100,129
+술어별,kogdt:inAdminArea,6480,6481,1
+술어별,schema:amenityFeature,174,178,4
+술어별,schema:dateModified,176,0,-176
+술어별,schema:description,4,2,-2
+술어별,schema:disambiguatingDescription,4,0,-4
+술어별,schema:endDate,2,0,-2
+술어별,schema:name,13784,20399,6615
+술어별,schema:startDate,2,0,-2
+술어별,schema:value,6325,6329,4
+유형별 노드,skos:Concept,86,85,-1
+유형별 노드,schema:Event,8,4,-4
+유형별 노드,schema:LocationFeatureSpecification,174,178,4
+유형별 노드,schema:Place,0,5,5
+유형별 노드,schema:PostalAddress,0,6610,6610
+합계,전체 트리플,467485,480811,13326

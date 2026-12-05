@@ -6375,7 +6375,7 @@ P-tourapi-2925571,tourapi:2925571,tourapi,ACTIVE,서소문소바,JDT:food,음식
 P-tourapi-2925620,tourapi:2925620,tourapi,ACTIVE,디아도라 롯데몰 군산점,JDT:shopping,쇼핑,5213013400,dong,전북특별자치도 군산시 조촌로 130 (조촌동) 2층,35.976414,126.739141,Y,declared_wgs84,{BASE}/place/tourapi/2925620,2
 P-tourapi-2925665,tourapi:2925665,tourapi,ACTIVE,노스페이스 롯데몰 군산점,JDT:shopping,쇼핑,5213013400,dong,전북특별자치도 군산시 조촌로 130 (조촌동) 2층,35.976414,126.739141,Y,declared_wgs84,{BASE}/place/tourapi/2925665,2
 P-tourapi-2929407,tourapi:2929407,tourapi,ACTIVE,리즈리,JDT:food,음식점,5213000000,sigungu,전북특별자치도 군산시 서만자2길 6,35.942087,126.806435,Y,declared_wgs84,{BASE}/place/tourapi/2929407,2
-P-tourapi-2929425,tourapi:2929425,tourapi,ACTIVE,모트,JDT:food,음식점,,,전북특별자치시 군산시 미장안7길 9 1층,35.962592,126.736069,Y,declared_wgs84,{BASE}/place/tourapi/2929425,1
+P-tourapi-2929425,tourapi:2929425,tourapi,ACTIVE,모트,JDT:food,음식점,5213000000,sigungu,전북특별자치시 군산시 미장안7길 9 1층,35.962592,126.736069,Y,declared_wgs84,{BASE}/place/tourapi/2929425,1
 P-tourapi-2929521,tourapi:2929521,tourapi,ACTIVE,뽀빠이감자탕,JDT:food,음식점,5213000000,sigungu,전북특별자치도 군산시 구영6길 101,35.988303,126.71071,Y,declared_wgs84,{BASE}/place/tourapi/2929521,1
 P-tourapi-2929595,tourapi:2929595,tourapi,ACTIVE,서울소바,JDT:food,음식점,5213000000,sigungu,전북특별자치도 군산시 수송안길 7,35.960003,126.71671,Y,declared_wgs84,{BASE}/place/tourapi/2929595,2
 P-tourapi-2929734,tourapi:2929734,tourapi,ACTIVE,선유도밤바다,JDT:food,음식점,5213039000,eupmyeon,전북특별자치도 군산시 옥도면 선유도3길 33-4 2동 1호,35.825116,126.415476,Y,declared_wgs84,{BASE}/place/tourapi/2929734,1

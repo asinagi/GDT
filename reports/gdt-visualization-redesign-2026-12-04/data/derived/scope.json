@@ -4,27 +4,27 @@
    "key": "full",
    "label": "현행 전체 그래프",
    "role": "이 화면의 모든 차트",
-   "asOf": "2026-12-01 생성 · 커밋 11d81ff",
+   "asOf": "2026-12-05 재생성(1~4차 정합성 수정 반영)",
    "files": [
     {
      "path": "data/entities.json",
      "exists": true,
-     "bytes": 30948263,
-     "sha256": "150d49dab3a8473d70c3b97a5e1feda28129a1f011a29043672188126d3a3975",
-     "modified": "2026-12-01T20:59:29+09:00"
+     "bytes": 32150372,
+     "sha256": "19df307d25eabe3c7245c1225387e4828ebf6269d122599f75bbdf1b41c0a5df",
+     "modified": "2026-12-05T17:28:06+09:00"
     },
     {
      "path": "data/rdf/gdt.ttl",
      "exists": true,
-     "bytes": 35124334,
-     "sha256": "526601769d230202fb32a0db9c2c939ad354bda1452c8620d8800f85a1f03210",
-     "modified": "2026-12-01T20:59:30+09:00"
+     "bytes": 36405458,
+     "sha256": "27585b639dd7cee4d2269377f659e95c283606b2d9a09f84a93824f57fd54509",
+     "modified": "2026-12-05T17:28:06+09:00"
     }
    ],
    "counts": {
-    "triples": 467485,
+    "triples": 480811,
     "places": 6610,
-    "iriRelations": 251841,
+    "iriRelations": 258601,
     "candidates": 47,
     "sharedLinks": 186
    },
@@ -41,7 +41,7 @@
      "exists": true,
      "bytes": 83195,
      "sha256": "f63ee3653be99f1d73f2ec4608215cf4e2bccebed8f2c3dc9f0afd6cd2165b64",
-     "modified": "2026-11-24T17:29:40+09:00"
+     "modified": "2026-12-04T18:29:02+09:00"
     }
    ],
    "counts": {

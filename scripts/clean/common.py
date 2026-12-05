@@ -7,6 +7,8 @@ scripts/clean/common.py
 맨 앞에 두고, 그 뒤에 K1~K5 근거 컬럼을 붙인다.
 
   area_code          = 주소에서 확인한 법정동코드(확인된 가장 상세한 수준). TourAPI 자체 지역코드가 아니다.
+                       예외(R04f): 주소로 시군구를 못 찾은 TourAPI 계열 행은 원천 항목의 법정동
+                       시도·시군구 코드(lDongRegnCd+lDongSignguCd)로 시군구 수준만 기록한다.
   k1_beopjeong_code  = 동/리 수준으로 확정(EXACT)된 경우에만 채운다.
   k1_code_level      = ri / dong / eupmyeon / sigungu / sido
 """
@@ -15,7 +17,7 @@ import json
 import re
 from functools import lru_cache
 
-from scripts.clean.k1_beopjeong import k1_and_k3
+from scripts.clean.k1_beopjeong import get_index, k1_and_k3
 from scripts.clean.utils import (
     K1_GUNSAN_SIGUNGU_CODE, ROOT, build_name_fields, get_k5_skos, normalize_address,
     normalize_text, validate_and_round_coords,
@@ -101,8 +103,27 @@ def tourapi_region_fields(content_id: str, head: dict) -> dict:
         check = "agree"
     else:
         check = "disagree"
-    return {
+    out = {
         "tourapi_ldong_regn_cd": regn,
         "tourapi_ldong_signgu_cd": signgu,
         "k1_source_sigungu_check": check,
     }
+    # R04f: 주소로 시군구를 찾지 못했을 때만(예: 시도 표기 오기 '전북특별자치시'), 원천 항목이 준
+    # 법정동 시도·시군구 코드가 공식 코드표의 시군구이면 시군구 수준 코드만 기록한다.
+    # 주소 판정 상태(k1_match_status)는 바꾸지 않는다 — UNMATCHED는 '확인된 상위 수준 코드'를 가질 수 있다.
+    # 동·리 수준은 원천 코드가 주지 않으므로 채우지 않는다. 비교 가능한 행에서 두 근거가 다른 경우는 없다(V05b).
+    if not addr5 and source5:
+        code10 = source5 + "00000"
+        idx = get_index()
+        if idx.codes.get(code10, {}).get("level") == "sigungu":
+            note = "원천 법정동 시군구 코드(lDongRegnCd+lDongSignguCd)로 시군구만 확인(R04f)"
+            out.update({
+                "area_code": code10,
+                "k1_code_level": "sigungu",
+                "k1_sigungu_code": code10,
+                "k1_matched_name": idx.name(code10),
+                "k1_evidence": "source_ldong_code",
+                "k1_note": "; ".join(x for x in (head["k1_note"], note) if x),
+                "k1_in_gunsan": "Y" if code10 == K1_GUNSAN_SIGUNGU_CODE else "N",
+            })
+    return out

@@ -1,0 +1,4 @@
+﻿change,subject,predicate,object,object_form,issue_id,category,intended
+삭제,source/tourapi/2929425,kogdt:cleanRowSha1,7bd2727b3e4467851cbe424fbf7e33d770d421ab,문자열,FX-01,바뀌기 전 정제 행 해시(계약의 현재 값과 다름),Y
+추가,place/tourapi/2929425,kogdt:inAdminArea,admin/5213000000,IRI,FX-01,주소로 시군구를 못 찾은 TourAPI 장소 → 원천 법정동 시군구 코드의 행정구역(정제 R04f),Y
+추가,source/tourapi/2929425,kogdt:cleanRowSha1,e58d2feccb8f4130ba5f5e45fd002ed389de839c,문자열,FX-01,같은 레코드의 정제 행이 바뀌어 정제 행 해시가 바뀜(새 값 = 계약 source_records.csv),Y

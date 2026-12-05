@@ -494,7 +494,7 @@ export function FormatsPage() {
             )}
           </p>
           <p>
-            <b>JSON-LD</b> 계약 버전 표기 없음 · context <code className="mono">{d.meta.jsonld_context}</code>(@protected)
+            <b>JSON-LD</b> 계약 버전 표기 없음 · context <code className="mono">{d.meta.jsonld_context}</code>{d.meta.jsonld_context_protected ? '(@protected)' : ''}
           </p>
           {v.logs.length > 0 && (
             <details className="evidence evidence--plain">

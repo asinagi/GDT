@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE jdtData SYSTEM "schema/jdt_places.dtd">
-<jdtData xmlns="urn:jdt:place-data:1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:jdt:place-data:1.0 schema/jdt_places.xsd" contractVersion="1.0.1" scope="sample" contractManifestSha256="f9fcf29046b9f9fe4c1003596ebee2dc3ae9bd43290e9526af3af428bdeba102">
-  <!-- JDT 군산 장소 데이터(표본). 공식 입력 data/contract/(계약 v1.0.1, 매니페스트 SHA-256 f9fcf29046b9…). 생성 py -I -X utf8 scripts/xml/build_xml.py. 손으로 고치지 않는다. -->
+<jdtData xmlns="urn:jdt:place-data:1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:jdt:place-data:1.0 schema/jdt_places.xsd" contractVersion="1.0.1" scope="sample" contractManifestSha256="b3db769f4f1b33d2d2f3a120f73d17fdd7e33533dbd461085458576ab0155d27">
+  <!-- JDT 군산 장소 데이터(표본). 공식 입력 data/contract/(계약 v1.0.1, 매니페스트 SHA-256 b3db769f4f1b…). 생성 py -I -X utf8 scripts/xml/build_xml.py. 손으로 고치지 않는다. -->
   <sources>
     <source code="tourapi" dataset="TOURAPI-KR-20261006" cleanFile="data/clean/tour_spots.csv" idPattern="\d+" role="ANCHOR"/>
     <source code="accessibility" dataset="ACCESSIBILITY-KR-20261007" cleanFile="data/clean/accessibility.csv" idPattern="\d+" role="ATTRIBUTE" attachesTo="tourapi"/>

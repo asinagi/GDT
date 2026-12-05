@@ -1,0 +1,166 @@
+{
+ "script": "scripts/audit_foodservice_rows.py",
+ "command": "py -3.12 -X utf8 reports/reaudit/scripts/audit_foodservice_rows.py",
+ "ran_at": "2026-12-04T22:02:51+0900",
+ "seconds": 39.4,
+ "environment": {
+  "python": "3.12.1",
+  "platform": "Windows 11",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5"
+ },
+ "checks": [
+  {
+   "id": "FS-01",
+   "title": "군산 원천 행·고유 키",
+   "status": "PASS",
+   "denominator": "data/raw/foodservice/foodservice_gunsan_raw.csv",
+   "measured": "행 18404 · 고유 키 18404",
+   "expected": "18,404 · 18,404",
+   "evidence": "evidence/foodservice_file_counts.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-02",
+   "title": "필터 기록 파일(18,402) 행·고유 키",
+   "status": "PASS",
+   "denominator": "data/filtered/gunsan/foodservice_gunsan.csv",
+   "measured": "18402",
+   "expected": "18402",
+   "evidence": "evidence/foodservice_file_counts.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-03",
+   "title": "전국 원천에서 '주소 또는 기관명에 군산시' 재현 = 군산 원천 키 집합",
+   "status": "PASS",
+   "denominator": "전국 원천 3,160,064행",
+   "measured": "재현 18404 · 차이 0",
+   "expected": "18,404 · 차이 0",
+   "evidence": "evidence/foodservice_row_difference.csv",
+   "note": "commit 950a547의 다운로드 스크립트 조건(주소 OR 기관명)과 같은 결과인지 키로 확인"
+  },
+  {
+   "id": "FS-04",
+   "title": "전국 원천에서 '주소에 군산시'만 재현",
+   "status": "INFO",
+   "denominator": "전국 원천 3,160,064행",
+   "measured": "18402",
+   "expected": "",
+   "evidence": "evidence/foodservice_row_difference.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-05",
+   "title": "전국 정규화에서 필터 규칙(address에 '군산시') 재현 = 필터 기록 키 집합",
+   "status": "PASS",
+   "denominator": "전국 정규화 3,160,064행",
+   "measured": "재현 18402 · 차이 0",
+   "expected": "18,402 · 차이 0",
+   "evidence": "evidence/foodservice_row_difference.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-06",
+   "title": "군산 원천 − 필터 기록(키 차집합)",
+   "status": "INFO",
+   "denominator": "키 집합",
+   "measured": "2건: 2008001002180781, 2020001000468284 · 반대 방향 0건",
+   "expected": "",
+   "evidence": "evidence/foodservice_row_difference.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-07",
+   "title": "18,404 = 정제 5,975 + 폐업 12,051 + 업종 밖 378(서로소·합집합)",
+   "status": "PASS",
+   "denominator": "18404",
+   "measured": "5975 + 12051 + 378 = 18404 · 서로소 True · 합집합=원천 True · R01 0 · R06 0",
+   "expected": "5,975 + 12,051 + 378 = 18,404",
+   "evidence": "evidence/foodservice_partition.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-08",
+   "title": "정제 규칙 독립 재현(키 집합 일치)",
+   "status": "PASS",
+   "denominator": "6단계",
+   "measured": "군산 원천 18404, PK 결측(R01) 0, 폐업(SCOPE_closed) 12051, 업종 밖(SCOPE_induty) 378, 같은 PK 앞 행(R06) 0, 정제본(clean) 5975",
+   "expected": "",
+   "evidence": "evidence/foodservice_partition.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-09",
+   "title": "그래프 식품접객업 장소·원천 레코드 = 정제본 키",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "장소 5975 · 원천 레코드 5975 · 차이 0/0",
+   "expected": "5,975 · 차이 0",
+   "evidence": "evidence/foodservice_partition.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-10",
+   "title": "차집합 2건 = 군산 원천 중 주소에 군산시 없는 행(키로 동일성 확인)",
+   "status": "PASS",
+   "denominator": "키 집합",
+   "measured": "차집합 ['2008001002180781', '2020001000468284'] · 주소 비군산 ['2008001002180781', '2020001000468284']",
+   "expected": "같은 2건",
+   "evidence": "evidence/foodservice_row_difference.csv",
+   "note": "같은 두 건임을 키로 확인했다. 원인: 추출 조건(주소 OR 기관명) ≠ 필터 기록 조건(주소만)"
+  },
+  {
+   "id": "FS-11",
+   "title": "차이 2건의 최종 상태",
+   "status": "PASS",
+   "denominator": "2",
+   "measured": "SCOPE_closed 2 · 정제본 0 · 그래프 0",
+   "expected": "정제본·그래프에 없어야 함(군산 밖)",
+   "evidence": "evidence/foodservice_row_difference.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-12",
+   "title": "계약 source_records(foodservice) = 정제본 키",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "5975 · 차이 0",
+   "expected": "5,975",
+   "evidence": "evidence/foodservice_file_counts.csv",
+   "note": ""
+  },
+  {
+   "id": "FS-13",
+   "title": "normalized/foodservice_gunsan_normalized.csv(10-06) = 정제본 키",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "5975 · 차이 0",
+   "expected": "",
+   "evidence": "evidence/foodservice_file_counts.csv",
+   "note": "다른 시점 파일 — 수치를 합치지 않는다"
+  },
+  {
+   "id": "FS-14",
+   "title": "주소 범위 규칙: 정제본에 주소 비군산 행 0 · 보류 파일 = 규칙 재현 결과",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "정제본 주소 비군산 0 · 보류 파일 0행 · 재현 보류 0행 · 주소 비군산 원천 2건 중 폐업 아닌 행 0",
+   "expected": "정제본 0 · 보류 파일 = 재현",
+   "evidence": "evidence/foodservice_row_difference.csv",
+   "note": "2026-12-04 정제 규칙에 ‘소재지 주소에 군산시가 없으면 data/review/foodservice_scope_hold.csv로 보류’가 추가됐다. 현재 주소 비군산 2건은 그보다 앞 규칙(폐업)에서 빠지므로 보류 파일은 0행이다. 합성 행 시험은 scripts/verify_after_remediation.py"
+  }
+ ],
+ "service_set_from_workbook": [
+  "일반음식점",
+  "제과점영업",
+  "휴게음식점"
+ ],
+ "rule_order": [
+  "R01_no_pk",
+  "SCOPE_closed",
+  "SCOPE_induty_not_in_service_set",
+  "SCOPE_address_hold",
+  "R06_dup_earlier"
+ ]
+}

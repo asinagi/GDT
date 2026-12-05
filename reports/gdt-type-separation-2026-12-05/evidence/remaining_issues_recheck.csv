@@ -1,0 +1,9 @@
+﻿issue,question,measured,conclusion,files_read
+CI-16,5자리가 아닌 우편번호의 올바른 값이 저장소 원천에 있는가,"5개 · 원천 JSON zipcode와 같은 것 5 · 값 ['573-843,11', '573030', '573450', '573901', '573951']",없음. 원천 값이 그대로다. 주소에서 추정하지 않는다(E 유지),data/filtered/gunsan/tourapi_gunsan_source_items.json
+CI-17,행정구역이 없는 place/tourapi/2929425에 대해 원천이 주는 근거,"주소 ‘전북특별자치시 군산시 미장안7길 9 1층’ · 정제 판정 UNMATCHED(시도 미확인:전북특별자치시) · 원천 항목의 법정동 코드 필드 {'lDongRegnCd': '52', 'lDongSignguCd': '130', 'areacode': '', 'sigungucode': ''} · 정제본 열 tourapi_ldong_regn_cd=52 tourapi_ldong_signgu_cd=130",원천 항목 자체가 시도 52·시군구 130(군산시) 코드를 준다. 주소 문자열의 시도 표기만 틀렸다. 시군구 수준 연결은 근거가 있으나 정제 명세(R04c: 시도 표기 미확인이면 붙이지 않음)를 바꿔야 한다 — 추정이 아니라 명세 변경 사안(E → F로 재분류),data/clean/tour_spots.csv; data/filtered/gunsan/tourapi_gunsan_source_items.json
+CI-18,TourAPI 행사 4건의 원천 항목에 기간·행사장 필드가 있는가,행사 4건 · 필드 25종 · 기간/행사장으로 볼 수 있는 필드 [],없음(목록 API 항목에는 등록·수정 시각만 있다). 행사 상세(detailIntro)는 수집되지 않았다(E 유지),data/filtered/gunsan/tourapi_gunsan_source_items.json
+CI-19,좌표계 선언이 저장소의 원천·메타데이터에 있는가,"그래프 표시 place/barrierfree assumed_wgs84_unverified 129, place/foodservice assumed_wgs84_unverified 5,967, place/parking assumed_wgs84_unverified 175, place/tourapi declared_wgs84 330, relation crs_unverified 8,499 · datasets.csv에 ‘좌표계/EPSG/WGS’ 언급 1회",TourAPI만 선언. 나머지 세 원천의 선언은 저장소에 없다(E 유지),data/metadata/datasets.csv; data/rdf/gdt.ttl
+CI-20,동일성 후보 47쌍에 사람 검토 기록이 생겼는가,검토 파일 ['data/contract/match_reviews.csv'] · 기록 0행 · 그래프 후보 47,없음. 승격하지 않는다(F 유지),data/**/match_reviews*.csv
+CI-21,무장애 음식점 보조 원천의 제공 기관·수집일이 등록됐는가,datasets.csv 등록 7건 · BARRIERFREE 포함 False,미등록(E 유지). 파일의 컬럼 이름만으로 제공 기관을 단정하지 않는다,data/metadata/datasets.csv
+CI-22,식품접객업 원천에 시군구보다 자세한 주소가 있는가,"LOCP_ADDR 낱말 수 분포 {2: 18403, 3: 1}","없음. 원천 추출본 자체가 ‘시도 시군구’까지만 준다(정제에서 잃은 것이 아님, E 유지)",data/raw/foodservice/foodservice_gunsan_raw.csv
+CI-23,이름표 없는 개념,개념 85 · skos:prefLabel 없는 것 70,계약에 이름이 정의돼 있지 않다. 화면 문구를 옮기지 않는다(F 유지),data/rdf/gdt.ttl

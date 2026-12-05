@@ -1,0 +1,289 @@
+{
+ "generated": "2026-12-05T00:41:46+09:00",
+ "graph": "data/rdf/gdt.ttl",
+ "graph_sha256": "5d8e83e6399aeb444bbd10cbbb62d445c67488d1ea4ceabfb8d238d654f0f452",
+ "graph_triples": 480800,
+ "blank_node_triples": 0,
+ "expected_triples": 480800,
+ "verified": 480800,
+ "unexpected_in_graph": 0,
+ "missing_from_graph": 0,
+ "patterns": 231,
+ "verified_by_level": {
+  "값": 461021,
+  "연결": 19629,
+  "구조": 150
+ },
+ "verified_by_rule": {
+  "ADMIN": 987,
+  "ARTIFACT": 12,
+  "BF": 2330,
+  "CAND": 705,
+  "CONCEPT": 57,
+  "COND": 145784,
+  "DATASET": 41,
+  "ENUM": 138,
+  "FEST": 16,
+  "ONT": 106,
+  "PARK-CAP": 704,
+  "PARK-DIS": 696,
+  "PARK-FEE": 176,
+  "PARK-REFDATE": 1,
+  "PET-FEATURE": 20,
+  "PLACE-ADDR": 19443,
+  "PLACE-ADMIN": 6480,
+  "PLACE-ANCHOR": 12962,
+  "PLACE-CAT": 6481,
+  "PLACE-CRS": 6472,
+  "PLACE-GEO": 12944,
+  "PLACE-ID": 6481,
+  "PLACE-LINK": 6667,
+  "PLACE-NAME": 6481,
+  "PLACE-STATUS": 6481,
+  "PLACE-TYPE": 12962,
+  "REC": 66670,
+  "REC-DATES": 804,
+  "REC-LICENSE": 29875,
+  "REC-PETDESC": 2,
+  "REL": 127489,
+  "TOUR-TEL": 4,
+  "TOUR-ZIP": 329
+ },
+ "missing_by_pattern": [],
+ "unexpected_by_pattern": [],
+ "expected_rule_overlaps": {},
+ "rules": [
+  {
+   "rule_id": "ENUM",
+   "dataset": "공통",
+   "level": "구조",
+   "source": "(값을 쓰는 진술에서 파생)",
+   "note": "열거 값 개념: 쓰인 값마다 skos:Concept + skos:notation. 표기(prefLabel)는 원천이 없다"
+  },
+  {
+   "rule_id": "ARTIFACT",
+   "dataset": "공통",
+   "level": "구조",
+   "source": "계약 clean_file·source_file 경로",
+   "note": "정제 파일·후보 파일을 가리키는 prov:Entity"
+  },
+  {
+   "rule_id": "PLACE-TYPE",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv k5_skos_concept_id + 어휘표 클래스 매핑",
+   "note": "kogdt:Place + 분류에 대응하는 schema 클래스"
+  },
+  {
+   "rule_id": "PLACE-ID",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv place_id",
+   "note": "dcterms:identifier"
+  },
+  {
+   "rule_id": "PLACE-NAME",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv name",
+   "note": "schema:name @ko"
+  },
+  {
+   "rule_id": "PLACE-STATUS",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv place_status",
+   "note": "kogdt:placeStatus"
+  },
+  {
+   "rule_id": "PLACE-CAT",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv k5_skos_concept_id",
+   "note": "kogdt:category"
+  },
+  {
+   "rule_id": "PLACE-ADMIN",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv area_code",
+   "note": "kogdt:inAdminArea"
+  },
+  {
+   "rule_id": "PLACE-ADDR",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv addr",
+   "note": "schema:address → 주소 노드(유형 + schema:name @ko)"
+  },
+  {
+   "rule_id": "PLACE-GEO",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv lat·lng",
+   "note": "schema:latitude·longitude xsd:decimal(글자 그대로)"
+  },
+  {
+   "rule_id": "PLACE-CRS",
+   "dataset": "핵심 장소",
+   "level": "값",
+   "source": "data/contract/places.csv k2_crs_status",
+   "note": "kogdt:crsStatus(좌표 있을 때만)"
+  },
+  {
+   "rule_id": "PLACE-ANCHOR",
+   "dataset": "핵심 장소",
+   "level": "연결",
+   "source": "data/contract/places.csv anchor_source_record_key",
+   "note": "kogdt:anchorSourceRecord + prov:wasDerivedFrom"
+  },
+  {
+   "rule_id": "PLACE-LINK",
+   "dataset": "핵심 장소",
+   "level": "연결",
+   "source": "data/contract/place_source_links.csv",
+   "note": "kogdt:hasSourceRecord(연결 행마다)"
+  },
+  {
+   "rule_id": "COND",
+   "dataset": "조건 판정",
+   "level": "값",
+   "source": "data/contract/condition_assertions.csv(관측 1건 이상) + condition_observations.csv",
+   "note": "판정 노드와 그 9개 속성, 장소 → 판정 연결"
+  },
+  {
+   "rule_id": "TOUR-TEL",
+   "dataset": "TourAPI",
+   "level": "값",
+   "source": "data/clean/tour_spots.csv tel",
+   "note": "schema:telephone(값 있는 곳만)"
+  },
+  {
+   "rule_id": "TOUR-ZIP",
+   "dataset": "TourAPI",
+   "level": "값",
+   "source": "data/filtered/gunsan/tourapi_gunsan.csv zipcode",
+   "note": "주소 노드의 schema:postalCode"
+  },
+  {
+   "rule_id": "PARK-CAP",
+   "dataset": "주차장",
+   "level": "값",
+   "source": "data/clean/parking.csv capacity",
+   "note": "schema:additionalProperty → PropertyValue(주차구획수)"
+  },
+  {
+   "rule_id": "PARK-FEE",
+   "dataset": "주차장",
+   "level": "값",
+   "source": "data/clean/parking.csv fee_type",
+   "note": "schema:isAccessibleForFree(무료=true, 유료=false)"
+  },
+  {
+   "rule_id": "PARK-DIS",
+   "dataset": "주차장",
+   "level": "값",
+   "source": "data/clean/parking.csv disabled_parking",
+   "note": "schema:amenityFeature → LocationFeatureSpecification(장애인전용주차구역 Y/N)"
+  },
+  {
+   "rule_id": "PARK-REFDATE",
+   "dataset": "주차장",
+   "level": "값",
+   "source": "data/clean/parking.csv k4_data_ref_date_iso",
+   "note": "데이터셋 dcterms:modified(유일 값)"
+  },
+  {
+   "rule_id": "PET-FEATURE",
+   "dataset": "반려동물",
+   "level": "값",
+   "source": "data/contract/condition_assertions.csv(PET_ACCOMPANY, MET) qualifier",
+   "note": "어휘표 31번: MET 판정만 schema:amenityFeature로 파생"
+  },
+  {
+   "rule_id": "REC",
+   "dataset": "원천 레코드",
+   "level": "값",
+   "source": "data/contract/source_records.csv",
+   "note": "유형·식별자·이름·sourceId·sourceNaturalId·lifecycle·cleanRowId·cleanRowSha1·정제 파일·데이터셋"
+  },
+  {
+   "rule_id": "REC-DATES",
+   "dataset": "원천 레코드",
+   "level": "값",
+   "source": "data/clean/tour_spots.csv·accessibility.csv k4_created_iso·k4_modified_iso",
+   "note": "dcterms:created·modified xsd:dateTime"
+  },
+  {
+   "rule_id": "REC-LICENSE",
+   "dataset": "식품접객업",
+   "level": "값",
+   "source": "data/clean/foodservice.csv k4_license_date_iso·license_no",
+   "note": "kogdt:licenseDate + schema:identifier → PropertyValue(LCNS_NO)"
+  },
+  {
+   "rule_id": "REC-PETDESC",
+   "dataset": "반려동물",
+   "level": "값",
+   "source": "data/clean/pet_tour.csv acmpy_psbl_cpam·acmpy_need_mtr·etc_acmpy_info",
+   "note": "schema:description @ko(값 있는 곳만)"
+  },
+  {
+   "rule_id": "REL",
+   "dataset": "근접 주차 후보",
+   "level": "값",
+   "source": "data/contract/spatial_relations.csv",
+   "note": "관계 노드 13개 속성 + 활동 노드"
+  },
+  {
+   "rule_id": "CAND",
+   "dataset": "동일성 후보",
+   "level": "값",
+   "source": "data/contract/match_candidates.csv",
+   "note": "후보 노드 13개 속성"
+  },
+  {
+   "rule_id": "ADMIN",
+   "dataset": "행정구역",
+   "level": "값",
+   "source": "data/normalized/beopjeongdong_normalized.csv",
+   "note": "군산시 법정동 전체 + 장소가 가리키는 코드 + 상위"
+  },
+  {
+   "rule_id": "CONCEPT",
+   "dataset": "분류 개념",
+   "level": "값",
+   "source": "data/metadata/k5_category_skos_map.csv",
+   "note": "개념·코드(notation)·이름·상위"
+  },
+  {
+   "rule_id": "DATASET",
+   "dataset": "데이터셋",
+   "level": "값",
+   "source": "data/metadata/datasets.csv",
+   "note": "식별자·이름·제공 기관·URL"
+  },
+  {
+   "rule_id": "BF",
+   "dataset": "무장애 음식점(보조)",
+   "level": "값",
+   "source": "data/disabled_restaurant_gunsan.csv",
+   "note": "선별 129곳의 장소·주소 노드·원천 레코드·분류 개념·데이터셋"
+  },
+  {
+   "rule_id": "FEST",
+   "dataset": "축제(보조)",
+   "level": "값",
+   "source": "data/festivals/gunsan_festivals.csv id·name·content_id",
+   "note": "이벤트 노드 4개(유형·식별자·이름·출처)"
+  },
+  {
+   "rule_id": "ONT",
+   "dataset": "어휘 정의",
+   "level": "값",
+   "source": "매핑어휘표 ‘신규정의(kogdt)’ 시트",
+   "note": "용어 유형 선언 + 상위 선언"
+  }
+ ],
+ "seconds": 23.2
+}

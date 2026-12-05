@@ -1,0 +1,8 @@
+﻿xlsx_row,no,dataset,raw_column,review,manifest_held,actual,note
+25,22,Accessibility,detail.<항목 28개>,이슈사항,True,AS_CONDITION,manifest.json held_rules에 '보류'로 적혔는데 실제 생성
+35,31,PetTour,acmpyTypeCd,이슈사항,True,PARTIAL,manifest.json held_rules에 '보류'로 적혔는데 실제 생성
+46,41,Foodservice,SITE_Y·SITE_X,이슈사항,True,GENERATED,manifest.json held_rules에 '보류'로 적혔는데 실제 생성
+49,44,Foodservice,PET_OUTIN_YN,값확인필요,True,GENERATED,manifest.json held_rules에 '보류'로 적혔는데 실제 생성
+61,55,Parking,위도·경도 (latitude·longitude),이슈사항,True,GENERATED,manifest.json held_rules에 '보류'로 적혔는데 실제 생성
+65,59,Parking,운영요일·운영시각 (평일운영시작시각 외),값확인필요,True,AS_CONDITION,manifest.json held_rules에 '보류'로 적혔는데 실제 생성
+86,78,Catalog,retrieved_at,기반연계,False,NOT_GENERATED,보류 아님인데 실제 없음

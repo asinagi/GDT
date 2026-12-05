@@ -429,6 +429,7 @@ export interface FormatDoc {
     jsonld_file: string;
     jsonld_sha256: string;
     jsonld_context: string;
+    jsonld_context_protected?: boolean;
     jsonld_context_file: string;
     validation: {
       generated: { dtd: string | null; xsd: string | null; error?: string };

@@ -49,3 +49,8 @@ web/dist/
 web/test-results/
 web/playwright-report/
 web/.vite/
+
+# GDT 감사·수정 보고 폴더의 실행 캐시와 시작 시점 사본(수십 MB). 기준 상태는 Git 커밋으로 남긴다.
+reports/**/_cache/
+reports/**/_baseline/
+reports/**/_start_snapshot/

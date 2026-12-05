@@ -1,0 +1,29 @@
+{
+ "generated": "2026-12-05T18:14:22+09:00",
+ "browser": "Microsoft Edge(Playwright channel msedge)",
+ "views": [
+  {
+   "view": "12-04 뷰어 desktop1366",
+   "triples_shown": "480,811",
+   "overflow_x": false
+  },
+  {
+   "view": "12-04 뷰어 장소 화면 desktop1366",
+   "insight": "경암동 철길마을(TourAPI)은 원천 레코드 3건과 확정 연결되어 있다 — 기준 레코드 + 같은 contentid의 무장애·반려동물.\n다른 장소와의 확정 동일성은 0건이고, 동일 장소 후보 0건이 있다. 분류·행정구역은 공통 허브 참조일 뿐 다른 장소와의 연결이 아니다."
+  },
+  {
+   "view": "12-04 뷰어 narrow420",
+   "triples_shown": "480,811",
+   "overflow_x": false
+  },
+  {
+   "view": "12-04 뷰어 장소 화면 narrow420",
+   "insight": "경암동 철길마을(TourAPI)은 원천 레코드 3건과 확정 연결되어 있다 — 기준 레코드 + 같은 contentid의 무장애·반려동물.\n다른 장소와의 확정 동일성은 0건이고, 동일 장소 후보 0건이 있다. 분류·행정구역은 공통 허브 참조일 뿐 다른 장소와의 연결이 아니다."
+  },
+  {
+   "view": "12-03 화면",
+   "triples_shown": "480,811"
+  }
+ ],
+ "console_errors": []
+}

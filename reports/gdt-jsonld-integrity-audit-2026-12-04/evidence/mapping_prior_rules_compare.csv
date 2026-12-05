@@ -1,0 +1,28 @@
+﻿xlsx_row,no,dataset,raw_column,this_audit_strict(O열만),this_audit_extended,12-04_list,12-03_list,12-03_vs_this,why_1203_differs
+6,4,TourAPI,zipcode,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+7,5,TourAPI,tel,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+13,11,TourAPI,createdtime,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+14,12,TourAPI,modifiedtime,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+23,20,Accessibility,contentid,False,,False,True,오탐(12-03만),12-03은 해당 데이터셋 IRI 경로(place|source/{ds})에 있는 트리플만 셌다 — 이 행의 트리플은 TourAPI 장소·조건 노드에 붙는다
+25,22,Accessibility,detail.<항목 28개>,False,"D3 반영 기재 → 설계 어휘 없음, 조건 판정으로만",False,False,같음,
+26,23,Accessibility,createdtime·modifiedtime,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+27,24,Accessibility,(상세 수집 여부),False,,False,True,오탐(12-03만),12-03은 해당 데이터셋 IRI 경로(place|source/{ds})에 있는 트리플만 셌다 — 이 행의 트리플은 TourAPI 장소·조건 노드에 붙는다
+34,30,PetTour,contentid,False,,False,True,오탐(12-03만),12-03은 해당 데이터셋 IRI 경로(place|source/{ds})에 있는 트리플만 셌다 — 이 행의 트리플은 TourAPI 장소·조건 노드에 붙는다
+35,31,PetTour,acmpyTypeCd,False,D2 반영 기재 → 설계 어휘 일부만 생성,False,True,오탐(12-03만),12-03은 해당 데이터셋 IRI 경로(place|source/{ds})에 있는 트리플만 셌다 — 이 행의 트리플은 TourAPI 장소·조건 노드에 붙는다
+36,32,PetTour,acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+37,33,PetTour,status (조회 결과),False,,False,True,오탐(12-03만),12-03은 해당 데이터셋 IRI 경로(place|source/{ds})에 있는 트리플만 셌다 — 이 행의 트리플은 TourAPI 장소·조건 노드에 붙는다
+42,37,Foodservice,LCNS_NO,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+47,42,Foodservice,PRMS_DT,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+64,58,Parking,주차구획수,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+65,59,Parking,운영요일·운영시각 (평일운영시작시각 외),False,"D3 반영 기재 → 설계 어휘 없음, 조건 판정으로만",False,False,같음,
+66,60,Parking,요금정보,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+71,65,Parking,장애인전용주차구역보유여부,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+72,66,Parking,데이터기준일자,True,D1 미반영 기재 → 실제 생성,True,True,같음,
+76,69,Beopjeongdong,법정동코드,False,,False,True,오탐(12-03만),12-03은 행정구역(admin/)·데이터셋(dataset/) 노드를 어느 데이터셋에도 귀속하지 않아 0으로 셌다
+77,70,Beopjeongdong,시도명·시군구명·읍면동명·리명,True,D1 미반영 기재 → 실제 생성,True,False,누락(12-03에 없음),12-03은 행정구역(admin/)·데이터셋(dataset/) 노드를 어느 데이터셋에도 귀속하지 않아 0으로 셌다
+78,71,Beopjeongdong,(코드 구조 → 상위 코드),True,D1 미반영 기재 → 실제 생성,True,False,누락(12-03에 없음),12-03은 행정구역(admin/)·데이터셋(dataset/) 노드를 어느 데이터셋에도 귀속하지 않아 0으로 셌다
+79,72,Beopjeongdong,생성일자,True,D1 미반영 기재 → 실제 생성,True,False,누락(12-03에 없음),12-03은 행정구역(admin/)·데이터셋(dataset/) 노드를 어느 데이터셋에도 귀속하지 않아 0으로 셌다
+81,73,Catalog,dataset_id,True,D1 미반영 기재 → 실제 생성,True,False,누락(12-03에 없음),12-03은 행정구역(admin/)·데이터셋(dataset/) 노드를 어느 데이터셋에도 귀속하지 않아 0으로 셌다
+82,74,Catalog,title,True,D1 미반영 기재 → 실제 생성,True,False,누락(12-03에 없음),12-03은 행정구역(admin/)·데이터셋(dataset/) 노드를 어느 데이터셋에도 귀속하지 않아 0으로 셌다
+83,75,Catalog,provider,True,D1 미반영 기재 → 실제 생성,True,False,누락(12-03에 없음),12-03은 행정구역(admin/)·데이터셋(dataset/) 노드를 어느 데이터셋에도 귀속하지 않아 0으로 셌다
+85,77,Catalog,portal_url,True,D1 미반영 기재 → 실제 생성,True,False,누락(12-03에 없음),12-03은 행정구역(admin/)·데이터셋(dataset/) 노드를 어느 데이터셋에도 귀속하지 않아 0으로 셌다

@@ -103,6 +103,11 @@ class GraphData:
     def literal(self, sid, pred, default=""):
         return next(iter(self.literals(sid, pred)), default)
 
+    def address(self, sid, default=""):
+        """Full address text of a place: schema:address -> schema:PostalAddress node -> schema:name."""
+        node = self.ref(sid, SC + "address")
+        return str(self.literal(node, SC + "name", default)) if node else default
+
     def token(self, sid, term, default=""):
         ref = self.ref(sid, self.kg + term)
         return str(self.literal(ref, SK + "notation", default)) if ref else default
@@ -188,7 +193,7 @@ for deriving unobserved defaults. They never override emitted graph facts.
             level = "dong" if str(v.literal(admin, SC + "name")).endswith("동") else "eupmyeon"
         p = {**old, "place_id": v.place_id(iri), "place_iri": iri,
              "place_status": v.token(iri, "placeStatus"), "name": str(v.literal(iri, SC + "name")),
-             "addr": str(v.literal(iri, SC + "address")), "lat": str(v.literal(iri, SC + "latitude")),
+             "addr": v.address(iri), "lat": str(v.literal(iri, SC + "latitude")),
              "lng": str(v.literal(iri, SC + "longitude")),
              "routable": "Y" if v.literal(iri, SC + "latitude") != "" and v.literal(iri, SC + "longitude") != "" else "N",
              "k2_crs_status": v.token(iri, "crsStatus"), "area_code": str(v.literal(admin, DC + "identifier")),

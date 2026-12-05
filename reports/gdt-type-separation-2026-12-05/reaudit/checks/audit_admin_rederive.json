@@ -1,0 +1,54 @@
+{
+ "script": "scripts/audit_admin_rederive.py",
+ "command": "py -3.12 -X utf8 reports/reaudit/scripts/audit_admin_rederive.py",
+ "ran_at": "2026-12-05T02:14:36+0900",
+ "seconds": 2.2,
+ "environment": {
+  "python": "3.12.1",
+  "platform": "Windows 11",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5"
+ },
+ "checks": [
+  {
+   "id": "ADM-01",
+   "title": "주소 → 법정동 독립 재도출 = 정제본 area_code (5개 정제본 전 행)",
+   "status": "PASS",
+   "denominator": "6667",
+   "measured": "6667",
+   "expected": "6667",
+   "evidence": "evidence/admin_rederivation.csv",
+   "note": "tourapi 330/330; accessibility 72/72; pettour 114/114; foodservice 5975/5975; parking 176/176"
+  },
+  {
+   "id": "ADM-02",
+   "title": "독립 재도출 = 그래프 kogdt:inAdminArea (핵심 장소 전부, 없음도 비교)",
+   "status": "PASS",
+   "denominator": "6481",
+   "measured": "6481",
+   "expected": "6481",
+   "evidence": "evidence/admin_rederivation.csv",
+   "note": "tourapi 330/330; foodservice 5975/5975; parking 176/176"
+  },
+  {
+   "id": "ADM-03",
+   "title": "재도출 수준 분포(기록)",
+   "status": "INFO",
+   "denominator": "6667",
+   "measured": "sigungu 6134 · dong 373 · eupmyeon 96 · ri 63 · 없음 1",
+   "expected": "",
+   "evidence": "",
+   "note": "식품접객업 원천 주소는 ‘전북특별자치도 군산시’까지만 있어 5,975곳 모두 시군구 수준이다. 주소가 없는 정보를 동 단위로 만들지 않는다"
+  },
+  {
+   "id": "ADM-04",
+   "title": "코드를 주지 못한 행(기록)",
+   "status": "INFO",
+   "denominator": "6667",
+   "measured": "1행: tourapi:2929425(시도 미확인)",
+   "expected": "",
+   "evidence": "",
+   "note": "원천 주소의 시도 표기가 코드표와 다르면 시군구도 확정하지 않는다(명세 R04c)"
+  }
+ ]
+}

@@ -42,7 +42,7 @@
   },
   {
    "path": "data/clean/tour_spots.csv",
-   "sha256_lf": "135f971345eb0e1659c9fef114aaa5c9e8144e50a204f77ded08979fb575a393",
+   "sha256_lf": "fad974f6bbb71c5071764882baa29f90e0382ee218c4b7f571c5820ed4cadaa4",
    "rows": 330
   },
   {
@@ -149,7 +149,7 @@
   },
   {
    "path": "data/contract/places.csv",
-   "sha256": "709f48349683a6d5822eb2ba886edea7c4559603e584d8a368ce23a61029cf82",
+   "sha256": "8c34d65cd789f86c970b251ccf995ab4937dc3de9741d31504686eee26bf037b",
    "rows": 6481
   },
   {
@@ -164,7 +164,7 @@
   },
   {
    "path": "data/contract/source_records.csv",
-   "sha256": "092e52fdd96291f6224b81876be444e228cfb90d5eccebf3e244487f6a130588",
+   "sha256": "ccb7f3ae790cdf0dbba16039f11ec288258f7752da06c38b1b3adcff9eb47743",
    "rows": 6667
   },
   {

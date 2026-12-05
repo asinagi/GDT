@@ -1,0 +1,146 @@
+{
+ "generated": "2026-12-04T22:04:28+09:00",
+ "triples_before": 467485,
+ "triples_after": 480780,
+ "triples_delta": 13295,
+ "removed": 7150,
+ "added": 20445,
+ "delta_categories": {
+  "삭제 R1": 14,
+  "삭제 R2": 6610,
+  "삭제 R3": 329,
+  "삭제 R4": 176,
+  "삭제 R5": 21,
+  "추가 A1": 6610,
+  "추가 A2": 6610,
+  "추가 A3": 6610,
+  "추가 A4": 329,
+  "추가 A5": 129,
+  "추가 A6": 21,
+  "추가 A7": 5,
+  "추가 A8": 1,
+  "추가 A9": 130
+ },
+ "festival_values_removed": 14,
+ "postal_address_nodes": 6610,
+ "postalcode_on_address": 329,
+ "postalcode_on_place_before": 329,
+ "bf_category_changed": 21,
+ "bf_crs_added": 129,
+ "parking_date_removed": 176,
+ "workbook_cells_changed": 54,
+ "reaudit_totals": {
+  "PASS": 143,
+  "INFO": 18,
+  "PARTIAL": 7
+ },
+ "audit_totals_before": {
+  "PASS": 137,
+  "INFO": 17,
+  "PARTIAL": 9,
+  "NOT_VERIFIED": 1,
+  "FAIL": 4
+ },
+ "reaudit_tests": "Ran 14 tests in 0.088s  OK",
+ "audit_tests_before": "Ran 14 tests in 0.137s  OK",
+ "source_comparisons_before": 142538,
+ "source_comparisons_after": 142538,
+ "source_outcomes_before": {
+  "MATCH": 141895,
+  "OMITTED_OK": 479,
+  "NOT_VERIFIED": 129,
+  "MISMATCH": 21,
+  "UNSOURCED_FACT": 14
+ },
+ "source_outcomes_after": {
+  "MATCH": 142045,
+  "OMITTED_OK": 493
+ },
+ "verify_after_totals": {
+  "PASS": 67,
+  "INFO": 3
+ },
+ "final_steps": {
+  "PASS": 19,
+  "FAIL": 0,
+  "SKIPPED": 0
+ },
+ "shacl": {
+  "conforms": true,
+  "violations": 0,
+  "warnings": 5,
+  "node_shapes": 9,
+  "triples": 480780
+ },
+ "outside_expected_domain_before": 7138,
+ "outside_expected_domain_after": 6633,
+ "outside_expected_domain_after_rows": [
+  [
+   "prov:wasDerivedFrom",
+   "6614"
+  ],
+  [
+   "schema:address",
+   "5"
+  ],
+  [
+   "schema:latitude",
+   "5"
+  ],
+  [
+   "schema:longitude",
+   "5"
+  ],
+  [
+   "schema:telephone",
+   "4"
+  ]
+ ],
+ "viewer_d2_headline_before": {
+  "claim": 19,
+  "unverifiedGen": 14,
+  "datatype": 0,
+  "fail": 0,
+  "checked": 31,
+  "wbRows": 79,
+  "unverifiedImpact": 15250,
+  "none": 48
+ },
+ "viewer_d2_headline_after": {
+  "claim": 0,
+  "unverifiedGen": 0,
+  "datatype": 0,
+  "fail": 0,
+  "checked": 31,
+  "auditChecked": 16,
+  "condOnly": 2,
+  "generated": 45,
+  "auditSource": "reports/gdt-rdf-remediation-2026-12-04/reaudit/evidence/mapping_coverage.csv",
+  "wbRows": 79,
+  "unverifiedImpact": 0,
+  "none": 32
+ },
+ "viewer_wording_before": 7,
+ "viewer_wording_after": 0,
+ "steps": {
+  "generate": "480,780",
+  "validate_mapping": "[]",
+  "runtime_tests": "Ran 5 tests",
+  "check_jsonld": "{\"triples\": 480780, \"errors\": [], \"core_places\": {\"tourapi\": 330, \"foodservice\":",
+  "shacl": "\"conforms\": true \"violations\": 0 \"warnings\": 5",
+  "clean_validate": "\"\"\"",
+  "reaudit_sources": "PASS [REL-RANK] [행 (어휘표 없음)] 주어 장소별 rank = 거리 순위 — MATCH 3913",
+  "reaudit_mapping": "PASS [MAP-13] 어휘표 ⊑ 상위 선언이 그래프 어휘에 있음 — 10 (기대 10)",
+  "viewer1203_build": "완료 29s · 장소 6610 · 샤드 128 · 후보 47 · 매트릭스 95행",
+  "viewer1203_data": "PASS 37 · FAIL 0",
+  "viewer1203_ui": "PASS 43 · FAIL 0",
+  "viewer1204_build": "완료 29s · 장소 6610 · 샤드 128 · 후보 47 · 매트릭스 95행 21:56:51 ② JSON-LD·계약·정제·검토 파일 읽기 2",
+  "viewer1204_verify": "67/67 PASS",
+  "viewer1204_ui": "64/64 PASS",
+  "web_data": "[course] 장소 6371곳 → data\\export\\course\\v1\\places.json",
+  "web_unit": "Tests  49 passed (49)",
+  "web_types": "> tsc --noEmit -p tsconfig.json",
+  "reaudit_all": "합계: {'PASS': 143, 'INFO': 18, 'PARTIAL': 7}",
+  "verify_after": "합계: {'PASS': 67, 'INFO': 3} · 71초"
+ }
+}

@@ -223,6 +223,8 @@ pre mark{background:#fff2b8;outline:1px solid #e2c24a}
 .a-not_claimed{background:var(--lv1);color:#0b2a4f!important}
 .a-other,.a-no{background:var(--lv0);color:var(--lv0-ink)!important}
 .a-partial{background:var(--warn);color:#3d2a00!important}
+.a-cond{background:var(--lv1);color:#0b2a4f!important}
+.a-audit{background:var(--lv2);opacity:.72}
 .a-fail{background:var(--crit)}
 .a-none{background:var(--hatch),var(--lv0);color:var(--lv0-ink)!important}
 .exc{width:100%;border-collapse:collapse;font-size:12.5px}

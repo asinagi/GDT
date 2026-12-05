@@ -1,0 +1,3643 @@
+{
+ "description": "Independent raw -> graph audit of data/rdf/gdt.ttl",
+ "tiers": "equal            graph lexical value == raw string, or (typed literal) the\n                   same value under the datatype with no change of content\n  equal_after_norm equal only after ONE named normalisation (listed below)\n  mismatched       neither\n  not_checkable    no raw value to compare against / rule not derivable\n\nNamed normalisations (nothing else is applied)\n  ws            NFC + strip + collapse runs of whitespace to one space\n  addr_join     TourAPI/Accessibility address = addr1 + ' ' + addr2\n  addr_join+ws  addr_join, then ws\n  round6_float  graph == round(float(raw), 6), i.e. binary floating-point\n                rounding to 6 decimals. Where raw has exactly 7 decimals ending\n                in 5 this is NOT always arithmetic half-up; those values are\n                counted separately in results.json -> rounding_notes\n  date8_to_iso  'YYYYMMDD' -> 'YYYY-MM-DD'\n  ts14_to_iso   'YYYYMMDDhhmmss' -> 'YYYY-MM-DDThh:mm:ss'\n  yn_to_bool    'Y'/'N' -> true/false\n  fee_to_bool   '무료' -> true, '유료' -> false\n  int_parse     decimal digit string -> integer\n  code_map      raw code -> category concept via the table in CATEGORY_MAP",
+ "totals": {
+  "tourapi": {
+   "compared": 5613,
+   "equal": 3574,
+   "equal_after_norm": 2038,
+   "mismatched": 1,
+   "not_checkable": 327
+  },
+  "accessibility": {
+   "compared": 2592,
+   "equal": 432,
+   "equal_after_norm": 2160,
+   "mismatched": 0,
+   "not_checkable": 0
+  },
+  "pettour": {
+   "compared": 690,
+   "equal": 570,
+   "equal_after_norm": 120,
+   "mismatched": 0,
+   "not_checkable": 112
+  },
+  "foodservice": {
+   "compared": 107534,
+   "equal": 66869,
+   "equal_after_norm": 40665,
+   "mismatched": 0,
+   "not_checkable": 16
+  },
+  "parking": {
+   "compared": 2989,
+   "equal": 2132,
+   "equal_after_norm": 857,
+   "mismatched": 0,
+   "not_checkable": 4
+  },
+  "barrierfree": {
+   "compared": 1419,
+   "equal": 1290,
+   "equal_after_norm": 129,
+   "mismatched": 0,
+   "not_checkable": 0
+  },
+  "beopjeongdong": {
+   "compared": 846,
+   "equal": 423,
+   "equal_after_norm": 423,
+   "mismatched": 0,
+   "not_checkable": 0
+  },
+  "relations": {
+   "compared": 18709,
+   "equal": 0,
+   "equal_after_norm": 18709,
+   "mismatched": 0,
+   "not_checkable": 0
+  },
+  "candidates": {
+   "compared": 47,
+   "equal": 0,
+   "equal_after_norm": 47,
+   "mismatched": 0,
+   "not_checkable": 47
+  },
+  "catalog": {
+   "compared": 27,
+   "equal": 26,
+   "equal_after_norm": 0,
+   "mismatched": 1,
+   "not_checkable": 2
+  },
+  "events": {
+   "compared": 19,
+   "equal": 19,
+   "equal_after_norm": 0,
+   "mismatched": 0,
+   "not_checkable": 0
+  },
+  "ALL": {
+   "compared": 140485,
+   "equal": 75335,
+   "equal_after_norm": 65148,
+   "mismatched": 2,
+   "not_checkable": 508
+  }
+ },
+ "per_source_field": {
+  "tourapi": {
+   "place.id_in_raw": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.dcterms:identifier(P-src-id)": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.links_to_existing_source_nodes": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.name": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.address": {
+    "compared": 330,
+    "equal": 235,
+    "equal_after_norm": 95,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "addr_join": 95
+    }
+   },
+   "place.postalCode": {
+    "compared": 329,
+    "equal": 329,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 1,
+    "normalisations": {}
+   },
+   "place.telephone": {
+    "compared": 4,
+    "equal": 4,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 326,
+    "normalisations": {}
+   },
+   "place.latitude": {
+    "compared": 330,
+    "equal": 18,
+    "equal_after_norm": 312,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "round6_float": 312
+    }
+   },
+   "place.longitude": {
+    "compared": 330,
+    "equal": 18,
+    "equal_after_norm": 312,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "round6_float": 312
+    }
+   },
+   "place.category": {
+    "compared": 330,
+    "equal": 0,
+    "equal_after_norm": 330,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "code_map": 330
+    }
+   },
+   "place.inAdminArea": {
+    "compared": 330,
+    "equal": 0,
+    "equal_after_norm": 329,
+    "mismatched": 1,
+    "not_checkable": 0,
+    "normalisations": {
+     "own token rule: emd token (unique)": 220,
+     "own token rule: ri token (unique)": 22,
+     "own token rule: sigungu only (unique)": 87
+    }
+   },
+   "source.id_in_raw": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceId": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.dcterms:identifier(prefix:id)": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceNaturalId": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.name": {
+    "compared": 330,
+    "equal": 330,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.created": {
+    "compared": 330,
+    "equal": 0,
+    "equal_after_norm": 330,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "ts14_to_iso": 330
+    }
+   },
+   "source.modified": {
+    "compared": 330,
+    "equal": 0,
+    "equal_after_norm": 330,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "ts14_to_iso": 330
+    }
+   }
+  },
+  "accessibility": {
+   "source.id_in_raw": {
+    "compared": 72,
+    "equal": 72,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceId": {
+    "compared": 72,
+    "equal": 72,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.dcterms:identifier(prefix:id)": {
+    "compared": 72,
+    "equal": 72,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceNaturalId": {
+    "compared": 72,
+    "equal": 72,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.name": {
+    "compared": 72,
+    "equal": 72,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.created": {
+    "compared": 72,
+    "equal": 0,
+    "equal_after_norm": 72,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "ts14_to_iso": 72
+    }
+   },
+   "source.modified": {
+    "compared": 72,
+    "equal": 0,
+    "equal_after_norm": 72,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "ts14_to_iso": 72
+    }
+   },
+   "attached_to_place/tourapi/{same id}": {
+    "compared": 72,
+    "equal": 72,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "condition.reasonCode(28 fields)": {
+    "compared": 2016,
+    "equal": 0,
+    "equal_after_norm": 2016,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "text present / empty / no detail file -> reason code": 2016
+    }
+   }
+  },
+  "pettour": {
+   "source.id_in_raw": {
+    "compared": 114,
+    "equal": 114,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceId": {
+    "compared": 114,
+    "equal": 114,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.dcterms:identifier(prefix:id)": {
+    "compared": 114,
+    "equal": 114,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceNaturalId": {
+    "compared": 114,
+    "equal": 114,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.name(raw pet file has no name; compared with TourAPI title)": {
+    "compared": 114,
+    "equal": 114,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.description": {
+    "compared": 2,
+    "equal": 0,
+    "equal_after_norm": 2,
+    "mismatched": 0,
+    "not_checkable": 112,
+    "normalisations": {
+     "join acmpyPsblCpam, acmpyNeedMtr, etcAcmpyInfo with '\\n' (non-empty only)": 2
+    }
+   },
+   "condition.PET_ACCOMPANY(reason,status,qualifier)": {
+    "compared": 114,
+    "equal": 0,
+    "equal_after_norm": 114,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "status NO_DATA -> PET_NO_DATA/NO_INFORMATION; acmpyTypeCd 전구역/일부구역 동반가능 -> MET + ALL/PARTIAL": 114
+    }
+   },
+   "feature.pet-accompany(name,value)": {
+    "compared": 4,
+    "equal": 0,
+    "equal_after_norm": 4,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "acmpyTypeCd 'X 동반가능' -> name '반려동물 동반 가능(X)', value true": 4
+    }
+   }
+  },
+  "foodservice": {
+   "place.id_in_raw": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.dcterms:identifier(P-src-id)": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.links_to_existing_source_nodes": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.name": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.address": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.latitude": {
+    "compared": 5967,
+    "equal": 536,
+    "equal_after_norm": 5431,
+    "mismatched": 0,
+    "not_checkable": 8,
+    "normalisations": {
+     "round6_float": 5431
+    }
+   },
+   "place.longitude": {
+    "compared": 5967,
+    "equal": 608,
+    "equal_after_norm": 5359,
+    "mismatched": 0,
+    "not_checkable": 8,
+    "normalisations": {
+     "round6_float": 5359
+    }
+   },
+   "place.category": {
+    "compared": 5975,
+    "equal": 0,
+    "equal_after_norm": 5975,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "code_map": 5975
+    }
+   },
+   "place.inAdminArea": {
+    "compared": 5975,
+    "equal": 0,
+    "equal_after_norm": 5975,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "own token rule: sigungu only (unique)": 5975
+    }
+   },
+   "place.placeStatus ACTIVE vs CLSBIZ_DT empty": {
+    "compared": 5975,
+    "equal": 0,
+    "equal_after_norm": 5975,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "empty CLSBIZ_DT -> ACTIVE": 5975
+    }
+   },
+   "condition.PET_ACCOMPANY(reason,status)": {
+    "compared": 5975,
+    "equal": 0,
+    "equal_after_norm": 5975,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "empty -> PET_FIELD_EMPTY/NO_INFORMATION; Y or N -> PET_SOURCE_MEANING_UNVERIFIED/INDETERMINATE": 5975
+    }
+   },
+   "source.id_in_raw": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceId": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.dcterms:identifier(prefix:id)": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceNaturalId": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.name": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.licenceNumber(LCNS_NO)": {
+    "compared": 5975,
+    "equal": 5975,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.licenseDate(PRMS_DT)": {
+    "compared": 5975,
+    "equal": 0,
+    "equal_after_norm": 5975,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "date8_to_iso": 5975
+    }
+   }
+  },
+  "parking": {
+   "place.id_in_raw": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.dcterms:identifier(P-src-id)": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.links_to_existing_source_nodes": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.name": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.address": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.latitude": {
+    "compared": 175,
+    "equal": 101,
+    "equal_after_norm": 74,
+    "mismatched": 0,
+    "not_checkable": 1,
+    "normalisations": {
+     "round6_float": 74
+    }
+   },
+   "place.longitude": {
+    "compared": 175,
+    "equal": 94,
+    "equal_after_norm": 81,
+    "mismatched": 0,
+    "not_checkable": 1,
+    "normalisations": {
+     "round6_float": 81
+    }
+   },
+   "place.category": {
+    "compared": 176,
+    "equal": 0,
+    "equal_after_norm": 176,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "code_map": 176
+    }
+   },
+   "place.inAdminArea": {
+    "compared": 176,
+    "equal": 0,
+    "equal_after_norm": 176,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "own token rule: emd token (unique)": 137,
+     "own token rule: ri token (unique)": 30,
+     "own token rule: sigungu only (unique)": 9
+    }
+   },
+   "place.capacity(주차구획수)": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.isAccessibleForFree(요금정보)": {
+    "compared": 176,
+    "equal": 0,
+    "equal_after_norm": 176,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "fee_to_bool": 176
+    }
+   },
+   "place.disabledParking(장애인전용주차구역보유여부)": {
+    "compared": 174,
+    "equal": 0,
+    "equal_after_norm": 174,
+    "mismatched": 0,
+    "not_checkable": 2,
+    "normalisations": {
+     "yn_to_bool": 174
+    }
+   },
+   "source.id_in_raw": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceId": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.dcterms:identifier(prefix:id)": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceNaturalId": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.name": {
+    "compared": 176,
+    "equal": 176,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "dataset.modified(데이터기준일자)": {
+    "compared": 1,
+    "equal": 1,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   }
+  },
+  "barrierfree": {
+   "place.id_in_raw": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.dcterms:identifier(P-src-id)": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.links_to_existing_source_nodes": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.name": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.address": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.latitude": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.longitude": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "place.category": {
+    "compared": 129,
+    "equal": 0,
+    "equal_after_norm": 129,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "code_map": 129
+    }
+   },
+   "source.id_in_raw": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.sourceId": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "source.dcterms:identifier(prefix:id)": {
+    "compared": 129,
+    "equal": 129,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   }
+  },
+  "beopjeongdong": {
+   "admin.id_in_raw": {
+    "compared": 141,
+    "equal": 141,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "admin.name": {
+    "compared": 141,
+    "equal": 0,
+    "equal_after_norm": 141,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "join 시도명, 시군구명, 읍면동명, 리명 with ' ' (non-empty only)": 141
+    }
+   },
+   "admin.created(생성일자)": {
+    "compared": 141,
+    "equal": 141,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "admin.dcterms:identifier": {
+    "compared": 141,
+    "equal": 141,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "admin.containedInPlace(derived from code digits)": {
+    "compared": 141,
+    "equal": 0,
+    "equal_after_norm": 141,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "zero-fill lower digits of the code": 141
+    }
+   },
+   "admin.adminLevel(derived from code digits)": {
+    "compared": 141,
+    "equal": 0,
+    "equal_after_norm": 141,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "level from code digits": 141
+    }
+   }
+  },
+  "relations": {
+   "nearby_parking.set_and_rank(top3 within 300 m)": {
+    "compared": 3913,
+    "equal": 0,
+    "equal_after_norm": 3913,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "recomputed: haversine R=6371008.8 on raw coordinates rounded to 6 dp": 3913
+    }
+   },
+   "nearby_parking.distanceM": {
+    "compared": 8499,
+    "equal": 0,
+    "equal_after_norm": 8499,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "recomputed, rounded to 0.1 m": 8499
+    }
+   },
+   "condition.PUBLIC_PARKING_WITHIN_300M(reason,status)": {
+    "compared": 6297,
+    "equal": 0,
+    "equal_after_norm": 6297,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     ">=1 parking within 300 m -> CANDIDATE_CRS_UNVERIFIED/INDETERMINATE; none -> NO_CANDIDATE/NO_INFORMATION": 6297
+    }
+   }
+  },
+  "candidates": {
+   "match.distanceM": {
+    "compared": 47,
+    "equal": 0,
+    "equal_after_norm": 47,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {
+     "recomputed: haversine on unrounded raw coordinates, rounded to 0.1 m": 47
+    }
+   },
+   "match.nameSimilarity": {
+    "compared": 0,
+    "equal": 0,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 47,
+    "normalisations": {}
+   }
+  },
+  "catalog": {
+   "dataset.id_in_datasets.csv": {
+    "compared": 8,
+    "equal": 7,
+    "equal_after_norm": 0,
+    "mismatched": 1,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "dataset.name(title)": {
+    "compared": 7,
+    "equal": 7,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "dataset.publisher(provider)": {
+    "compared": 7,
+    "equal": 7,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "dataset.url(portal_url)": {
+    "compared": 5,
+    "equal": 5,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 2,
+    "normalisations": {}
+   }
+  },
+  "events": {
+   "event.name vs raw TourAPI title": {
+    "compared": 4,
+    "equal": 4,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "event.name vs festival CSV name": {
+    "compared": 4,
+    "equal": 4,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "unsourced festival CSV value absent from graph": {
+    "compared": 10,
+    "equal": 10,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   },
+   "trip.name vs raw TourAPI title": {
+    "compared": 1,
+    "equal": 1,
+    "equal_after_norm": 0,
+    "mismatched": 0,
+    "not_checkable": 0,
+    "normalisations": {}
+   }
+  }
+ },
+ "rounding_notes": {
+  "foodservice: exact ties (raw has 7 decimals ending in 5)": 1157,
+  "foodservice: ties rounded up (= arithmetic half-up)": 569,
+  "foodservice: ties rounded DOWN (graph is 5e-7 deg below half-up)": 588,
+  "parking: exact ties (raw has 7 decimals ending in 5)": 12,
+  "parking: ties rounded DOWN (graph is 5e-7 deg below half-up)": 5,
+  "parking: ties rounded up (= arithmetic half-up)": 7
+ },
+ "rounding_tie_examples": [
+  {
+   "source": "foodservice",
+   "id": "1977001002173450",
+   "field": "place.longitude",
+   "raw": "126.7237675",
+   "graph": "126.723767"
+  },
+  {
+   "source": "foodservice",
+   "id": "1980001002173499",
+   "field": "place.latitude",
+   "raw": "35.9868775",
+   "graph": "35.986877"
+  },
+  {
+   "source": "foodservice",
+   "id": "1981001002173531",
+   "field": "place.latitude",
+   "raw": "35.9798165",
+   "graph": "35.979816"
+  },
+  {
+   "source": "foodservice",
+   "id": "1982001002173579",
+   "field": "place.longitude",
+   "raw": "126.7135605",
+   "graph": "126.71356"
+  },
+  {
+   "source": "foodservice",
+   "id": "1982001002183777",
+   "field": "place.longitude",
+   "raw": "126.7237675",
+   "graph": "126.723767"
+  },
+  {
+   "source": "foodservice",
+   "id": "1986001002173716",
+   "field": "place.latitude",
+   "raw": "35.9692515",
+   "graph": "35.969251"
+  },
+  {
+   "source": "foodservice",
+   "id": "1989001002173916",
+   "field": "place.latitude",
+   "raw": "35.9856455",
+   "graph": "35.985645"
+  },
+  {
+   "source": "foodservice",
+   "id": "1992001002174209",
+   "field": "place.latitude",
+   "raw": "35.9858425",
+   "graph": "35.985842"
+  },
+  {
+   "source": "foodservice",
+   "id": "1992001002174312",
+   "field": "place.latitude",
+   "raw": "35.9884815",
+   "graph": "35.988481"
+  },
+  {
+   "source": "foodservice",
+   "id": "1992001002174348",
+   "field": "place.longitude",
+   "raw": "126.7049395",
+   "graph": "126.704939"
+  }
+ ],
+ "mismatch_categories": [
+  {
+   "source": "catalog",
+   "field": "dataset.id_in_datasets.csv",
+   "note": "dataset node not in data/metadata/datasets.csv",
+   "count": 1,
+   "examples": [
+    {
+     "id": "BARRIERFREE-GUNSAN",
+     "raw": "",
+     "graph": "BARRIERFREE-GUNSAN",
+     "note": "dataset node not in data/metadata/datasets.csv"
+    }
+   ]
+  },
+  {
+   "source": "tourapi",
+   "field": "place.inAdminArea",
+   "note": "no admin area in graph",
+   "count": 1,
+   "examples": [
+    {
+     "id": "2929425",
+     "raw": "전북특별자치시 군산시 미장안7길 9 1층 | lDong=52130",
+     "graph": "",
+     "note": "no admin area in graph"
+    }
+   ]
+  }
+ ],
+ "info": {
+  "graph": {
+   "file": "data/rdf/gdt.ttl",
+   "triples": 480810
+  },
+  "graph_node_counts": {
+   "place": {
+    "tourapi": 330,
+    "foodservice": 5975,
+    "parking": 176,
+    "barrierfree": 129
+   },
+   "source": {
+    "tourapi": 330,
+    "foodservice": 5975,
+    "parking": 176,
+    "barrierfree": 129,
+    "accessibility": 72,
+    "pettour": 114
+   }
+  },
+  "tourapi_raw": {
+   "file": "data/raw/tourapi/tourapi_all_page_*.json",
+   "records": 49613,
+   "merged_file_identical_to_pages": true,
+   "gunsan_pull_records": 115,
+   "gunsan_pull_vs_national_field_differences": {},
+   "raw_total": 49613,
+   "in_graph": 330,
+   "raw_with_some_gunsan_evidence_not_in_graph": [
+    {
+     "contentid": "2743296",
+     "title": "새만금무궁화공원",
+     "addr1": "전북특별자치도 김제시 진봉면 새만금로 1502",
+     "areacode": "37",
+     "sigungucode": "2",
+     "lDongRegnCd": "52",
+     "lDongSignguCd": "210",
+     "gunsan_evidence": [
+      "areacode 37/2"
+     ]
+    },
+    {
+     "contentid": "2831207",
+     "title": "그린망고",
+     "addr1": "경기도 양평군 개군면 개군산로 32",
+     "areacode": "",
+     "sigungucode": "",
+     "lDongRegnCd": "41",
+     "lDongSignguCd": "830",
+     "gunsan_evidence": [
+      "addr"
+     ]
+    },
+    {
+     "contentid": "2858496",
+     "title": "동서식당",
+     "addr1": "전남광주통합특별시 여수시 장군산길 71  ",
+     "areacode": "38",
+     "sigungucode": "13",
+     "lDongRegnCd": "12",
+     "lDongSignguCd": "130",
+     "gunsan_evidence": [
+      "addr"
+     ]
+    }
+   ],
+   "graph_contenttypeid": {
+    "12": 93,
+    "14": 10,
+    "15": 4,
+    "25": 1,
+    "28": 12,
+    "32": 29,
+    "38": 56,
+    "39": 125
+   }
+  },
+  "accessibility_raw": {
+   "list_file": "data/raw/accessibility/pages/list_page_*.json",
+   "list_records": 9629,
+   "detail_dir": "data/raw/accessibility/details",
+   "condition_crosstab(expected_reason,graph_reason,graph_status)": {
+    "ACC_DETAIL_NOT_COLLECTED | ACC_DETAIL_NOT_COLLECTED | NOT_COLLECTED": 1260,
+    "ACC_FIELD_EMPTY_AFTER_FETCH | ACC_FIELD_EMPTY_AFTER_FETCH | NO_INFORMATION": 642,
+    "ACC_TEXT_PRESENT | ACC_TEXT_PRESENT | INDETERMINATE": 114
+   },
+   "in_graph": 72,
+   "raw_with_some_gunsan_evidence_not_in_graph": [
+    {
+     "contentid": "2831207",
+     "title": "그린망고",
+     "addr1": "경기도 양평군 개군면 개군산로 32",
+     "gunsan_evidence": [
+      "addr"
+     ]
+    }
+   ],
+   "graph_records_with_detail_file": 27,
+   "tourapi_places_with_accessibility_conditions_but_no_accessibility_record": 0
+  },
+  "pettour_raw": {
+   "file": "data/raw/tourapi/pet/pet_tour_gunsan_raw.json",
+   "records": 115,
+   "status": {
+    "NO_DATA": 111,
+    "AVAILABLE": 4
+   },
+   "in_graph": 114,
+   "raw_not_in_graph": [
+    {
+     "contentid": "2743296",
+     "status": "NO_DATA",
+     "tourapi_title": "새만금무궁화공원",
+     "tourapi_addr1": "전북특별자치도 김제시 진봉면 새만금로 1502",
+     "tourapi_place_in_graph": false
+    }
+   ],
+   "tourapi_places_without_any_PET_condition": 216
+  },
+  "foodservice_raw": {
+   "file": "data/raw/foodservice/foodservice_gunsan_raw.csv",
+   "rows": 18404,
+   "unique_keys": 18404,
+   "in_graph": 5975,
+   "not_in_graph": 12429,
+   "tabulation(in_graph,closure,business_type,address)": [
+    {
+     "in_graph": "in_graph",
+     "closure": "closure_date_empty",
+     "business_type": "일반음식점",
+     "address": "addr_gunsan",
+     "rows": 4531
+    },
+    {
+     "in_graph": "in_graph",
+     "closure": "closure_date_empty",
+     "business_type": "제과점영업",
+     "address": "addr_gunsan",
+     "rows": 86
+    },
+    {
+     "in_graph": "in_graph",
+     "closure": "closure_date_empty",
+     "business_type": "휴게음식점",
+     "address": "addr_gunsan",
+     "rows": 1358
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_empty",
+     "business_type": "단란주점",
+     "address": "addr_gunsan",
+     "rows": 56
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_empty",
+     "business_type": "위탁급식영업",
+     "address": "addr_gunsan",
+     "rows": 89
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_empty",
+     "business_type": "유흥주점영업",
+     "address": "addr_gunsan",
+     "rows": 233
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_present",
+     "business_type": "단란주점",
+     "address": "addr_gunsan",
+     "rows": 95
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_present",
+     "business_type": "위탁급식영업",
+     "address": "addr_gunsan",
+     "rows": 141
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_present",
+     "business_type": "유흥주점영업",
+     "address": "addr_gunsan",
+     "rows": 226
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_present",
+     "business_type": "일반음식점",
+     "address": "addr_gunsan",
+     "rows": 9284
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_present",
+     "business_type": "일반음식점",
+     "address": "addr_other:경기도 성남시 수정구",
+     "rows": 1
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_present",
+     "business_type": "제과점영업",
+     "address": "addr_gunsan",
+     "rows": 179
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_present",
+     "business_type": "휴게음식점",
+     "address": "addr_gunsan",
+     "rows": 2124
+    },
+    {
+     "in_graph": "not_in_graph",
+     "closure": "closure_date_present",
+     "business_type": "휴게음식점",
+     "address": "addr_other:전북특별자치도 완주군",
+     "rows": 1
+    }
+   ],
+   "graph_places_without_coordinates": [
+    {
+     "id": "1973001002173391",
+     "SITE_X": "",
+     "SITE_Y": ""
+    },
+    {
+     "id": "1976001002173420",
+     "SITE_X": "",
+     "SITE_Y": ""
+    },
+    {
+     "id": "1976001002173421",
+     "SITE_X": "",
+     "SITE_Y": ""
+    },
+    {
+     "id": "1977001002173452",
+     "SITE_X": "",
+     "SITE_Y": ""
+    },
+    {
+     "id": "1980001002183747",
+     "SITE_X": "",
+     "SITE_Y": ""
+    },
+    {
+     "id": "1995001002175232",
+     "SITE_X": "",
+     "SITE_Y": ""
+    },
+    {
+     "id": "2005001002179712",
+     "SITE_X": "",
+     "SITE_Y": ""
+    },
+    {
+     "id": "2017001000181744",
+     "SITE_X": "",
+     "SITE_Y": ""
+    }
+   ],
+   "raw_columns_never_in_graph_but_non_empty": {
+    "TELNO": 0,
+    "PRSDNT_NM": 0,
+    "HG_LV": 286,
+    "CRET_DTM": 5975,
+    "LAST_UPDT_DTM": 5975,
+    "INSTT_NM": 5975
+   }
+  },
+  "parking_raw": {
+   "file_treated_as_source": "data/normalized/parking_gunsan_normalized.csv",
+   "note": "No raw parking file exists in the repository; this \"normalized\" CSV is the earliest file found.",
+   "rows": 176,
+   "unique_parking_id": 176,
+   "in_graph": 176,
+   "raw_not_in_graph": [],
+   "operating_hours_distinct_value_sets": 1,
+   "fee_amount_columns_non_empty_rows": {
+    "주차기본요금": 0,
+    "추가단위요금": 0,
+    "1일주차권요금": 0,
+    "월정기권요금": 0
+   },
+   "paid_rows(요금정보=유료)": [
+    "PARK-0170 옥도면 장자1",
+    "PARK-0173 옥도면 선유2"
+   ]
+  },
+  "barrierfree_raw": {
+   "file": "data/disabled_restaurant_gunsan.csv",
+   "rows": 243,
+   "unique_ids": 243,
+   "csv_agrees_with_json_copy(id,name,address,lat,lng)": true,
+   "in_graph": 129,
+   "not_in_graph": 114,
+   "tabulation(in_graph,faclTyCd,salStaNm)": [
+    {
+     "in_graph": "in_graph",
+     "faclTyCd": "일반음식점",
+     "salStaNm": "영업",
+     "rows": 108
+    },
+    {
+     "in_graph": "in_graph",
+     "faclTyCd": "휴게음식점·제과점",
+     "salStaNm": "영업",
+     "rows": 20
+    },
+    {
+     "in_graph": "in_graph",
+     "faclTyCd": "휴게음식점·제과점 등",
+     "salStaNm": "영업",
+     "rows": 1
+    },
+    {
+     "in_graph": "not_in_graph",
+     "faclTyCd": "일반음식점",
+     "salStaNm": "영업",
+     "rows": 95
+    },
+    {
+     "in_graph": "not_in_graph",
+     "faclTyCd": "휴게음식점·제과점",
+     "salStaNm": "영업",
+     "rows": 19
+    }
+   ],
+   "coordinate_box_in_graph": {
+    "lat_min": 35.812225,
+    "lat_max": 36.01825676,
+    "lng_min": 126.3972635,
+    "lng_max": 126.8803608
+   },
+   "coordinate_box_not_in_graph": {
+    "lat_min": 0.0,
+    "lat_max": 37.82046864,
+    "lng_min": 0.0,
+    "lng_max": 127.5106806
+   },
+   "not_in_graph_names": [
+    "1동",
+    "2종근,생",
+    "2종근,생",
+    "2종근,생",
+    "2종근린생활시설",
+    "2종근린생활시설",
+    "2종근린생활시설",
+    "CU 군산비응항점",
+    "GS25군산미룡점",
+    "GS25새만금기로점",
+    "가든바베큐",
+    "경암역",
+    "국밥한그릇",
+    "궁전레스토랑",
+    "금송한우직매장",
+    "금슬빌딩",
+    "나들목칼국수",
+    "다다복집",
+    "다산빌딩",
+    "담소전통찻집",
+    "대상빌딩",
+    "대신빌딩",
+    "대영빌딩",
+    "대청마루",
+    "동아약품",
+    "메타홀딩스빌딩",
+    "명인냉면",
+    "무청김자탕",
+    "미라식당",
+    "미장동 2종근,생",
+    "미장빌딩",
+    "바다세상",
+    "바지락명가장가네비응본점",
+    "본가토속왕순대",
+    "부성빌딩",
+    "북한강쭈꾸미볶음",
+    "비당국수",
+    "비비큐군산산북소룡점",
+    "사랑방손님과브라더스",
+    "삼대족발",
+    "서해해물탕",
+    "세븐일레븐국가산단점",
+    "소매점",
+    "소매점",
+    "소매점",
+    "소매점",
+    "소매점",
+    "소매점",
+    "소매점",
+    "소매점",
+    "송은미",
+    "수송동 문화및집회시설",
+    "쉐프테라스",
+    "스파오 군산점",
+    "아프리카커피초콜릿 케냐점",
+    "에그드랍군산수송점",
+    "예향정 군산점",
+    "온유빌딩",
+    "완도회집",
+    "우리빌딩",
+    "우박집",
+    "우신빌딩",
+    "운정빌딩",
+    "원조춘천닭갈비",
+    "원창빌딩",
+    "육대장",
+    "이마트24군산수송로점",
+    "인생극장쪽갈비",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점",
+    "일반음식점(고향화로갈비)",
+    "일반음식점(군산베이징 외)",
+    "일반음식점(만물상회 외)",
+    "일반음식점(문서방국밥 외)",
+    "일반음식점(본뼈 외)",
+    "일반음식점(신통치킨 외)",
+    "재민빌딩",
+    "제2종근린생활시설",
+    "제2종근린생활시설",
+    "제2종근린생활시설",
+    "제2종근린생활시설",
+    "제2종근린생활시설",
+    "제일수산",
+    "종려나무빌딩",
+    "지안빌딩",
+    "지평선 생 뒷고기",
+    "진모터스 군산지점",
+    "카페리즈",
+    "카페산타로사",
+    "커피하우스",
+    "커피홀릭",
+    "큰들마루",
+    "투썸플레이스군산나운점",
+    "피자헛군산본점",
+    "한주빌딩",
+    "해녀일식",
+    "화덕장인",
+    "화인빌딩"
+   ],
+   "raw_duplicate_name_address_groups": 1,
+   "in_graph_duplicate_name_address_groups": 1,
+   "not_in_graph_diagnosis(my own tests, not the generator rule)": {
+    "coordinates plausible; name is a building/land-use/convenience-store/pharmacy style label (my pattern)": 55,
+    "coordinates are 0.0, 0.0": 56,
+    "coordinates outside the lat/lng range of the rows that are in the graph": 3
+   },
+   "not_in_graph_unexplained": [],
+   "in_graph_same_name_and_address_twice": [
+    [
+     "20155757827",
+     "바다횟집",
+     "전북특별자치도 군산시 문화안길 11"
+    ],
+    [
+     "20155757831",
+     "바다횟집",
+     "전북특별자치도 군산시 문화안길 11"
+    ]
+   ]
+  },
+  "beopjeongdong_raw": {
+   "file": "data/raw/beopjeongdong/ (single CSV)",
+   "rows": 20561,
+   "gunsan_rows": 140,
+   "admin_nodes_in_graph": 141,
+   "admin_nodes_referenced_by_a_place": 78,
+   "admin_nodes_not_referenced_by_any_place": 63,
+   "gunsan_raw_codes_without_graph_node": [],
+   "graph_nodes_outside_gunsan_rows": [
+    "5200000000"
+   ]
+  },
+  "relations": {
+   "relation_nodes": 8499,
+   "subjects_with_coordinates": 6297,
+   "parking_with_coordinates": 175,
+   "pairs_within_5cm_of_300m_boundary": 6,
+   "subject_sources": {
+    "foodservice": 3711,
+    "tourapi": 202
+   }
+  },
+  "candidates": {
+   "nodes": 47,
+   "nameSimilarity_guess_hits(not a verification)": {
+    "difflib_raw": 36,
+    "difflib_nospace": 36
+   },
+   "distance_not_reproducible_from_the_6dp_coordinates_published_in_graph": [
+    {
+     "candidate": "12f882abbb65dddd",
+     "graph_distanceM": "5.1",
+     "from_graph_6dp_coordinates": 5.16
+    },
+    {
+     "candidate": "1410f06969d85eff",
+     "graph_distanceM": "1.9",
+     "from_graph_6dp_coordinates": 1.845
+    },
+    {
+     "candidate": "212feda89025dfda",
+     "graph_distanceM": "1.7",
+     "from_graph_6dp_coordinates": 1.615
+    },
+    {
+     "candidate": "220639981b46a445",
+     "graph_distanceM": "1.4",
+     "from_graph_6dp_coordinates": 1.476
+    },
+    {
+     "candidate": "28de6e3201b60ab5",
+     "graph_distanceM": "4.9",
+     "from_graph_6dp_coordinates": 4.968
+    },
+    {
+     "candidate": "2a6e2e51701069da",
+     "graph_distanceM": "2.2",
+     "from_graph_6dp_coordinates": 2.253
+    },
+    {
+     "candidate": "2b10b6cfd1c8207c",
+     "graph_distanceM": "21.6",
+     "from_graph_6dp_coordinates": 21.48
+    },
+    {
+     "candidate": "335b9d0ac0ff0f39",
+     "graph_distanceM": "1.6",
+     "from_graph_6dp_coordinates": 1.49
+    },
+    {
+     "candidate": "36e8b8ee101b1aec",
+     "graph_distanceM": "5.0",
+     "from_graph_6dp_coordinates": 4.902
+    },
+    {
+     "candidate": "3fd76667744f8817",
+     "graph_distanceM": "13.9",
+     "from_graph_6dp_coordinates": 13.846
+    },
+    {
+     "candidate": "407218f9502752df",
+     "graph_distanceM": "4.4",
+     "from_graph_6dp_coordinates": 4.34
+    },
+    {
+     "candidate": "4628774759928356",
+     "graph_distanceM": "56.5",
+     "from_graph_6dp_coordinates": 56.412
+    },
+    {
+     "candidate": "4f5112c5b2b4da0a",
+     "graph_distanceM": "250.6",
+     "from_graph_6dp_coordinates": 250.504
+    },
+    {
+     "candidate": "4fd7a5aaf6731a90",
+     "graph_distanceM": "5.0",
+     "from_graph_6dp_coordinates": 4.883
+    },
+    {
+     "candidate": "646d2542ce87c608",
+     "graph_distanceM": "4.8",
+     "from_graph_6dp_coordinates": 4.897
+    },
+    {
+     "candidate": "6bc8733767887c22",
+     "graph_distanceM": "6.7",
+     "from_graph_6dp_coordinates": 6.649
+    },
+    {
+     "candidate": "7c7a1c970c0563dc",
+     "graph_distanceM": "2.2",
+     "from_graph_6dp_coordinates": 2.13
+    },
+    {
+     "candidate": "7f980cad7c46c46f",
+     "graph_distanceM": "18.0",
+     "from_graph_6dp_coordinates": 17.93
+    },
+    {
+     "candidate": "8b71f8af0295797d",
+     "graph_distanceM": "1.5",
+     "from_graph_6dp_coordinates": 1.567
+    },
+    {
+     "candidate": "a04d9f4d802cd3eb",
+     "graph_distanceM": "12.3",
+     "from_graph_6dp_coordinates": 12.351
+    },
+    {
+     "candidate": "aee776dfe8a623cc",
+     "graph_distanceM": "6.0",
+     "from_graph_6dp_coordinates": 5.95
+    },
+    {
+     "candidate": "b452344bba7a7ad6",
+     "graph_distanceM": "5.0",
+     "from_graph_6dp_coordinates": 5.084
+    },
+    {
+     "candidate": "bac2f77990118ff8",
+     "graph_distanceM": "4.3",
+     "from_graph_6dp_coordinates": 4.382
+    },
+    {
+     "candidate": "c34cfb8dd6e9aa35",
+     "graph_distanceM": "2.1",
+     "from_graph_6dp_coordinates": 2.181
+    },
+    {
+     "candidate": "df9373be2bdeb5ef",
+     "graph_distanceM": "1.3",
+     "from_graph_6dp_coordinates": 1.223
+    },
+    {
+     "candidate": "eba717cea03decd3",
+     "graph_distanceM": "50.9",
+     "from_graph_6dp_coordinates": 50.982
+    },
+    {
+     "candidate": "ee353343d8978277",
+     "graph_distanceM": "1.4",
+     "from_graph_6dp_coordinates": 1.49
+    },
+    {
+     "candidate": "fbe49931fc202d2d",
+     "graph_distanceM": "2.3",
+     "from_graph_6dp_coordinates": 2.233
+    }
+   ],
+   "nameSimilarity_1.0_but_raw_names_differ": [
+    {
+     "candidate": "13dbe8a0876b5b3b",
+     "tourapi_title": "궁전꽃게장",
+     "foodservice_name": "궁전꽃게장본점"
+    },
+    {
+     "candidate": "212feda89025dfda",
+     "tourapi_title": "[백년가게]유락식당",
+     "foodservice_name": "유락식당"
+    },
+    {
+     "candidate": "4fd7a5aaf6731a90",
+     "tourapi_title": "카페라파르",
+     "foodservice_name": "카페라파르(Laphare)"
+    },
+    {
+     "candidate": "646d2542ce87c608",
+     "tourapi_title": "[백년가게]운정식당",
+     "foodservice_name": "운정식당"
+    },
+    {
+     "candidate": "bac2f77990118ff8",
+     "tourapi_title": "틈(TEUM)",
+     "foodservice_name": "틈"
+    },
+    {
+     "candidate": "c34cfb8dd6e9aa35",
+     "tourapi_title": "[착한가게] 국일식당",
+     "foodservice_name": "국일식당"
+    },
+    {
+     "candidate": "c8905c347fc2b672",
+     "tourapi_title": "대가 꽃게장",
+     "foodservice_name": "군산대가꽃게장"
+    },
+    {
+     "candidate": "e5b83d4db151db20",
+     "tourapi_title": "최동민양푼갈비 군산본점",
+     "foodservice_name": "최동민양푼갈비"
+    }
+   ]
+  },
+  "catalog": {
+   "file": "data/metadata/datasets.csv",
+   "note": "datasets.csv is project metadata, not a raw download",
+   "dataset_nodes_not_in_catalog": [
+    {
+     "dataset": "BARRIERFREE-GUNSAN",
+     "graph_name": "원격 main 제공 무장애 음식점 자료",
+     "in_catalog": false
+    }
+   ],
+   "catalog_rows_without_dataset_node": []
+  },
+  "festivals_raw": {
+   "file": "data/festivals/gunsan_festivals.csv",
+   "rows": 4
+  },
+  "events": [
+   {
+    "event": "time_travel",
+    "content_id": "1846797",
+    "festival_csv_row": {
+     "id": "time_travel",
+     "content_id": "1846797",
+     "name": "군산시간여행축제",
+     "emoji": "⏳",
+     "start": "2026-10-09",
+     "end": "2026-10-11",
+     "venue": "시간여행마을 일원",
+     "desc": "근대역사박물관 주변 특별 이벤트",
+     "lat": "",
+     "lng": "",
+     "note": "기간·설명: popup.html 시안(커밋 30edcfe)"
+    },
+    "raw_tourapi_record": {
+     "addr1": "전북특별자치도 군산시 중앙로1가",
+     "addr2": "11-1",
+     "areacode": "",
+     "cat1": "",
+     "cat2": "",
+     "cat3": "",
+     "contentid": "1846797",
+     "contenttypeid": "15",
+     "createdtime": "20130925221201",
+     "firstimage": "https://tong.visitkorea.or.kr/cms/resource/48/3561448_image2_1.jpg",
+     "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/48/3561448_image3_1.jpg",
+     "cpyrhtDivCd": "Type3",
+     "mapx": "126.7116710000",
+     "mapy": "35.9877910000",
+     "mlevel": "6",
+     "modifiedtime": "20260922140050",
+     "sigungucode": "",
+     "tel": "063-454-3300",
+     "title": "군산시간여행축제",
+     "zipcode": "54021",
+     "lDongRegnCd": "52",
+     "lDongSignguCd": "130",
+     "lclsSystm1": "EV",
+     "lclsSystm2": "EV01",
+     "lclsSystm3": "EV010400"
+    },
+    "event_node_exists": true,
+    "event_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "time_travel",
+      "kind": "literal",
+      "basis": "festival CSV id"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Event",
+      "kind": "iri",
+      "basis": "typing (raw contenttypeid=15)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/1846797",
+      "kind": "iri",
+      "basis": "link built from festival CSV content_id"
+     },
+     {
+      "p": "https://schema.org/location",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/1846797",
+      "kind": "iri",
+      "basis": "link built from festival CSV content_id"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산시간여행축제",
+      "kind": "literal@ko",
+      "basis": "festival CSV name + raw TourAPI title"
+     }
+    ],
+    "place_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "P-tourapi-1846797",
+      "kind": "literal",
+      "basis": "built from raw contentid"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/1846797",
+      "kind": "iri",
+      "basis": "structural link / derived node (wasDerivedFrom)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/anchorSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/1846797",
+      "kind": "iri",
+      "basis": "structural link / derived node (anchorSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/category",
+      "o": "https://knowledgemap.kr/kogdt/def/event",
+      "kind": "iri",
+      "basis": "derived from raw contenttypeid=15"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/crsStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/crsStatus/declared_wgs84",
+      "kind": "iri",
+      "basis": "no raw field: asserted about the API, not in the record"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasCondition",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/1846797/condition/PUBLIC_PARKING_WITHIN_300M",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasCondition)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/1846797",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/inAdminArea",
+      "o": "https://knowledgemap.kr/kogdt/admin/5213011800",
+      "kind": "iri",
+      "basis": "derived from raw address (legal-dong lookup)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/placeStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/placeStatus/ACTIVE",
+      "kind": "iri",
+      "basis": "no raw field: TourAPI list items carry no status"
+     },
+     {
+      "p": "https://schema.org/address",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/1846797/address",
+      "kind": "iri",
+      "basis": "structural link / derived node (address)"
+     },
+     {
+      "p": "https://schema.org/latitude",
+      "o": "35.987791",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapy rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/longitude",
+      "o": "126.711671",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapx rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산시간여행축제",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI title"
+     },
+     {
+      "p": "https://schema.org/telephone",
+      "o": "063-454-3300",
+      "kind": "literal",
+      "basis": "raw TourAPI tel"
+     },
+     {
+      "p": "address/http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/PostalAddress",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "address/https://schema.org/name",
+      "o": "전북특별자치도 군산시 중앙로1가 11-1",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI addr1(+addr2)"
+     },
+     {
+      "p": "address/https://schema.org/postalCode",
+      "o": "54021",
+      "kind": "literal",
+      "basis": "raw TourAPI zipcode"
+     }
+    ],
+    "source_record_triples": [
+     {
+      "p": "http://purl.org/dc/terms/created",
+      "o": "2013-09-25T22:12:01",
+      "kind": "literal^^dateTime"
+     },
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "tourapi:1846797",
+      "kind": "literal"
+     },
+     {
+      "p": "http://purl.org/dc/terms/isPartOf",
+      "o": "https://knowledgemap.kr/kogdt/dataset/TOURAPI-KR-20261006",
+      "kind": "iri"
+     },
+     {
+      "p": "http://purl.org/dc/terms/modified",
+      "o": "2026-09-22T14:00:50",
+      "kind": "literal^^dateTime"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/SourceRecord",
+      "kind": "iri"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/artifact/data/clean/tour_spots.csv",
+      "kind": "iri"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/cleanRowId",
+      "o": "1846797",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/cleanRowSha1",
+      "o": "fdef9354fa38b71c243d32558af3e2942b9e5b68",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/lifecycle",
+      "o": "https://knowledgemap.kr/kogdt/concept/lifecycle/PRESENT",
+      "kind": "iri"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/sourceId",
+      "o": "1846797",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/sourceNaturalId",
+      "o": "1846797",
+      "kind": "literal"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산시간여행축제",
+      "kind": "literal@ko"
+     }
+    ],
+    "csv_values_asserted_in_graph": {
+     "start": false,
+     "end": false,
+     "venue": false,
+     "desc": false,
+     "emoji": false
+    }
+   },
+   {
+    "event": "jjamppong",
+    "content_id": "3364857",
+    "festival_csv_row": {
+     "id": "jjamppong",
+     "content_id": "3364857",
+     "name": "군산짬뽕페스티벌",
+     "emoji": "🍜",
+     "start": "2026-10-16",
+     "end": "2026-10-18",
+     "venue": "짬뽕특화거리",
+     "desc": "얼큰한 먹방과 이색 짬뽕 시식",
+     "lat": "",
+     "lng": "",
+     "note": "기간·설명: popup.html 시안(커밋 30edcfe)"
+    },
+    "raw_tourapi_record": {
+     "addr1": "전북특별자치도 군산시 장미동 13-1",
+     "addr2": "",
+     "areacode": "",
+     "cat1": "",
+     "cat2": "",
+     "cat3": "",
+     "contentid": "3364857",
+     "contenttypeid": "15",
+     "createdtime": "20240911101138",
+     "firstimage": "https://tong.visitkorea.or.kr/cms/resource/49/4107749_image2_1.jpg",
+     "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/49/4107749_image3_1.jpg",
+     "cpyrhtDivCd": "Type3",
+     "mapx": "126.7139462000",
+     "mapy": "35.9896779000",
+     "mlevel": "6",
+     "modifiedtime": "20260929113344",
+     "sigungucode": "",
+     "tel": "063-454-3912, 3913",
+     "title": "군산짬뽕페스티벌",
+     "zipcode": "573030",
+     "lDongRegnCd": "52",
+     "lDongSignguCd": "130",
+     "lclsSystm1": "EV",
+     "lclsSystm2": "EV01",
+     "lclsSystm3": "EV010600"
+    },
+    "event_node_exists": true,
+    "event_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "jjamppong",
+      "kind": "literal",
+      "basis": "festival CSV id"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Event",
+      "kind": "iri",
+      "basis": "typing (raw contenttypeid=15)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/3364857",
+      "kind": "iri",
+      "basis": "link built from festival CSV content_id"
+     },
+     {
+      "p": "https://schema.org/location",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/3364857",
+      "kind": "iri",
+      "basis": "link built from festival CSV content_id"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산짬뽕페스티벌",
+      "kind": "literal@ko",
+      "basis": "festival CSV name + raw TourAPI title"
+     }
+    ],
+    "place_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "P-tourapi-3364857",
+      "kind": "literal",
+      "basis": "built from raw contentid"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/3364857",
+      "kind": "iri",
+      "basis": "structural link / derived node (wasDerivedFrom)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/anchorSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/3364857",
+      "kind": "iri",
+      "basis": "structural link / derived node (anchorSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/category",
+      "o": "https://knowledgemap.kr/kogdt/def/event",
+      "kind": "iri",
+      "basis": "derived from raw contenttypeid=15"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/crsStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/crsStatus/declared_wgs84",
+      "kind": "iri",
+      "basis": "no raw field: asserted about the API, not in the record"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasCondition",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/3364857/condition/PUBLIC_PARKING_WITHIN_300M",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasCondition)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/3364857",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/inAdminArea",
+      "o": "https://knowledgemap.kr/kogdt/admin/5213012000",
+      "kind": "iri",
+      "basis": "derived from raw address (legal-dong lookup)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/placeStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/placeStatus/ACTIVE",
+      "kind": "iri",
+      "basis": "no raw field: TourAPI list items carry no status"
+     },
+     {
+      "p": "https://schema.org/address",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/3364857/address",
+      "kind": "iri",
+      "basis": "structural link / derived node (address)"
+     },
+     {
+      "p": "https://schema.org/latitude",
+      "o": "35.989678",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapy rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/longitude",
+      "o": "126.713946",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapx rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산짬뽕페스티벌",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI title"
+     },
+     {
+      "p": "https://schema.org/telephone",
+      "o": "063-454-3912, 3913",
+      "kind": "literal",
+      "basis": "raw TourAPI tel"
+     },
+     {
+      "p": "address/http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/PostalAddress",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "address/https://schema.org/name",
+      "o": "전북특별자치도 군산시 장미동 13-1",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI addr1(+addr2)"
+     },
+     {
+      "p": "address/https://schema.org/postalCode",
+      "o": "573030",
+      "kind": "literal",
+      "basis": "raw TourAPI zipcode"
+     }
+    ],
+    "source_record_triples": [
+     {
+      "p": "http://purl.org/dc/terms/created",
+      "o": "2024-09-11T10:11:38",
+      "kind": "literal^^dateTime"
+     },
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "tourapi:3364857",
+      "kind": "literal"
+     },
+     {
+      "p": "http://purl.org/dc/terms/isPartOf",
+      "o": "https://knowledgemap.kr/kogdt/dataset/TOURAPI-KR-20261006",
+      "kind": "iri"
+     },
+     {
+      "p": "http://purl.org/dc/terms/modified",
+      "o": "2026-09-29T11:33:44",
+      "kind": "literal^^dateTime"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/SourceRecord",
+      "kind": "iri"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/artifact/data/clean/tour_spots.csv",
+      "kind": "iri"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/cleanRowId",
+      "o": "3364857",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/cleanRowSha1",
+      "o": "0196ec2d68d6a99c9a4bd473a6c7207073cc4b41",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/lifecycle",
+      "o": "https://knowledgemap.kr/kogdt/concept/lifecycle/PRESENT",
+      "kind": "iri"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/sourceId",
+      "o": "3364857",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/sourceNaturalId",
+      "o": "3364857",
+      "kind": "literal"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산짬뽕페스티벌",
+      "kind": "literal@ko"
+     }
+    ],
+    "csv_values_asserted_in_graph": {
+     "start": false,
+     "end": false,
+     "venue": false,
+     "desc": false,
+     "emoji": false
+    }
+   },
+   {
+    "event": "beer_blues",
+    "content_id": "2853719",
+    "festival_csv_row": {
+     "id": "beer_blues",
+     "content_id": "2853719",
+     "name": "군산 수제맥주&블루스 페스티벌",
+     "emoji": "🍺",
+     "start": "",
+     "end": "",
+     "venue": "해망로 일원(장미동)",
+     "desc": "",
+     "lat": "",
+     "lng": "",
+     "note": "기간 미확인: start·end를 채운다"
+    },
+    "raw_tourapi_record": {
+     "addr1": "전북특별자치도 군산시 해망로 224 (장미동)",
+     "addr2": "",
+     "areacode": "",
+     "cat1": "",
+     "cat2": "",
+     "cat3": "",
+     "contentid": "2853719",
+     "contenttypeid": "15",
+     "createdtime": "20220914173706",
+     "firstimage": "https://tong.visitkorea.or.kr/cms/resource/51/4062851_image2_1.jpg",
+     "firstimage2": "https://tong.visitkorea.or.kr/cms/resource/51/4062851_image3_1.jpg",
+     "cpyrhtDivCd": "Type3",
+     "mapx": "126.7131486773",
+     "mapy": "35.9897716587",
+     "mlevel": "6",
+     "modifiedtime": "20260610172543",
+     "sigungucode": "",
+     "tel": "063-454-5252",
+     "title": "군산 수제맥주&블루스 페스티벌",
+     "zipcode": "54021",
+     "lDongRegnCd": "52",
+     "lDongSignguCd": "130",
+     "lclsSystm1": "EV",
+     "lclsSystm2": "EV01",
+     "lclsSystm3": "EV010600"
+    },
+    "event_node_exists": true,
+    "event_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "beer_blues",
+      "kind": "literal",
+      "basis": "festival CSV id"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Event",
+      "kind": "iri",
+      "basis": "typing (raw contenttypeid=15)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/2853719",
+      "kind": "iri",
+      "basis": "link built from festival CSV content_id"
+     },
+     {
+      "p": "https://schema.org/location",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/2853719",
+      "kind": "iri",
+      "basis": "link built from festival CSV content_id"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산 수제맥주&블루스 페스티벌",
+      "kind": "literal@ko",
+      "basis": "festival CSV name + raw TourAPI title"
+     }
+    ],
+    "place_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "P-tourapi-2853719",
+      "kind": "literal",
+      "basis": "built from raw contentid"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/2853719",
+      "kind": "iri",
+      "basis": "structural link / derived node (wasDerivedFrom)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/anchorSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/2853719",
+      "kind": "iri",
+      "basis": "structural link / derived node (anchorSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/category",
+      "o": "https://knowledgemap.kr/kogdt/def/event",
+      "kind": "iri",
+      "basis": "derived from raw contenttypeid=15"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/crsStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/crsStatus/declared_wgs84",
+      "kind": "iri",
+      "basis": "no raw field: asserted about the API, not in the record"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasCondition",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/2853719/condition/PUBLIC_PARKING_WITHIN_300M",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasCondition)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/2853719",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/inAdminArea",
+      "o": "https://knowledgemap.kr/kogdt/admin/5213012000",
+      "kind": "iri",
+      "basis": "derived from raw address (legal-dong lookup)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/placeStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/placeStatus/ACTIVE",
+      "kind": "iri",
+      "basis": "no raw field: TourAPI list items carry no status"
+     },
+     {
+      "p": "https://schema.org/address",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/2853719/address",
+      "kind": "iri",
+      "basis": "structural link / derived node (address)"
+     },
+     {
+      "p": "https://schema.org/latitude",
+      "o": "35.989772",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapy rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/longitude",
+      "o": "126.713149",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapx rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산 수제맥주&블루스 페스티벌",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI title"
+     },
+     {
+      "p": "https://schema.org/telephone",
+      "o": "063-454-5252",
+      "kind": "literal",
+      "basis": "raw TourAPI tel"
+     },
+     {
+      "p": "address/http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/PostalAddress",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "address/https://schema.org/name",
+      "o": "전북특별자치도 군산시 해망로 224 (장미동)",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI addr1(+addr2)"
+     },
+     {
+      "p": "address/https://schema.org/postalCode",
+      "o": "54021",
+      "kind": "literal",
+      "basis": "raw TourAPI zipcode"
+     }
+    ],
+    "source_record_triples": [
+     {
+      "p": "http://purl.org/dc/terms/created",
+      "o": "2022-09-14T17:37:06",
+      "kind": "literal^^dateTime"
+     },
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "tourapi:2853719",
+      "kind": "literal"
+     },
+     {
+      "p": "http://purl.org/dc/terms/isPartOf",
+      "o": "https://knowledgemap.kr/kogdt/dataset/TOURAPI-KR-20261006",
+      "kind": "iri"
+     },
+     {
+      "p": "http://purl.org/dc/terms/modified",
+      "o": "2026-06-10T17:25:43",
+      "kind": "literal^^dateTime"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/SourceRecord",
+      "kind": "iri"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/artifact/data/clean/tour_spots.csv",
+      "kind": "iri"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/cleanRowId",
+      "o": "2853719",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/cleanRowSha1",
+      "o": "5ab6a2e4df7cbab2bf2131b2d326bcb858d49d13",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/lifecycle",
+      "o": "https://knowledgemap.kr/kogdt/concept/lifecycle/PRESENT",
+      "kind": "iri"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/sourceId",
+      "o": "2853719",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/sourceNaturalId",
+      "o": "2853719",
+      "kind": "literal"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "군산 수제맥주&블루스 페스티벌",
+      "kind": "literal@ko"
+     }
+    ],
+    "csv_values_asserted_in_graph": {
+     "venue": false,
+     "emoji": false
+    }
+   },
+   {
+    "event": "cherry_night",
+    "content_id": "3483210",
+    "festival_csv_row": {
+     "id": "cherry_night",
+     "content_id": "3483210",
+     "name": "2026 군산 은파벚꽃야시장",
+     "emoji": "🌸",
+     "start": "",
+     "end": "",
+     "venue": "은파호수공원",
+     "desc": "",
+     "lat": "",
+     "lng": "",
+     "note": "기간 미확인: start·end를 채운다"
+    },
+    "raw_tourapi_record": {
+     "addr1": "전북특별자치도 군산시 은파순환길 9 (나운동)",
+     "addr2": "",
+     "areacode": "",
+     "cat1": "",
+     "cat2": "",
+     "cat3": "",
+     "contentid": "3483210",
+     "contenttypeid": "15",
+     "createdtime": "20250325093145",
+     "firstimage": "",
+     "firstimage2": "",
+     "cpyrhtDivCd": "",
+     "mapx": "126.6890172073116",
+     "mapy": "35.9553379706799",
+     "mlevel": "6",
+     "modifiedtime": "20260312091931",
+     "sigungucode": "",
+     "tel": "010-9267-4166",
+     "title": "2026 군산 은파벚꽃야시장",
+     "zipcode": "54146",
+     "lDongRegnCd": "52",
+     "lDongSignguCd": "130",
+     "lclsSystm1": "EV",
+     "lclsSystm2": "EV03",
+     "lclsSystm3": "EV030400"
+    },
+    "event_node_exists": true,
+    "event_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "cherry_night",
+      "kind": "literal",
+      "basis": "festival CSV id"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Event",
+      "kind": "iri",
+      "basis": "typing (raw contenttypeid=15)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/3483210",
+      "kind": "iri",
+      "basis": "link built from festival CSV content_id"
+     },
+     {
+      "p": "https://schema.org/location",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/3483210",
+      "kind": "iri",
+      "basis": "link built from festival CSV content_id"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "2026 군산 은파벚꽃야시장",
+      "kind": "literal@ko",
+      "basis": "festival CSV name + raw TourAPI title"
+     }
+    ],
+    "place_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "P-tourapi-3483210",
+      "kind": "literal",
+      "basis": "built from raw contentid"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/3483210",
+      "kind": "iri",
+      "basis": "structural link / derived node (wasDerivedFrom)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/anchorSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/3483210",
+      "kind": "iri",
+      "basis": "structural link / derived node (anchorSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/category",
+      "o": "https://knowledgemap.kr/kogdt/def/event",
+      "kind": "iri",
+      "basis": "derived from raw contenttypeid=15"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/crsStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/crsStatus/declared_wgs84",
+      "kind": "iri",
+      "basis": "no raw field: asserted about the API, not in the record"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasCondition",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/3483210/condition/PUBLIC_PARKING_WITHIN_300M",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasCondition)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/3483210",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/inAdminArea",
+      "o": "https://knowledgemap.kr/kogdt/admin/5213014400",
+      "kind": "iri",
+      "basis": "derived from raw address (legal-dong lookup)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/placeStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/placeStatus/ACTIVE",
+      "kind": "iri",
+      "basis": "no raw field: TourAPI list items carry no status"
+     },
+     {
+      "p": "https://schema.org/address",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/3483210/address",
+      "kind": "iri",
+      "basis": "structural link / derived node (address)"
+     },
+     {
+      "p": "https://schema.org/latitude",
+      "o": "35.955338",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapy rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/longitude",
+      "o": "126.689017",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapx rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "2026 군산 은파벚꽃야시장",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI title"
+     },
+     {
+      "p": "https://schema.org/telephone",
+      "o": "010-9267-4166",
+      "kind": "literal",
+      "basis": "raw TourAPI tel"
+     },
+     {
+      "p": "address/http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/PostalAddress",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "address/https://schema.org/name",
+      "o": "전북특별자치도 군산시 은파순환길 9 (나운동)",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI addr1(+addr2)"
+     },
+     {
+      "p": "address/https://schema.org/postalCode",
+      "o": "54146",
+      "kind": "literal",
+      "basis": "raw TourAPI zipcode"
+     }
+    ],
+    "source_record_triples": [
+     {
+      "p": "http://purl.org/dc/terms/created",
+      "o": "2025-03-25T09:31:45",
+      "kind": "literal^^dateTime"
+     },
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "tourapi:3483210",
+      "kind": "literal"
+     },
+     {
+      "p": "http://purl.org/dc/terms/isPartOf",
+      "o": "https://knowledgemap.kr/kogdt/dataset/TOURAPI-KR-20261006",
+      "kind": "iri"
+     },
+     {
+      "p": "http://purl.org/dc/terms/modified",
+      "o": "2026-03-12T09:19:31",
+      "kind": "literal^^dateTime"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/SourceRecord",
+      "kind": "iri"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/artifact/data/clean/tour_spots.csv",
+      "kind": "iri"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/cleanRowId",
+      "o": "3483210",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/cleanRowSha1",
+      "o": "cbedb13ecdaf9ca284476bf314d89af88fade51a",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/lifecycle",
+      "o": "https://knowledgemap.kr/kogdt/concept/lifecycle/PRESENT",
+      "kind": "iri"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/sourceId",
+      "o": "3483210",
+      "kind": "literal"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/sourceNaturalId",
+      "o": "3483210",
+      "kind": "literal"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "2026 군산 은파벚꽃야시장",
+      "kind": "literal@ko"
+     }
+    ],
+    "csv_values_asserted_in_graph": {
+     "venue": false,
+     "emoji": false
+    }
+   }
+  ],
+  "event_nodes_in_graph": [
+   "beer_blues",
+   "cherry_night",
+   "jjamppong",
+   "time_travel"
+  ],
+  "event_like_predicates_anywhere_in_graph": {
+   "startDate": 0,
+   "endDate": 0,
+   "itinerary": 0,
+   "description": 2,
+   "eventSchedule": 0,
+   "duration": 0,
+   "subEvent": 0,
+   "organizer": 0,
+   "containsPlace": 0
+  },
+  "trips": [
+   {
+    "trip": "2786998",
+    "raw_tourapi_record": {
+     "addr1": "전북특별자치도 군산시 경촌4길 14",
+     "addr2": "(경암동)",
+     "areacode": "",
+     "cat1": "",
+     "cat2": "",
+     "cat3": "",
+     "contentid": "2786998",
+     "contenttypeid": "25",
+     "createdtime": "20211207021530",
+     "firstimage": "",
+     "firstimage2": "",
+     "cpyrhtDivCd": "",
+     "mapx": "126.7362131168",
+     "mapy": "35.9813093383",
+     "mlevel": "6",
+     "modifiedtime": "20260820172930",
+     "sigungucode": "",
+     "tel": "",
+     "title": "시간을 건너 군산에 빠지다",
+     "zipcode": "54033",
+     "lDongRegnCd": "",
+     "lDongSignguCd": "",
+     "lclsSystm1": "C01",
+     "lclsSystm2": "C0114",
+     "lclsSystm3": "C01140001"
+    },
+    "trip_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "2786998",
+      "kind": "literal",
+      "basis": "raw contentid"
+     },
+     {
+      "p": "http://purl.org/dc/terms/spatial",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/2786998",
+      "kind": "iri",
+      "basis": "link built from contentid"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/TouristTrip",
+      "kind": "iri",
+      "basis": "typing (raw contenttypeid=25)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/2786998",
+      "kind": "iri",
+      "basis": "link built from contentid"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "시간을 건너 군산에 빠지다",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI title"
+     }
+    ],
+    "place_triples": [
+     {
+      "p": "http://purl.org/dc/terms/identifier",
+      "o": "P-tourapi-2786998",
+      "kind": "literal",
+      "basis": "built from raw contentid"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://knowledgemap.kr/kogdt/def/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/Place",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "http://www.w3.org/ns/prov#wasDerivedFrom",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/2786998",
+      "kind": "iri",
+      "basis": "structural link / derived node (wasDerivedFrom)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/anchorSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/2786998",
+      "kind": "iri",
+      "basis": "structural link / derived node (anchorSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/category",
+      "o": "https://knowledgemap.kr/kogdt/def/travel_course",
+      "kind": "iri",
+      "basis": "derived from raw contenttypeid=25"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/crsStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/crsStatus/declared_wgs84",
+      "kind": "iri",
+      "basis": "no raw field: asserted about the API, not in the record"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasCondition",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/2786998/condition/PUBLIC_PARKING_WITHIN_300M",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasCondition)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/hasSourceRecord",
+      "o": "https://knowledgemap.kr/kogdt/source/tourapi/2786998",
+      "kind": "iri",
+      "basis": "structural link / derived node (hasSourceRecord)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/inAdminArea",
+      "o": "https://knowledgemap.kr/kogdt/admin/5213013600",
+      "kind": "iri",
+      "basis": "derived from raw address (legal-dong lookup)"
+     },
+     {
+      "p": "https://knowledgemap.kr/kogdt/def/placeStatus",
+      "o": "https://knowledgemap.kr/kogdt/concept/placeStatus/ACTIVE",
+      "kind": "iri",
+      "basis": "no raw field: TourAPI list items carry no status"
+     },
+     {
+      "p": "https://schema.org/address",
+      "o": "https://knowledgemap.kr/kogdt/place/tourapi/2786998/address",
+      "kind": "iri",
+      "basis": "structural link / derived node (address)"
+     },
+     {
+      "p": "https://schema.org/latitude",
+      "o": "35.981309",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapy rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/longitude",
+      "o": "126.736213",
+      "kind": "literal^^decimal",
+      "basis": "raw TourAPI mapx rounded to 6 dp"
+     },
+     {
+      "p": "https://schema.org/name",
+      "o": "시간을 건너 군산에 빠지다",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI title"
+     },
+     {
+      "p": "address/http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "o": "https://schema.org/PostalAddress",
+      "kind": "iri",
+      "basis": "typing (modelling decision)"
+     },
+     {
+      "p": "address/https://schema.org/name",
+      "o": "전북특별자치도 군산시 경촌4길 14 (경암동)",
+      "kind": "literal@ko",
+      "basis": "raw TourAPI addr1(+addr2)"
+     },
+     {
+      "p": "address/https://schema.org/postalCode",
+      "o": "54033",
+      "kind": "literal",
+      "basis": "raw TourAPI zipcode"
+     }
+    ]
+   }
+  ],
+  "tourapi_type15_25_in_graph": {
+   "15": [
+    "1846797",
+    "2853719",
+    "3364857",
+    "3483210"
+   ],
+   "25": [
+    "2786998"
+   ]
+  },
+  "type15_without_event_node": [],
+  "statements_without_raw_basis": [
+   {
+    "statement": "kogdt:cleanRowSha1",
+    "count": 6667,
+    "examples": [
+     "source/accessibility/1161581",
+     "source/accessibility/1182422",
+     "source/accessibility/126293"
+    ],
+    "why": "hash of an intermediate (clean) row; cannot be recomputed from raw files"
+   },
+   {
+    "statement": "kogdt:cleanRowId",
+    "count": 6667,
+    "examples": [
+     "source/accessibility/1161581",
+     "source/accessibility/1182422",
+     "source/accessibility/126293"
+    ],
+    "why": "refers to an intermediate file; value equals the raw key in every case checked, but the thing it names is not raw"
+   },
+   {
+    "statement": "kogdt:observationId",
+    "count": 14578,
+    "examples": [
+     "place/foodservice/1965001002173362/condition/PET_ACCOMPANY",
+     "place/foodservice/1965001002173362/condition/PUBLIC_PARKING_WITHIN_300M",
+     "place/foodservice/1967001002173363/condition/PET_ACCOMPANY"
+    ],
+    "why": "opaque id of an intermediate observation row"
+   },
+   {
+    "statement": "kogdt:observationCount",
+    "count": 14578,
+    "examples": [
+     "place/foodservice/1965001002173362/condition/PET_ACCOMPANY",
+     "place/foodservice/1965001002173362/condition/PUBLIC_PARKING_WITHIN_300M",
+     "place/foodservice/1967001002173363/condition/PET_ACCOMPANY"
+    ],
+    "why": "counts rows of an intermediate file"
+   },
+   {
+    "statement": "kogdt:resolutionRule",
+    "count": 14578,
+    "examples": [
+     "place/foodservice/1965001002173362/condition/PET_ACCOMPANY",
+     "place/foodservice/1965001002173362/condition/PUBLIC_PARKING_WITHIN_300M",
+     "place/foodservice/1967001002173363/condition/PET_ACCOMPANY"
+    ],
+    "why": "process label, no raw field"
+   },
+   {
+    "statement": "kogdt:conflict",
+    "count": 14578,
+    "examples": [
+     "place/foodservice/1965001002173362/condition/PET_ACCOMPANY",
+     "place/foodservice/1965001002173362/condition/PUBLIC_PARKING_WITHIN_300M",
+     "place/foodservice/1967001002173363/condition/PET_ACCOMPANY"
+    ],
+    "why": "process label, no raw field"
+   },
+   {
+    "statement": "kogdt:lifecycle (PRESENT)",
+    "count": 6667,
+    "examples": [
+     "source/accessibility/1161581",
+     "source/accessibility/1182422",
+     "source/accessibility/126293"
+    ],
+    "why": "no raw field says a record is \"present\"; for foodservice it coincides with empty CLSBIZ_DT, other sources have no such field"
+   },
+   {
+    "statement": "kogdt:placeStatus ACTIVE on TourAPI places",
+    "count": 330,
+    "examples": [
+     "place/tourapi/1034132",
+     "place/tourapi/1034221",
+     "place/tourapi/1034296"
+    ],
+    "why": "TourAPI list items have no operating-status field"
+   },
+   {
+    "statement": "kogdt:placeStatus ACTIVE on parking places",
+    "count": 176,
+    "examples": [
+     "place/parking/PARK-0001",
+     "place/parking/PARK-0002",
+     "place/parking/PARK-0003"
+    ],
+    "why": "the parking file has no operating-status column"
+   },
+   {
+    "statement": "kogdt:crsStatus declared_wgs84 (TourAPI)",
+    "count": 330,
+    "examples": [
+     "place/tourapi/1034132",
+     "place/tourapi/1034221",
+     "place/tourapi/1034296"
+    ],
+    "why": "nothing in the raw JSON declares a CRS; rests on API documentation that is not in the repository data"
+   },
+   {
+    "statement": "kogdt:nameSimilarity",
+    "count": 47,
+    "examples": [
+     "candidate/02cabbc568bad817",
+     "candidate/12f882abbb65dddd",
+     "candidate/13dbe8a0876b5b3b"
+    ],
+    "why": "similarity rule is not stated in the workbook; not recomputable"
+   },
+   {
+    "statement": "kogdt:confidenceGrade",
+    "count": 47,
+    "examples": [
+     "candidate/02cabbc568bad817",
+     "candidate/12f882abbb65dddd",
+     "candidate/13dbe8a0876b5b3b"
+    ],
+    "why": "grading rule is not stated in the workbook"
+   },
+   {
+    "statement": "kogdt:ambiguous",
+    "count": 47,
+    "examples": [
+     "candidate/02cabbc568bad817",
+     "candidate/12f882abbb65dddd",
+     "candidate/13dbe8a0876b5b3b"
+    ],
+    "why": "rule is not stated in the workbook"
+   },
+   {
+    "statement": "schema:name of dataset/BARRIERFREE-GUNSAN",
+    "count": 1,
+    "examples": [
+     "dataset/BARRIERFREE-GUNSAN"
+    ],
+    "why": "label does not occur in datasets.csv or in the raw file"
+   },
+   {
+    "statement": "schema:name of organization nodes",
+    "count": 4,
+    "examples": [
+     "organization/1e52c9d4e297e2a6",
+     "organization/6508e2ca357bfe03",
+     "organization/6f202cb2978ea3f4"
+    ],
+    "why": "from datasets.csv provider column (project metadata, typed by hand), not from raw files"
+   },
+   {
+    "statement": "schema:url of dataset nodes",
+    "count": 5,
+    "examples": [
+     "dataset/ACCESSIBILITY-KR-20261007",
+     "dataset/FOODSERVICE-KR-20261006",
+     "dataset/TOURAPI-ALL-SAMPLE-20261012"
+    ],
+    "why": "from datasets.csv (project metadata), not from raw files"
+   },
+   {
+    "statement": "candidate dcterms:identifier",
+    "count": 47,
+    "examples": [
+     "candidate/02cabbc568bad817",
+     "candidate/12f882abbb65dddd",
+     "candidate/13dbe8a0876b5b3b"
+    ],
+    "why": "opaque hash id"
+   },
+   {
+    "statement": "relation dcterms:identifier",
+    "count": 8499,
+    "examples": [
+     "relation/0000d6e71f5f80d5",
+     "relation/0004f97ce91b7d5d",
+     "relation/000cb44e35183517"
+    ],
+    "why": "opaque hash id"
+   }
+  ],
+  "raw_quirks_kept_verbatim": {
+   "tourapi.address does not start with 전북특별자치도 군산시": 2
+  },
+  "place_type_crosstab(source,category,rdf:types)": [
+   {
+    "source": "barrierfree",
+    "category": "food",
+    "types": "kogdt:Place+schema:FoodEstablishment",
+    "places": 108
+   },
+   {
+    "source": "barrierfree",
+    "category": "rest_or_bakery",
+    "types": "kogdt:Place+schema:FoodEstablishment",
+    "places": 21
+   },
+   {
+    "source": "foodservice",
+    "category": "bakery",
+    "types": "kogdt:Place+schema:Bakery",
+    "places": 86
+   },
+   {
+    "source": "foodservice",
+    "category": "cafe_or_snack",
+    "types": "kogdt:Place+schema:FoodEstablishment",
+    "places": 1358
+   },
+   {
+    "source": "foodservice",
+    "category": "food",
+    "types": "kogdt:Place+schema:FoodEstablishment",
+    "places": 4531
+   },
+   {
+    "source": "parking",
+    "category": "parking_off_street",
+    "types": "kogdt:Place+schema:ParkingFacility",
+    "places": 135
+   },
+   {
+    "source": "parking",
+    "category": "parking_on_street",
+    "types": "kogdt:Place+schema:ParkingFacility",
+    "places": 41
+   },
+   {
+    "source": "tourapi",
+    "category": "accommodation",
+    "types": "kogdt:Place+schema:LodgingBusiness",
+    "places": 29
+   },
+   {
+    "source": "tourapi",
+    "category": "cultural_facility",
+    "types": "kogdt:Place+schema:TouristAttraction",
+    "places": 10
+   },
+   {
+    "source": "tourapi",
+    "category": "event",
+    "types": "kogdt:Place+schema:Place",
+    "places": 4
+   },
+   {
+    "source": "tourapi",
+    "category": "food",
+    "types": "kogdt:Place+schema:FoodEstablishment",
+    "places": 125
+   },
+   {
+    "source": "tourapi",
+    "category": "leisure_sports",
+    "types": "kogdt:Place+schema:TouristAttraction",
+    "places": 12
+   },
+   {
+    "source": "tourapi",
+    "category": "shopping",
+    "types": "kogdt:Place+schema:Store",
+    "places": 56
+   },
+   {
+    "source": "tourapi",
+    "category": "tourist_attraction",
+    "types": "kogdt:Place+schema:TouristAttraction",
+    "places": 93
+   },
+   {
+    "source": "tourapi",
+    "category": "travel_course",
+    "types": "kogdt:Place+schema:Place",
+    "places": 1
+   }
+  ],
+  "workbook_vs_graph": {
+   "sheet '신규정의(kogdt)': counts that differ from the graph": [
+    {
+     "term": "kogdt:Place",
+     "workbook_column": "JSON-LD 노드 수",
+     "workbook": 6481,
+     "graph_instances": 6610
+    },
+    {
+     "term": "kogdt:SourceRecord",
+     "workbook_column": "JSON-LD 노드 수",
+     "workbook": 6667,
+     "graph_instances": 6796
+    },
+    {
+     "term": "kogdt:AdminArea",
+     "workbook_column": "JSON-LD 노드 수",
+     "workbook": 78,
+     "graph_instances": 141
+    },
+    {
+     "term": "kogdt:anchorSourceRecord",
+     "workbook_column": "JSON-LD 값 수",
+     "workbook": 6481,
+     "graph_triples": 6610
+    },
+    {
+     "term": "kogdt:hasSourceRecord",
+     "workbook_column": "JSON-LD 값 수",
+     "workbook": 6667,
+     "graph_triples": 6796
+    },
+    {
+     "term": "kogdt:category",
+     "workbook_column": "JSON-LD 값 수",
+     "workbook": 6481,
+     "graph_triples": 6610
+    },
+    {
+     "term": "kogdt:crsStatus",
+     "workbook_column": "JSON-LD 값 수",
+     "workbook": 14971,
+     "graph_triples": 15100
+    },
+    {
+     "term": "kogdt:sourceId",
+     "workbook_column": "JSON-LD 값 수",
+     "workbook": 6667,
+     "graph_triples": 6796
+    },
+    {
+     "term": "kogdt:adminLevel",
+     "workbook_column": "JSON-LD 값 수",
+     "workbook": 78,
+     "graph_triples": 141
+    },
+    {
+     "term": "kogdt:LegalDong",
+     "workbook_column": "JSON-LD 노드 수",
+     "workbook": 0,
+     "graph_instances": 139
+    },
+    {
+     "term": "kogdt:licenseDate",
+     "workbook_column": "JSON-LD 값 수",
+     "workbook": 0,
+     "graph_triples": 5975
+    }
+   ],
+   "sheet '클래스 매핑' part A vs graph": [
+    {
+     "category": "tourist_attraction",
+     "workbook_places": 93,
+     "graph_places": 93,
+     "workbook_proposed_class": "TouristAttraction",
+     "graph_types": [
+      "TouristAttraction"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "cultural_facility",
+     "workbook_places": 10,
+     "graph_places": 10,
+     "workbook_proposed_class": "TouristAttraction",
+     "graph_types": [
+      "TouristAttraction"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "event",
+     "workbook_places": 4,
+     "graph_places": 4,
+     "workbook_proposed_class": "Event",
+     "graph_types": [
+      "Place"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": true
+    },
+    {
+     "category": "travel_course",
+     "workbook_places": 1,
+     "graph_places": 1,
+     "workbook_proposed_class": "TouristTrip",
+     "graph_types": [
+      "Place"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": true
+    },
+    {
+     "category": "leisure_sports",
+     "workbook_places": 12,
+     "graph_places": 12,
+     "workbook_proposed_class": "TouristAttraction",
+     "graph_types": [
+      "TouristAttraction"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "accommodation",
+     "workbook_places": 29,
+     "graph_places": 29,
+     "workbook_proposed_class": "LodgingBusiness",
+     "graph_types": [
+      "LodgingBusiness"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "shopping",
+     "workbook_places": 56,
+     "graph_places": 56,
+     "workbook_proposed_class": "Store",
+     "graph_types": [
+      "Store"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "food",
+     "workbook_places": 4656,
+     "graph_places": 4764,
+     "workbook_proposed_class": "FoodEstablishment",
+     "graph_types": [
+      "FoodEstablishment"
+     ],
+     "count_differs": true,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "cafe_or_snack",
+     "workbook_places": 1358,
+     "graph_places": 1358,
+     "workbook_proposed_class": "FoodEstablishment",
+     "graph_types": [
+      "FoodEstablishment"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "bakery",
+     "workbook_places": 86,
+     "graph_places": 86,
+     "workbook_proposed_class": "Bakery",
+     "graph_types": [
+      "Bakery"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "parking_off_street",
+     "workbook_places": 135,
+     "graph_places": 135,
+     "workbook_proposed_class": "ParkingFacility",
+     "graph_types": [
+      "ParkingFacility"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    },
+    {
+     "category": "parking_on_street",
+     "workbook_places": 41,
+     "graph_places": 41,
+     "workbook_proposed_class": "ParkingFacility",
+     "graph_types": [
+      "ParkingFacility"
+     ],
+     "count_differs": false,
+     "proposed_class_not_on_place_nodes": false
+    }
+   ],
+   "sheet '클래스 매핑': graph categories missing from the sheet": [
+    "rest_or_bakery"
+   ],
+   "sheet '매핑어휘표': rows whose status disagrees with the graph": [
+    {
+     "row": 47,
+     "dataset": "Foodservice",
+     "column": "PRMS_DT",
+     "term": "kogdt:licenseDate",
+     "workbook_says": "column '그래프 반영' = 반영됨 but 비고 says '그래프에는 아직 없음'",
+     "graph": "present"
+    }
+   ],
+   "row 76 says admin nodes are created only for codes used by places": {
+    "admin_nodes_in_graph": 141,
+    "referenced_by_a_place": 78
+   },
+   "row 9 / 신규정의: every TourAPI place has inAdminArea?": {
+    "tourapi_places": 330,
+    "with_inAdminArea": 329
+   },
+   "row 5 (TourAPI address) and rows 45/60 say R09 whitespace clean-up; graph strings": "identical to raw in every case (no whitespace normalisation was needed or applied); see raw_quirks_kept_verbatim",
+   "row 8/46/61 say \"소수 6자리 반올림\"": "graph follows binary float round(); see rounding_notes for ties rounded down"
+  },
+  "predicate_counts": {
+   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": 56563,
+   "http://www.w3.org/ns/prov#wasDerivedFrom": 44956,
+   "http://purl.org/dc/terms/identifier": 22113,
+   "https://schema.org/name": 20399,
+   "https://knowledgemap.kr/kogdt/def/crsStatus": 15100,
+   "https://knowledgemap.kr/kogdt/def/conditionStatus": 14578,
+   "https://knowledgemap.kr/kogdt/def/conditionType": 14578,
+   "https://knowledgemap.kr/kogdt/def/conflict": 14578,
+   "https://knowledgemap.kr/kogdt/def/hasCondition": 14578,
+   "https://knowledgemap.kr/kogdt/def/observationCount": 14578,
+   "https://knowledgemap.kr/kogdt/def/observationId": 14578,
+   "https://knowledgemap.kr/kogdt/def/reasonCode": 14578,
+   "https://knowledgemap.kr/kogdt/def/resolutionRule": 14578,
+   "https://knowledgemap.kr/kogdt/def/distanceM": 8546,
+   "https://knowledgemap.kr/kogdt/def/relationKind": 8546,
+   "http://www.w3.org/ns/prov#wasGeneratedBy": 8499,
+   "https://knowledgemap.kr/kogdt/def/evidence": 8499,
+   "https://knowledgemap.kr/kogdt/def/radiusM": 8499,
+   "https://knowledgemap.kr/kogdt/def/rank": 8499,
+   "https://knowledgemap.kr/kogdt/def/relationObject": 8499,
+   "https://knowledgemap.kr/kogdt/def/relationStatus": 8499,
+   "https://knowledgemap.kr/kogdt/def/relationSubject": 8499,
+   "https://knowledgemap.kr/kogdt/def/relationType": 8499,
+   "http://purl.org/dc/terms/isPartOf": 6796,
+   "https://knowledgemap.kr/kogdt/def/hasSourceRecord": 6796,
+   "https://knowledgemap.kr/kogdt/def/sourceId": 6796,
+   "https://knowledgemap.kr/kogdt/def/cleanRowId": 6667,
+   "https://knowledgemap.kr/kogdt/def/cleanRowSha1": 6667,
+   "https://knowledgemap.kr/kogdt/def/lifecycle": 6667,
+   "https://knowledgemap.kr/kogdt/def/sourceNaturalId": 6667,
+   "https://knowledgemap.kr/kogdt/def/anchorSourceRecord": 6610,
+   "https://knowledgemap.kr/kogdt/def/category": 6610,
+   "https://schema.org/address": 6610,
+   "https://schema.org/latitude": 6601,
+   "https://schema.org/longitude": 6601,
+   "https://knowledgemap.kr/kogdt/def/placeStatus": 6481,
+   "https://knowledgemap.kr/kogdt/def/inAdminArea": 6480,
+   "https://schema.org/value": 6329,
+   "https://knowledgemap.kr/kogdt/def/licenseDate": 5975,
+   "https://schema.org/identifier": 5975,
+   "https://schema.org/propertyID": 5975,
+   "http://purl.org/dc/terms/created": 543,
+   "http://purl.org/dc/terms/modified": 403,
+   "https://schema.org/postalCode": 329,
+   "https://schema.org/amenityFeature": 178,
+   "https://schema.org/additionalProperty": 176,
+   "https://schema.org/isAccessibleForFree": 176,
+   "https://knowledgemap.kr/kogdt/def/adminLevel": 141,
+   "https://schema.org/containedInPlace": 140,
+   "http://www.w3.org/2004/02/skos/core#notation": 85,
+   "https://knowledgemap.kr/kogdt/def/ambiguous": 47,
+   "https://knowledgemap.kr/kogdt/def/candidateLeft": 47,
+   "https://knowledgemap.kr/kogdt/def/candidateRight": 47,
+   "https://knowledgemap.kr/kogdt/def/confidenceGrade": 47,
+   "https://knowledgemap.kr/kogdt/def/decisionSource": 47,
+   "https://knowledgemap.kr/kogdt/def/identityDecision": 47,
+   "https://knowledgemap.kr/kogdt/def/matchBasis": 47,
+   "https://knowledgemap.kr/kogdt/def/nameSimilarity": 47,
+   "https://knowledgemap.kr/kogdt/def/reviewState": 47,
+   "http://www.w3.org/2004/02/skos/core#prefLabel": 15,
+   "http://www.w3.org/2004/02/skos/core#broader": 14,
+   "http://www.w3.org/2000/01/rdf-schema#subClassOf": 7,
+   "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": 7,
+   "https://schema.org/publisher": 7,
+   "https://schema.org/url": 5,
+   "https://knowledgemap.kr/kogdt/def/qualifier": 4,
+   "https://schema.org/location": 4,
+   "https://schema.org/telephone": 4,
+   "https://schema.org/description": 2,
+   "http://purl.org/dc/terms/spatial": 1,
+   "http://vocab.datahub.kr/def/administrative-division/isCityOf": 1,
+   "http://www.w3.org/2004/02/skos/core#hiddenLabel": 1,
+   "http://www.w3.org/ns/prov#used": 1,
+   "https://knowledgemap.kr/kogdt/def/distanceMethod": 1
+  }
+ }
+}

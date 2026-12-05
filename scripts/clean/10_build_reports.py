@@ -246,6 +246,10 @@ def build_rules(F: Facts) -> str:
         ["R04d", "TourAPI·Accessibility `area_code`(37)·`sigungu_code`(2)", "TourAPI 자체 지역코드",
          "`tourapi_area_code`·`tourapi_sigungu_code`로 따로 보존(법정동코드로 쓰지 않음)",
          F.rows("TourAPI") + F.rows("Accessibility")],
+        ["R04f", "TourAPI·Accessibility·PetTour / `lDongRegnCd`·`lDongSignguCd` → `area_code`, `k1_*`",
+         "주소로 시군구를 못 찾음(시도 표기 오기 등) + 원천 항목에 법정동 시도·시군구 코드가 있고 코드표의 시군구와 일치",
+         "시군구 수준 코드만 기록 `k1_evidence=source_ldong_code`. 주소 판정 상태(`UNMATCHED` 등)는 그대로, 동·리 코드는 비움",
+         sum(F.n(ds, "K1", "sigungu_from_source_ldong_code") for ds in ("TourAPI", "Accessibility", "PetTour"))],
         ["R04e", "`scripts/clean/utils.py` 군산 시군구 상수", "구 전라북도 코드 `4513000000` 사용",
          "`5213000000`으로 정정. 시군구 수준 코드이며 장소별 상세 코드가 아님", "정제 셀 0건 잔존"],
         ["R05", "전체 / `name` → `name_norm` 외 5개", "N1 공백, N2 NFC, N3 괄호, N4 법인격, N5 지점·부속, N6 비교키",
@@ -338,6 +342,7 @@ def build_rules(F: Facts) -> str:
 
 - `area_code` = 확인된 가장 상세한 수준의 10자리 코드. `k1_code_level`로 수준을 반드시 함께 본다.
 - `k1_beopjeong_code` = `EXACT`일 때만 채운다.
+- 주소로 시군구를 못 찾은 TourAPI 계열 행은 원천 항목의 법정동 시도·시군구 코드로 시군구 수준만 기록한다(R04f, `k1_evidence=source_ldong_code`). 상태는 주소 판정 그대로 둔다.
 - `EXACT`는 공식 주소 API로 검증한 값이 아니다. 주소 문자열에 적힌 법정동명을 코드표에 대조한 결과다.
 - 도로명만으로는 상세 법정동을 정하지 않는다(한 도로가 여러 법정동에 걸칠 수 있음).
 

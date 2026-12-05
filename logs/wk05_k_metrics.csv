@@ -1,10 +1,10 @@
 ﻿dataset,key,metric,numerator,denominator,rate_pct,note
-TourAPI,K1,verified_code_any_level,329,330,99.7,코드표에 존재하는 10자리 코드 보유(수준 무관)
+TourAPI,K1,verified_code_any_level,330,330,100.0,코드표에 존재하는 10자리 코드 보유(수준 무관)
 TourAPI,K1,detail_beopjeongdong_identified,183,330,55.5,동/리 수준 확정(EXACT)
 TourAPI,K1,level_ri,22,330,6.7,
 TourAPI,K1,level_dong,161,330,48.8,
 TourAPI,K1,level_eupmyeon,59,330,17.9,
-TourAPI,K1,level_sigungu,87,330,26.4,
+TourAPI,K1,level_sigungu,88,330,26.7,
 TourAPI,K1,level_sido,0,330,0.0,
 TourAPI,K1,status_EXACT,183,330,55.5,
 TourAPI,K1,status_PARTIAL,146,330,44.2,
@@ -12,7 +12,8 @@ TourAPI,K1,status_AMBIGUOUS,0,330,0.0,
 TourAPI,K1,status_UNMATCHED,1,330,0.3,
 TourAPI,K1,status_MISSING,0,330,0.0,
 TourAPI,K1,source_sigungu_code_agree,328,328,100.0,TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정
-TourAPI,K1,address_in_gunsan,329,330,99.7,주소의 시군구가 군산시(5213000000)
+TourAPI,K1,sigungu_from_source_ldong_code,1,330,0.3,R04f: 주소로 시군구를 못 찾아 원천 법정동 시군구 코드로 시군구만 기록(상태는 주소 판정 그대로)
+TourAPI,K1,address_in_gunsan,330,330,100.0,"시군구 코드가 군산시(5213000000). 주소로 판정, 주소로 못 찾은 TourAPI 계열은 원천 법정동 코드(R04f)"
 TourAPI,K2,coord_present,330,330,100.0,
 TourAPI,K2,coord_valid_range,330,330,100.0,"위도 33~39, 경도 124~132"
 TourAPI,K2,crs_declared_verified,330,330,100.0,원천 명세의 WGS84 선언 확인
@@ -54,7 +55,8 @@ Accessibility,K1,status_AMBIGUOUS,0,72,0.0,
 Accessibility,K1,status_UNMATCHED,0,72,0.0,
 Accessibility,K1,status_MISSING,0,72,0.0,
 Accessibility,K1,source_sigungu_code_agree,72,72,100.0,TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정
-Accessibility,K1,address_in_gunsan,72,72,100.0,주소의 시군구가 군산시(5213000000)
+Accessibility,K1,sigungu_from_source_ldong_code,0,72,0.0,R04f: 주소로 시군구를 못 찾아 원천 법정동 시군구 코드로 시군구만 기록(상태는 주소 판정 그대로)
+Accessibility,K1,address_in_gunsan,72,72,100.0,"시군구 코드가 군산시(5213000000). 주소로 판정, 주소로 못 찾은 TourAPI 계열은 원천 법정동 코드(R04f)"
 Accessibility,K2,coord_present,72,72,100.0,
 Accessibility,K2,coord_valid_range,72,72,100.0,"위도 33~39, 경도 124~132"
 Accessibility,K2,crs_declared_verified,72,72,100.0,원천 명세의 WGS84 선언 확인
@@ -95,7 +97,7 @@ Foodservice,K1,status_PARTIAL,5975,5975,100.0,
 Foodservice,K1,status_AMBIGUOUS,0,5975,0.0,
 Foodservice,K1,status_UNMATCHED,0,5975,0.0,
 Foodservice,K1,status_MISSING,0,5975,0.0,
-Foodservice,K1,address_in_gunsan,5975,5975,100.0,주소의 시군구가 군산시(5213000000)
+Foodservice,K1,address_in_gunsan,5975,5975,100.0,"시군구 코드가 군산시(5213000000). 주소로 판정, 주소로 못 찾은 TourAPI 계열은 원천 법정동 코드(R04f)"
 Foodservice,K2,coord_present,5967,5975,99.9,
 Foodservice,K2,coord_valid_range,5967,5975,99.9,"위도 33~39, 경도 124~132"
 Foodservice,K2,crs_declared_verified,0,5975,0.0,원천 명세의 WGS84 선언 확인
@@ -140,7 +142,8 @@ PetTour,K1,status_AMBIGUOUS,0,114,0.0,
 PetTour,K1,status_UNMATCHED,0,114,0.0,
 PetTour,K1,status_MISSING,0,114,0.0,
 PetTour,K1,source_sigungu_code_agree,114,114,100.0,TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정
-PetTour,K1,address_in_gunsan,114,114,100.0,주소의 시군구가 군산시(5213000000)
+PetTour,K1,sigungu_from_source_ldong_code,0,114,0.0,R04f: 주소로 시군구를 못 찾아 원천 법정동 시군구 코드로 시군구만 기록(상태는 주소 판정 그대로)
+PetTour,K1,address_in_gunsan,114,114,100.0,"시군구 코드가 군산시(5213000000). 주소로 판정, 주소로 못 찾은 TourAPI 계열은 원천 법정동 코드(R04f)"
 PetTour,K2,coord_present,114,114,100.0,
 PetTour,K2,coord_valid_range,114,114,100.0,"위도 33~39, 경도 124~132"
 PetTour,K2,crs_declared_verified,114,114,100.0,원천 명세의 WGS84 선언 확인
@@ -177,7 +180,7 @@ Parking,K1,status_PARTIAL,10,176,5.7,
 Parking,K1,status_AMBIGUOUS,0,176,0.0,
 Parking,K1,status_UNMATCHED,0,176,0.0,
 Parking,K1,status_MISSING,0,176,0.0,
-Parking,K1,address_in_gunsan,176,176,100.0,주소의 시군구가 군산시(5213000000)
+Parking,K1,address_in_gunsan,176,176,100.0,"시군구 코드가 군산시(5213000000). 주소로 판정, 주소로 못 찾은 TourAPI 계열은 원천 법정동 코드(R04f)"
 Parking,K2,coord_present,175,176,99.4,
 Parking,K2,coord_valid_range,175,176,99.4,"위도 33~39, 경도 124~132"
 Parking,K2,crs_declared_verified,0,176,0.0,원천 명세의 WGS84 선언 확인
@@ -219,4 +222,5 @@ TouristSpotsAll(검증용·장소 미포함),K1,status_AMBIGUOUS,0,500,0.0,
 TouristSpotsAll(검증용·장소 미포함),K1,status_UNMATCHED,1,500,0.2,
 TouristSpotsAll(검증용·장소 미포함),K1,status_MISSING,16,500,3.2,
 TouristSpotsAll(검증용·장소 미포함),K1,source_sigungu_code_agree,478,480,99.6,TourAPI 원천 법정동 시군구 코드 vs 주소 기반 판정
+TouristSpotsAll(검증용·장소 미포함),K1,sigungu_from_source_ldong_code,0,500,0.0,R04f: 주소로 시군구를 못 찾아 원천 법정동 시군구 코드로 시군구만 기록(상태는 주소 판정 그대로)
 Foodservice,K2,empirical_name_exact_pairs_within_30m,39,40,97.5,TourAPI(WGS84)와 이름이 같은 후보 쌍의 좌표 거리; CRS 공식 확인은 아님

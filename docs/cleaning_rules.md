@@ -1,7 +1,7 @@
 # JDT 데이터 정제 규칙서 (P4)
 
 **프로젝트**: JDT (군산시 당일여행 추천 시스템)
-**파이프라인 버전**: 2.0.0 · **실행 시각**: 2026-11-04T11:25:23
+**파이프라인 버전**: 2.0.0 · **실행 시각**: 2026-12-05T16:04:30
 **실행**: `py -I -X utf8 scripts/clean/run_all.py` → `py -I -X utf8 scripts/clean/09_validate.py`
 
 > 이 문서는 `scripts/clean/10_build_reports.py`가 `logs/wk05_*.csv`에서 생성한다. 영향 건수는 모두 실제 실행 결과다.
@@ -25,6 +25,7 @@
 | R04b | 전체 / `addr` → `area_code`, `k1_*` | 도로명만 있거나 읍·면·시군구까지만 있음 | 확인된 상위 수준 코드만 기록 `PARTIAL`; 상세 코드(`k1_beopjeong_code`)는 비움 | 6230 |
 | R04c | 전체 / `addr` | 상세 후보 복수 / 코드표에 없는 법정동명 / 주소 결측 | `AMBIGUOUS` / `UNMATCHED` / `MISSING`; `logs/wk05_areacode_fail.csv`에 기록 | 0 / 1 / 0 |
 | R04d | TourAPI·Accessibility `area_code`(37)·`sigungu_code`(2) | TourAPI 자체 지역코드 | `tourapi_area_code`·`tourapi_sigungu_code`로 따로 보존(법정동코드로 쓰지 않음) | 402 |
+| R04f | TourAPI·Accessibility·PetTour / `lDongRegnCd`·`lDongSignguCd` → `area_code`, `k1_*` | 주소로 시군구를 못 찾음(시도 표기 오기 등) + 원천 항목에 법정동 시도·시군구 코드가 있고 코드표의 시군구와 일치 | 시군구 수준 코드만 기록 `k1_evidence=source_ldong_code`. 주소 판정 상태(`UNMATCHED` 등)는 그대로, 동·리 코드는 비움 | 1 |
 | R04e | `scripts/clean/utils.py` 군산 시군구 상수 | 구 전라북도 코드 `4513000000` 사용 | `5213000000`으로 정정. 시군구 수준 코드이며 장소별 상세 코드가 아님 | 정제 셀 0건 잔존 |
 | R05 | 전체 / `name` → `name_norm` 외 5개 | N1 공백, N2 NFC, N3 괄호, N4 법인격, N5 지점·부속, N6 비교키 | 원본 `name`은 그대로 두고 별도 컬럼 생성 | 전체 6,667 (N3 409, N4 32, N5 78) |
 | R06 | Foodservice `BSN_LCNS_LEDG_NO` | 같은 PK가 여러 행 | 마지막 행 유지, 이전 행은 `foodservice_excluded.csv` | 0 |
@@ -53,6 +54,7 @@
 
 - `area_code` = 확인된 가장 상세한 수준의 10자리 코드. `k1_code_level`로 수준을 반드시 함께 본다.
 - `k1_beopjeong_code` = `EXACT`일 때만 채운다.
+- 주소로 시군구를 못 찾은 TourAPI 계열 행은 원천 항목의 법정동 시도·시군구 코드로 시군구 수준만 기록한다(R04f, `k1_evidence=source_ldong_code`). 상태는 주소 판정 그대로 둔다.
 - `EXACT`는 공식 주소 API로 검증한 값이 아니다. 주소 문자열에 적힌 법정동명을 코드표에 대조한 결과다.
 - 도로명만으로는 상세 법정동을 정하지 않는다(한 도로가 여러 법정동에 걸칠 수 있음).
 
@@ -78,10 +80,10 @@
 | `data/review/place_match_k1_recheck.csv` | 기존 연결 후보 + K1·거리 신뢰 수준(상태 불변) | 192 |
 | `data/mapped/parking_nearby_candidates.csv` | 장소별 반경 300m 주차장 후보(전부 CANDIDATE) | 8,499 |
 | `logs/wk05_clean_log.csv` | 단계별 건수 로그 | 9 |
-| `logs/wk05_k_metrics.csv` | K1~K5·N 지표(이 문서 수치의 출처) | 221 |
+| `logs/wk05_k_metrics.csv` | K1~K5·N 지표(이 문서 수치의 출처) | 225 |
 | `logs/wk05_areacode_fail.csv` | 상세 법정동을 얻지 못한 레코드 | 로그 참조 |
 | `logs/wk05_input_sha256.csv` | 입력 파일 실행 전후 해시 | 18 |
-| `logs/wk05_validation.csv` | 검증 결과 | 25 |
+| `logs/wk05_validation.csv` | 검증 결과 | 26 |
 
 ## 외부 근거가 없어 확정하지 못한 항목
 

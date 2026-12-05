@@ -1,0 +1,43 @@
+{
+ "generated": "2026-12-05T02:22:28+09:00",
+ "totals": {
+  "PASS": 5
+ },
+ "checks": [
+  {
+   "id": "X-PARSE-01",
+   "title": "직접 작성 판독기의 트리플 집합 = rdflib 해석 결과",
+   "status": "PASS",
+   "measured": "직접 480,810 · rdflib 480,810 · 직접에만 0 · rdflib에만 0 · 20초",
+   "expected": "차이 0"
+  },
+  {
+   "id": "X-PARSE-02",
+   "title": "JSON-LD의 주어 집합 = Turtle의 주어 집합(rdflib 없이)",
+   "status": "PASS",
+   "measured": "JSON-LD 49,769 · Turtle 49,769 · 한쪽에만 0",
+   "expected": "차이 0"
+  },
+  {
+   "id": "X-PARSE-03",
+   "title": "JSON-LD의 진술 수 = Turtle의 트리플 수(rdflib 없이)",
+   "status": "PASS",
+   "measured": "JSON-LD 480,810 · Turtle 480,810",
+   "expected": "같음"
+  },
+  {
+   "id": "X-MUT-01",
+   "title": "주입한 결함 10종을 전수 대조가 모두 잡음",
+   "status": "PASS",
+   "measured": "10/10",
+   "expected": "10/10"
+  },
+  {
+   "id": "X-SHACL-01",
+   "title": "분리 형상 음성 시험(정상 2종만 적합, 틀린 9종은 위반)",
+   "status": "PASS",
+   "measured": "정상(행사 → 같은 레코드의 장소): 적합 · 정상(여행코스 → 같은 레코드의 장소): 적합 · 행사에 위치가 없음: 위반 1 · 행사 위치가 문자열: 위반 3 · 행사 위치가 다른 레코드의 장소: 위반 1 · 행사에 시작일: 위반 1 · 장소 노드에 행사 유형: 위반 4 · 장소 노드에 여행코스 유형: 위반 4 · 여행코스에 경유지: 위반 1 · 여행코스의 공간 참조가 다른 레코드의 장소: 위반 1 · 여행코스에 공간 참조가 없음: 위반 1",
+   "expected": "정상 2 적합 · 9 위반"
+  }
+ ]
+}

@@ -134,11 +134,23 @@ def run(pg):
     pg.wait_for_selector('[data-exc="claim"]')
     ms = round((time.perf_counter() - t0) * 1000)
     top = pg.locator("[data-exc]").first
-    rec("T5", "D-2 첫 예외 = ‘기재 ≠ 실제’ 19행(영향 순 1위)", top.get_attribute("data-exc") == "claim" and "19" in top.inner_text(), clicks=2, ms=ms)
+    # 2026-12-04 수정 후: 어휘표 O열을 고쳐 ‘기재 ≠ 실제’는 0행이다. 0도 ‘검사했고 0’으로 화면에 남아 있어야 한다.
+    claim = pg.locator('[data-exc="claim"]')
+    claim_n = claim.locator("td").nth(1).inner_text().strip()
+    rec("T5", "D-2 ‘기재 ≠ 실제’ = 0행으로 표시(수정 전 19행)", claim_n == "0", f"표시 {claim_n}")
     rec("T5", "첫 예외가 스크롤 없이 보임", in_view(top))
     rec("T5", "조작 2회 · 자동화 소요 < 10초", ms < 10000, f"{ms} ms(자동화 기준 — 사람 시간 아님)", clicks=2, ms=ms)
+    top_n = int(top.locator("td").nth(1).inner_text().strip().replace(",", ""))
     n_rows = pg.locator("table.mrows tbody tr[data-row]").count()
-    rec("T5", "예외 행 표 = 19행", n_rows == 19, f"{n_rows}행")
+    rec("T5", "예외 행 표 행 수 = 첫 예외의 행 수", n_rows == top_n and n_rows > 0, f"{n_rows}행 / 예외 {top_n}행")
+    body = pg.locator("#main").inner_text() if pg.locator("#main").count() else pg.locator("body").inner_text()
+    rec("T5", "‘설계 어휘 없음(조건 판정으로만)’ 2행과 ‘재감사에서 대조·일치’가 축에 보임", "조건 판정으로만" in body and "재감사에서 대조" in body)
+    claim.click()
+    pg.wait_for_selector("table.mrows")
+    rec("T5", "‘기재 ≠ 실제’를 눌러도 빈 표가 아니라 ‘검사는 했고 0건’ 안내", "검사는 했고 0건" in pg.locator("table.mrows").inner_text(), clicks=3)
+    shot(pg, "05b_D2_claim_zero")
+    top.click()
+    pg.wait_for_selector("table.mrows tbody tr[data-row]")
     shot(pg, "05_D2_default")
     pg.locator("table.mrows tbody tr[data-row]").first.click()
     pg.wait_for_selector("#drawer:not([hidden])")
@@ -150,12 +162,30 @@ def run(pg):
     # ── 과업 6: 전체·표본·중간발표 범위를 섞지 않음 ──
     print("과업 6 — 범위 혼동 방지")
     forbidden = [r"438,?477", r"6,?481", r"6,?667", r"(?<![\d,.])735(?![\d,.])"]
+    # D2 예외표의 '영향' 칸은 현행 그래프에서 센 트리플 수의 합이라 옛 수치와 우연히 같을 수 있다(4차: 행정구역 연결이 6,481이 되며
+    # '부분 검증' 영향이 6,481). 그 칸만 금지 수치 검사에서 빼는 대신, 칸마다 값 = 화면 CSV 행별 트리플 수(verify_redesign_data.py가
+    # Turtle로 독립 재계산)의 플래그별 합인지 따로 확인한다. 다른 모든 본문은 그대로 검사한다.
+    d2_impact: dict[str, int] = {}
+    import csv as _csv
+    with open(OUTDIR / "data/derived/sceneD2_mapping_rows.csv", encoding="utf-8-sig", newline="") as f:
+        for r in _csv.DictReader(f):
+            for flag in filter(None, r["flags"].split(";")):
+                d2_impact[flag] = d2_impact.get(flag, 0) + int(r["triples"] or 0)
     for sc, h in [("A", "#s=A"), ("B", "#s=B"), ("C", "#s=C"), ("D1", "#s=D&d=d1"), ("D2", "#s=D&d=d2"), ("P1", "#s=P")]:
         open_(pg, h)
         vt = visible_text(pg)
+        if sc == "D2":
+            cells = pg.evaluate("""() => [...document.querySelectorAll('#main tr[data-exc]')].map(tr => [tr.dataset.exc,
+                (tr.querySelector('td:nth-of-type(3) > span') || {}).textContent || null])""")
+            wrong = [(k, v, d2_impact.get(k, 0)) for k, v in cells if v is None or v.replace(",", "") != str(d2_impact.get(k, 0))]
+            rec("T6", "D2: 예외표 '영향' 칸 = 화면 CSV 행별 트리플 수의 합(현행 그래프)", bool(cells) and not wrong,
+                f"다름 {wrong}" if wrong else f"{len(cells)}칸 일치")
+            vt = pg.evaluate("""() => { const sp = [...document.querySelectorAll('#main tr[data-exc] td:nth-of-type(3) > span')];
+                const old = sp.map(s => s.textContent); sp.forEach(s => { s.textContent = ''; });
+                const t = document.querySelector('#main').innerText; sp.forEach((s, i) => { s.textContent = old[i]; }); return t; }""")
         hit = [f for f in forbidden if re.search(f, vt)]
         rec("T6", f"{sc}: 보이는 본문에 표본·중간발표 수치 없음", not hit, f"발견 {hit}" if hit else "")
-        rec("T6", f"{sc}: 범위 꼬리표 ‘현행 전체 그래프 · 2026-12-01’", "현행 전체 그래프" in pg.locator(".head .basis").inner_text())
+        rec("T6", f"{sc}: 범위 꼬리표 ‘현행 전체 그래프 · 재생성 시점’(옛 기준일 2026-12-01 아님)", (lambda t: "현행 전체 그래프" in t and "재생성" in t and "2026-12-01" not in t)(pg.locator(".head .basis .scope").inner_text()))
     pg.locator("#scope-chip").click()
     dlg = pg.locator("#scope-dlg")
     dtxt = dlg.inner_text()

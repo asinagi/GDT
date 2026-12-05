@@ -1,0 +1,75 @@
+{
+ "script": "scripts/audit_inventory.py",
+ "command": "py -3.12 -X utf8 reports/reaudit/scripts/audit_inventory.py",
+ "ran_at": "2026-12-05T02:09:34+0900",
+ "seconds": 39.8,
+ "environment": {
+  "python": "3.12.1",
+  "platform": "Windows 11",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5"
+ },
+ "checks": [
+  {
+   "id": "INV-01",
+   "title": "인벤토리 대상 파일 존재",
+   "status": "PASS",
+   "denominator": "74",
+   "measured": "74 있음 · 0 NOT FOUND",
+   "expected": "",
+   "evidence": "evidence/file_manifest.csv",
+   "note": ""
+  },
+  {
+   "id": "INV-02",
+   "title": "루트 사본 parking_gunsan_normalized.csv = data/normalized/parking_gunsan_normalized.csv",
+   "status": "PASS",
+   "denominator": "1",
+   "measured": "같은 바이트",
+   "expected": "",
+   "evidence": "evidence/file_manifest.csv",
+   "note": ""
+  },
+  {
+   "id": "INV-02",
+   "title": "루트 사본 국토교통부_전국 법정동_20260630.csv = data/raw/beopjeongdong/국토교통부_전국 법정동_20260630.csv",
+   "status": "PASS",
+   "denominator": "1",
+   "measured": "같은 바이트",
+   "expected": "",
+   "evidence": "evidence/file_manifest.csv",
+   "note": ""
+  },
+  {
+   "id": "INV-03",
+   "title": "생성 manifest의 입력·출력 해시 = 현재 파일",
+   "status": "PASS",
+   "denominator": "32",
+   "measured": "32/32 일치",
+   "expected": "32/32",
+   "evidence": "evidence/generator_manifest_hash_check.csv",
+   "note": ""
+  },
+  {
+   "id": "INV-04",
+   "title": "생성 manifest 트리플 수",
+   "status": "INFO",
+   "denominator": "",
+   "measured": "480810",
+   "expected": "",
+   "evidence": "data/jsonld/manifest.json",
+   "note": ""
+  },
+  {
+   "id": "INV-05",
+   "title": "감사 시점 저장소 HEAD",
+   "status": "INFO",
+   "denominator": "",
+   "measured": "4290341",
+   "expected": "",
+   "evidence": "",
+   "note": "감사는 작업 사본을 읽는다(미추적 파일 포함 여부는 file_manifest git_state)"
+  }
+ ],
+ "head": "4290341"
+}

@@ -1,0 +1,77 @@
+{
+ "generated": "2026-12-05T00:01:07+09:00",
+ "runs": [
+  {
+   "run": 1,
+   "returncode": 0,
+   "seconds": 3.3,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 2,
+   "returncode": 0,
+   "seconds": 3.1,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 3,
+   "returncode": 0,
+   "seconds": 2.9,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 4,
+   "returncode": 0,
+   "seconds": 3.4,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 5,
+   "returncode": 0,
+   "seconds": 3.0,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 6,
+   "returncode": 0,
+   "seconds": 3.0,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 7,
+   "returncode": 0,
+   "seconds": 2.7,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 8,
+   "returncode": 0,
+   "seconds": 3.0,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 9,
+   "returncode": 0,
+   "seconds": 2.8,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  },
+  {
+   "run": 10,
+   "returncode": 0,
+   "seconds": 2.9,
+   "tests": "49 passed (49)",
+   "output_chars": 172
+  }
+ ],
+ "failed": 0,
+ "status": "PASS"
+}

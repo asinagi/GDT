@@ -1,0 +1,4 @@
+﻿view,places,components_with_places,isolated_places,components_with_2plus_places,largest_component_places,size_distribution,dataset_mix_of_multi
+허브 포함(모든 IRI 연결),6610,1,0,1,6610,6610곳×1,barrierfree+foodservice+parking+tourapi 1
+허브 제외(행정구역·개념·데이터셋·산출물 노드 제외),6610,2558,2510,48,3159,1곳×2510; 2곳×12; 3곳×4; 4곳×3; 7곳×4; 8곳×2; 9곳×2; 10곳×1; 12곳×1; 13곳×1; 15곳×1; 16곳×1 …,foodservice+parking 21; foodservice+parking+tourapi 16; foodservice+tourapi 11
+개체 연결만(원천 연결·후보·공간 관계),6610,2558,2510,48,3159,1곳×2510; 2곳×12; 3곳×4; 4곳×3; 7곳×4; 8곳×2; 9곳×2; 10곳×1; 12곳×1; 13곳×1; 15곳×1; 16곳×1 …,foodservice+parking 21; foodservice+parking+tourapi 16; foodservice+tourapi 11

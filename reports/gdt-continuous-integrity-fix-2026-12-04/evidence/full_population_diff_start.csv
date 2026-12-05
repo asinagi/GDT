@@ -1,0 +1,29 @@
+﻿kind,rule,subject,predicate,object,datatype_or_lang
+UNEXPECTED(그래프에만),,concept/adminLevel/dong,rdf:type,http://www.w3.org/2004/02/skos/core#Concept,IRI
+UNEXPECTED(그래프에만),,concept/adminLevel/dong,skos:notation,dong,문자열
+UNEXPECTED(그래프에만),,concept/adminLevel/eupmyeon,rdf:type,http://www.w3.org/2004/02/skos/core#Concept,IRI
+UNEXPECTED(그래프에만),,concept/adminLevel/eupmyeon,skos:notation,eupmyeon,문자열
+MISSING(기대에만),ONT,kogdt:anchorSourceRecord,rdfs:subPropertyOf,http://www.w3.org/ns/prov#hadPrimarySource,IRI
+MISSING(기대에만),ONT,kogdt:distanceMethod,rdfs:subPropertyOf,http://purl.org/dc/terms/description,IRI
+MISSING(기대에만),ONT,kogdt:evidence,rdfs:subPropertyOf,http://purl.org/dc/terms/description,IRI
+MISSING(기대에만),CONCEPT,kogdt:parking,skos:broader,https://knowledgemap.kr/kogdt/def/place,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/2605528,schema:amenityFeature,https://knowledgemap.kr/kogdt/place/tourapi/2605528/feature/pet-accompany,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/2605528/feature/pet-accompany,rdf:type,https://schema.org/LocationFeatureSpecification,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/2605528/feature/pet-accompany,prov:wasDerivedFrom,https://knowledgemap.kr/kogdt/place/tourapi/2605528/condition/PET_ACCOMPANY,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/2605528/feature/pet-accompany,schema:name,반려동물 동반 가능(전구역),@ko
+MISSING(기대에만),PET-FEATURE,place/tourapi/2605528/feature/pet-accompany,schema:value,true,xsd:boolean
+MISSING(기대에만),PET-FEATURE,place/tourapi/2606117,schema:amenityFeature,https://knowledgemap.kr/kogdt/place/tourapi/2606117/feature/pet-accompany,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/2606117/feature/pet-accompany,rdf:type,https://schema.org/LocationFeatureSpecification,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/2606117/feature/pet-accompany,prov:wasDerivedFrom,https://knowledgemap.kr/kogdt/place/tourapi/2606117/condition/PET_ACCOMPANY,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/2606117/feature/pet-accompany,schema:name,반려동물 동반 가능(일부구역),@ko
+MISSING(기대에만),PET-FEATURE,place/tourapi/2606117/feature/pet-accompany,schema:value,true,xsd:boolean
+MISSING(기대에만),PET-FEATURE,place/tourapi/3018375,schema:amenityFeature,https://knowledgemap.kr/kogdt/place/tourapi/3018375/feature/pet-accompany,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/3018375/feature/pet-accompany,rdf:type,https://schema.org/LocationFeatureSpecification,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/3018375/feature/pet-accompany,prov:wasDerivedFrom,https://knowledgemap.kr/kogdt/place/tourapi/3018375/condition/PET_ACCOMPANY,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/3018375/feature/pet-accompany,schema:name,반려동물 동반 가능(일부구역),@ko
+MISSING(기대에만),PET-FEATURE,place/tourapi/3018375/feature/pet-accompany,schema:value,true,xsd:boolean
+MISSING(기대에만),PET-FEATURE,place/tourapi/3532632,schema:amenityFeature,https://knowledgemap.kr/kogdt/place/tourapi/3532632/feature/pet-accompany,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/3532632/feature/pet-accompany,rdf:type,https://schema.org/LocationFeatureSpecification,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/3532632/feature/pet-accompany,prov:wasDerivedFrom,https://knowledgemap.kr/kogdt/place/tourapi/3532632/condition/PET_ACCOMPANY,IRI
+MISSING(기대에만),PET-FEATURE,place/tourapi/3532632/feature/pet-accompany,schema:name,반려동물 동반 가능(일부구역),@ko
+MISSING(기대에만),PET-FEATURE,place/tourapi/3532632/feature/pet-accompany,schema:value,true,xsd:boolean

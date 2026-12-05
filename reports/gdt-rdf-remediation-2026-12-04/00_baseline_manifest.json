@@ -1,0 +1,159 @@
+{
+ "purpose": "P0~P2 수정 직전 상태 기록. 수정 전후 비교의 기준선이다.",
+ "recorded": "2026-12-04 (수정 시작 전 사본을 _baseline/에 떠 두고, 이 파일은 그 사본에서 다시 계산)",
+ "git": {
+  "head_at_start": "4290341c395f8b94c804491180cde24d4bef221a",
+  "head_subject": "Merge GDT visualization: 12-03 RDF·JSON-LD multi-view and 12-04 question-first redesign",
+  "branch_at_start": "main",
+  "working_branch": "gdt-rdf-remediation-2026-12-04",
+  "commits_made_by_this_work": 0,
+  "pushed_or_merged": false,
+  "note": "수정 전 사본이 Git HEAD의 파일과 바이트 단위로 같은지 equals_git_head에 적었다(같으면 시작 시점에 그 파일의 미커밋 변경이 없었다는 뜻)."
+ },
+ "model": {
+  "id": "claude-fable-5-2",
+  "requested_reasoning_level": "중간(Medium)",
+  "reasoning_level_verified": false,
+  "note": "모델 ID는 실행 환경에서 확인. 추론 수준 설정값은 세션 안에서 읽을 수 없어 확인하지 못함"
+ },
+ "environment": {
+  "python": "3.12.1",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5",
+  "pyshacl": "0.40.2"
+ },
+ "baseline_documents": [
+  {
+   "id": "A",
+   "role": "12-04 시각화 팀원 인계서",
+   "path": "reports/gdt-visualization-redesign-2026-12-04/05_team_visualization_handoff.md",
+   "bytes": 10478,
+   "sha256": "c408de6a54f9d9dc4957009260d28d2f4988dc6526beabdc55d75bba5485caf2",
+   "as_of": "커밋 c1d914b (2026-12-04 18:26)",
+   "preserved_unmodified": true
+  },
+  {
+   "id": "B",
+   "role": "12-04 정합성 감사 팀원 인계서",
+   "path": "reports/gdt-jsonld-integrity-audit-2026-12-04/10_team_audit_handoff.md",
+   "bytes": 11700,
+   "sha256": "ee7c058c001b878c64067f2eeab39c47a1821877e068180ff488c98b867c4c59",
+   "as_of": "미커밋 파일 (2026-12-04 19:36 저장)",
+   "preserved_unmodified": true,
+   "note": "미커밋 폴더라 Git으로는 보존을 증명할 수 없다. 이 SHA-256이 수정 작업 뒤의 값이며, 이 작업은 그 폴더에 쓰지 않았다(감사 폴더 압축본 dist/의 사본과 비교 가능)"
+  },
+  {
+   "id": "C",
+   "role": "12-03 최종발표 팀원 인계서",
+   "path": "GDT_최종발표_팀원인계_2026-12-03.*",
+   "exists": false,
+   "substitute": {
+    "path": "reports/gdt-rdf-visualization-2026-12-03/demo_steps.md",
+    "bytes": 3780,
+    "sha256": "f84799562766db027bfd10fb7ae2d742166ec491715ba70d8c8ee82c8dfb9a2d",
+    "as_of": "커밋 0281ed2 (2026-12-04 18:26, 내용 기준 12-03)",
+    "note": "같은 이름의 인계서는 저장소·작업 폴더에 없다. 12-03 시연 순서 문서를 부분 참고로만 쓴다"
+   }
+  }
+ ],
+ "baseline_files": [
+  {
+   "baseline_copy": "_baseline/03_clean_foodservice.py",
+   "repo_path": "scripts/clean/03_clean_foodservice.py",
+   "bytes": 6729,
+   "sha256": "f5f7f5346eb4580edd189af38be7519e4cda896cb017f895cd57f5709d953e15",
+   "equals_git_head": true,
+   "current_sha256": "05a89a855f4079b10d4a64af4c8b81407c9074d59e5d6bc91093241484c4fc71"
+  },
+  {
+   "baseline_copy": "_baseline/data/entities-draft.json",
+   "repo_path": "data/entities-draft.json",
+   "bytes": 188271,
+   "sha256": "382d8383b7a34092d5cd871374360c63a8b45c239e972990ad426ad90d0602b4",
+   "equals_git_head": true,
+   "current_sha256": "fe23c16003c8228cc570ddbbf1ea3eae47cee4fac9486c131e8a70512fe4e7bd"
+  },
+  {
+   "baseline_copy": "_baseline/data/entities.json",
+   "repo_path": "data/entities.json",
+   "bytes": 30948263,
+   "sha256": "150d49dab3a8473d70c3b97a5e1feda28129a1f011a29043672188126d3a3975",
+   "equals_git_head": true,
+   "current_sha256": "aab718894c50989eabda6ad3eb671d23502cdc34c5cb43d541f784a79bcfbbc5"
+  },
+  {
+   "baseline_copy": "_baseline/data/jsonld/jdt_context.jsonld",
+   "repo_path": "data/jsonld/jdt_context.jsonld",
+   "bytes": 5063,
+   "sha256": "ed25d90692951bfc76ab861590adbdf717f4e1c9cf436b77933d1e074eec0b9b",
+   "equals_git_head": true,
+   "current_sha256": "98139ed152ab090d746d8e70eb7c361cab3cc798bb2a32c427c63b9891fa24bc"
+  },
+  {
+   "baseline_copy": "_baseline/data/jsonld/manifest.json",
+   "repo_path": "data/jsonld/manifest.json",
+   "bytes": 42411,
+   "sha256": "805df52c77476392af3d4656e2d843f7e27aa14c105b238c36c685282b5d8cc3",
+   "equals_git_head": true,
+   "current_sha256": "f6a6a1863f7b4ffea5698e85f46e3d2c098143985a251a030f191e8af3b64f60"
+  },
+  {
+   "baseline_copy": "_baseline/data/jsonld/namespace_config.json",
+   "repo_path": "data/jsonld/namespace_config.json",
+   "bytes": 964,
+   "sha256": "149ed044e210fd675e847d7a1d39754c9b13b85ebc06c8dd301afee629e6b7a2",
+   "equals_git_head": true,
+   "current_sha256": "49630af96bfdb3bbaf75a10096f8bada0cc3fdd5038d93ec744e1ef868c934d2"
+  },
+  {
+   "baseline_copy": "_baseline/data/rdf/gdt.ttl",
+   "repo_path": "data/rdf/gdt.ttl",
+   "bytes": 35124334,
+   "sha256": "526601769d230202fb32a0db9c2c939ad354bda1452c8620d8800f85a1f03210",
+   "equals_git_head": true,
+   "current_sha256": "30a4d5b15e54d638877b17d1c32f1b7c1f0671dc6bdfc026d2568b5e0acb4127"
+  },
+  {
+   "baseline_copy": "_baseline/data/rdf/kogdt_ontology.ttl",
+   "repo_path": "data/rdf/kogdt_ontology.ttl",
+   "bytes": 5286,
+   "sha256": "932c80e5024afb898f1670366492426c5fdd0848f45e755a0e3c5a3faa981f1e",
+   "equals_git_head": true,
+   "current_sha256": "932c80e5024afb898f1670366492426c5fdd0848f45e755a0e3c5a3faa981f1e"
+  },
+  {
+   "baseline_copy": "_baseline/docs/GDT_매핑어휘표.xlsx",
+   "repo_path": "docs/data_design/GDT_매핑어휘표.xlsx",
+   "bytes": 71213,
+   "sha256": "9624e29bb87e63e6b0861d98918aeaaf2e717b1b3b23c57280488ef2ecf5a952",
+   "equals_git_head": true,
+   "current_sha256": "f6798e9eb8722eb70424143180198300b0f18c257d2c2e20113dcd98379e0de6"
+  },
+  {
+   "baseline_copy": "_baseline/graph_places.py",
+   "repo_path": "scripts/course/graph_places.py",
+   "bytes": 4719,
+   "sha256": "e27b506deb894b1db9ae65626e27db7bb96d3e193f382e2e88e65aa5e0f1f19e",
+   "equals_git_head": true,
+   "current_sha256": "8e0492407f04fcd07c9004cc348cbf9d44defee70ad7cc21f2fc99ef2588e3fe"
+  },
+  {
+   "baseline_copy": "_baseline/mapping_graph.py",
+   "repo_path": "scripts/jsonld/mapping_graph.py",
+   "bytes": 23681,
+   "sha256": "c7fca8641d1be9398a6ecebae294afd2eadd1c1bd730423b6137026bc1f9f633",
+   "equals_git_head": true,
+   "current_sha256": "366901ac6676cf8fd544b260f23e073e25e396d6fcd965cf9e92cddcc1bf246d"
+  }
+ ],
+ "untracked_at_start_not_touched": [
+  "audit/",
+  "docs/presentations/",
+  "logs/rdf_migration/(api_*, completion, live_*, local_*, protected_*, release_*, web_server*)",
+  "docs/data_design/(캡처 PNG 5, 공유 zip, 임시주소 xlsx, 잠금 파일)",
+  "저장소 루트의 CSV 3개·JSON 1개",
+  "docs/ui_design/team_ui_run_guide.md",
+  "reports/gdt-jsonld-integrity-audit-2026-12-04/ (수정 전 감사 기록)"
+ ],
+ "baseline_metrics_source": "reports/gdt-jsonld-integrity-audit-2026-12-04/checks/*.json · evidence/*.csv (수정 전 감사가 측정해 둔 값)"
+}

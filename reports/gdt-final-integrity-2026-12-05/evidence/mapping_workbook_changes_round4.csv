@@ -1,0 +1,32 @@
+﻿sheet,cell,term_or_no,change,old_value,new_value,issue,basis
+매핑어휘표,G9,7,set,329,330,FX-01,data/clean/tour_spots.csv area_code 값 있음 330/330(R04f 1행 포함)
+매핑어휘표,N9,7,append,사전: scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조,"사전: scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조
+R04f(2026-12-05): 주소로 시군구를 못 찾은 TourAPI 계열 행은 원천 lDongRegnCd+lDongSignguCd가 법정동 코드표의 시군구이면 시군구 수준 코드만 둔다(k1_evidence=source_ldong_code, 상태는 주소 판정 그대로). 해당 1행: 2929425(주소 시도 표기 '전북특별자치시' 오기)",FX-01,scripts/clean/common.py tourapi_region_fields() · 정제 검증 V05b
+매핑어휘표,N20,18,append,그대로 + 주소 판정과 교차 확인,"그대로 + 주소 판정과 교차 확인 + 주소로 시군구를 못 찾은 행은 시군구 코드의 근거(R04f, 1행)",FX-01,scripts/clean/common.py
+매핑어휘표,N21,19,append,그대로 + 교차 확인,"그대로 + 교차 확인 + 주소로 시군구를 못 찾은 행은 시군구 코드의 근거(R04f, 1행)",FX-01,scripts/clean/common.py
+매핑어휘표,R20,18,append,"감사 매핑표에 없음
+후보 없음. 법정동코드 앞 2자리로 주소 기반 법정동 판정과 교차 확인하는 용도(koad 사용 여부 미확정)","감사 매핑표에 없음
+후보 없음. 법정동코드 앞 2자리로 주소 기반 법정동 판정과 교차 확인하는 용도(koad 사용 여부 미확정)
+2026-12-05 기재: 주소와 이 코드를 둘 다 가진 TourAPI 계열 514행에서 두 시군구가 모두 같다(불일치 0). 주소로 시군구를 못 찾은 1행(2929425)은 이 코드로 시군구를 정했다(R04f)",FX-01,logs/wk05_validation.csv V05b
+신규정의(kogdt),F12,kogdt:inAdminArea,set,6480,6481,FX-01,data/rdf/gdt.ttl에서 다시 셈
+신규정의(kogdt),G12,kogdt:inAdminArea,set,6480,6481,FX-01,data/rdf/gdt.ttl에서 다시 셈
+신규정의(kogdt),N8,kogdt:placeStatus,append,ACTIVE·MERGED·SPLIT·RETIRED는 계약 열거형. 표준 상태 어휘 없음 → 값을 개념 IRI로,"ACTIVE·MERGED·SPLIT·RETIRED는 계약 열거형. 표준 상태 어휘 없음 → 값을 개념 IRI로
+2026-12-05 기재: 원천 값이 아니다. 계약 생성(scripts/contract/materialize_contract.py)이 장소를 만들 때 ACTIVE로 둔다. 뜻은 ‘병합·분리·폐기 이력이 없음’이며 영업 중이라는 확인이 아니다(TourAPI·주차장 원천에는 영업 상태 필드가 없다. 식품접객업은 폐업일 없는 행만 장소가 된다). 현재 6,481곳 모두 ACTIVE",FX-02,scripts/contract/materialize_contract.py · jdt_contract.PLACE_LIFECYCLE
+신규정의(kogdt),N23,kogdt:lifecycle,append,PRESENT·WITHDRAWN_AT_SOURCE·OUT_OF_SCOPE,"PRESENT·WITHDRAWN_AT_SOURCE·OUT_OF_SCOPE
+2026-12-05 기재: 원천 값이 아니다. 정제본에 남은 원천 레코드는 PRESENT, 정제에서 범위 밖으로 빠진 레코드는 OUT_OF_SCOPE(계약 source_records_out_of_scope.csv, 그래프에는 넣지 않음). WITHDRAWN_AT_SOURCE는 재수집 때 원천에서 사라진 경우에 쓰며 지금 0건. 현재 그래프 6,667건 모두 PRESENT",FX-02,scripts/contract/materialize_contract.py source_records
+신규정의(kogdt),N13,kogdt:crsStatus,append,좌표계 근거 수준. 표준 대응 없음,"좌표계 근거 수준. 표준 대응 없음
+2026-12-05 기재: declared_wgs84는 TourAPI·무장애·반려동물(516) — 근거는 원천 JSON이 아니라 TourAPI 공식 명세를 옮긴 저장소 문서(docs/data_design/01_tourapi_column_spec.md ‘좌표계: WGS84’)다. 나머지는 assumed_wgs84_unverified(값 범위만 WGS84와 호환, 좌표계 선언 없음)",FX-02,docs/cleaning_rules.md R08 · docs/data_design/01_tourapi_column_spec.md
+신규정의(kogdt),N29,kogdt:conflict,append,NONE·STATUS·QUALIFIER,"NONE·STATUS·QUALIFIER
+2026-12-05 기재: 원천 값이 아니다. 한 장소·조건에 관측이 여럿일 때의 충돌 종류(계약 jdt_contract.CONFLICT_TYPES). 현재 관측은 장소·조건당 최대 1건이라 모두 NONE",FX-02,scripts/contract/jdt_contract.py · 계약 검사 M15
+신규정의(kogdt),N30,kogdt:resolutionRule,append,판정 규칙 6종,"판정 규칙 6종
+2026-12-05 기재: 원천 값이 아니다. 관측을 장소 단위 판정으로 합친 규칙의 이름(계약 jdt_contract.RESOLUTION_RULES: NO_OBSERVATION·SINGLE_OBSERVATION·AGREEING_OBSERVATIONS·MOST_RESTRICTIVE_QUALIFIER·MOST_INFORMATIVE_NON_DECISIVE·CONFLICT_MET_VS_NOT_MET). 계약 검사 M16이 같은 판정을 독립 재유도해 차이 0",FX-02,scripts/contract/jdt_contract.py RESOLUTION_RULES
+신규정의(kogdt),N37,kogdt:confidenceGrade,append,HIGH·MEDIUM·LOW·NONE,"HIGH·MEDIUM·LOW·NONE
+2026-12-05 기재: 원천 값이 아니다. 2026-10-06 구형 매칭 상태를 계약 대응표(jdt_contract.LEGACY_STATUS_MAP)로 바꾼 값: HIGH_CONFIDENCE·EXACT_MATCH·HIGH_CONFIDENCE_MATCH → HIGH, REVIEW·AMBIGUOUS → MEDIUM, NO_MATCH → NONE. 휴리스틱 신뢰 등급이지 동일성 판정이 아니다(identityDecision은 47건 모두 UNDECIDED). 현재 HIGH 40 · MEDIUM 7",FX-02,scripts/contract/jdt_contract.py LEGACY_STATUS_MAP
+신규정의(kogdt),N38,kogdt:ambiguous,append,참거짓,"참거짓
+2026-12-05 기재: 구형 매칭 상태가 AMBIGUOUS이면 참: 상위 두 후보의 점수 차가 15 미만이고 두 번째 후보도 이름이 같거나 첫 번째가 이름 완전 일치가 아닐 때. 두 번째 후보는 기록되지 않았다",FX-02,scripts/mapping/01_map_tourapi_foodservice.py AMBIG_SCORE_DIFF
+신규정의(kogdt),N45,kogdt:nameSimilarity,append,매칭 점수,"매칭 점수
+2026-12-05 기재: 구형 매칭(scripts/mapping/01_map_tourapi_foodservice.py name_sim)의 값을 그대로 옮긴다. 이름 정리(앞의 법인격 괄호·[ ] 머리말·‘군산(시)’ 접두, ‘군산(시)(점|본점)’·지점·n호점 접미, 영문만 든 괄호 제거 → NFC → 공백 제거 → 소문자) 뒤 difflib.SequenceMatcher 비율. 둘 다 3자 이상이고 한쪽이 다른 쪽을 포함하며 길이 비 0.35 이상이면 최소 0.65. 소수 4자리",FX-02,scripts/mapping/01_map_tourapi_foodservice.py clean_for_match()·name_sim()
+신규정의(kogdt),N44,kogdt:distanceM,append,schema:distance는 정의역이 Action(이동·운동)이라 맞지 않는다,"schema:distance는 정의역이 Action(이동·운동)이라 맞지 않는다
+2026-12-05 기재: 값은 두 곳에서 온다. 근접 관계 8,499건: 정제 좌표(소수 6자리)로 하버사인 직선거리를 재 소수 1자리(scripts/clean/07_link_candidates.py). 동일성 후보 47건: 구형 매칭(scripts/mapping/01_map_tourapi_foodservice.py)이 정규화본 좌표(6자리로 줄이기 전)로 잰 하버사인 거리를 소수 1자리로 남긴 값을 그대로 옮긴다. 그래서 후보 거리를 그래프 좌표로 다시 재면 0.1 m 안팎 다를 수 있다(입력 좌표의 차이이며 계산 오류가 아니다)",FX-03,scripts/clean/07_link_candidates.py · scripts/mapping/01_map_tourapi_foodservice.py haversine_m()
+읽는 법,B11,변경 기록,append,"2026-11-30: koad 범위 반영 — 시도·시군구만 koad(SpecialSelfGoverningProvince·City·isCityOf), 읍면동·리는 kogdt:LegalDong(⊑ kogdt:AdminArea) 신설, koad:divisionCode는 이슈사항. SKOS 분류 코드를 kogdt:<코드>로 표기(클래스 매핑 A열, 매핑어휘표 변환 규칙 1곳). 현재 그래프 임시 어휘 이름 열 삭제: 매핑어휘표 ""현재 그래프 어휘"", 클래스 매핑 ""현재 클래스"", 신규정의 ""현재 용어""(시트 이름은 신규정의(kogdt)). 접두어 kogdt·schema https·저장 위치는 11/24 그대로","2026-11-30: koad 범위 반영 — 시도·시군구만 koad(SpecialSelfGoverningProvince·City·isCityOf), 읍면동·리는 kogdt:LegalDong(⊑ kogdt:AdminArea) 신설, koad:divisionCode는 이슈사항. SKOS 분류 코드를 kogdt:<코드>로 표기(클래스 매핑 A열, 매핑어휘표 변환 규칙 1곳). 현재 그래프 임시 어휘 이름 열 삭제: 매핑어휘표 ""현재 그래프 어휘"", 클래스 매핑 ""현재 클래스"", 신규정의 ""현재 용어""(시트 이름은 신규정의(kogdt)). 접두어 kogdt·schema https·저장 위치는 11/24 그대로
+2026-12-05(4차, 최종 정합성): 매핑어휘표 G9·N9·N20·N21·R20(행정구역 누락 1곳 해소, 정제 R04f), 신규정의 F12·G12(inAdminArea 6,481), 신규정의 N8·N13·N23·N29·N30·N37·N38·N44·N45(파생 값과 거리 계산의 규칙을 저장소 코드에서 옮겨 적음). 값 변경 없음. 기록: reports/gdt-final-integrity-2026-12-05/evidence/mapping_workbook_changes_round4.csv",기록,이 파일

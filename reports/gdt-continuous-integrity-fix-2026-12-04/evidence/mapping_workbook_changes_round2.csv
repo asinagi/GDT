@@ -1,0 +1,28 @@
+﻿sheet,cell,term_or_no,column_name,old_value,new_value,issue,basis
+매핑어휘표,R7,5,비고,"값 있는 행이 매우 적다
+대부분 결측
+정의역: schema:telephone on schema:TouristAttraction: OK
+그래프: 현재 그래프에 있음 — 장소에 schema:telephone(값 있는 행만)","값 있는 행이 매우 적다
+대부분 결측
+정의역: 전화번호 값이 있는 4곳은 모두 TourAPI 행사(contenttypeid 15)라 유형이 schema:Event다. schema.org가 schema:telephone에 권고하는 정의역에 Event는 없다(권고 수준, 형식 오류 아님). 행사·코스 5곳의 유형 정책과 함께 결정한다
+그래프: 현재 그래프에 있음 — 장소에 schema:telephone(값 있는 행만)",CI-06,evidence/semantic_predicate_class_matrix.csv (schema:telephone 4행)
+매핑어휘표,R35,31,비고,"감사 상태 CONDITION_ONLY → 이슈사항: schema:petsAllowed는 숙박류(Accommodation·LodgingBusiness 등)에만 쓸 수 있는 정의역 제한이 있다. 관광지·음식점은 MET 판정만 amenityFeature로 파생
+schema:petsAllowed는 정의역이 숙박류뿐(관광지·음식점 불가)
+문구로만 판정(전구역/일부구역)
+정의역: schema:amenityFeature on schema:TouristAttraction: OK
+그래프(2026-12-04 확인): kogdt:conditionStatus·kogdt:qualifier만 반영. MET 판정을 schema:amenityFeature로 파생하는 경로는 구현하지 않았다(그래프에 없음) — 구현 여부는 팀 결정 대기","감사 상태 CONDITION_ONLY → 이슈사항: schema:petsAllowed는 숙박류(Accommodation·LodgingBusiness 등)에만 쓸 수 있는 정의역 제한이 있다. 관광지·음식점은 MET 판정만 amenityFeature로 파생
+schema:petsAllowed는 정의역이 숙박류뿐(관광지·음식점 불가)
+문구로만 판정(전구역/일부구역)
+정의역: schema:amenityFeature on schema:TouristAttraction: OK
+그래프(2026-12-04 2차 수정): kogdt:conditionStatus·kogdt:qualifier 반영. MET 판정 4곳은 장소 → schema:amenityFeature → schema:LocationFeatureSpecification({장소}/feature/pet-accompany, 이름에 전구역·일부구역 유지, 값 true, prov:wasDerivedFrom으로 판정 노드 연결)으로 파생. MET가 아닌 판정은 파생하지 않는다. 4곳 중 1곳은 유형이 schema:LodgingBusiness다(schema:petsAllowed는 쓰지 않고 같은 구조로 통일)",CI-01,evidence/full_population_diff_start.csv (PET-FEATURE 20) → checks/full_population_check.json
+매핑어휘표,M17,15,자료형·치역,skos:Concept (현재 값은 문자열),skos:Concept (개념 IRI),CI-07,그래프의 해당 속성 값은 모두 개념 IRI(검증기 enum 불변식)
+매핑어휘표,M27,24,자료형·치역,skos:Concept (현재 값은 문자열),skos:Concept (개념 IRI),CI-07,같음
+매핑어휘표,M35,31,자료형·치역,"skos:Concept (현재 값은 문자열)
+skos:Concept (현재 값은 문자열)
+schema:LocationFeatureSpecification","skos:Concept (개념 IRI)
+skos:Concept (개념 IRI)
+schema:LocationFeatureSpecification",CI-07,같음
+매핑어휘표,M37,33,자료형·치역,skos:Concept (현재 값은 문자열),skos:Concept (개념 IRI),CI-07,같음
+신규정의(kogdt),N24,kogdt:adminLevel,이유,ri·dong·eupmyeon·sigungu·sido,sido·sigungu·eupmyeondong·ri (법정동 정규화 표의 level 값),CI-04,data/normalized/beopjeongdong_normalized.csv level 열
+읽는 법,B109,신규정의 용어,,kogdt: 용어는 아직 어휘 정의(TTL)가 없다. 라벨·정의역·치역은 다음 단계(P8),kogdt: 용어의 어휘 정의는 data/rdf/kogdt_ontology.ttl에 있다(생성기가 이 시트에서 만든다): 용어 유형(클래스·속성)과 상위 클래스·상위 속성 선언만. 라벨·정의역·치역은 아직 없다(다음 단계 P8),CI-08,data/rdf/kogdt_ontology.ttl
+신규정의(kogdt),N9,kogdt:anchorSourceRecord,이유,기준 원천 레코드(검토),기준 원천 레코드. 상위 속성 선언은 2차 수정에서 온톨로지에 반영(그 전에는 누락). prov:hadPrimarySource의 정의역·치역이 prov:Entity라 장소가 prov:Entity로 함의된다 — prov:wasDerivedFrom과 같은 함의이며 유지 여부는 팀 검토 대상,CI-03,evidence/full_population_diff_start.csv (ONT 3)

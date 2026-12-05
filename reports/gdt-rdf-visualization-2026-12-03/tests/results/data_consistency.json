@@ -1,23 +1,23 @@
 {
-  "ranAt": "2026-12-04T00:11:13",
-  "seconds": 42.7,
+  "ranAt": "2026-12-05T18:11:06",
+  "seconds": 49.7,
   "pass": 37,
   "fail": 0,
   "results": [
     {
       "test": "JSON-LD 트리플 수 = 화면 표시",
       "result": "PASS",
-      "detail": "rdflib 467,485 / 화면 467,485"
+      "detail": "rdflib 480,811 / 화면 480,811"
     },
     {
       "test": "Turtle과 JSON-LD가 같은 그래프",
       "result": "PASS",
-      "detail": "ttl 467,485 · jsonld 467,485 (빈 노드 없음 → 트리플 집합 비교)"
+      "detail": "ttl 480,811 · jsonld 480,811 (빈 노드 없음 → 트리플 집합 비교)"
     },
     {
       "test": "생성 로그 validation.json 트리플 수와 일치",
       "result": "PASS",
-      "detail": "log 467,485"
+      "detail": "log 480,811"
     },
     {
       "test": "SpatialRelation 수",
@@ -42,17 +42,17 @@
     {
       "test": "원천별 Place 수",
       "result": "PASS",
-      "detail": "{\"foodservice\": 5975, \"tourapi\": 330, \"barrierfree\": 129, \"parking\": 176}"
+      "detail": "{\"foodservice\": 5975, \"tourapi\": 330, \"parking\": 176, \"barrierfree\": 129}"
     },
     {
       "test": "노드 간 IRI 관계 수(rdf:type 제외)",
       "result": "PASS",
-      "detail": "251,841"
+      "detail": "258,601"
     },
     {
       "test": "rdf:type 트리플 수",
       "result": "PASS",
-      "detail": "49,949"
+      "detail": "56,563"
     },
     {
       "test": "장소→장소 직접 술어 수",
@@ -72,7 +72,7 @@
     {
       "test": "술어 kogdt:inAdminArea 건수",
       "result": "PASS",
-      "detail": "6,480"
+      "detail": "6,481"
     },
     {
       "test": "술어 kogdt:candidateLeft 건수",
@@ -147,7 +147,7 @@
     {
       "test": "사례1 LOCP_ADDR→schema:address",
       "result": "PASS",
-      "detail": "전북특별자치도 군산시"
+      "detail": "전북특별자치도 군산시 (2026-12-04: 주소는 PostalAddress 노드의 schema:name)"
     },
     {
       "test": "사례1 PRMS_DT→kogdt:licenseDate",
