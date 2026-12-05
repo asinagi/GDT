@@ -1,0 +1,154 @@
+{
+ "script": "scripts/audit_mapping.py",
+ "command": "py -3.12 -X utf8 reports/reaudit/scripts/audit_mapping.py",
+ "ran_at": "2026-12-05T17:43:02+0900",
+ "seconds": 5.5,
+ "environment": {
+  "python": "3.12.1",
+  "platform": "Windows 11",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5"
+ },
+ "checks": [
+  {
+   "id": "MAP-01",
+   "title": "어휘표 번호 행 수",
+   "status": "PASS",
+   "denominator": "매핑어휘표 시트",
+   "measured": "79",
+   "expected": "79",
+   "evidence": "evidence/mapping_79_rows.csv",
+   "note": "제목(데이터셋) 행 8개 별도"
+  },
+  {
+   "id": "MAP-02",
+   "title": "설계 어휘가 측정 명세에서 빠짐 없이 측정됨",
+   "status": "PASS",
+   "denominator": "설계 어휘",
+   "measured": "누락 0",
+   "expected": "누락 0",
+   "evidence": "evidence/mapping_79_rows.csv",
+   "note": ""
+  },
+  {
+   "id": "MAP-03",
+   "title": "실제 생성 상태 분포(데이터셋 귀속·값 일치 기준)",
+   "status": "INFO",
+   "denominator": "79",
+   "measured": "GENERATED 45, NOT_GENERATED 30, AS_CONDITION 2, VALUE_ELSEWHERE 2",
+   "expected": "",
+   "evidence": "evidence/mapping_79_rows.csv",
+   "note": ""
+  },
+  {
+   "id": "MAP-04",
+   "title": "설계 어휘로 생성된 행(GENERATED·PARTIAL) = 어휘표가 반영으로 적은 행",
+   "status": "PASS",
+   "denominator": "79",
+   "measured": "생성 45 · O열 반영됨 44 · O열 분포 반영됨 44, — 21, 비고 참조 12, 미반영 2",
+   "expected": "불변식(고정 수치 아님)",
+   "evidence": "evidence/mapping_79_rows.csv",
+   "note": "수정 전 감사 값: 생성 45 · 반영됨 25"
+  },
+  {
+   "id": "MAP-04b",
+   "title": "설계 어휘 없이 조건 판정으로만 들어간 행(기존 보고는 '생성 안 됨'으로 셈)",
+   "status": "INFO",
+   "denominator": "79",
+   "measured": "2행: 25(detail.<항목 28개, 판정 756), 65(운영요일·운영시각 (평일운, 판정 176)",
+   "expected": "",
+   "evidence": "evidence/mapping_79_rows.csv",
+   "note": "원천 값이 그래프에 들어간 행은 45가 아니라 47이다. 45는 '설계 어휘로' 생성된 행 수로만 맞다"
+  },
+  {
+   "id": "MAP-05",
+   "title": "O열(반영됨/미반영)만으로 본 기재≠실제",
+   "status": "PASS",
+   "denominator": "O열이 반영됨·미반영인 46행",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "evidence/mapping_prior_rules_compare.csv",
+   "note": "행: 없음 · 수정 전 감사 값 19"
+  },
+  {
+   "id": "MAP-06",
+   "title": "12-04 뷰어 화면 데이터(D-2)의 불일치 목록과 같은 행인가",
+   "status": "PASS",
+   "denominator": "0",
+   "measured": "차이 [] · 뷰어 목록 0행",
+   "expected": "차이 없음",
+   "evidence": "evidence/mapping_prior_rules_compare.csv",
+   "note": "뷰어 데이터를 새 그래프·새 어휘표로 다시 만든 뒤 비교한다"
+  },
+  {
+   "id": "MAP-07",
+   "title": "12-03 화면 데이터(matrix.js)의 불일치 표시 행",
+   "status": "INFO",
+   "denominator": "12-03 화면 데이터 matrix.js",
+   "measured": "0행 · 이 감사에만 없는 행 [] · 12-03에 없는 행 []",
+   "expected": "",
+   "evidence": "evidence/mapping_prior_rules_compare.csv",
+   "note": "12-03 화면은 데이터셋 IRI 경로만 세는 다른 규칙이라 값이 다를 수 있다(수정 전 18행). 기대값 없음 — 기록만"
+  },
+  {
+   "id": "MAP-08",
+   "title": "비고의 '그래프:' 문장과 부분 생성까지 넣은 불일치(확장)",
+   "status": "PASS",
+   "denominator": "79",
+   "measured": "0행 = ",
+   "expected": "",
+   "evidence": "evidence/mapping_discrepancies.csv",
+   "note": "행: "
+  },
+  {
+   "id": "MAP-09",
+   "title": "naive 판정(술어가 그래프 어딘가에 있음)이 틀리는 행",
+   "status": "INFO",
+   "denominator": "79",
+   "measured": "11(skos:notation), 12(skos:notation), 50(dcterms:created), 51(dcterms:modified), 52(schema:telephone), 69(schema:telephone)",
+   "expected": "",
+   "evidence": "evidence/mapping_79_rows.csv",
+   "note": "이 행들은 다른 데이터셋·다른 의미의 노드에 같은 술어가 있어 단순 존재 검사로는 '구현'으로 오판된다"
+  },
+  {
+   "id": "MAP-10",
+   "title": "생성기 manifest의 자기 기술(workbook_graph_reflection)과 어휘표 O열·실제 생성 상태의 차이",
+   "status": "PASS",
+   "denominator": "79",
+   "measured": "0행 ",
+   "expected": "0",
+   "evidence": "evidence/mapping_generator_manifest_compare.csv",
+   "note": "held_rules 키 없음 확인. review_flagged_rows 37행은 검토 표시일 뿐 구현 상태가 아님"
+  },
+  {
+   "id": "MAP-11",
+   "title": "생성된 행 중 원천 대조 안 된 행",
+   "status": "PASS",
+   "denominator": "47",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "evidence/mapping_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "MAP-12",
+   "title": "생성된 행 중 원천 대조 불일치 행",
+   "status": "PASS",
+   "denominator": "47",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "MAP-13",
+   "title": "어휘표 ⊑ 상위 선언이 그래프 어휘에 있음",
+   "status": "PASS",
+   "denominator": "10",
+   "measured": "10",
+   "expected": "10",
+   "evidence": "evidence/mapping_79_rows.csv",
+   "note": ""
+  }
+ ]
+}

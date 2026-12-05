@@ -1,35 +1,35 @@
 {
-  "generatedAt": "2026-12-05T02:05:44+09:00",
+  "generatedAt": "2026-12-05T18:10:14+09:00",
   "builder": "reports/gdt-rdf-visualization-2026-12-03/visualization/tools/build_viz_data.py",
   "outputDir": "docs/data_design/GDT_매핑_보기_assets/data",
   "inputs": [
     {
       "key": "jsonld",
       "path": "data/entities.json",
-      "bytes": 32150324,
-      "sha256": "d8a219e9752c1f605981df77f062e3503444ad2b63d0cd48ace76f8b47b23670",
-      "modified": "2026-12-05T02:00:01+09:00"
+      "bytes": 32150372,
+      "sha256": "19df307d25eabe3c7245c1225387e4828ebf6269d122599f75bbdf1b41c0a5df",
+      "modified": "2026-12-05T17:28:06+09:00"
     },
     {
       "key": "ttl",
       "path": "data/rdf/gdt.ttl",
-      "bytes": 36405385,
-      "sha256": "ded20ce212fbaca14d1ffab72cba7f1f4ebe06e9a567aa8c1e01dc906c00fd6a",
-      "modified": "2026-12-05T02:00:01+09:00"
+      "bytes": 36405458,
+      "sha256": "27585b639dd7cee4d2269377f659e95c283606b2d9a09f84a93824f57fd54509",
+      "modified": "2026-12-05T17:28:06+09:00"
     },
     {
       "key": "graph_manifest",
       "path": "data/export/graph/manifest.json",
-      "bytes": 60067,
-      "sha256": "d5aacf29ec84cf48471808e3e5fd3623feb37cb349d738f33f8f44780858f091",
-      "modified": "2026-12-04T23:25:40+09:00"
+      "bytes": 60779,
+      "sha256": "181fc56bf2a0e6c570334db81ff7b2e7a4d3b14ae6208fa04602283f35369397",
+      "modified": "2026-12-05T16:35:13+09:00"
     },
     {
       "key": "validation",
       "path": "logs/rdf_migration/validation.json",
       "bytes": 343,
-      "sha256": "e1a6b95fe38649aea021ed6466a3111f2063a7886d053c985362398f1361882d",
-      "modified": "2026-12-05T02:01:03+09:00"
+      "sha256": "b6aafb0fe3ce4746d4611ed15541dd80fcaf9e26255712d14cbdaecde670649b",
+      "modified": "2026-12-05T17:29:11+09:00"
     },
     {
       "key": "sample_jsonld",
@@ -41,86 +41,86 @@
     {
       "key": "workbook",
       "path": "docs/data_design/GDT_매핑어휘표.xlsx",
-      "bytes": 69570,
-      "sha256": "7cd73cdc837abc1a89eeda47ee528ae4295cb876647dae6b69a4b813867d0d6e",
-      "modified": "2026-12-05T01:49:38+09:00"
+      "bytes": 72867,
+      "sha256": "e02e51fc15787aaa2f0190ab522ca561707856e2fbef3dad4b2b937249de4df5",
+      "modified": "2026-12-05T16:19:58+09:00"
     },
     {
       "key": "clean_tourapi",
       "path": "data/clean/tour_spots.csv",
-      "bytes": 199044,
-      "sha256": "904dfb55db93b544f5406b87de246b016c3e63bfb85650baf66d4a8a84b3b5f9",
-      "modified": "2026-12-05T02:04:27+09:00"
+      "bytes": 199211,
+      "sha256": "4af3a7d5f5d4498dcb30ae2adc85f27e5b9f9a36a6d729b595de5ea97b35aaf7",
+      "modified": "2026-12-05T17:21:02+09:00"
     },
     {
       "key": "clean_accessibility",
       "path": "data/clean/accessibility.csv",
       "bytes": 55554,
       "sha256": "b8bc2f71b3df08c9686eb6ccccb4b021f37e221ebcb82a47b0d3a251664ab38b",
-      "modified": "2026-12-05T02:04:27+09:00"
+      "modified": "2026-12-05T17:21:02+09:00"
     },
     {
       "key": "clean_foodservice",
       "path": "data/clean/foodservice.csv",
       "bytes": 3934633,
       "sha256": "58aee1a0d7fb4a7c5018e3794a5396a8d1425757303ca4eb65f5ae72be1cf1ad",
-      "modified": "2026-12-05T02:04:28+09:00"
+      "modified": "2026-12-05T17:21:02+09:00"
     },
     {
       "key": "clean_parking",
       "path": "data/clean/parking.csv",
       "bytes": 118203,
       "sha256": "73d6ba009dc8fac3e7d7af8c00bbc50d814d6592d001648eac3c968cfebcf24a",
-      "modified": "2026-12-05T02:04:28+09:00"
+      "modified": "2026-12-05T17:21:03+09:00"
     },
     {
       "key": "clean_pettour",
       "path": "data/clean/pet_tour.csv",
       "bytes": 64634,
       "sha256": "f295edbb2fe421012660fe22ac332587a873b276055a8fd0e355086b516d449f",
-      "modified": "2026-12-05T02:04:28+09:00"
+      "modified": "2026-12-05T17:21:03+09:00"
     },
     {
       "key": "places",
       "path": "data/contract/places.csv",
-      "bytes": 1695224,
-      "sha256": "709f48349683a6d5822eb2ba886edea7c4559603e584d8a368ce23a61029cf82",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "bytes": 1695241,
+      "sha256": "8c34d65cd789f86c970b251ccf995ab4937dc3de9741d31504686eee26bf037b",
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "source_records",
       "path": "data/contract/source_records.csv",
       "bytes": 1376723,
-      "sha256": "092e52fdd96291f6224b81876be444e228cfb90d5eccebf3e244487f6a130588",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "sha256": "ccb7f3ae790cdf0dbba16039f11ec288258f7752da06c38b1b3adcff9eb47743",
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "place_source_links",
       "path": "data/contract/place_source_links.csv",
       "bytes": 695845,
       "sha256": "26208aabe2d3cdf8bfaee8483c9ff727f4ea1ad30926e9a00158f1fa4200470a",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "match_candidates",
       "path": "data/contract/match_candidates.csv",
       "bytes": 15941,
       "sha256": "36e2ed0c77f0577b38ab403f058d2d2981c69a1fff4ac704e961b6436404c004",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "match_evaluations",
       "path": "data/contract/match_evaluations.csv",
       "bytes": 23049,
       "sha256": "f2669779b2f9208a9aacb714dc9bb187d24b37382cd20081aec531a75817bd9d",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "match_reviews",
       "path": "data/contract/match_reviews.csv",
       "bytes": 108,
       "sha256": "e4fa38af07ab8cb28c2ccc4cf2632931df3e4bfd12187a12cf394f317cbf5456",
-      "modified": "2026-12-01T20:30:08+09:00"
+      "modified": "2026-12-05T16:07:30+09:00"
     },
     {
       "key": "raw_foodservice",
@@ -188,9 +188,9 @@
     {
       "key": "clean_log",
       "path": "logs/wk05_clean_log.csv",
-      "bytes": 1874,
-      "sha256": "af0ef3643b40e0e457a263e0c631b655d20c0cb87c4183f7f1fb901861fb0033",
-      "modified": "2026-12-01T20:29:32+09:00"
+      "bytes": 1896,
+      "sha256": "84200b433eb3bcdc1ab7f2bea48d4ec6fcadc9bc22a4691f7d8c34d60a546721",
+      "modified": "2026-12-05T16:04:34+09:00"
     },
     {
       "key": "festivals",
@@ -214,15 +214,15 @@
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/index.js",
-      "bytes": 1141935
+      "bytes": 1141966
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/matrix.js",
-      "bytes": 117435
+      "bytes": 118130
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/meta.js",
-      "bytes": 117376
+      "bytes": 117363
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s000.js",
@@ -586,7 +586,7 @@
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s090.js",
-      "bytes": 290924
+      "bytes": 291004
     },
     {
       "path": "docs/data_design/GDT_매핑_보기_assets/data/shards/s091.js",
@@ -742,9 +742,9 @@
       "label": "전체 그래프",
       "file": "data/entities.json",
       "ttl": "data/rdf/gdt.ttl",
-      "asOf": "2026-12-04 재생성(P0~P2 수정 반영) · 미커밋 작업본, 기준 커밋 4290341",
-      "triples": 480810,
-      "triplesLogged": 480810,
+      "asOf": "2026-12-05 재생성(1~4차 정합성 수정 반영)",
+      "triples": 480811,
+      "triplesLogged": 480811,
       "nodes": 49769,
       "placesBySrc": {
         "barrierfree": 129,
@@ -767,16 +767,16 @@
         "tourapi": 330
       },
       "typeTriples": 56563,
-      "iriRelations": 258600,
-      "iriInternal": 258587,
+      "iriRelations": 258601,
+      "iriInternal": 258588,
       "relByCat": {
         "condition": 87472,
         "enum": 54027,
-        "semantic": 13386,
-        "provenance": 73665,
-        "attribute": 6329,
-        "spatial": 16998,
         "other": 6615,
+        "provenance": 73665,
+        "semantic": 13387,
+        "spatial": 16998,
+        "attribute": 6329,
         "identity": 94,
         "ontology": 14
       },

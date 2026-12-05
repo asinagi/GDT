@@ -1,6 +1,6 @@
 # 독립 재계산 검증 결과
 
-- 실행: 2026-12-05T02:07:55+0900 · 26초 · **67/67 PASS**
+- 실행: 2026-12-05T18:12:26+0900 · 26초 · **67/67 PASS**
 - 방법: build_redesign_data.py·12-03 엔진을 import하지 않음. 원천·계약 CSV, xlsx, Turtle(rdflib)에서 재계산 후 화면 파생 파일과 비교.
 
 | 묶음 | 검사 | 기대 | 실제 | 결과 | 계산 방법 |
@@ -21,7 +21,7 @@
 | A | 반려동물 상태(미조회/정보 없음/동반 가능) | [216, 110, 4] | [216, 110, 4] | PASS | condition_assertions PET_ACCOMPANY |
 | A | 반려동물 조회 응답 ∩ TourAPI | 114 | 114 | PASS | tourapi_gunsan_pet_normalized.json(115) ∩ TourAPI |
 | A | 조회했으나 응답 없음(queried_absent) | 0 | 0 | PASS | 조회 응답 − 반려 연결 장소 |
-| B | 전체 트리플(생성 로그 = 독립 해석) | 480810 | 480810 | PASS | logs/rdf_migration/validation.json triples vs rdflib len(Graph) — data/rdf/gdt.ttl |
+| B | 전체 트리플(생성 로그 = 독립 해석) | 480811 | 480811 | PASS | logs/rdf_migration/validation.json triples vs rdflib len(Graph) — data/rdf/gdt.ttl |
 | B | Place 노드 | 6610 | 6610 | PASS | rdf:type kogdt:Place |
 | B | MatchCandidate | 47 | 47 | PASS | rdf:type kogdt:MatchCandidate |
 | B | SpatialRelation | 8499 | 8499 | PASS | rdf:type kogdt:SpatialRelation |
@@ -60,8 +60,8 @@
 | P1 | 제외 행 키 중복 없음 | 12429 | 12429 | PASS | 한 행에 사유 하나 |
 | P1 | 업종 제외 내역(값 분포) | [233, 89, 56] | [233, 89, 56] | PASS | INDUTY_NM 값별 행 수 — 이름: 유흥주점영업 233 · 위탁급식영업 89 · 단란주점 56 |
 | P1 | 화면 흐름 합 = 원천 | 18404 | 18404 | PASS | p1_foodservice_flow.csv |
-| scope | full · data/entities.json sha256 | d8a219e9752c1f60 | d8a219e9752c1f60 | PASS | 앞 16자리 비교 |
-| scope | full · data/rdf/gdt.ttl sha256 | ded20ce212fbaca1 | ded20ce212fbaca1 | PASS | 앞 16자리 비교 |
+| scope | full · data/entities.json sha256 | 19df307d25eabe3c | 19df307d25eabe3c | PASS | 앞 16자리 비교 |
+| scope | full · data/rdf/gdt.ttl sha256 | 27585b639dd7cee4 | 27585b639dd7cee4 | PASS | 앞 16자리 비교 |
 | scope | sample · docs/data_design/GDT_매핑_JSON-LD_표본.jsonld sha256 | f63ee3653be99f1d | f63ee3653be99f1d | PASS | 앞 16자리 비교 |
 | scope | midterm · audit/03_rdf_knowledge_graph_audit.md sha256 | 0ec9c90177c4bc89 | 0ec9c90177c4bc89 | PASS | 앞 16자리 비교 |
 | scope | midterm · docs/presentations/midterm_2026/captures/facts_check.md sha256 | e76b50a660dbb189 | e76b50a660dbb189 | PASS | 앞 16자리 비교 |

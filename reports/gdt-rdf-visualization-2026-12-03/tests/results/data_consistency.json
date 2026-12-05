@@ -1,23 +1,23 @@
 {
-  "ranAt": "2026-12-05T02:06:35",
-  "seconds": 49.0,
+  "ranAt": "2026-12-05T18:11:06",
+  "seconds": 49.7,
   "pass": 37,
   "fail": 0,
   "results": [
     {
       "test": "JSON-LD 트리플 수 = 화면 표시",
       "result": "PASS",
-      "detail": "rdflib 480,810 / 화면 480,810"
+      "detail": "rdflib 480,811 / 화면 480,811"
     },
     {
       "test": "Turtle과 JSON-LD가 같은 그래프",
       "result": "PASS",
-      "detail": "ttl 480,810 · jsonld 480,810 (빈 노드 없음 → 트리플 집합 비교)"
+      "detail": "ttl 480,811 · jsonld 480,811 (빈 노드 없음 → 트리플 집합 비교)"
     },
     {
       "test": "생성 로그 validation.json 트리플 수와 일치",
       "result": "PASS",
-      "detail": "log 480,810"
+      "detail": "log 480,811"
     },
     {
       "test": "SpatialRelation 수",
@@ -47,7 +47,7 @@
     {
       "test": "노드 간 IRI 관계 수(rdf:type 제외)",
       "result": "PASS",
-      "detail": "258,600"
+      "detail": "258,601"
     },
     {
       "test": "rdf:type 트리플 수",
@@ -72,7 +72,7 @@
     {
       "test": "술어 kogdt:inAdminArea 건수",
       "result": "PASS",
-      "detail": "6,480"
+      "detail": "6,481"
     },
     {
       "test": "술어 kogdt:candidateLeft 건수",

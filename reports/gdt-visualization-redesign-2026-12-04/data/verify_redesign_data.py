@@ -334,7 +334,7 @@ def verify_D2(g):
     cond_exp = sorted((d["_row"], n) for d in col_rows for key, n in ((("Accessibility", "detail."), n_acc), (("Parking", "운영요일"), n_hours))
                       if d["데이터셋"].startswith(key[0]) and d["원천 컬럼명"].startswith(key[1]) and "조건 판정" in d["비고"] and "으로만 반영" in d["비고"])
     check("D2", "조건 판정으로만 반영된 행과 판정 수(화면 CSV)", cond_exp, cond_viz, "ConditionAssertion을 Turtle에서 다시 셈 — 무장애 상세(미수집 제외)·주차 운영시간")
-    aud = ROOT / "reports/gdt-type-separation-2026-12-05/reaudit/evidence/mapping_coverage.csv"
+    aud = ROOT / "reports/gdt-final-integrity-2026-12-05/reaudit/evidence/mapping_coverage.csv"
     if aud.exists():
         with open(aud, encoding="utf-8-sig", newline="") as f:
             cov = {int(r["mapping_row"]): r for r in csv.DictReader(f)}

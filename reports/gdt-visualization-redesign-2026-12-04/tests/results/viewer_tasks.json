@@ -1,12 +1,12 @@
 {
  "schema": "gdtr-ui-tasks-1",
- "ranAt": "2026-12-05T02:08:16+0900",
- "seconds": 19,
+ "ranAt": "2026-12-05T18:12:48+0900",
+ "seconds": 20,
  "browser": "Microsoft Edge (Playwright channel=msedge)",
  "viewport": "1366×768 · 좁은 화면 420×860",
  "kind": "자동화 과업 시나리오 — 실제 사용자 참여 평가가 아님",
- "pass": 64,
- "total": 64,
+ "pass": 65,
+ "total": 65,
  "results": [
   {
    "task": "T1",
@@ -180,9 +180,9 @@
    "task": "T5",
    "check": "조작 2회 · 자동화 소요 < 10초",
    "ok": true,
-   "detail": "136 ms(자동화 기준 — 사람 시간 아님)",
+   "detail": "167 ms(자동화 기준 — 사람 시간 아님)",
    "clicks": 2,
-   "ms": 136
+   "ms": 167
   },
   {
    "task": "T5",
@@ -277,6 +277,14 @@
    "check": "D1: 범위 꼬리표 ‘현행 전체 그래프 · 재생성 시점’(옛 기준일 2026-12-01 아님)",
    "ok": true,
    "detail": "",
+   "clicks": null,
+   "ms": null
+  },
+  {
+   "task": "T6",
+   "check": "D2: 예외표 '영향' 칸 = 화면 CSV 행별 트리플 수의 합(현행 그래프)",
+   "ok": true,
+   "detail": "8칸 일치",
    "clicks": null,
    "ms": null
   },

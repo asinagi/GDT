@@ -1177,7 +1177,7 @@ def main():
         "schema": SCHEMA_VERSION, "generatedAt": datetime.now(KST).isoformat(timespec="seconds"),
         "builder": Path(__file__).resolve().relative_to(ROOT).as_posix(),
         "scopes": {
-            "full": {"label": "전체 그래프", "file": P["jsonld"], "ttl": P["ttl"], "asOf": "2026-12-04 재생성(P0~P2 수정 반영) · 미커밋 작업본, 기준 커밋 4290341",
+            "full": {"label": "전체 그래프", "file": P["jsonld"], "ttl": P["ttl"], "asOf": "2026-12-05 재생성(1~4차 정합성 수정 반영)",
                      "triples": n_triples, "triplesLogged": validation.get("triples"),
                      "nodes": len(doc["@graph"]), "nodesByType": dict(nodes_by_type.most_common()),
                      "placesBySrc": dict(graph_place_src), "placesTotal": len(places), "corePlaces": validation.get("core_places"),

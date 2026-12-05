@@ -1,7 +1,7 @@
 ﻿check_id,item,result,detail
 X01,XML 처리 환경,PASS,"lxml 6.1.3, libxml2 2.11.9; 파서는 엔터티 치환·네트워크·DTD 자동 로드를 끈다(동작은 X14가 시험); DTD data/xml/schema/jdt_places.dtd·XSD data/xml/schema/jdt_places.xsd 로드 성공"
-X02,XML 파싱·네임스페이스,PASS,"표본·전체 모두 파싱 성공; 모든 요소가 urn:jdt:place-data:1.0에 속함(접두어 없는 기본 네임스페이스), 루트에 xsi:schemaLocation, DOCTYPE SYSTEM ""schema/jdt_places.dtd"", UTF-8; 속성은 네임스페이스 없음; 전체 XML 요소 109,978개; 문제 []"
-X03,정상 XML의 DTD·XSD·의미 검사,PASS,"(DTD 오류, XSD 오류, 의미 문제, 초) {'표본': (0, 0, 0, 0.4), '전체': (0, 0, 0, 1.9)}"
+X02,XML 파싱·네임스페이스,PASS,"표본·전체 모두 파싱 성공; 모든 요소가 urn:jdt:place-data:1.0에 속함(접두어 없는 기본 네임스페이스), 루트에 xsi:schemaLocation, DOCTYPE SYSTEM ""schema/jdt_places.dtd"", UTF-8; 속성은 네임스페이스 없음; 전체 XML 요소 109,979개; 문제 []"
+X03,정상 XML의 DTD·XSD·의미 검사,PASS,"(DTD 오류, XSD 오류, 의미 문제, 초) {'표본': (0, 0, 0, 0.6), '전체': (0, 0, 0, 2.5)}"
 X04,DTD·XSD 오류 사례 차단,PASS,"망가뜨린 표본 26건이 모두 기대한 층에서 막힘. DTD·XSD 둘 다 막음 7건, DTD는 통과하고 XSD만 막음 10건(범위·날짜·패턴·16진수 키·참조), DTD·XSD 모두 통과하고 의미 검사만 막음 9건; 기대와 다른 사례 [](logs/s3a_xml/negative_cases.csv)"
 X05,잘못된 좌표·상태 열거형 차단,PASS,"위도 범위 밖·경도 범위 밖·상태 열거형 위반을 XSD가 막음 {'N04': '차단', 'N08': '차단', 'N09': '차단'}"
 X06,스키마 열거형과 데이터 계약 일치,PASS,XSD 열거형 20종과 DTD 열거 속성 9종이 jdt_contract.py 정의와 같음; 다른 것 XSD {} DTD {}
@@ -13,9 +13,9 @@ X11,XML → CSV·HTML 변환 정합성,PASS,"places.csv·place_source_links.csv�
 X12,한글·특수문자·빈 값의 XML·HTML 이스케이프,PASS,"이름에 스크립트 태그·&·따옴표·한글을, 주소에 &·꺾쇠를, 관측 원문에 &amp; 같은 문자열을 넣어 XML을 만듦: DTD·XSD·의미 검사 통과, XML에는 &lt;script&gt;로 기록, 되읽은 값·CSV·HTML 텍스트가 원래 문자열과 같음, 빈 원문은 빈 값으로 유지, HTML에 데이터 스크립트가 실행 가능한 형태로 들어가지 않음; 문제 []"
 X13,반복 실행·입력 순서 변경 후 결정론,PASS,"다시 만든 XML 2개가 디스크와 바이트 단위로 같음 True, manifest.json 같음 True; 입력 표의 행 순서를 섞어 다시 만들어도 같음 {3: True, 11: True}"
 X14,외부 엔터티·네트워크 참조 차단,PASS,"{'외부 파일 엔터티(XXE)': '거부', '내부 엔터티 폭탄': '거부', '네트워크 외부 DTD': '거부', '네트워크 매개변수 엔터티': '거부'}; 안전한 파서로 읽을 때 로컬 시험 서버 접속 0회(대조군: 보호를 끈 파서는 1회 접속); 파일 내용·엔터티 치환 0; 우리 XML 2개는 정책 통과 True; 문제 []"
-X15,공식 계약 데이터 변경 0,PASS,data/contract git 변경 []; XML 루트의 계약 매니페스트 SHA-256 f9fcf29046b9…가 현재 매니페스트와 같음 True; 공식 로더 검사 통과 True
+X15,공식 계약 데이터 변경 0,PASS,data/contract git 변경 []; XML 루트의 계약 매니페스트 SHA-256 b3db769f4f1b…가 현재 매니페스트와 같음 True; 공식 로더 검사 통과 True
 X16,계약·마이그레이션 회귀 오류 0,PASS,"{'계약 검사': (0, {'PASS': 16}), '산출물 검사': (0, {'PASS': 18})}"
 X17,신규 비밀정보 노출 0,PASS,data/xml 파일에서 로컬 .env 값(3개 키)·키 형태 문자열 발견 0 []
 X18,선행 결함 1: 무장애 좌표 검사의 경도 누락,PASS,"원인: 정상 샘플 조건이 없는 구형 경도 열 이름을 잘못 적은 오타 때문에 조건식 전체가 위도만 보았고(S2-B2에서 표준 열로 바꿔 해소), 결측 샘플 조건은 경도를 아예 보지 않았다. 지금은 위도·경도를 각각 값 유무와 범위로 본다. 시험 6행: '[좌표 검사] 정상 1건, 문제 경도 범위 밖 1건, 경도 없음 1건, 위도 범위 밖 1건, 위도 없음 1건, 좌표 없음 1건'; 정상 샘플에 정상 행만 ['1']; 실제 전국 정규화본 9,629행: '[좌표 검사] 정상 9616건, 문제 좌표 없음 13건'"
 X19,선행 결함 2: 컬럼 명세의 군산 무장애 건수,PASS,"원인: 명세 생성기가 전국 정규화본의 군산 건수를 S1-A 이전 규칙(구 지역코드 37·2)으로 셌다(무장애 26, TourAPI 115). 범위 판정 파일의 IN 집합으로 세도록 바꿈. (필터 방식, 범위 판정 IN, 군산 필터본 행 수) {'accessibility_normalized': ('in_scope', 72, 72), 'tourapi_normalized': ('in_scope', 330, 330)}; 명세 문서 무장애 72건·TourAPI 330건, 전국 9,629·49,613과 기준을 함께 표기; 26건 표기 남음 False"
-X20,파일 크기·실행 시간·메모리,PASS,"파일 크기(바이트) {'data/xml/export/place_source_links.csv': 695845, 'data/xml/export/places.csv': 1695224, 'data/xml/export/places.html': 6665010, 'data/xml/export/places_sample.html': 38905, 'data/xml/jdt_places_full.xml': 12843264, 'data/xml/jdt_places_sample.xml': 101592, 'data/xml/manifest.json': 1176, 'data/xml/schema/jdt_places.dtd': 10606, 'data/xml/schema/jdt_places.xsd': 30920}; 전체 XML 직렬화 (최대 작업 메모리 MB, 초) ('222', '1.5')(계약 표 적재 포함); 전체 XML 파싱+DTD+XSD (MB, 초) ('182', '0.7'); 관측 없는 판정 181,053건을 조건 목록 기본값으로 표현해 판정 요소를 195,631개에서 14,578개로 줄임"
+X20,파일 크기·실행 시간·메모리,PASS,"파일 크기(바이트) {'data/xml/export/place_source_links.csv': 695845, 'data/xml/export/places.csv': 1695241, 'data/xml/export/places.html': 6665010, 'data/xml/export/places_sample.html': 38905, 'data/xml/jdt_places_full.xml': 12843314, 'data/xml/jdt_places_sample.xml': 101592, 'data/xml/manifest.json': 1176, 'data/xml/schema/jdt_places.dtd': 10606, 'data/xml/schema/jdt_places.xsd': 30920}; 전체 XML 직렬화 (최대 작업 메모리 MB, 초) ('222', '2.2')(계약 표 적재 포함); 전체 XML 파싱+DTD+XSD (MB, 초) ('181', '1.0'); 관측 없는 판정 181,053건을 조건 목록 기본값으로 표현해 판정 요소를 195,631개에서 14,578개로 줄임"

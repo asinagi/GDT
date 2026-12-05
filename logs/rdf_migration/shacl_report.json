@@ -2,7 +2,7 @@
  "conforms": true,
  "data": "data/rdf/gdt.ttl",
  "shapes": "data/rdf/shapes/gdt_shapes.ttl",
- "triples": 480810,
+ "triples": 480811,
  "node_shapes": 13,
  "focus_nodes_by_shape": {
   "PlaceShape": 6610,
@@ -25,10 +25,10 @@
   {
    "constraint": "https://schema.org/postalCode — 우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)",
    "count": 5,
-   "example_focus_node": "https://knowledgemap.kr/kogdt/place/tourapi/2945270/address"
+   "example_focus_node": "https://knowledgemap.kr/kogdt/place/tourapi/2784660/address"
   }
  ],
  "engine": "pyshacl 0.40.2 · rdflib 7.6.0",
  "inference": "none",
- "seconds": 197.3
+ "seconds": 200.7
 }

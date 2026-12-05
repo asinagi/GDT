@@ -7,7 +7,7 @@
   "inputs": [
     {
       "path": "data/contract/manifest.json",
-      "sha256": "f9fcf29046b9f9fe4c1003596ebee2dc3ae9bd43290e9526af3af428bdeba102"
+      "sha256": "b3db769f4f1b33d2d2f3a120f73d17fdd7e33533dbd461085458576ab0155d27"
     },
     {
       "path": "data/clean/accessibility.csv",
@@ -27,7 +27,7 @@
     },
     {
       "path": "data/clean/tour_spots.csv",
-      "sha256": "904dfb55db93b544f5406b87de246b016c3e63bfb85650baf66d4a8a84b3b5f9"
+      "sha256": "4af3a7d5f5d4498dcb30ae2adc85f27e5b9f9a36a6d729b595de5ea97b35aaf7"
     },
     {
       "path": "data/disabled_restaurant_gunsan.csv",
@@ -59,7 +59,7 @@
     },
     {
       "path": "docs/data_design/GDT_매핑어휘표.xlsx",
-      "sha256": "7cd73cdc837abc1a89eeda47ee528ae4295cb876647dae6b69a4b813867d0d6e"
+      "sha256": "e02e51fc15787aaa2f0190ab522ca561707856e2fbef3dad4b2b937249de4df5"
     },
     {
       "path": "scripts/contract/contract_data.py",
@@ -67,7 +67,7 @@
     },
     {
       "path": "scripts/contract/jdt_contract.py",
-      "sha256": "bf219f7fe45a5ee814d1bed3121fafe657035569f37aa9dff3d3204563731e9f"
+      "sha256": "2293ceb0338846e7460f7120ed7bd0d6e34352a9d3da3b9be5fcbadbe3b87aba"
     },
     {
       "path": "scripts/course/graph_places.py",
@@ -117,8 +117,8 @@
   "outputs": [
     {
       "path": "data/entities.json",
-      "sha256": "d8a219e9752c1f605981df77f062e3503444ad2b63d0cd48ace76f8b47b23670",
-      "bytes": 32150324
+      "sha256": "19df307d25eabe3c7245c1225387e4828ebf6269d122599f75bbdf1b41c0a5df",
+      "bytes": 32150372
     },
     {
       "path": "data/entities-draft.json",
@@ -193,8 +193,8 @@
     },
     {
       "path": "data/rdf/gdt.ttl",
-      "sha256": "ded20ce212fbaca14d1ffab72cba7f1f4ebe06e9a567aa8c1e01dc906c00fd6a",
-      "bytes": 36405385
+      "sha256": "27585b639dd7cee4d2269377f659e95c283606b2d9a09f84a93824f57fd54509",
+      "bytes": 36405458
     },
     {
       "path": "data/rdf/kogdt_ontology.ttl",
@@ -207,7 +207,7 @@
       "bytes": 5060
     }
   ],
-  "triples": 480810,
+  "triples": 480811,
   "classes": {
     "http://vocab.datahub.kr/def/administrative-division/City": 1,
     "http://vocab.datahub.kr/def/administrative-division/SpecialSelfGoverningProvince": 1,
@@ -335,7 +335,7 @@
       "column": "(주소 → 법정동 판정)",
       "vocabulary": "kogdt:inAdminArea\n⊑ schema:containedInPlace",
       "range": "kogdt:AdminArea\nschema:Place",
-      "rule": "사전: scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조",
+      "rule": "사전: scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조\nR04f(2026-12-05): 주소로 시군구를 못 찾은 TourAPI 계열 행은 원천 lDongRegnCd+lDongSignguCd가 법정동 코드표의 시군구이면 시군구 수준 코드만 둔다(k1_evidence=source_ldong_code, 상태는 주소 판정 그대로). 해당 1행: 2929425(주소 시도 표기 '전북특별자치시' 오기)",
       "review": "신규정의",
       "graph_reflection": "반영됨"
     },
@@ -445,7 +445,7 @@
       "column": "lDongRegnCd",
       "vocabulary": null,
       "range": null,
-      "rule": "그대로 + 주소 판정과 교차 확인",
+      "rule": "그대로 + 주소 판정과 교차 확인 + 주소로 시군구를 못 찾은 행은 시군구 코드의 근거(R04f, 1행)",
       "review": "값확인필요",
       "graph_reflection": "—"
     },
@@ -455,7 +455,7 @@
       "column": "lDongSignguCd",
       "vocabulary": null,
       "range": null,
-      "rule": "그대로 + 교차 확인",
+      "rule": "그대로 + 교차 확인 + 주소로 시군구를 못 찾은 행은 시군구 코드의 근거(R04f, 1행)",
       "review": "값확인필요",
       "graph_reflection": "—"
     },
@@ -1197,7 +1197,7 @@
       "column": "lDongRegnCd",
       "vocabulary": null,
       "range": null,
-      "rule": "그대로 + 주소 판정과 교차 확인",
+      "rule": "그대로 + 주소 판정과 교차 확인 + 주소로 시군구를 못 찾은 행은 시군구 코드의 근거(R04f, 1행)",
       "review": "값확인필요",
       "graph_reflection": "—"
     },
@@ -1207,7 +1207,7 @@
       "column": "lDongSignguCd",
       "vocabulary": null,
       "range": null,
-      "rule": "그대로 + 교차 확인",
+      "rule": "그대로 + 교차 확인 + 주소로 시군구를 못 찾은 행은 시군구 코드의 근거(R04f, 1행)",
       "review": "값확인필요",
       "graph_reflection": "—"
     },

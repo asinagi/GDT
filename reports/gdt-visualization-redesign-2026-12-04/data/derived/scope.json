@@ -4,27 +4,27 @@
    "key": "full",
    "label": "현행 전체 그래프",
    "role": "이 화면의 모든 차트",
-   "asOf": "2026-12-04 재생성(P0~P2 수정 반영) · 미커밋 작업본, 기준 커밋 4290341",
+   "asOf": "2026-12-05 재생성(1~4차 정합성 수정 반영)",
    "files": [
     {
      "path": "data/entities.json",
      "exists": true,
-     "bytes": 32150324,
-     "sha256": "d8a219e9752c1f605981df77f062e3503444ad2b63d0cd48ace76f8b47b23670",
-     "modified": "2026-12-05T02:00:01+09:00"
+     "bytes": 32150372,
+     "sha256": "19df307d25eabe3c7245c1225387e4828ebf6269d122599f75bbdf1b41c0a5df",
+     "modified": "2026-12-05T17:28:06+09:00"
     },
     {
      "path": "data/rdf/gdt.ttl",
      "exists": true,
-     "bytes": 36405385,
-     "sha256": "ded20ce212fbaca14d1ffab72cba7f1f4ebe06e9a567aa8c1e01dc906c00fd6a",
-     "modified": "2026-12-05T02:00:01+09:00"
+     "bytes": 36405458,
+     "sha256": "27585b639dd7cee4d2269377f659e95c283606b2d9a09f84a93824f57fd54509",
+     "modified": "2026-12-05T17:28:06+09:00"
     }
    ],
    "counts": {
-    "triples": 480810,
+    "triples": 480811,
     "places": 6610,
-    "iriRelations": 258600,
+    "iriRelations": 258601,
     "candidates": 47,
     "sharedLinks": 186
    },

@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-05T02:07:26+09:00",
+ "generatedAt": "2026-12-05T18:11:57+09:00",
  "builder": "reports/gdt-visualization-redesign-2026-12-04/data/build_redesign_data.py",
- "builderSha256": "94305a59143d50ee2a5b30db4106d7ea2a263b429bbde9091f62b9f1b82caa03",
+ "builderSha256": "7155174db38281d61caddc203b84f0fc52df6795c00ba31b0451a09da9b92f9a",
  "engine": {
   "file": "reports/gdt-rdf-visualization-2026-12-03/visualization/tools/build_viz_data.py",
-  "sha256": "3ef711badb9f9bf020733c5af18fe22b7ed4528ce5e97c1f645d0dd0e023ff8e",
+  "sha256": "040793751fb2c9f64c1dc695462c033f5e12a4cd69f9f8789678679a012a784d",
   "note": "엔진 파일을 그대로 불러 출력 위치만 data/_engine/으로 바꿔 실행(엔진은 2026-12-04에 주소·우편번호·기준일 대조 명세를 고친 판)"
  },
  "command": "py -3.12 -I -X utf8 reports/gdt-visualization-redesign-2026-12-04/data/build_redesign_data.py",
@@ -12,33 +12,33 @@
   {
    "key": "jsonld",
    "path": "data/entities.json",
-   "bytes": 32150324,
-   "sha256": "d8a219e9752c1f605981df77f062e3503444ad2b63d0cd48ace76f8b47b23670",
-   "modified": "2026-12-05T02:00:01+09:00",
+   "bytes": 32150372,
+   "sha256": "19df307d25eabe3c7245c1225387e4828ebf6269d122599f75bbdf1b41c0a5df",
+   "modified": "2026-12-05T17:28:06+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
    "key": "ttl",
    "path": "data/rdf/gdt.ttl",
-   "bytes": 36405385,
-   "sha256": "ded20ce212fbaca14d1ffab72cba7f1f4ebe06e9a567aa8c1e01dc906c00fd6a",
-   "modified": "2026-12-05T02:00:01+09:00",
+   "bytes": 36405458,
+   "sha256": "27585b639dd7cee4d2269377f659e95c283606b2d9a09f84a93824f57fd54509",
+   "modified": "2026-12-05T17:28:06+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
    "key": "graph_manifest",
    "path": "data/export/graph/manifest.json",
-   "bytes": 60067,
-   "sha256": "d5aacf29ec84cf48471808e3e5fd3623feb37cb349d738f33f8f44780858f091",
-   "modified": "2026-12-04T23:25:40+09:00",
+   "bytes": 60779,
+   "sha256": "181fc56bf2a0e6c570334db81ff7b2e7a4d3b14ae6208fa04602283f35369397",
+   "modified": "2026-12-05T16:35:13+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
    "key": "validation",
    "path": "logs/rdf_migration/validation.json",
    "bytes": 343,
-   "sha256": "e1a6b95fe38649aea021ed6466a3111f2063a7886d053c985362398f1361882d",
-   "modified": "2026-12-05T02:01:03+09:00",
+   "sha256": "b6aafb0fe3ce4746d4611ed15541dd80fcaf9e26255712d14cbdaecde670649b",
+   "modified": "2026-12-05T17:29:11+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -52,17 +52,17 @@
   {
    "key": "workbook",
    "path": "docs/data_design/GDT_매핑어휘표.xlsx",
-   "bytes": 69570,
-   "sha256": "7cd73cdc837abc1a89eeda47ee528ae4295cb876647dae6b69a4b813867d0d6e",
-   "modified": "2026-12-05T01:49:38+09:00",
+   "bytes": 72867,
+   "sha256": "e02e51fc15787aaa2f0190ab522ca561707856e2fbef3dad4b2b937249de4df5",
+   "modified": "2026-12-05T16:19:58+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
    "key": "clean_tourapi",
    "path": "data/clean/tour_spots.csv",
-   "bytes": 199044,
-   "sha256": "904dfb55db93b544f5406b87de246b016c3e63bfb85650baf66d4a8a84b3b5f9",
-   "modified": "2026-12-05T02:04:27+09:00",
+   "bytes": 199211,
+   "sha256": "4af3a7d5f5d4498dcb30ae2adc85f27e5b9f9a36a6d729b595de5ea97b35aaf7",
+   "modified": "2026-12-05T17:21:02+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -70,7 +70,7 @@
    "path": "data/clean/accessibility.csv",
    "bytes": 55554,
    "sha256": "b8bc2f71b3df08c9686eb6ccccb4b021f37e221ebcb82a47b0d3a251664ab38b",
-   "modified": "2026-12-05T02:04:27+09:00",
+   "modified": "2026-12-05T17:21:02+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -78,7 +78,7 @@
    "path": "data/clean/foodservice.csv",
    "bytes": 3934633,
    "sha256": "58aee1a0d7fb4a7c5018e3794a5396a8d1425757303ca4eb65f5ae72be1cf1ad",
-   "modified": "2026-12-05T02:04:28+09:00",
+   "modified": "2026-12-05T17:21:02+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -86,7 +86,7 @@
    "path": "data/clean/parking.csv",
    "bytes": 118203,
    "sha256": "73d6ba009dc8fac3e7d7af8c00bbc50d814d6592d001648eac3c968cfebcf24a",
-   "modified": "2026-12-05T02:04:28+09:00",
+   "modified": "2026-12-05T17:21:03+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -94,23 +94,23 @@
    "path": "data/clean/pet_tour.csv",
    "bytes": 64634,
    "sha256": "f295edbb2fe421012660fe22ac332587a873b276055a8fd0e355086b516d449f",
-   "modified": "2026-12-05T02:04:28+09:00",
+   "modified": "2026-12-05T17:21:03+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
    "key": "places",
    "path": "data/contract/places.csv",
-   "bytes": 1695224,
-   "sha256": "709f48349683a6d5822eb2ba886edea7c4559603e584d8a368ce23a61029cf82",
-   "modified": "2026-12-01T20:30:08+09:00",
+   "bytes": 1695241,
+   "sha256": "8c34d65cd789f86c970b251ccf995ab4937dc3de9741d31504686eee26bf037b",
+   "modified": "2026-12-05T16:07:30+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
    "key": "source_records",
    "path": "data/contract/source_records.csv",
    "bytes": 1376723,
-   "sha256": "092e52fdd96291f6224b81876be444e228cfb90d5eccebf3e244487f6a130588",
-   "modified": "2026-12-01T20:30:08+09:00",
+   "sha256": "ccb7f3ae790cdf0dbba16039f11ec288258f7752da06c38b1b3adcff9eb47743",
+   "modified": "2026-12-05T16:07:30+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -118,7 +118,7 @@
    "path": "data/contract/place_source_links.csv",
    "bytes": 695845,
    "sha256": "26208aabe2d3cdf8bfaee8483c9ff727f4ea1ad30926e9a00158f1fa4200470a",
-   "modified": "2026-12-01T20:30:08+09:00",
+   "modified": "2026-12-05T16:07:30+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -126,7 +126,7 @@
    "path": "data/contract/match_candidates.csv",
    "bytes": 15941,
    "sha256": "36e2ed0c77f0577b38ab403f058d2d2981c69a1fff4ac704e961b6436404c004",
-   "modified": "2026-12-01T20:30:08+09:00",
+   "modified": "2026-12-05T16:07:30+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -134,7 +134,7 @@
    "path": "data/contract/match_evaluations.csv",
    "bytes": 23049,
    "sha256": "f2669779b2f9208a9aacb714dc9bb187d24b37382cd20081aec531a75817bd9d",
-   "modified": "2026-12-01T20:30:08+09:00",
+   "modified": "2026-12-05T16:07:30+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -142,7 +142,7 @@
    "path": "data/contract/match_reviews.csv",
    "bytes": 108,
    "sha256": "e4fa38af07ab8cb28c2ccc4cf2632931df3e4bfd12187a12cf394f317cbf5456",
-   "modified": "2026-12-01T20:30:08+09:00",
+   "modified": "2026-12-05T16:07:30+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -220,9 +220,9 @@
   {
    "key": "clean_log",
    "path": "logs/wk05_clean_log.csv",
-   "bytes": 1874,
-   "sha256": "af0ef3643b40e0e457a263e0c631b655d20c0cb87c4183f7f1fb901861fb0033",
-   "modified": "2026-12-01T20:29:32+09:00",
+   "bytes": 1896,
+   "sha256": "84200b433eb3bcdc1ab7f2bea48d4ec6fcadc9bc22a4691f7d8c34d60a546721",
+   "modified": "2026-12-05T16:04:34+09:00",
    "usedBy": "엔진(계보·색인)과 이 생성기"
   },
   {
@@ -246,7 +246,7 @@
    "exists": true,
    "bytes": 41087,
    "sha256": "826f656f9644e6367219fd4d6e2b93de645611bc2f51dcecabcd28f525bcbad3",
-   "modified": "2026-12-05T02:04:28+09:00",
+   "modified": "2026-12-05T17:21:03+09:00",
    "usedBy": "이 생성기"
   },
   {
@@ -262,7 +262,7 @@
    "exists": true,
    "bytes": 3038326,
    "sha256": "5e96a49a31850dd53b27e9280f6a090bfde0e991793e411ad1a270958d535815",
-   "modified": "2026-12-05T02:04:28+09:00",
+   "modified": "2026-12-05T17:21:02+09:00",
    "usedBy": "이 생성기"
   },
   {
@@ -270,7 +270,7 @@
    "exists": true,
    "bytes": 37268,
    "sha256": "dc888ccdf148dc5174764986260ad35ad58858d8f8882753874e9c953e0fcc10",
-   "modified": "2026-12-05T02:04:30+09:00",
+   "modified": "2026-12-05T17:21:04+09:00",
    "usedBy": "이 생성기"
   },
   {
@@ -336,22 +336,22 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_exceptions.csv",
    "bytes": 484,
-   "sha256": "02d85beb2c94ce51c52a88eb02a3a976dbe84ac2ffa7f332b7af27096d75846e"
+   "sha256": "c51dca8301febd6c0b7bdef78380bfc7afdd328555bff92d909a5868ef1aa9ef"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_mapping_rows.csv",
    "bytes": 8788,
-   "sha256": "44488ab4cba5929d518fc1be7221e6c2e6c3bb7320742118f6073e6fe27ecf1c"
+   "sha256": "f6dbdc608eebae52ea542b31fd2841d46dd122de8fca81735833ceb77aecefaf"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/sceneD2_summary.json",
    "bytes": 4033,
-   "sha256": "72f374085a924731d9c79d6842de3fb0bc5548411cde43f74edb1f6dae7e94be"
+   "sha256": "c4afe02c106048c36f455a78a5929d68a95dbd67f347eea96fbde81c89c538f5"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/data/derived/scope.json",
-   "bytes": 3028,
-   "sha256": "40c7b04c6b91099f4e4d6b47c8b57edd17bfee5010463748a5f39e161f78b84d"
+   "bytes": 2993,
+   "sha256": "47c9ff2a9c076bbdb9ecb29e2a168d00ac7878d11ca4c86b889ab798e44eeb0e"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/index.js",
@@ -360,13 +360,13 @@
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/meta.js",
-   "bytes": 52297,
-   "sha256": "39ed9d4b571666ac09fe4c800f64de33a7d6c3c7c87fa77a240ece2c6e6b96ec"
+   "bytes": 52587,
+   "sha256": "09563989b73b55753aaedf40795260daca6f4aedc2792f26db6ff75c9ce04e81"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/p1.js",
    "bytes": 2906,
-   "sha256": "c0d948322827ebaf87d4960b274a64c181c9fbb707d01428966a81df1ea1f106"
+   "sha256": "d53c69a0131e9a708685421929b98ae95f46dd0006dc3084d81346d451205746"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p00.js",
@@ -386,7 +386,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p03.js",
    "bytes": 427217,
-   "sha256": "375c96f65f882d04aaee7a80d501e365b651ce971aceb44890c5acf37fc58950"
+   "sha256": "3e5fbdd17f8695825f4fc9ef7aca018f97c153acf3db09e1d4065120ce53ff1b"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p04.js",
@@ -431,7 +431,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p12.js",
    "bytes": 375440,
-   "sha256": "108867b3e4dc280260be89ad23606ee53786776f32e624335df38710105b7fdf"
+   "sha256": "c705a762597a4b0c10f4723091c658a571cab171fae6b071668da72affa53105"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p13.js",
@@ -456,17 +456,17 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p17.js",
    "bytes": 432091,
-   "sha256": "20cf1b82a5780df8ba3bf9ebd4b33e38bf35a5b7faf95caee422e7dc21a951d2"
+   "sha256": "e7471063a837a3f7cae08e6004ee524eeffd7dc6bec72ef6cdb3e7b887739119"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p18.js",
    "bytes": 368376,
-   "sha256": "66dc08436eccb6297d9d28e5cc38c9fad69d6f5bccb4114c6a53b4647c3e8517"
+   "sha256": "f0a9cae743c455b1173c7e3995532111ccf8326c1f47fd7bc20e9da114bfa603"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p19.js",
    "bytes": 370048,
-   "sha256": "5f796d46988a5fcc35f92feba907aaacae7ce530640966e715d6e54aa8302edc"
+   "sha256": "e0eda845f37ff72438e6f5c4114b6af1d1e5c42993f9531a3fa7fa501710c640"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p20.js",
@@ -486,7 +486,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p23.js",
    "bytes": 409242,
-   "sha256": "9b8a1af516c6224f30795fb3952be1742c44fa1b5ac2366847bbcdf26dae3ff2"
+   "sha256": "22c73a535bb885d453d6e20bbc3d4a148ebeb953d0c401b674b366a8c162ecac"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p24.js",
@@ -500,13 +500,13 @@
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p26.js",
-   "bytes": 390381,
-   "sha256": "b40b82f81497a621a6fef7f4aa4a15b9104275ea0f408da8481d23cd2199ef8e"
+   "bytes": 390506,
+   "sha256": "7a24df82f83d19729bab18d6c3f950c9037e44bacb259b5bdd6fa3615b67b52b"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p27.js",
    "bytes": 351411,
-   "sha256": "bd534a3d232f236a377bbed0dbfba2ecb3fc60d3b2c915536066dcfee54a2d11"
+   "sha256": "41fdb3add920ecb19f9286c9ff70fc35bc9b67fdcfd00396cf099cb771307a5b"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p28.js",
@@ -521,7 +521,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p30.js",
    "bytes": 419646,
-   "sha256": "cc2bf12584da2f23c1f6f8072ce246622012d345a9ba09809ac821ad5b9ba0d8"
+   "sha256": "0db314b944f8f9e1622caafec1c6783f5c9677e501522178514f7b7d0eac1a45"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p31.js",
@@ -531,12 +531,12 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p32.js",
    "bytes": 415809,
-   "sha256": "29290f4d5017a76ae6a244e01534889a31e3ca9edfe2b3371d91e011d9df4209"
+   "sha256": "df1e848d4626dd73f5da73e0eeec6ae7b47288b57b7fa56e763a7ef224719aba"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p33.js",
    "bytes": 409235,
-   "sha256": "18582cb734d6ff0b76a6eb6346073aec08c2cdae54d91c866bcccfcd6ef80865"
+   "sha256": "d3ea02a26a6f236428e81838a5630f15e5d7e364aa7531db337aca174b4b6e5b"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p34.js",
@@ -556,7 +556,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p37.js",
    "bytes": 415682,
-   "sha256": "1f58d724f62b9e87eb84235cb4a34a072b9fdb0c0468ff1025ff6086d0a743ab"
+   "sha256": "5104c149b0151e2e8359e2c65bba17f8dbc2190c136a72e8fb764bbf161768ed"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p38.js",
@@ -581,12 +581,12 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p42.js",
    "bytes": 441433,
-   "sha256": "a11cdb40b7e7230d180ce9ab8fa629ed0929232f5ddaa0f6479463dab398befd"
+   "sha256": "1038d5e48f6f8e600378cc8b6c23fa3c5a94db6d2a5f08822f81a48621f66763"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p43.js",
    "bytes": 402370,
-   "sha256": "7003959f5fab7b063382f61c15bb72eb445db4b6f09347a1af602e7ff9ce6033"
+   "sha256": "c0b2b68898933bd931a3bc22b1639a2cff8e8179604afe1fe75f860954c40bd8"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p44.js",
@@ -606,7 +606,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p47.js",
    "bytes": 419825,
-   "sha256": "080abab2940758c9f8a3a2d055a53e4478bbed86d40e460208a8617223a86fa7"
+   "sha256": "b0284760fafdbb8448225f1118e8e04c345509c700ee77ffcbf1e7977780c3fe"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p48.js",
@@ -616,7 +616,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p49.js",
    "bytes": 340653,
-   "sha256": "38ec8bd2ffa5e7245c00d4800694955804fd3c6bfc09df650d956b3af87c82f3"
+   "sha256": "90aa7f2f8092274b61d8acecabe6a6b61c7ea6b8d41a1bc6b14f5f70908eca28"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p50.js",
@@ -646,7 +646,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p55.js",
    "bytes": 338121,
-   "sha256": "965b4bc506102bce672e8878ed2de6807d2a139f6b2a1d94751c4cb797d7434a"
+   "sha256": "5d5c0ed2309945b97cb9773d00613875d5fa329b3db90f855146bba82dd3c8de"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p56.js",
@@ -676,7 +676,7 @@
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p61.js",
    "bytes": 402090,
-   "sha256": "ff735ea2c36f9e59b6d48ad4ac5ec74231cd370182ea4704c2dc93dd76e1b6c7"
+   "sha256": "3ece1bcb70c0090c02ab18e044a9399d16acf276a9334c1a91e39d40da4f0a22"
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/places/p62.js",
@@ -700,8 +700,8 @@
   },
   {
    "path": "reports/gdt-visualization-redesign-2026-12-04/viewer/data/sceneD.js",
-   "bytes": 292082,
-   "sha256": "18170b1190e18695bc7325bc911c5cbd35cdd59d9837400e15e3d896cfe84d6e"
+   "bytes": 292797,
+   "sha256": "b485b6f01f70bc301eb32c6ecbaefdba5196188e8414311fb3899d4711200eb7"
   }
  ],
  "notFound": [

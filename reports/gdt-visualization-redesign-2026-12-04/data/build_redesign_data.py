@@ -653,7 +653,7 @@ def main():
         return 0
 
     # 독립 재감사(2026-12-04 수정 후)의 어휘표 행별 원천 대조 결과. 파일이 없으면 화면 자체 계보 대조만 쓴다.
-    AUDIT_COV = ROOT / "reports/gdt-type-separation-2026-12-05/reaudit/evidence/mapping_coverage.csv"
+    AUDIT_COV = ROOT / "reports/gdt-final-integrity-2026-12-05/reaudit/evidence/mapping_coverage.csv"
     audit_cov = {int(x["mapping_row"]): x for x in rd(str(AUDIT_COV.relative_to(ROOT)).replace("\\", "/"))} if AUDIT_COV.exists() else {}
 
     D2 = []
@@ -843,7 +843,7 @@ def main():
     sm = meta_e["scopes"]["sample"]
     mid = meta_e["scopes"]["midterm"]
     scope = [
-        {"key": "full", "label": "현행 전체 그래프", "role": "이 화면의 모든 차트", "asOf": "2026-12-04 재생성(P0~P2 수정 반영) · 미커밋 작업본, 기준 커밋 4290341",
+        {"key": "full", "label": "현행 전체 그래프", "role": "이 화면의 모든 차트", "asOf": "2026-12-05 재생성(1~4차 정합성 수정 반영)",
          "files": [fmeta("data/entities.json"), fmeta("data/rdf/gdt.ttl")],
          "counts": {"triples": full["triples"], "places": full["placesTotal"], "iriRelations": full["iriRelations"], "candidates": len(cand_e["rows"]),
                     "sharedLinks": len(shared_links)},

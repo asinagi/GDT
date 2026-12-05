@@ -1,0 +1,10 @@
+﻿item,value,detail,source
+같은 contentid 연결,186,160곳,data/contract/place_source_links.csv · 그래프 kogdt:hasSourceRecord
+TourAPI 장소 연결 구성: 연결 없음,170,,그래프 kogdt:hasSourceRecord
+TourAPI 장소 연결 구성: 반려동물만,88,,그래프 kogdt:hasSourceRecord
+TourAPI 장소 연결 구성: 무장애만,46,,그래프 kogdt:hasSourceRecord
+TourAPI 장소 연결 구성: 둘 다,26,,그래프 kogdt:hasSourceRecord
+동일성 후보 근거: NAME_DISTANCE_HEURISTIC/HIGH/주소 유사도 없음,40,UNDECIDED,data/contract/match_candidates.csv
+동일성 후보 근거: NAME_DISTANCE_HEURISTIC/MEDIUM/주소 유사도 없음,6,UNDECIDED,data/contract/match_candidates.csv
+동일성 후보 근거: NAME_PROXIMITY_HEURISTIC/MEDIUM/주소 유사도 없음,1,UNDECIDED,data/contract/match_candidates.csv
+근접 주차 후보,8499,"주어 장소 3,913곳 · 장소당 최대 3",data/contract/spatial_relations.csv

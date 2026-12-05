@@ -443955,6 +443955,7 @@
         "/kogdt/source/tourapi/2929425"
       ],
       "identifier": "P-tourapi-2929425",
+      "inAdminArea": "/kogdt/admin/5213000000",
       "latitude": "35.962592",
       "longitude": "126.736069",
       "name": "모트",
@@ -798932,7 +798933,7 @@
       "@id": "/kogdt/source/tourapi/2929425",
       "@type": "SourceRecord",
       "cleanRowId": "2929425",
-      "cleanRowSha1": "7bd2727b3e4467851cbe424fbf7e33d770d421ab",
+      "cleanRowSha1": "e58d2feccb8f4130ba5f5e45fd002ed389de839c",
       "dcterms:created": {
         "@type": "xsd:dateTime",
         "@value": "2022-12-05T11:48:40"

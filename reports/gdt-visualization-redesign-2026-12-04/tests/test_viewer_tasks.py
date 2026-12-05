@@ -162,9 +162,27 @@ def run(pg):
     # ── 과업 6: 전체·표본·중간발표 범위를 섞지 않음 ──
     print("과업 6 — 범위 혼동 방지")
     forbidden = [r"438,?477", r"6,?481", r"6,?667", r"(?<![\d,.])735(?![\d,.])"]
+    # D2 예외표의 '영향' 칸은 현행 그래프에서 센 트리플 수의 합이라 옛 수치와 우연히 같을 수 있다(4차: 행정구역 연결이 6,481이 되며
+    # '부분 검증' 영향이 6,481). 그 칸만 금지 수치 검사에서 빼는 대신, 칸마다 값 = 화면 CSV 행별 트리플 수(verify_redesign_data.py가
+    # Turtle로 독립 재계산)의 플래그별 합인지 따로 확인한다. 다른 모든 본문은 그대로 검사한다.
+    d2_impact: dict[str, int] = {}
+    import csv as _csv
+    with open(OUTDIR / "data/derived/sceneD2_mapping_rows.csv", encoding="utf-8-sig", newline="") as f:
+        for r in _csv.DictReader(f):
+            for flag in filter(None, r["flags"].split(";")):
+                d2_impact[flag] = d2_impact.get(flag, 0) + int(r["triples"] or 0)
     for sc, h in [("A", "#s=A"), ("B", "#s=B"), ("C", "#s=C"), ("D1", "#s=D&d=d1"), ("D2", "#s=D&d=d2"), ("P1", "#s=P")]:
         open_(pg, h)
         vt = visible_text(pg)
+        if sc == "D2":
+            cells = pg.evaluate("""() => [...document.querySelectorAll('#main tr[data-exc]')].map(tr => [tr.dataset.exc,
+                (tr.querySelector('td:nth-of-type(3) > span') || {}).textContent || null])""")
+            wrong = [(k, v, d2_impact.get(k, 0)) for k, v in cells if v is None or v.replace(",", "") != str(d2_impact.get(k, 0))]
+            rec("T6", "D2: 예외표 '영향' 칸 = 화면 CSV 행별 트리플 수의 합(현행 그래프)", bool(cells) and not wrong,
+                f"다름 {wrong}" if wrong else f"{len(cells)}칸 일치")
+            vt = pg.evaluate("""() => { const sp = [...document.querySelectorAll('#main tr[data-exc] td:nth-of-type(3) > span')];
+                const old = sp.map(s => s.textContent); sp.forEach(s => { s.textContent = ''; });
+                const t = document.querySelector('#main').innerText; sp.forEach((s, i) => { s.textContent = old[i]; }); return t; }""")
         hit = [f for f in forbidden if re.search(f, vt)]
         rec("T6", f"{sc}: 보이는 본문에 표본·중간발표 수치 없음", not hit, f"발견 {hit}" if hit else "")
         rec("T6", f"{sc}: 범위 꼬리표 ‘현행 전체 그래프 · 재생성 시점’(옛 기준일 2026-12-01 아님)", (lambda t: "현행 전체 그래프" in t and "재생성" in t and "2026-12-01" not in t)(pg.locator(".head .basis .scope").inner_text()))

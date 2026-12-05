@@ -8,7 +8,7 @@
 8,TourAPI,mapy·mapx,"schema:latitude
 schema:longitude",기반연계,반영됨,yes,660,0,pass,,False
 9,TourAPI,(주소 → 법정동 판정),"kogdt:inAdminArea
-⊑ schema:containedInPlace",신규정의,반영됨,yes,329,0,partial,partial,False
+⊑ schema:containedInPlace",신규정의,반영됨,yes,330,0,partial,partial,False
 10,TourAPI,contenttypeid,"kogdt:category
 ⊑ dcterms:type
 rdf:type",신규정의,반영됨,yes,330,0,pass,,False
