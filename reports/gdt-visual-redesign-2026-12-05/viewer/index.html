@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>군산 당일여행 데이터 — 지도로 보기 (2026-12-05)</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">군산 당일여행 데이터<span>지도로 보기</span></div>
+  <nav class="tabs" role="tablist" aria-label="화면">
+    <button role="tab" data-view="S" aria-selected="false">한눈에</button>
+    <button role="tab" data-view="A" aria-selected="false">어디에 있나</button>
+    <button role="tab" data-view="B" aria-selected="false">주변에 무엇이</button>
+    <button role="tab" data-view="C" aria-selected="false">정보가 빈 곳</button>
+    <button role="tab" data-view="D" aria-selected="false">같은 장소일까</button>
+  </nav>
+  <div class="scope" id="scope"></div>
+  <a class="verify" href="../../gdt-visualization-redesign-2026-12-04/viewer/index.html" title="RDF 계보·매핑 대조 등 기술 검증 화면(12-04 뷰어)">검증 화면 열기</a>
+</header>
+
+<main>
+  <!-- 한눈에 -->
+  <section class="view" id="view-S" role="tabpanel" aria-label="한눈에">
+    <div class="head">
+      <div class="q"><b>질문</b>무슨 데이터를 어떻게 이었고, 그래서 무엇을 알 수 있나?</div>
+      <h1 id="S-h1"></h1>
+    </div>
+    <div class="sum" id="S-body"></div>
+  </section>
+
+  <!-- A 공간 개요 -->
+  <section class="view" id="view-A" role="tabpanel" aria-label="어디에 있나">
+    <div class="head">
+      <div class="q"><b>질문</b>군산의 관광 장소와 주변 데이터는 어디에 몰려 있나?</div>
+      <h1 id="A-h1"></h1>
+    </div>
+    <div class="body">
+      <div class="mapwrap"><div class="map" id="mapA"></div><div class="maptag" id="A-tag"></div><div class="basemap-off">배경 지도를 불러오지 못했습니다(인터넷 필요). 데이터 점은 그대로입니다.</div></div>
+      <aside class="rail" id="A-rail"></aside>
+    </div>
+  </section>
+
+  <!-- B 주변 연결 -->
+  <section class="view" id="view-B" role="tabpanel" aria-label="주변에 무엇이">
+    <div class="head">
+      <div class="q"><b>질문</b>이 장소를 중심으로 주변에 무엇이 연결되나?</div>
+      <h1 id="B-h1"></h1>
+      <div class="searchrow noppt" style="margin-top:8px">
+        <span class="note">대표 사례</span><span class="chips" id="B-ex"></span>
+        <input id="B-q" list="B-names" placeholder="관광 장소 이름 (330곳)" aria-label="관광 장소 검색">
+        <datalist id="B-names"></datalist>
+      </div>
+    </div>
+    <div class="body">
+      <div class="mapwrap"><div class="map" id="mapB"></div><div class="maptag" id="B-tag"></div><div class="basemap-off">배경 지도를 불러오지 못했습니다(인터넷 필요). 데이터 점은 그대로입니다.</div></div>
+      <aside class="rail" id="B-rail"></aside>
+    </div>
+  </section>
+
+  <!-- C 정보 공백 -->
+  <section class="view" id="view-C" role="tabpanel" aria-label="정보가 빈 곳">
+    <div class="head">
+      <div class="q"><b>질문</b>어느 관광 장소에 무장애·반려동물 정보가 있고, 어디가 비어 있나?</div>
+      <h1 id="C-h1"></h1>
+      <div class="sub" id="C-sub"></div>
+    </div>
+    <div class="body">
+      <div class="mapwrap"><div class="map" id="mapC"></div><div class="maptag top" id="C-tag"></div><div class="basemap-off">배경 지도를 불러오지 못했습니다(인터넷 필요). 데이터 점은 그대로입니다.</div></div>
+      <aside class="rail" id="C-rail"></aside>
+    </div>
+  </section>
+
+  <!-- D 동일 장소 후보 -->
+  <section class="view" id="view-D" role="tabpanel" aria-label="같은 장소일까">
+    <div class="head">
+      <div class="q"><b>질문</b>왜 이 두 레코드는 같은 장소 후보인데 아직 하나로 합치지 않았나?</div>
+      <h1 id="D-h1"></h1>
+      <div class="sub" id="D-sub"></div>
+    </div>
+    <div class="dgrid">
+      <div class="dleft" id="D-left"></div>
+      <div class="dmain" id="D-main"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="foot-src">원천: 한국관광공사 TourAPI(관광정보·무장애·반려동물) · 식품의약품안전처 식품접객업 · 군산시 공영주차장 · 국토교통부 법정동 코드</span>
+  <span class="r" id="foot-scope"></span>
+</footer>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/maplibre-gl-worker.js"></script>
+<script src="data/gdtv-data.js"></script>
+<script src="data/gdtv-jsonld.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

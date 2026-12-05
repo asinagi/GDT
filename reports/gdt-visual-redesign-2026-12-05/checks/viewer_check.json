@@ -1,0 +1,92 @@
+{
+  "generated": "2026-12-05T19:34:47",
+  "total": 14,
+  "pass": 14,
+  "fail": 0,
+  "results": [
+    {
+      "id": "V01",
+      "check": "최종 보고 수치 대조",
+      "status": "PASS",
+      "detail": "불일치 [], 항목 21"
+    },
+    {
+      "id": "V02",
+      "check": "뷰어 데이터 nums = data_numbers.json",
+      "status": "PASS",
+      "detail": "다름 []"
+    },
+    {
+      "id": "V03",
+      "check": "배열 길이",
+      "status": "PASS",
+      "detail": "{\"tour\": [330, 330], \"food\": [5967, 5967], \"parking\": [175, 175], \"aux\": [129, 129], \"cands\": [47, 47]}"
+    },
+    {
+      "id": "V04",
+      "check": "조건 상태 건수",
+      "status": "PASS",
+      "detail": "{}"
+    },
+    {
+      "id": "V05",
+      "check": "화면 C 세 단계 건수",
+      "status": "PASS",
+      "detail": "[170, 131, 29] vs [170, 131, 29]"
+    },
+    {
+      "id": "V06",
+      "check": "300 m 안 식음료 재계산(330곳)",
+      "status": "PASS",
+      "detail": "불일치 [], 중앙값 58.0/58.0, 0곳 42/42"
+    },
+    {
+      "id": "V07",
+      "check": "후보 47쌍 미결정·보류 이유·sameAs 없음",
+      "status": "PASS",
+      "detail": "미결정 47, 이유 모두 47, sameAs 0"
+    },
+    {
+      "id": "V08",
+      "check": "화면 준비 완료·콘솔 오류 0",
+      "status": "PASS",
+      "detail": "준비 안 됨 [], 오류 []"
+    },
+    {
+      "id": "V09",
+      "check": "화면 B 제목 수치 = 파이썬 값 (330곳)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "V10",
+      "check": "화면 A 지도에 범위 안 점이 모두 그려짐",
+      "status": "PASS",
+      "detail": "{\"tour\": [328, 328], \"park\": [175, 175]}"
+    },
+    {
+      "id": "V11",
+      "check": "화면 C 지도 점 수 = 범위 안 관광 장소",
+      "status": "PASS",
+      "detail": "{\"c0\": 169, \"c1\": 130, \"c2\": 29, \"inView\": 328, \"far\": 2}"
+    },
+    {
+      "id": "V12",
+      "check": "화면 핵심 수치 표시",
+      "status": "PASS",
+      "detail": "{}"
+    },
+    {
+      "id": "V13",
+      "check": "ppt_images 7장·README·캡처 PASS·다른 파일 없음",
+      "status": "PASS",
+      "detail": "문제 [], 그 밖의 파일 []"
+    },
+    {
+      "id": "V14",
+      "check": "로컬 절대경로·개인 정보·키 없음",
+      "status": "PASS",
+      "detail": "[]"
+    }
+  ]
+}

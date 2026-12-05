@@ -1,0 +1,116 @@
+{
+  "generated": "2026-12-05T19:27:01",
+  "viewport": "1920x1080 @ 2x",
+  "browser": "Microsoft Edge (Playwright channel msedge)",
+  "files": [
+    {
+      "file": "ppt_images/01_overview_map.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1690902,
+      "sha256": "8662682d8d36ee14c0f6282970024a019c558e5f024bcb639fa7f6783ca4f286"
+    },
+    {
+      "file": "ppt_images/02_place_context_map.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1661706,
+      "sha256": "8382e7eea9e70a209a0fcbc27f3a4ba60c33c6299c55b20f671e7c20466aef9c"
+    },
+    {
+      "file": "ppt_images/02b_place_context_identity.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1396640,
+      "sha256": "7508d1246a18cbf65ff6562799dd48935746197bd048dcd08af91cb585e6e8f0"
+    },
+    {
+      "file": "ppt_images/03_accessibility_gap.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1385511,
+      "sha256": "fcc74c8f1e93d76d9b712a31127a38efe2cb948a26626b9656326ec1bb01f2af"
+    },
+    {
+      "file": "ppt_images/04_match_candidate_compare.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 444419,
+      "sha256": "28bc55fb30d0a63845dce8f7bcd738cdcc00bf407aafbfeebd4df79b6cf6e072"
+    },
+    {
+      "file": "ppt_images/05_summary_infographic.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 403336,
+      "sha256": "0d3f9c5655e4c0023ea9e2c14e02d16bff3db8257a00f872b986bb384d3cb1c7"
+    },
+    {
+      "file": "ppt_images/06_before_after.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 1489776,
+      "sha256": "1bf31bd135b29422e6b880e62b02c889ec5115f2407a85d3b34501cc88a0d801"
+    }
+  ],
+  "screens": [
+    {
+      "view": "A",
+      "h1": "식음료 절반은 도심 6.5 km²에 몰려 있고, 관광 장소 330곳 중 200곳은 그 밖에 있다",
+      "basemap_loaded": true,
+      "overflow": [],
+      "console_errors": [],
+      "file": "ppt_images/01_overview_map.png"
+    },
+    {
+      "view": "B/2605927",
+      "h1": "초원사진관 — 300 m 안에 공영주차장 후보 3곳 · 식음료 215곳, 원천으로 확정된 연결은 2건",
+      "basemap_loaded": true,
+      "overflow": [],
+      "console_errors": [],
+      "file": "ppt_images/02_place_context_map.png"
+    },
+    {
+      "view": "B/1827859",
+      "h1": "복성루 — 300 m 안에 공영주차장 후보 3곳 · 식음료 68곳, 원천으로 확정된 연결은 2건",
+      "basemap_loaded": true,
+      "overflow": [],
+      "console_errors": [],
+      "file": "ppt_images/02b_place_context_identity.png"
+    },
+    {
+      "view": "C/all",
+      "h1": "관광 장소 330곳 중 무장애·반려동물 내용을 원천이 실제로 준 곳은 29곳",
+      "basemap_loaded": true,
+      "overflow": [],
+      "console_errors": [],
+      "file": "ppt_images/03_accessibility_gap.png"
+    },
+    {
+      "view": "D",
+      "h1": "47쌍 모두 이름·위치는 가깝지만, 같은 가게라는 근거가 없어 보류했다",
+      "basemap_loaded": true,
+      "overflow": [],
+      "console_errors": [],
+      "file": "ppt_images/04_match_candidate_compare.png"
+    },
+    {
+      "view": "S",
+      "h1": "흩어진 원천을 장소 6,610곳의 그래프 하나로 잇고, 확실한 연결과 후보를 나눠 담았다",
+      "basemap_loaded": true,
+      "overflow": [],
+      "console_errors": [],
+      "file": "ppt_images/05_summary_infographic.png"
+    },
+    {
+      "view": "B/2568281",
+      "h1": "갈비스토리 — 300 m 안에 공영주차장 후보 2곳 · 식음료 239곳, 원천으로 확정된 연결은 2건",
+      "basemap_loaded": true,
+      "overflow": [],
+      "console_errors": [],
+      "file": "ppt_images/06_before_after.png (오른쪽 칸)"
+    }
+  ],
+  "before_source": "gdt-visualization-redesign-2026-12-04/screenshots/after/02_B_default.png",
+  "status": "PASS"
+}

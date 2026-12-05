@@ -1,0 +1,209 @@
+{
+ "generated": "2026-12-05T19:34:25+09:00",
+ "inputs": [
+  "data/contract/*.csv",
+  "data/clean/{tour_spots,foodservice,parking,accessibility,pet_tour}.csv",
+  "data/entities.json",
+  "reports/gdt-final-integrity-2026-12-05/checks/full_population_check.json"
+ ],
+ "reference_check": {
+  "triples": {
+   "computed": 480811,
+   "final_report": 480811,
+   "same": true
+  },
+  "places_graph": {
+   "computed": 6610,
+   "final_report": 6610,
+   "same": true
+  },
+  "places_contract": {
+   "computed": 6481,
+   "final_report": 6481,
+   "same": true
+  },
+  "source_records": {
+   "computed": 6796,
+   "final_report": 6796,
+   "same": true
+  },
+  "confirmed_links": {
+   "computed": 186,
+   "final_report": 186,
+   "same": true
+  },
+  "confirmed_link_places": {
+   "computed": 160,
+   "final_report": 160,
+   "same": true
+  },
+  "identity_candidates": {
+   "computed": 47,
+   "final_report": 47,
+   "same": true
+  },
+  "nearby_parking": {
+   "computed": 8499,
+   "final_report": 8499,
+   "same": true
+  },
+  "pet_met": {
+   "computed": 4,
+   "final_report": 4,
+   "same": true
+  },
+  "pet_met_all": {
+   "computed": 1,
+   "final_report": 1,
+   "same": true
+  },
+  "pet_met_partial": {
+   "computed": 3,
+   "final_report": 3,
+   "same": true
+  },
+  "tourapi": {
+   "computed": 330,
+   "final_report": 330,
+   "same": true
+  },
+  "food": {
+   "computed": 5975,
+   "final_report": 5975,
+   "same": true
+  },
+  "parking": {
+   "computed": 176,
+   "final_report": 176,
+   "same": true
+  },
+  "aux_barrierfree": {
+   "computed": 129,
+   "final_report": 129,
+   "same": true
+  },
+  "tour_no_link": {
+   "computed": 170,
+   "final_report": 170,
+   "same": true
+  },
+  "tour_pet_only": {
+   "computed": 88,
+   "final_report": 88,
+   "same": true
+  },
+  "tour_acc_only": {
+   "computed": 46,
+   "final_report": 46,
+   "same": true
+  },
+  "tour_both": {
+   "computed": 26,
+   "final_report": 26,
+   "same": true
+  },
+  "pet_not_queried": {
+   "computed": 216,
+   "final_report": 216,
+   "same": true
+  },
+  "admin_linked": {
+   "computed": 6481,
+   "final_report": 6481,
+   "same": true
+  }
+ },
+ "numbers": {
+  "triples": 480811,
+  "graph_sha256_12": "27585b639dd7",
+  "places_graph": 6610,
+  "places_contract": 6481,
+  "source_records": 6796,
+  "confirmed_links": 186,
+  "confirmed_link_places": 160,
+  "identity_candidates": 47,
+  "identity_undecided": 47,
+  "identity_high": 40,
+  "identity_medium": 7,
+  "identity_name_exact": 40,
+  "identity_dist_median": 4.9,
+  "identity_dist_min": 1.3,
+  "identity_dist_max": 250.6,
+  "identity_reasons_all3": 47,
+  "nearby_parking": 8499,
+  "nearby_parking_tour": 456,
+  "nearby_parking_food": 8043,
+  "pet_met": 4,
+  "pet_met_all": 1,
+  "pet_met_partial": 3,
+  "pet_empty": 110,
+  "pet_not_queried": 216,
+  "pet_linked": 114,
+  "acc_text": 27,
+  "acc_nodetail": 45,
+  "acc_empty": 0,
+  "acc_notlisted": 258,
+  "acc_linked": 72,
+  "acc_text_items": 114,
+  "tour_content": 29,
+  "tour_linked_no_content": 131,
+  "tourapi": 330,
+  "food": 5975,
+  "parking": 176,
+  "aux_barrierfree": 129,
+  "food_on_map": 5967,
+  "food_missing_coords": 8,
+  "parking_on_map": 175,
+  "parking_missing_coords": 1,
+  "aux_on_map": 129,
+  "parking_capacity_sum": 10779,
+  "parking_disabled_Y": 39,
+  "parking_free": 173,
+  "tour_no_link": 170,
+  "tour_pet_only": 88,
+  "tour_acc_only": 46,
+  "tour_both": 26,
+  "tour_parkcand": 202,
+  "tour_parkcond_indeterminate": 202,
+  "tour_parkcond_noinfo": 128,
+  "hours_not_collected": 330,
+  "admin_linked": 6481,
+  "screen_calc": {
+   "hex_radius_m": 300.0,
+   "hex_area_km2": 0.234,
+   "hex_cells": 369,
+   "dense_cells": 28,
+   "dense_food": 3034,
+   "dense_area_km2": 6.5,
+   "dense_tour": 130,
+   "dense_parking": 46,
+   "dense_tour_parkcand": 122,
+   "out_tour_parkcand": 80,
+   "out_tour": 200,
+   "tour_f300_median": 58.0,
+   "tour_f300_zero": 42,
+   "near_radius_m": 300.0
+  },
+  "verify": {
+   "steps": 29,
+   "pass": 29,
+   "fail": 0,
+   "skipped": 0,
+   "issues_total": 13,
+   "real_errors": 0,
+   "fixed_spec": 3,
+   "remaining": 10,
+   "remaining_by_class": {
+    "C": 5,
+    "D": 4,
+    "E": 1
+   },
+   "full_population": {
+    "graph": 480811,
+    "expected": 480811,
+    "unexpected": 0,
+    "missing": 0
+   }
+  }
+ }
+}
