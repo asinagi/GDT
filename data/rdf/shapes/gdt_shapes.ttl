@@ -1,0 +1,202 @@
+# GDT RDF 최소 SHACL 형상 (2026-12-04)
+# 목적: 어휘표·계약의 구조 규칙 가운데 그래프만 보고 확인할 수 있는 것을 형상으로 고정한다.
+# 범위: 구조·자료형·개수·금지 진술. 값이 원천과 같은지는 다루지 않는다(원천 대조는 재감사 스크립트).
+# 실행: py -3.12 -X utf8 scripts/jsonld/validate_shacl.py
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema:  <https://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix kogdt:   <https://knowledgemap.kr/kogdt/def/> .
+@prefix gsh:     <https://knowledgemap.kr/kogdt/shape/> .
+
+gsh:PlaceShape a sh:NodeShape ;
+    sh:targetClass kogdt:Place ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgemap\\.kr/kogdt/place/[a-z]+/[^/]+$" ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:languageIn ( "ko" ) ;
+                  sh:message "장소에는 한국어 이름(schema:name @ko)이 하나 이상 있어야 한다" ] ;
+    sh:property [ sh:path kogdt:hasSourceRecord ; sh:minCount 1 ; sh:class kogdt:SourceRecord ;
+                  sh:message "장소는 원천 레코드에 연결돼야 한다" ] ;
+    sh:property [ sh:path kogdt:category ; sh:maxCount 1 ; sh:class skos:Concept ] ;
+    sh:property [ sh:path schema:address ; sh:maxCount 1 ; sh:class schema:PostalAddress ; sh:nodeKind sh:IRI ;
+                  sh:message "주소는 schema:PostalAddress 노드 하나로만 진술한다(장소에 주소 문자열을 직접 붙이지 않는다)" ] ;
+    sh:property [ sh:path schema:postalCode ; sh:maxCount 0 ;
+                  sh:message "우편번호는 장소가 아니라 PostalAddress 노드에만 둔다" ] ;
+    sh:property [ sh:path schema:dateModified ; sh:maxCount 0 ;
+                  sh:message "데이터셋 기준일을 장소의 수정일로 진술하지 않는다(데이터셋 노드의 dcterms:modified)" ] ;
+    sh:property [ sh:path schema:latitude ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 33.0 ; sh:maxInclusive 39.0 ] ;
+    sh:property [ sh:path schema:longitude ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 124.0 ; sh:maxInclusive 132.0 ] ;
+    sh:property [ sh:path kogdt:crsStatus ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:pattern "^https://knowledgemap\\.kr/kogdt/concept/crsStatus/" ] ;
+    sh:property [ sh:path owl:sameAs ; sh:maxCount 0 ; sh:message "확정 동일성(owl:sameAs)은 만들지 않는다" ] ;
+    sh:sparql [
+        sh:message "좌표가 있는 장소에는 좌표계 상태(kogdt:crsStatus)가 있어야 한다" ;
+        sh:prefixes gsh:prefixes ;
+        sh:select """
+            PREFIX schema: <https://schema.org/>
+            PREFIX kogdt: <https://knowledgemap.kr/kogdt/def/>
+            SELECT $this WHERE { $this schema:latitude ?lat . FILTER NOT EXISTS { $this kogdt:crsStatus ?c } }""" ] ;
+    sh:sparql [
+        sh:message "위도와 경도는 함께 있어야 한다" ;
+        sh:select """
+            PREFIX schema: <https://schema.org/>
+            SELECT $this WHERE { { $this schema:latitude ?a . FILTER NOT EXISTS { $this schema:longitude ?b } }
+                                 UNION { $this schema:longitude ?b . FILTER NOT EXISTS { $this schema:latitude ?a } } }""" ] .
+
+gsh:PostalAddressShape a sh:NodeShape ;
+    sh:targetClass schema:PostalAddress ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgemap\\.kr/kogdt/place/[a-z]+/[^/]+/address$" ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "ko" ) ;
+                  sh:message "주소 노드에는 주소 원문(schema:name @ko)이 정확히 하나 있어야 한다" ] ;
+    sh:property [ sh:path schema:postalCode ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    # 원천 값을 그대로 옮기므로 옛 6자리 우편번호가 섞여 있을 수 있다 → 위반이 아니라 경고로만 알린다(값을 고쳐 쓰지 않는다).
+    sh:property [ sh:path schema:postalCode ; sh:pattern "^[0-9]{5}$" ; sh:severity sh:Warning ;
+                  sh:message "우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)" ] ;
+    sh:property [ sh:path [ sh:inversePath schema:address ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kogdt:Place ;
+                  sh:message "주소 노드는 장소 하나에만 속한다" ] .
+
+gsh:PostalCodeOnlyOnAddressShape a sh:NodeShape ;
+    sh:targetSubjectsOf schema:postalCode ;
+    sh:class schema:PostalAddress ;
+    sh:message "schema:postalCode의 주어는 schema:PostalAddress여야 한다" .
+
+gsh:SourceRecordShape a sh:NodeShape ;
+    sh:targetClass kogdt:SourceRecord ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://knowledgemap\\.kr/kogdt/source/[a-z]+/[^/]+$" ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ] ;
+    sh:property [ sh:path kogdt:sourceId ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dcterms:isPartOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:Dataset ;
+                  sh:message "원천 레코드는 데이터셋 하나에 속한다" ] ;
+    sh:property [ sh:path dcterms:created ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] ) ] ;
+    sh:property [ sh:path dcterms:modified ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] ) ] ;
+    sh:property [ sh:path kogdt:licenseDate ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+
+gsh:DatasetShape a sh:NodeShape ;
+    sh:targetClass schema:Dataset ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ] ;
+    sh:property [ sh:path dcterms:modified ; sh:maxCount 1 ; sh:datatype xsd:date ;
+                  sh:message "데이터셋 기준일은 xsd:date 하나" ] .
+
+gsh:MatchCandidateShape a sh:NodeShape ;
+    sh:targetClass kogdt:MatchCandidate ;
+    sh:property [ sh:path kogdt:candidateLeft ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kogdt:SourceRecord ;
+                  sh:message "후보의 양쪽은 원천 레코드다(장소끼리 직접 잇지 않는다)" ] ;
+    sh:property [ sh:path kogdt:candidateRight ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kogdt:SourceRecord ] ;
+    sh:property [ sh:path kogdt:identityDecision ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:hasValue <https://knowledgemap.kr/kogdt/concept/identityDecision/UNDECIDED> ;
+                  sh:in ( <https://knowledgemap.kr/kogdt/concept/identityDecision/UNDECIDED> ) ;
+                  sh:message "동일성 후보는 사람 검토 전까지 UNDECIDED만 허용한다(자동 병합 금지)" ] ;
+    sh:property [ sh:path kogdt:distanceM ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] .
+
+gsh:SpatialRelationShape a sh:NodeShape ;
+    sh:targetClass kogdt:SpatialRelation ;
+    sh:property [ sh:path kogdt:relationSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kogdt:Place ] ;
+    sh:property [ sh:path kogdt:relationObject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kogdt:Place ] ;
+    sh:property [ sh:path kogdt:relationStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( <https://knowledgemap.kr/kogdt/concept/relationStatus/CANDIDATE> ) ;
+                  sh:message "근접 관계는 후보(CANDIDATE)로만 진술한다" ] ;
+    sh:property [ sh:path kogdt:distanceM ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path kogdt:radiusM ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] .
+
+gsh:ConditionAssertionShape a sh:NodeShape ;
+    sh:targetClass kogdt:ConditionAssertion ;
+    sh:property [ sh:path kogdt:conditionType ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path kogdt:conditionStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path kogdt:reasonCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+
+# 축제 이벤트 노드(event/…): 공식 원천이 없는 기간·설명·이모지를 진술하지 않는다.
+# 2026-12-05: 행사 위치는 같은 TourAPI 레코드의 주소·좌표로 만든 장소 노드 하나만 가리킨다(시안의 행사장 문구가 아니다).
+gsh:FestivalEventShape a sh:NodeShape ;
+    sh:targetClass schema:Event ;
+    sh:not [ sh:class kogdt:Place ] ;
+    sh:property [ sh:path schema:startDate ; sh:maxCount 0 ; sh:message "공식 원천 없는 축제 시작일을 진술하지 않는다" ] ;
+    sh:property [ sh:path schema:endDate ; sh:maxCount 0 ; sh:message "공식 원천 없는 축제 종료일을 진술하지 않는다" ] ;
+    sh:property [ sh:path schema:location ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class kogdt:Place ;
+                  sh:message "행사 위치는 장소 노드(kogdt:Place) 하나여야 한다. 문자열 행사장을 진술하지 않는다" ] ;
+    sh:property [ sh:path schema:disambiguatingDescription ; sh:maxCount 0 ] ;
+    sh:property [ sh:path schema:description ; sh:maxCount 0 ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:languageIn ( "ko" ) ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kogdt:SourceRecord ] ;
+    sh:sparql [
+        sh:message "행사와 그 위치(장소)는 같은 원천 레코드에서 나와야 한다" ;
+        sh:select """
+            PREFIX schema: <https://schema.org/>
+            PREFIX kogdt: <https://knowledgemap.kr/kogdt/def/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this WHERE {
+                $this schema:location ?place .
+                FILTER NOT EXISTS { $this prov:wasDerivedFrom ?r . ?place kogdt:anchorSourceRecord ?r }
+            }""" ] .
+
+# 여행코스 노드(trip/…): 경유지·순서·소요 시간의 공식 원천이 없으므로 일정을 진술하지 않는다.
+# 레코드가 준 주소·좌표의 장소를 공간 참조(dcterms:spatial)로만 가리킨다. 출발지·경유지라는 뜻이 아니다.
+gsh:TouristTripShape a sh:NodeShape ;
+    sh:targetClass schema:TouristTrip ;
+    sh:not [ sh:class kogdt:Place ] ;
+    sh:property [ sh:path schema:itinerary ; sh:maxCount 0 ; sh:message "공식 원천 없는 여행 일정(경유지)을 진술하지 않는다" ] ;
+    sh:property [ sh:path schema:subTrip ; sh:maxCount 0 ] ;
+    sh:property [ sh:path schema:tripOrigin ; sh:maxCount 0 ] ;
+    sh:property [ sh:path schema:departureTime ; sh:maxCount 0 ] ;
+    sh:property [ sh:path schema:arrivalTime ; sh:maxCount 0 ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:languageIn ( "ko" ) ] ;
+    sh:property [ sh:path dcterms:spatial ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class kogdt:Place ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kogdt:SourceRecord ] ;
+    sh:sparql [
+        sh:message "여행코스와 그 공간 참조(장소)는 같은 원천 레코드에서 나와야 한다" ;
+        sh:select """
+            PREFIX kogdt: <https://knowledgemap.kr/kogdt/def/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            PREFIX dcterms: <http://purl.org/dc/terms/>
+            SELECT $this WHERE {
+                $this dcterms:spatial ?place .
+                FILTER NOT EXISTS { $this prov:wasDerivedFrom ?r . ?place kogdt:anchorSourceRecord ?r }
+            }""" ] .
+
+# 장소 노드는 행사·여행코스 유형을 함께 갖지 않는다(2026-12-05 분리).
+gsh:PlaceIsNotEventShape a sh:NodeShape ;
+    sh:targetClass kogdt:Place ;
+    sh:not [ sh:class schema:Event ] ;
+    sh:not [ sh:class schema:TouristTrip ] ;
+    sh:message "장소 노드에 schema:Event·schema:TouristTrip 유형을 달지 않는다. 행사·코스는 별도 개체다" .
+
+# 편의 시설 특징(장애인전용주차구역 Y/N, 반려동물 동반 가능 판정의 파생) — 2차 수정에서 추가
+gsh:LocationFeatureShape a sh:NodeShape ;
+    sh:targetClass schema:LocationFeatureSpecification ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "ko" ) ] ;
+    sh:property [ sh:path schema:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+                  sh:message "편의 시설 특징의 값은 xsd:boolean 하나" ] ;
+    sh:property [ sh:path [ sh:inversePath schema:amenityFeature ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kogdt:Place ;
+                  sh:message "편의 시설 특징은 장소 하나에만 속한다" ] ;
+    sh:sparql [
+        sh:message "반려동물 동반 특징은 같은 장소의 PET_ACCOMPANY 판정이 MET일 때만, 값 true로만 진술한다" ;
+        sh:select """
+            PREFIX schema: <https://schema.org/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            PREFIX kogdt: <https://knowledgemap.kr/kogdt/def/>
+            SELECT $this WHERE {
+                FILTER(STRENDS(STR($this), "/feature/pet-accompany"))
+                FILTER NOT EXISTS {
+                    $this schema:value true ; prov:wasDerivedFrom ?c .
+                    ?p schema:amenityFeature $this ; kogdt:hasCondition ?c .
+                    ?c kogdt:conditionType <https://knowledgemap.kr/kogdt/concept/conditionType/PET_ACCOMPANY> ;
+                       kogdt:conditionStatus <https://knowledgemap.kr/kogdt/concept/conditionStatus/MET> . } }""" ] .
+
+# 판정 → 특징 방향의 누락도 잡는다: MET인 PET_ACCOMPANY 판정에는 파생 특징이 있어야 한다.
+gsh:PetMetHasFeatureShape a sh:NodeShape ;
+    sh:targetClass kogdt:ConditionAssertion ;
+    sh:sparql [
+        sh:message "MET인 반려동물 동반 판정에 파생된 편의 시설 특징이 없다(어휘표 31번)" ;
+        sh:select """
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            PREFIX kogdt: <https://knowledgemap.kr/kogdt/def/>
+            SELECT $this WHERE {
+                $this kogdt:conditionType <https://knowledgemap.kr/kogdt/concept/conditionType/PET_ACCOMPANY> ;
+                      kogdt:conditionStatus <https://knowledgemap.kr/kogdt/concept/conditionStatus/MET> .
+                FILTER NOT EXISTS { ?f prov:wasDerivedFrom $this . } }""" ] .

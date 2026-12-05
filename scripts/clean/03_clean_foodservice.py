@@ -8,6 +8,7 @@ Foodservice 군산 원시 18,404건 정제.
        data/clean/foodservice_routable.csv   위 중 좌표가 유효한 업소 (경로·거리 계산용 subset)
        data/review/foodservice_excluded.csv  서비스 범위 밖 (폐업, 업종 밖, PK 결측, 중복 이전행)
        data/review/foodservice_coord_hold.csv 좌표 결측·이상으로 위치 계산에서 보류된 업소
+       data/review/foodservice_scope_hold.csv 영업 중·서비스 업종이지만 소재지 주소로 군산시를 확인하지 못한 업소(검토 보류)
 
 규칙:
   R01  BSN_LCNS_LEDG_NO 결측 → 보류(excluded)
@@ -15,6 +16,9 @@ Foodservice 군산 원시 18,404건 정제.
   R03  좌표 범위 이상 → 삭제하지 않음. 위와 동일
   R06  중복 PK → 마지막 레코드 유지, 이전 행은 excluded
   SCOPE_closed / SCOPE_induty → 서비스 대상 아님(excluded)
+  SCOPE_address → 서비스 포함 기준은 소재지 주소(LOCP_ADDR)의 '군산시'다. 원천 추출 조건은
+       '주소 또는 기관명(INSTT_NM)에 군산시'라서, 기관명만 군산시인 행이 섞일 수 있다(2026-12-04 감사 FS-14).
+       그런 행은 지우지도 포함하지도 않고 scope_hold에 둔다(사람 검토 대상). 폐업·업종 밖 판정이 먼저다.
 
 K2: SITE_X=경도, SITE_Y=위도. 값 범위는 WGS84와 호환되나 원천의 CRS 선언은 확인하지 못했다.
 K3: LOCP_ADDR는 시군구까지만 제공된다(상세주소 없음).
@@ -38,6 +42,8 @@ OUTPUT = ROOT / "data" / "clean" / "foodservice.csv"
 ROUTABLE = ROOT / "data" / "clean" / "foodservice_routable.csv"
 EXCLUDED = ROOT / "data" / "review" / "foodservice_excluded.csv"
 COORD_HOLD = ROOT / "data" / "review" / "foodservice_coord_hold.csv"
+SCOPE_HOLD = ROOT / "data" / "review" / "foodservice_scope_hold.csv"
+SERVICE_AREA = "군산시"
 
 BUSINESS_TYPE_MAP = {
     "일반음식점": "restaurant",
@@ -51,6 +57,7 @@ def main():
     src_rows = read_csv(INPUT)
     raw_cols = list(src_rows[0].keys())
     excluded = []
+    scope_hold = []
     kept = {}
     counts = Counter()
 
@@ -65,6 +72,10 @@ def main():
         elif normalize_text(row.get("INDUTY_NM", "")) not in BUSINESS_TYPE_MAP:
             counts["scope"] += 1
             excluded.append({**row, "excl_reason": "SCOPE_induty_not_in_service_set"})
+        elif SERVICE_AREA not in normalize_text(row.get("LOCP_ADDR", "")):
+            counts["address_hold"] += 1
+            reason = "SCOPE_address_missing" if not normalize_text(row.get("LOCP_ADDR", "")) else "SCOPE_address_not_gunsan"
+            scope_hold.append({**row, "hold_reason": reason, "kept_in_clean": "N"})
         else:
             if raw_id in kept:
                 counts["dup"] += 1
@@ -124,11 +135,13 @@ def main():
     write_csv(ROUTABLE, routable, list(clean_rows[0].keys()))
     write_csv(EXCLUDED, excluded, raw_cols + ["excl_reason"])
     write_csv(COORD_HOLD, hold_rows, raw_cols + ["hold_reason", "kept_in_clean"])
+    write_csv(SCOPE_HOLD, scope_hold, raw_cols + ["hold_reason", "kept_in_clean"])
 
     no_coord = sum(1 for r in clean_rows if r["k2_status"] == "missing")
     bad_coord = len(hold_rows) - no_coord
     print(f"[Foodservice] 원시: {len(src_rows)} | 정제(활성): {len(clean_rows)} | "
-          f"위치계산 가능: {len(routable)} | 범위 밖: {len(excluded)} | 좌표 보류: {len(hold_rows)}")
+          f"위치계산 가능: {len(routable)} | 범위 밖: {len(excluded)} | 좌표 보류: {len(hold_rows)} | "
+          f"주소 범위 보류: {len(scope_hold)}")
 
     return {
         "dataset": "Foodservice",
@@ -141,6 +154,7 @@ def main():
         "routable_rows": len(routable),
         "note": (
             f"폐업제외={counts['closed']}; 업종스코프밖={counts['scope']}; 중복={counts['dup']}; "
+            f"주소범위보류={counts['address_hold']}; "
             f"좌표결측(보존·보류)={no_coord}; 좌표이상(보존·보류)={bad_coord}; "
             f"위치계산가능={len(routable)}; 일괄갱신시각행={bulk_count if bulk_value else 0}"
         ),

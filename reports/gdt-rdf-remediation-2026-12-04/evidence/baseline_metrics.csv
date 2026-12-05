@@ -1,0 +1,27 @@
+﻿metric,baseline_value,stated_in,evidence,note
+전체 트리플,"467,485",A·B·C,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/rdf_stats.json,2026-12-01 생성 그래프
+Turtle ≡ JSON-LD,PASS · 트리플 집합 비교(빈 노드 0): Turtle에만 0 · JSON-LD에만 0,B,reports/gdt-jsonld-integrity-audit-2026-12-04/checks/audit_rdf_integrity.json (RDF-03),
+장소(kogdt:Place),"6,610",A·B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/rdf_stats.json,
+감사 검사 합계,168항목: PASS 137 · PARTIAL 9 · FAIL 4 · NOT_VERIFIED 1 · INFO 17,B,reports/gdt-jsonld-integrity-audit-2026-12-04/checks/run_all.json,2026-12-04 19:39 실행
+감사 단위·회귀 시험,14개 통과,B,reports/gdt-jsonld-integrity-audit-2026-12-04/checks/run_all.json,
+FAIL 검사,"MAP-08, MAP-10, OUT-BF-CAT, OUT-FEST-FACT",B,reports/gdt-jsonld-integrity-audit-2026-12-04/checks/verification_results.md,
+어휘표 O열 분포(반영됨/미반영/기타),25 / 21 / 33,A,_baseline/viewer_data/sceneD.js,12-04 뷰어 수정 전 데이터
+어휘표 기재≠실제(O열 기준),19행,A·B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv,
+어휘표 기재≠실제(비고 문장 포함),"22행 = D1 19, D3 2, D2 1",B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_discrepancies.csv,
+설계 어휘로 생성된 행,45행 (+ 조건 판정으로만 2행),B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_79_rows.csv,
+생성됐지만 원천 대조 없음(12-04 화면),14행 · 화면 대조 31행,A,_baseline/viewer_data/sceneD.js,
+원천 대조 행(감사),47행 대조 · 불일치 행 0,B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_coverage.csv,
+원천 값 비교 건수,"142,538건: MATCH 141,895, OMITTED_OK 479, NOT_VERIFIED 129, MISMATCH 21, UNSOURCED_FACT 14",B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/source_value_checks_all.csv.gz,
+축제의 근거 없는 사실,14값 (OUT-FEST-FACT FAIL),B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/source_value_checks.csv,
+장소에 직접 붙은 우편번호,329곳 · PostalAddress 노드 0,B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/rdf_integrity_findings.csv,
+무장애 음식점 분류 불일치,"MATCH 108, MISMATCH 21 (FAIL)",B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/source_value_checks.csv,
+좌표계 상태 없는 좌표,crsStatus 없음 129 (PARTIAL),B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/rdf_integrity_findings.csv,
+기대 정의역 밖 트리플,"7,138",B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/rdf_domain_range.csv,
+SHACL,NOT_VERIFIED · 저장소에 SHACL 형상 파일 없음·pyshacl 미설치,B,reports/gdt-jsonld-integrity-audit-2026-12-04/checks/audit_rdf_integrity.json,
+확정 원천 연결,"186 연결 / 160 장소 (무장애 72, 반려동물 114)",A·B·C,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/source_links_186.csv,
+동일성 후보 / 확정,47쌍 UNDECIDED / 확정 0,A·B·C,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/match_candidates_47_review.csv,
+식품접객업 분할,"원천 18,404 → 포함 5,975 · 폐업 12,051 · 업종 밖 378",A·B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/foodservice_partition.csv,
+식품접객업 주소 범위 규칙,정제본 0 · 주소 비군산 원천 2건 중 폐업 아닌 행 0,B,reports/gdt-jsonld-integrity-audit-2026-12-04/checks/audit_foodservice_rows.json,
+뷰어 문구 갱신 필요,7건,B,reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/viewer_corrections.csv,
+12-04 뷰어 검증,수치 재계산 67/67 · 브라우저 과업 62/62,A,reports/gdt-visualization-redesign-2026-12-04/04_visual_qa_and_accuracy.md,커밋 c1d914b 시점
+12-03 뷰어 검증,데이터 37 · 브라우저 43,C,reports/gdt-rdf-visualization-2026-12-03/README.md,

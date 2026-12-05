@@ -245,12 +245,17 @@ def main():
     # V10 Foodservice 좌표 결측 보존
     excluded = read_csv(REVIEW / "foodservice_excluded.csv")
     hold = read_csv(REVIEW / "foodservice_coord_hold.csv")
+    scope_hold_path = REVIEW / "foodservice_scope_hold.csv"
+    scope_hold = read_csv(scope_hold_path) if scope_hold_path.exists() else []
     routable = read_csv(CLEAN / "foodservice_routable.csv")
     fs_ids = {r["content_id"] for r in fs}
     record("V10", "Foodservice 좌표 결측 업소 보존",
-           len(raw_fs) == len(fs) + len(excluded) and len(fs) - len(routable) == len(hold)
-           and all(h["BSN_LCNS_LEDG_NO"] in fs_ids for h in hold),
-           f"원시 {len(raw_fs)} = 정제 {len(fs)} + 범위 밖 {len(excluded)}; 위치계산 가능 {len(routable)}; "
+           len(raw_fs) == len(fs) + len(excluded) + len(scope_hold) and len(fs) - len(routable) == len(hold)
+           and all(h["BSN_LCNS_LEDG_NO"] in fs_ids for h in hold)
+           and all("군산시" in r["addr"] for r in fs)
+           and not any(h["BSN_LCNS_LEDG_NO"] in fs_ids for h in scope_hold),
+           f"원시 {len(raw_fs)} = 정제 {len(fs)} + 범위 밖 {len(excluded)} + 주소 범위 보류 {len(scope_hold)}; "
+           f"정제 주소 전부 군산시; 위치계산 가능 {len(routable)}; "
            f"좌표 보류 {len(hold)}건 전부 정제 결과에 존재")
 
     # V11 관광명소 500건 중복

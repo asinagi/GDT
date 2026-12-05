@@ -1,0 +1,10 @@
+﻿stage,file,count,rule,reproduced,key_set_equal
+군산 원천,data/raw/foodservice/foodservice_gunsan_raw.csv,18404,,18404,True
+PK 결측(R01),data/review/foodservice_excluded.csv,0,BSN_LCNS_LEDG_NO 빈 값,0,True
+폐업(SCOPE_closed),data/review/foodservice_excluded.csv,12051,CLSBIZ_DT 값 있음,12051,True
+업종 밖(SCOPE_induty),data/review/foodservice_excluded.csv,378,"INDUTY_NM ∉ ['일반음식점', '제과점영업', '휴게음식점'](어휘표 클래스 매핑)",378,True
+같은 PK 앞 행(R06),data/review/foodservice_excluded.csv,0,같은 키 뒤 행을 남김,0,True
+정제본(clean),data/clean/foodservice.csv,5975,위 제외 뒤 남은 행,5975,True
+그래프 장소(place/foodservice/*),data/rdf/gdt.ttl,5975,rdf:type kogdt:Place,5975,True
+그래프 원천 레코드(source/foodservice/*),data/rdf/gdt.ttl,5975,,5975,True
+"좌표 보류(coord_hold, clean 안)",data/review/foodservice_coord_hold.csv,8,좌표 결측·이상(R02) — clean에 남김,8,True

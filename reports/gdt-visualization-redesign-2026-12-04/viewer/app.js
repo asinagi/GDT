@@ -320,7 +320,7 @@
     if (o.kind === 'ident') {
       const exp = S.bExp.includes(d.iri);
       return openDrawer('동일 장소 후보(MatchCandidate)', `<p>${stBadge('undecided', d.decision)} ${esc(d.review)} — 병합 안 함 · owl:sameAs 없음</p>` + kv([['@id', `<span class="mono">${esc(absIri(d.iri))}</span>`],
-        ['후보 근거', esc(d.basis)], ['신뢰등급', `${esc(d.grade)} <span class="small">(후보 생성 규칙의 강도이며 확정이 아님)</span>`], ['원천 거리', `${esc(d.distanceM)} m <span class="small">(원천 산출값, 재계산 안 함)</span>`], ['이름 유사도', esc(d.nameSim)],
+        ['후보 근거', esc(d.basis)], ['신뢰등급', `${esc(d.grade)} <span class="small">(후보 생성 규칙의 강도이며 확정이 아님)</span>`], ['원천 거리', `${esc(d.distanceM)} m <span class="small">(원천 좌표 기준 산출값. 그래프 좌표(소수 6자리)로 다시 재면 최대 0.12 m 다름 — 근접 주차 거리는 그래프 좌표 기준)</span>`], ['이름 유사도', esc(d.nameSim)],
         ['이쪽 레코드', `<span class="mono">${esc(d.via)}</span> (${esc(d.pred)})`], ['반대편', `${esc(d.otherName)} · <span class="mono">${esc(d.otherRecord)}</span>`]]) +
         `<h3>RDF 트리플</h3><pre>&lt;…/candidate/${esc(d.iri.split('/').pop())}&gt; ${esc(d.pred)} &lt;${esc(d.via)}&gt; ;\n  ${esc(d.otherPred)} &lt;${esc(d.otherRecord)}&gt; .</pre>
         <p><button class="btn" id="b-exp">${exp ? '2단계 접기' : '2단계 펼치기(반대편 레코드·장소)'}</button> <button class="btn" data-goto="D|${esc(d.iri)}">D에서 비교</button></p>`), $('#b-exp').onclick = () => { toggleExp(d.iri); };
@@ -477,7 +477,7 @@
     const maxD = Math.max(...rows.map(r => +r.distanceM || 0), 1);
     let h = head(DD.question, ins, `후보 ${sm.n}쌍(현행 전체) · 판정값 = JSON-LD identityDecision 그대로 · 거리 = 원천 산출값(재계산 안 함) · 보기 전용(승인·병합 기능 없음)`) + tabs;
     h += `<div class="d1-grid"><section class="card"><h2>후보 ${sm.n}쌍</h2><div class="cases" role="group" aria-label="후보 거르기">${[['all', `전체 ${sm.n}`], ['HIGH', `HIGH ${sm.grade.HIGH || 0}`], ['MEDIUM', `MEDIUM ${sm.grade.MEDIUM || 0}`], ['sample', `표본(11-24)에도 있음 ${sm.sampleN}`]].map(([k, t]) => `<button class="btn" data-cf="${k}" aria-pressed="${S.cf === k}">${esc(t)}</button>`).join('')}</div>
-      <p class="small">막대 = 원천 산출 거리(좌표계 미검증 포함, 추정)</p><ul class="clist">${shown.map(r => `<li><button data-cand="${esc(r.id)}" aria-current="${r.id === c.id}"><b>${esc(clip(r.left.placeName, 12))}</b> ↔ ${esc(clip(r.right.placeName, 12))}<span class="db">${esc(r.grade)} · <i style="width:${Math.max(2, 90 * (+r.distanceM || 0) / maxD)}px"></i> ${esc(r.distanceM)} m${r.inSample ? ' · 표본' : ''}</span></button></li>`).join('')}</ul></section>`;
+      <p class="small">막대 = 원천 좌표 기준 거리(47쌍 모두 좌표계 미검증, 추정)</p><ul class="clist">${shown.map(r => `<li><button data-cand="${esc(r.id)}" aria-current="${r.id === c.id}"><b>${esc(clip(r.left.placeName, 12))}</b> ↔ ${esc(clip(r.right.placeName, 12))}<span class="db">${esc(r.grade)} · <i style="width:${Math.max(2, 90 * (+r.distanceM || 0) / maxD)}px"></i> ${esc(r.distanceM)} m${r.inSample ? ' · 표본' : ''}</span></button></li>`).join('')}</ul></section>`;
     h += `<section class="card"><div class="verdict-box"><span class="big">◇ ${esc(c.decision)}</span><span>${stBadge('undecided', c.review)}</span><span>병합 안 함 · owl:sameAs 없음</span><span class="small">신뢰 <b>${esc(c.grade)}</b> = 후보 생성 규칙(${esc(c.basis)})의 강도 — 동일성 증명이 아니다</span></div>
       <h3>확정하지 못한 핵심 이유 ${c.keyDiffs.length}가지</h3><div class="keys">${c.keyDiffs.map(k => { const r = rel(k); return `<div class="key"><div class="kt"><span>${esc(KEYT[k])}</span><span class="rel ${r.rel}">${REL_KO[r.rel]}</span></div><div class="kv">${esc(clip(r.l, 26))} / ${esc(clip(r.r || '—', 26))}</div><div class="small">${esc(r.why)}</div></div>`; }).join('')}</div>
       <h3>확정하려면 필요한 증거 <span class="small">(화면 규칙에 따른 제안 — 데이터가 아님)</span></h3><ol class="small" style="margin:2px 0 0 18px;padding:0">${c.needed.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
@@ -491,13 +491,13 @@
     $$('[data-cf]', main).forEach(b => b.onclick = () => { S.cf = b.dataset.cf; render(); });
   }
   const FLAG_KO = { unverified: '생성·미검증', claim: '기재≠실제', partial: '부분 검증', datatype: '자료형', sparse: '빈 값 많음', review: '검토 표시', outside: '어휘표 밖', fail: '불일치' };
-  const AX_KO = { claimed: '반영됨', not_claimed: '미반영', other: '기타', yes: '생성됨', no: '트리플 없음', pass: 'PASS', partial: '부분', fail: '불일치', none: '대조 없음' };
+  const AX_KO = { claimed: '반영됨', not_claimed: '미반영', other: '기타', yes: '생성됨', cond: '조건 판정으로만', no: '트리플 없음', pass: 'PASS', audit: '재감사 대조', partial: '부분', fail: '불일치', none: '대조 없음' };
   function d2(main, tabs) {
     const X = D.d2, hl = X.headline, n = X.denominator.wbRows;
     if (!S.exc || !X.exceptions.some(e => e.key === S.exc)) S.exc = X.exceptions[0].key;
     const ex = X.exceptions.find(e => e.key === S.exc);
     const ins = `매핑어휘표 ${fmt(n)}행 중 <b>${fmt(hl.claim)}행</b>은 ‘그래프 반영’ 기재가 실제 JSON-LD와 다르고, <b>${fmt(hl.unverifiedGen)}행</b>은 JSON-LD로 생성됐지만 원천 대조가 없다.
-      <span class="sub2">원천 대조가 연결된 행은 ${fmt(hl.checked)}행뿐이다(미검증 ${fmt(hl.none)}행). 자료형 불일치 ${fmt(hl.datatype)}행 · 대조 불일치 ${fmt(hl.fail)}행 — ‘어휘표 반영’ ≠ ‘JSON-LD 생성’ ≠ ‘원천 사실 검증’.</span>`;
+      <span class="sub2">원천 대조: 화면 계보 대조 ${fmt(hl.checked)}행 + 독립 재감사 대조 ${fmt(hl.auditChecked || 0)}행(일치) · 설계 어휘 없이 조건 판정으로만 들어간 행 ${fmt(hl.condOnly || 0)} · 대조 대상 아님 ${fmt(hl.none)}행(생성되지 않은 행). 자료형 불일치 ${fmt(hl.datatype)}행 · 대조 불일치 ${fmt(hl.fail)}행 — ‘어휘표 반영’ ≠ ‘JSON-LD 생성’ ≠ ‘원천 사실 검증’.</span>`;
     let h = head(X.question, ins, `분모: 매핑어휘표 주 시트 컬럼 행 ${n} (데이터셋 제목 행 ${X.denominator.titleRows} 제외) · 어휘표 밖 구현 ${X.denominator.outRows}행은 따로 · 예외 유형은 겹칠 수 있어 합 ≠ ${n}`) + tabs;
     h += `<div class="d2-grid"><section class="card"><h2>세 축은 서로 다른 질문이다 <span class="small">(같은 ${n}행, 공통 기준선)</span></h2>` +
       X.axes.map(ax => `<div class="ax"><div class="lab">${esc(ax.label)}</div><div class="bar">${ax.segs.filter(s => s[2]).map(([k, lab, c, p]) => `<span class="seg a-${k}" style="width:${100 * c / n}%" title="${esc(lab)} ${c}행 (${p}%)">${100 * c / n >= 9 ? esc(lab) + ' ' + c : (100 * c / n >= 3 ? c : '')}</span>`).join('')}</div>
@@ -509,9 +509,9 @@
       `</tbody></table><p class="small">행 수와 영향 트리플은 단위가 달라 막대를 따로 그렸다(한 축 공유 안 함). 0인 유형도 ‘검사했고 0’이라 남긴다.</p></section></div>`;
     const rows = S.all ? X.rows : ex.rowIdx.map(i => X.rows.find(r => r.i === i));
     h += `<section class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h2>${S.all ? `전체 ${X.rows.length}행(어휘표 ${n} + 어휘표 밖 ${X.denominator.outRows})` : `${esc(ex.label)} — ${fmt(ex.rows)}행`}</h2><button class="btn" id="d2-all" aria-pressed="${S.all}">${S.all ? '예외 행만 보기' : '전체 행 보기'}</button></div>
-      ${ex.key === 'claim' && !S.all ? '<p class="small">12-03 화면의 같은 지표(18행)는 생성 측정 규칙이 달라 6행 오탐(무장애·반려 연결·조건 판정이 TourAPI 장소 노드에 붙는 구조를 놓침)·7행 누락(행정구역·데이터셋 노드)이 있었다. 이 화면은 귀속 규칙을 고쳐 다시 셌다.</p>' : ''}
+      ${ex.key === 'claim' && !S.all ? '<p class="small">수정 전(2026-12-04 오전)에는 이 지표가 19행이었다. 19행 모두 값 오류가 아니라 어휘표 O열이 생성기보다 먼저 저장된 기재 미갱신이었고, 같은 날 O열을 ‘반영됨’으로 고쳐 0행이 됐다. 근거: reports/gdt-rdf-remediation-2026-12-04/evidence/mapping_workbook_changes.csv</p>' : ''}
       <div class="scroll"><table class="mrows"><thead><tr><th>어휘표 행</th><th>데이터셋</th><th>원천 컬럼</th><th>어휘</th><th>① 기재</th><th>② 생성(트리플)</th><th>③ 대조</th><th>예외</th></tr></thead><tbody>` +
-      (rows.length ? rows.map(r => `<tr data-row="${r.i}" tabindex="0" aria-selected="${S.row === r.i}"><td>${r.xlsxRow ?? '<span class="small">어휘표 밖</span>'}</td><td>${esc(r.ds)}</td><td class="mono">${esc(clip(r.raw, 28))}</td><td class="mono">${esc(clip((r.terms || '').split('\n')[0], 26))}</td><td>${esc(r.wbGraph || '—')}</td><td>${r.gen === 'yes' ? fmt(r.triples) : '<span class="muted">없음</span>'}</td><td>${{ pass: verdict('PASS'), partial: verdict('PARTIAL'), fail: verdict('MISMATCH'), none: verdict('NV') }[r.ver]}</td><td>${r.flags.map(f => `<span class="flag">${esc(FLAG_KO[f])}</span>`).join('')}</td></tr>`).join('')
+      (rows.length ? rows.map(r => `<tr data-row="${r.i}" tabindex="0" aria-selected="${S.row === r.i}"><td>${r.xlsxRow ?? '<span class="small">어휘표 밖</span>'}</td><td>${esc(r.ds)}</td><td class="mono">${esc(clip(r.raw, 28))}</td><td class="mono">${esc(clip((r.terms || '').split('\n')[0], 26))}</td><td>${esc(r.wbGraph || '—')}</td><td>${r.gen === 'yes' ? fmt(r.triples) : (r.gen === 'cond' ? `<span class="small">조건 판정 ${fmt(r.condN)}</span>` : '<span class="muted">없음</span>')}</td><td>${{ pass: verdict('PASS'), audit: '<span class="flag">재감사 대조</span>', partial: verdict('PARTIAL'), fail: verdict('MISMATCH'), none: verdict('NV') }[r.ver]}</td><td>${r.flags.map(f => `<span class="flag">${esc(FLAG_KO[f])}</span>`).join('')}</td></tr>`).join('')
         : `<tr><td colspan="8" class="small">이 유형에 해당하는 행이 없다 — 검사는 했고 0건.</td></tr>`) + `</tbody></table></div></section>`;
     main.innerHTML = h;
     $$('[data-exc]', main).forEach(t => { const f = () => { S.exc = t.dataset.exc; S.all = false; S.row = null; writeHash(true); render(); }; t.onclick = f; t.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(); } }; });
@@ -524,7 +524,8 @@
     const FL = Object.fromEntries(D.d2.exceptions.map(e => [e.key, e]));
     openDrawer(`매핑 행 — ${r.ds} ${r.raw}`, `<h3>설계(매핑어휘표${r.xlsxRow ? ' ' + r.xlsxRow + '행' : ' — 행 없음'})</h3>` + kv([['원천 컬럼', `<span class="mono">${esc(r.raw)}</span>`], ['설명', esc(r.desc)], ['어휘', `<span class="mono">${esc(r.terms).replace(/\n/g, '<br>')}</span>`], ['치역', esc(r.range).replace(/\n/g, '<br>')], ['검토상황', esc(r.review)], ['그래프 반영 기재', esc(r.wbGraph || '—')], ['규칙', esc(r.rule).replace(/\n/g, '<br>')], ['비고', esc(r.note).replace(/\n/g, '<br>')]]) +
       `<h3>실측(현행 파일)</h3>` + kv([['원천 머리글에 컬럼', r.rawExists == null ? '—' : (r.rawExists ? '있음' : '없음')], ['정제본에 컬럼', r.cleanExists == null ? '—' : (r.cleanExists ? '있음' : '없음')], ['정제 컬럼 값 있는 행', r.nonEmpty ? `${fmt(r.nonEmpty[0])} / ${fmt(r.nonEmpty[1])}` : '—'],
-        ['JSON-LD 트리플(귀속 규칙)', r.gen === 'yes' ? fmt(r.triples) : '없음'], ['원천 대조', Object.keys(r.checkCounts).length ? Object.entries(r.checkCounts).map(([k, v]) => verdict(k) + ' ' + fmt(v)).join(' ') : verdict('NV') + ' 대조 명세 없음'],
+        ['JSON-LD 트리플(귀속 규칙)', r.gen === 'yes' ? fmt(r.triples) : (r.gen === 'cond' ? `설계 어휘 트리플 없음 — 원천 값은 조건 판정(kogdt:ConditionAssertion) ${fmt(r.condN)}건으로만 반영` : '없음')], ['원천 대조(화면 계보)', Object.keys(r.checkCounts).length ? Object.entries(r.checkCounts).map(([k, v]) => verdict(k) + ' ' + fmt(v)).join(' ') : verdict('NV') + ' 화면 대조 명세 없음'],
+        ['원천 대조(독립 재감사)', r.audit ? `${esc(r.audit.status)} · 비교 ${fmt(r.audit.compared)}건 · 불일치 ${fmt(r.audit.bad)} <span class="small mono">${esc(r.audit.checks)}</span>` : '해당 없음'],
         ['자료형', r.dt.length ? `<pre>${esc(JSON.stringify(r.dt, null, 1))}</pre>` : '치역 xsd와 실제가 맞거나 비교 대상 아님']]) +
       `<h3>예외</h3><ul class="small">${r.flags.map(f => `<li><b>${esc(FL[f].label)}</b> — ${esc(FL[f].meaning)}</li>`).join('') || '<li>없음</li>'}</ul>` +
       (ex && ex[1] ? `<h3>대표 계보 사례</h3><p class="small">${Object.entries(ex[1]).map(([st, xs]) => xs.slice(0, 2).map(x => `<button class="link" data-goto="C|${esc(x[0])}|L:${esc(ex[0])}">${esc(x[1])}</button> ${verdict(st)}`).join(' · ')).join(' · ')}</p>` : ''));
@@ -554,7 +555,7 @@
       <p class="small">업종 제외 내역: ${esc(Object.entries(parts.find(p => p.detail) ? parts.find(p => p.detail).detail : {}).map(([k, v]) => k + ' ' + v).join(' · '))}. 판정 순서: ${esc(F.ruleOrder)}</p>
       <details><summary>상호 배타·완전성 검증 ${ok ? '— 모두 통과' : '— 실패 있음'}</summary>${kv(F.checks.map(c => [c[0], (c[1] ? stBadge('pass', '통과') : stBadge('fail', '실패')) + ' ' + esc(c[2])]))}</details>
       <p class="small">RDF 관계량은 흐름이 아니므로 Sankey로 그리지 않았다.</p></section>`;
-    h += `<section class="card"><h2>데이터셋 × 검증 수준</h2><table class="qm"><thead><tr><th>데이터셋</th><th>장소</th><th>원천 레코드</th><th>사실 대조 PASS</th><th>부분 검증</th><th>값 없음</th><th>어휘표 행(미검증)</th><th>좌표계 WGS84 선언</th></tr></thead><tbody>` +
+    h += `<section class="card"><h2>데이터셋 × 검증 수준</h2><table class="qm"><thead><tr><th>데이터셋</th><th>장소</th><th>원천 레코드</th><th>사실 대조 PASS</th><th>부분 검증</th><th>값 없음</th><th>어휘표 행(대조 없음)</th><th>좌표계 WGS84 선언</th></tr></thead><tbody>` +
       P1.quality.map(q => `<tr><td>${esc(q.label)}</td><td>${fmt(q.places)}</td><td>${fmt(q.records)}</td><td>${fmt(q.lanes.PASS || 0)}</td><td>${fmt(q.lanes.PARTIAL || 0)}</td><td>${fmt(q.lanes.EMPTY || 0)}</td><td>${fmt(q.wbRows)} (${fmt(q.wbUnverified)})</td><td>${q.places ? fmt(q.crs.declared_wgs84 || 0) + ' / ' + fmt(q.places) : '—'}</td></tr>`).join('') +
       `</tbody></table><p class="small">사실 대조·부분 검증·값 없음의 단위는 ‘장소×속성’ 사실 수(장소 수가 아님). 파싱: 트리플 ${fmt(P1.parse.triples)} (생성 로그와 일치) · 형식 오류 리터럴 ${P1.parse.illTyped}. ${esc(P1.parse.note)}.</p>
       <h3>만들지 않은 시각화와 이유</h3><ul class="small"><li><b>지도</b> — 식품접객업·주차장 좌표계가 검증되지 않았다(WGS84 선언은 TourAPI뿐). 미검증 좌표로 위치·거리를 확정처럼 보일 수 있어 만들지 않았다.</li>
@@ -572,7 +573,7 @@
       META.scope.map(s => `<tr><td><b>${esc(s.label)}</b></td><td>${esc(s.role)}</td><td>${esc(s.asOf)}</td><td>${s.files.map(f => `<div class="mono">${esc(f.path)}${f.exists ? ` · ${esc(f.sha256.slice(0, 16))} · ${fmt(f.bytes)} B` : ' · (없음)'}</div>`).join('')}</td>
         <td class="small">${Object.entries(s.counts).filter(([k, v]) => v != null).map(([k, v]) => `${({ triples: '트리플', places: '장소', iriRelations: 'IRI 관계', candidates: '동일성 후보', sharedLinks: '같은 contentid 연결' })[k] || k} ${fmt(v)}`).join('<br>')}</td><td class="small">${esc(s.verification)}</td></tr>`).join('') +
       `</tbody></table><p class="small">IRI 기준: <span class="mono">${esc(META.iri.base)}</span> · ${esc(META.iri.hostsFull)} · localhost ${esc(META.iri.localhost)} · ${esc(META.iri.excluded)}</p>
-      <p class="small">화면 데이터 생성 ${esc(META.generatedAt)} · 생성기 <span class="mono">${esc(META.builder)}</span> · 계보 엔진 <span class="mono">${esc(META.engine.file)}</span>(수정 없이 재사용)</p>`;
+      <p class="small">화면 데이터 생성 ${esc(META.generatedAt)} · 생성기 <span class="mono">${esc(META.builder)}</span> · 계보 엔진 <span class="mono">${esc(META.engine.file)}</span>(12-04에 주소·우편번호·기준일 대조 명세를 새 그래프 구조에 맞춰 고친 판을 그대로 불러 씀)</p>`;
     d.hidden = false; $('#sc-close').focus();
     $('#sc-close').onclick = () => { d.hidden = true; $('#scope-chip').focus(); };
   }

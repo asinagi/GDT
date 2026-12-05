@@ -1,0 +1,243 @@
+{
+ "script": "scripts/round2_checks.py",
+ "generated": "2026-12-05T00:42:29+09:00",
+ "graph_triples": 480800,
+ "graph_sha256": "5d8e83e6399aeb444bbd10cbbb62d445c67488d1ea4ceabfb8d238d654f0f452",
+ "totals": {
+  "INFO": 4,
+  "PASS": 19
+ },
+ "seconds": 40.0,
+ "checks": [
+  {
+   "id": "R2-DELTA-01",
+   "area": "그래프 차이",
+   "title": "시작 → 현재 트리플 수",
+   "status": "INFO",
+   "measured": "480,780 → 480,800 (삭제 4 · 추가 24 · 순증 +20)",
+   "expected": "",
+   "evidence": "evidence/rdf_delta.csv",
+   "note": "CI-04 삭제 4 · CI-01 추가 20 · CI-02 추가 1 · CI-03 추가 3"
+  },
+  {
+   "id": "R2-DELTA-02",
+   "area": "그래프 차이",
+   "title": "의도한 수정 범주 밖의 삭제·추가",
+   "status": "PASS",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "evidence/rdf_delta.csv",
+   "note": ""
+  },
+  {
+   "id": "R2-DELTA-03",
+   "area": "그래프 차이",
+   "title": "노드 집합 보존(유형별 IRI 집합이 시작 시점과 같음)",
+   "status": "PASS",
+   "measured": "장소 6,610(차이 0) · 원천 레코드 6,796(차이 0) · 조건 판정 14,578(차이 0) · 동일성 후보 47(차이 0) · 근접 관계 8,499(차이 0) · 주소 노드 6,610(차이 0) · 행정구역 141(차이 0)",
+   "expected": "차이 0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-SEM-01",
+   "area": "의미 검토",
+   "title": "기존 집계 대상의 분류 합계",
+   "status": "PASS",
+   "measured": "6,633 = 재정의 필요(정책 결정) 19 + 합법적 모델링 6,614",
+   "expected": "6,633",
+   "evidence": "evidence/semantic_predicate_class_matrix.csv",
+   "note": ""
+  },
+  {
+   "id": "R2-SEM-02",
+   "area": "의미 검토",
+   "title": "2차 수정으로 같은 기준에 더해진 진술",
+   "status": "INFO",
+   "measured": "4트리플(반려동물 특징 → 판정 노드 출처 연결)",
+   "expected": "",
+   "evidence": "evidence/semantic_predicate_class_matrix.csv",
+   "note": "같은 종류(PROV 정의역 함의). 숫자를 줄이려고 출처 연결을 빼지 않았다"
+  },
+  {
+   "id": "R2-SEM-03",
+   "area": "의미 검토",
+   "title": "형식 모순 검사: 함의된 prov:Entity ∩ prov:Activity",
+   "status": "PASS",
+   "measured": "겹침 0 · Entity 36,544 · Activity 1",
+   "expected": "겹침 0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-SEM-04",
+   "area": "의미 검토",
+   "title": "출처 연결(prov:wasDerivedFrom)의 대상이 그래프에 유형과 함께 있음",
+   "status": "PASS",
+   "measured": "대상 6,805 중 없는 것 0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-SEM-05",
+   "area": "의미 검토",
+   "title": "장소의 출처 연결 = 기준 원천 레코드 하나(연결된 레코드 안, 거짓 출처 없음)",
+   "status": "PASS",
+   "measured": "핵심 장소 6,481 중 다른 곳 0",
+   "expected": "0",
+   "evidence": "",
+   "note": "첫 실행에서는 ‘출처 = 연결된 레코드 전부’로 비교해 160곳이 달랐다. 생성 규칙은 ‘출처 = 기준 레코드’이고 160곳은 연결 레코드가 더 있는 곳이라 검사 기준을 바로잡았다"
+  },
+  {
+   "id": "R2-LNK-01",
+   "area": "연결",
+   "title": "같은 contentid 연결 수·장소 수(계약 = 그래프)",
+   "status": "PASS",
+   "measured": "계약 186건·160곳 · 그래프 186건·160곳",
+   "expected": "186건 · 160곳",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-LNK-02",
+   "area": "연결",
+   "title": "연결된 두 쪽의 contentid가 글자 그대로 같음",
+   "status": "PASS",
+   "measured": "186/186",
+   "expected": "전부",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-LNK-03",
+   "area": "연결",
+   "title": "TourAPI 장소의 연결 구성",
+   "status": "PASS",
+   "measured": "연결 없음 170 · 반려동물만 88 · 무장애만 46 · 둘 다 26",
+   "expected": "170 · 88 · 46 · 26",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-LNK-04",
+   "area": "연결",
+   "title": "동일성 후보 47쌍: 전부 미결정·검토 기록 0",
+   "status": "PASS",
+   "measured": "계약 47 · 그래프 47 · 결정 {'UNDECIDED': 47} · 검토 기록 0",
+   "expected": "47 · UNDECIDED만 · 0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-LNK-05",
+   "area": "연결",
+   "title": "47쌍의 근거 종류(기록)",
+   "status": "INFO",
+   "measured": "NAME_DISTANCE_HEURISTIC/HIGH/주소 유사도 없음 40 · NAME_DISTANCE_HEURISTIC/MEDIUM/주소 유사도 없음 6 · NAME_PROXIMITY_HEURISTIC/MEDIUM/주소 유사도 없음 1",
+   "expected": "",
+   "evidence": "evidence/linkage_recount.csv",
+   "note": "식별자 일치 근거는 없다. 이름·거리 휴리스틱만으로는 같은 장소라고 확정하지 않는다"
+  },
+  {
+   "id": "R2-LNK-06",
+   "area": "연결",
+   "title": "owl:sameAs",
+   "status": "PASS",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-LNK-07",
+   "area": "연결",
+   "title": "근접 주차 후보 8,499: 계약 좌표로 하버사인 재계산 = 저장 거리(0.1 m), 반경 안, 장소당 3곳 이하",
+   "status": "PASS",
+   "measured": "계약 8,499 · 그래프 8,499 · 거리 다름 0 · 반경 밖 0 · 좌표 없음 0 · 장소당 최대 3",
+   "expected": "8,499 · 0 · 0 · 0 · ≤3",
+   "evidence": "",
+   "note": "좌표를 변환하지 않고 WGS84 도 단위로 가정한 대원거리다(R=6,371,008.8 m). 좌표계가 선언된 원천은 TourAPI뿐이라 전부 crs_unverified 후보로 둔다"
+  },
+  {
+   "id": "R2-LNK-08",
+   "area": "연결",
+   "title": "근접 관계의 상태·좌표계 표시",
+   "status": "PASS",
+   "measured": "{'CANDIDATE': 8499} · {'crs_unverified': 8499}",
+   "expected": "CANDIDATE · crs_unverified만",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-FEST-01",
+   "area": "축제",
+   "title": "축제 노드의 술어는 유형·식별자·이름·출처뿐",
+   "status": "PASS",
+   "measured": "4개 · {'rdf:type': 4, 'dcterms:identifier': 4, 'prov:wasDerivedFrom': 4, 'schema:name': 4}",
+   "expected": "4개 · 허용 술어만",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-FEST-02",
+   "area": "축제",
+   "title": "화면 시안 CSV의 기간·장소·설명 값이 축제 사실로 그래프에 들어 있지 않음",
+   "status": "PASS",
+   "measured": "시안 값 10개 · 축제 사실로 발견 0 [] · 축제와 무관한 장소·레코드의 자기 이름에 같은 글자가 든 것 7건(숲속호두과자 군산은파호수공원점, 은파호수공원, 파스쿠찌 군산은파호수공원DI)",
+   "expected": "축제 사실 0",
+   "evidence": "",
+   "note": "값 14개는 data/festivals/gunsan_festivals.csv에 그대로 남아 있다(공식 원천 아님). 공식 근거가 생길 때까지 그래프에 넣지 않는다"
+  },
+  {
+   "id": "R2-ZIP-01",
+   "area": "우편번호",
+   "title": "그래프의 우편번호 = TourAPI 원천 zipcode(전부)",
+   "status": "PASS",
+   "measured": "329개 중 다름 0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-ZIP-02",
+   "area": "우편번호",
+   "title": "5자리가 아닌 우편번호(SHACL 경고와 같은 집합)",
+   "status": "INFO",
+   "measured": "5개: 573-843,11, 573951, 573450, 573030, 573901",
+   "expected": "5개 · 원천과 같음",
+   "evidence": "evidence/postal_code_warnings.csv",
+   "note": "원천 품질 문제다. 5자리로 바꾸려면 공식 조회 근거가 필요하다"
+  },
+  {
+   "id": "R2-PET-01",
+   "area": "반려동물",
+   "title": "파생 특징 = 원천 문구가 ‘전구역/일부구역 동반가능’인 행(범위 문구 보존)",
+   "status": "PASS",
+   "measured": "원천 4행 · 그래프 4개 · 문구 분포 {'': 110, '전구역 동반가능': 1, '일부구역 동반가능': 3}",
+   "expected": "같은 집합",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-PET-02",
+   "area": "반려동물",
+   "title": "원천 문구가 없는 장소에 동반 가능 특징을 만들지 않음",
+   "status": "PASS",
+   "measured": "문구 없는 110행 → 특징 0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "R2-SHACL-01",
+   "area": "SHACL",
+   "title": "새 형상(편의 시설 특징·반려동물 MET) 음성 시험 5종",
+   "status": "PASS",
+   "measured": "정상(MET + 특징): 적합 · MET가 아닌데 특징이 있음: 위반 1 · MET인데 특징이 없음: 위반 1 · 특징 값이 false: 위반 1 · 특징 값이 문자열: 위반 2",
+   "expected": "정상만 적합, 나머지 4종은 위반",
+   "evidence": "data/rdf/shapes/gdt_shapes.ttl",
+   "note": ""
+  }
+ ]
+}

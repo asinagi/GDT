@@ -1,0 +1,24 @@
+﻿sheet,cell,no,current,proposed,note_to_add_in_R,basis
+매핑어휘표,O6,4,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:postalCode@P.t 경로 329/330, 값 329/329 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O7,5,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:telephone@P.t 경로 4/330, 값 4/4 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O13,11,미반영,반영됨,"그래프: 현재 그래프에 있음 — dcterms:created@S.t 경로 330/330, 값 330/330 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O14,12,미반영,반영됨,"그래프: 현재 그래프에 있음 — dcterms:modified@S.t 경로 330/330, 값 330/330 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,R25,22,그래프: 현재 그래프에 있음,그래프: 설계 어휘(schema:amenityFeature ; schema:LocationFeatureSpecification) 없음 — 원천 값은 kogdt:ConditionAssertion 756건으로만 반영,,"D3 반영 기재 → 설계 어휘 없음, 조건 판정으로만"
+매핑어휘표,O26,23,미반영,반영됨,"그래프: 현재 그래프에 있음 — dcterms:created@S.a 경로 72/72, 값 72/72 | dcterms:modified@S.a 경로 72/72, 값 72/72 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,R35,31,반영됨,"(팀 결정 필요) MET → schema:amenityFeature 파생을 구현하거나, 비고의 파생 문장을 ‘미구현’으로 고친다",kogdt:conditionStatus@C.pet.type 경로 4/4 | kogdt:qualifier@C.pet.type 경로 4/4 | schema:amenityFeature@PT.p.met 경로 0/4,D2 반영 기재 → 설계 어휘 일부만 생성
+매핑어휘표,O36,32,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:description@S.p 경로 2/114, 값 2/2 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O42,37,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:identifier@S.f 경로 5975/5975 | schema:PropertyValue@S.f 경로 5975/5975 | schema:propertyID@S.f 경로 5975/5975, 값 5975/5975 | schema:value@S.f 경로 5975/5975, 값 5975/5975 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O47,42,미반영,반영됨,"그래프: 현재 그래프에 있음 — kogdt:licenseDate@S.f 경로 5975/5975, 값 5975/5975 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O64,58,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:additionalProperty@P.k 경로 176/176 | schema:PropertyValue@P.k 경로 176/176 | schema:value@P.k 경로 176/176, 값 176/176 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,R65,59,그래프: 현재 그래프에 있음,그래프: 설계 어휘(schema:openingHoursSpecification ; schema:OpeningHoursSpecification) 없음 — 원천 값은 kogdt:ConditionAssertion 176건으로만 반영,,"D3 반영 기재 → 설계 어휘 없음, 조건 판정으로만"
+매핑어휘표,O66,60,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:isAccessibleForFree@P.k 경로 176/176, 값 176/176 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O71,65,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:amenityFeature@P.k 경로 174/176 | schema:LocationFeatureSpecification@P.k 경로 174/176 | schema:value@P.k 경로 174/176, 값 174/174 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O72,66,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:dateModified@P.k 경로 176/176, 값 176/176 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O77,70,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:name@ADM 경로 141/141, 값 141/141 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O78,71,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:containedInPlace@ADM 경로 140/141, 값 140/140 | koad:isCityOf@ADM 경로 1/141 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O79,72,미반영,반영됨,"그래프: 현재 그래프에 있음 — dcterms:created@ADM 경로 141/141, 값 141/141 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O81,73,미반영,반영됨,"그래프: 현재 그래프에 있음 — dcterms:isPartOf@SR 경로 6667/6667, 값 6667/6667 | schema:Dataset@DS 경로 8/8 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O82,74,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:name@DS 경로 8/8, 값 7/7 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,O83,75,미반영,반영됨,그래프: 현재 그래프에 있음 — schema:publisher@DS 경로 7/8 | schema:Organization@DS 경로 7/8 (2026-12-04 감사),D1 미반영 기재 → 실제 생성
+매핑어휘표,O85,77,미반영,반영됨,"그래프: 현재 그래프에 있음 — schema:url@DS 경로 5/8, 값 5/7 (2026-12-04 감사)",D1 미반영 기재 → 실제 생성
+매핑어휘표,R88,79,그래프 범위 밖,장소·레코드는 그래프 범위 밖. 카탈로그 노드 dataset/TOURAPI-ALL-SAMPLE-20261012만 있음,,ISS-20

@@ -60,13 +60,14 @@ test.describe('표본 필터 결과(핸드오프 7.2)', () => {
     await expectCount(page, 16);
     const chip = page.locator('.filterbar .fchip', { hasText: '반려동물' });
     await chip.click();
-    await page.getByLabel('동반 가능만').check();
+    // 고르면 URL이 바뀌며 패널이 다시 그려진다. check()는 누른 직후의 상태를 바로 읽어 실패하므로 누른 뒤 결과를 기다린다.
+    await page.getByLabel('동반 가능만').click();
     await expectCount(page, 2);
     await expect(chip).toContainText('반려동물: 동반 가능만');
     // 선택 후 패널 제목에도 같은 문구가 생기므로 체크박스 역할로 한정한다.
     const allAreas = page.getByRole('checkbox', { name: /^전 구역만/ });
     await expect(allAreas).not.toBeChecked();
-    await allAreas.check();
+    await allAreas.click();
     await expect(allAreas).toBeChecked();
     await expectCount(page, 1);
     await page.keyboard.press('Escape');
@@ -250,7 +251,8 @@ test.describe('데이터 영역', () => {
     await page.getByRole('button', { name: '조건 원문 값' }).click();
     await expect(page.locator('.codepane').first().locator('.codepane__line.is-hl').first()).toBeVisible();
     await expect(page.locator('.fieldmap tbody tr', { hasText: '기본 판정' })).toContainText('XML에만');
-    await expect(page.locator('.fieldmap tbody tr', { hasText: '위치 계산 가능' })).toContainText('JSON-LD에만');
+    // 기준 JSON-LD(커밋 11d81ff 이후)는 routable을 싣지 않고 좌표 유무에서 계산한다 → 'JSON-LD에만'이 아니라 '표현 다름'.
+    await expect(page.locator('.fieldmap tbody tr', { hasText: '위치 계산 가능' })).toContainText('표현 다름');
     await expect(page.getByText(/XSD 검증 통과·DTD 검증 통과/)).toBeVisible();
     await page.getByLabel('차이만 보기').check();
     await expect(page.locator('.fieldmap tbody tr', { hasText: '장소 ID' })).toHaveCount(0);

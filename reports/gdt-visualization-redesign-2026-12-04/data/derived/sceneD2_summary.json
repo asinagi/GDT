@@ -13,14 +13,14 @@
     [
      "claimed",
      "반영됨",
-     25,
-     31.6
+     44,
+     55.7
     ],
     [
      "not_claimed",
      "미반영",
-     21,
-     26.6
+     2,
+     2.5
     ],
     [
      "other",
@@ -41,10 +41,16 @@
      57.0
     ],
     [
+     "cond",
+     "설계 어휘 없음(조건 판정으로만)",
+     2,
+     2.5
+    ],
+    [
      "no",
      "트리플 없음",
-     34,
-     43.0
+     32,
+     40.5
     ]
    ]
   },
@@ -54,9 +60,15 @@
    "segs": [
     [
      "pass",
-     "PASS",
+     "PASS(화면 계보 대조)",
      30,
      38.0
+    ],
+    [
+     "audit",
+     "재감사에서 대조·일치",
+     16,
+     20.3
     ],
     [
      "partial",
@@ -73,41 +85,13 @@
     [
      "none",
      "대조 없음(미검증)",
-     48,
-     60.8
+     32,
+     40.5
     ]
    ]
   }
  ],
  "exceptions": [
-  {
-   "key": "claim",
-   "label": "어휘표 '그래프 반영' 기재 ≠ 실제",
-   "meaning": "어휘표 기재(반영됨/미반영)가 현행 JSON-LD와 다르다",
-   "rows": 19,
-   "impact": 33217,
-   "rowIdx": [
-    40,
-    45,
-    62,
-    69,
-    11,
-    12,
-    4,
-    64,
-    70,
-    24,
-    75,
-    76,
-    77,
-    79,
-    80,
-    81,
-    83,
-    5,
-    34
-   ]
-  },
   {
    "key": "review",
    "label": "어휘표에 '이슈사항·값확인필요'로 표시",
@@ -142,29 +126,6 @@
     67,
     72,
     82
-   ]
-  },
-  {
-   "key": "unverified",
-   "label": "JSON-LD에 생성됐으나 원천 대조 없음",
-   "meaning": "사실이 만들어졌지만 원천과 맞는지 확인한 적이 없다",
-   "rows": 14,
-   "impact": 15250,
-   "rowIdx": [
-    47,
-    25,
-    74,
-    75,
-    76,
-    77,
-    33,
-    32,
-    35,
-    21,
-    79,
-    80,
-    81,
-    83
    ]
   },
   {
@@ -216,6 +177,22 @@
    ]
   },
   {
+   "key": "unverified",
+   "label": "JSON-LD에 생성됐으나 원천 대조 없음",
+   "meaning": "사실이 만들어졌지만 화면 계보 대조와 독립 재감사 어느 쪽에서도 원천과 맞춰 보지 않았다",
+   "rows": 0,
+   "impact": 0,
+   "rowIdx": []
+  },
+  {
+   "key": "claim",
+   "label": "어휘표 '그래프 반영' 기재 ≠ 실제",
+   "meaning": "어휘표 기재(반영됨/미반영)가 현행 JSON-LD와 다르다",
+   "rows": 0,
+   "impact": 0,
+   "rowIdx": []
+  },
+  {
    "key": "datatype",
    "label": "자료형이 어휘표 치역과 다름",
    "meaning": "어휘표 치역의 xsd 자료형과 실제 리터럴 자료형이 다르다",
@@ -233,13 +210,17 @@
   }
  ],
  "headline": {
-  "claim": 19,
-  "unverifiedGen": 14,
+  "claim": 0,
+  "unverifiedGen": 0,
   "datatype": 0,
   "fail": 0,
   "checked": 31,
+  "auditChecked": 16,
+  "condOnly": 2,
+  "generated": 45,
+  "auditSource": "reports/gdt-type-separation-2026-12-05/reaudit/evidence/mapping_coverage.csv",
   "wbRows": 79,
-  "unverifiedImpact": 15250,
-  "none": 48
+  "unverifiedImpact": 0,
+  "none": 32
  }
 }

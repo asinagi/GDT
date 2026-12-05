@@ -1,0 +1,35 @@
+{
+  "zip": "reports/gdt-jsonld-integrity-audit-2026-12-04/dist/gdt-jsonld-integrity-audit-2026-12-04.zip",
+  "zip_bytes": 2619745,
+  "zip_sha256": "7291c4aa9ed13e3cd0c680de6001e208d10f432c2d858918b3b9d8e61056a3c7",
+  "files": 58,
+  "testzip_first_bad": null,
+  "missing_after_extract": [],
+  "extra_after_extract": [],
+  "hash_differs": [],
+  "excluded_dirs_inside": [],
+  "leak_hits": [],
+  "largest": [
+    [
+      "evidence/source_value_checks_all.csv.gz",
+      2703005
+    ],
+    [
+      "evidence/source_value_checks.csv",
+      119330
+    ],
+    [
+      "scripts/audit_source_values.py",
+      68199
+    ],
+    [
+      "scripts/audit_mapping.py",
+      43912
+    ],
+    [
+      "evidence/source_links_186.csv",
+      39289
+    ]
+  ],
+  "status": "PASS"
+}

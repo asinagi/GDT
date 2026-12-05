@@ -7,7 +7,7 @@
   reports/gdt-visualization-redesign-2026-12-04/data/PROVENANCE.json    (입력·출력 경로, SHA-256, 생성 시각, 명령)
 
 계보 대조(원천→정제→계약→JSON-LD 값 비교)는 2026-12-03 빌더
-reports/gdt-rdf-visualization-2026-12-03/visualization/tools/build_viz_data.py를 **수정 없이** 불러
+reports/gdt-rdf-visualization-2026-12-03/visualization/tools/build_viz_data.py를 그대로 불러(엔진 자체는 2026-12-04에 새 그래프 구조에 맞춰 고쳤다)
 출력 위치만 data/_engine/으로 바꿔 실행한 결과를 쓴다. 그 밖의 지표(연결 공백, 관계 확실성,
 후보 비교, 매핑 예외, 제외 흐름)는 이 파일이 원천 파일에서 직접 계산한다.
 
@@ -453,7 +453,7 @@ def main():
             {"key": "cand", "label": "동일 장소 후보(미결정)", "value": len(cand_e["rows"]), "unit": "쌍",
              "note": f"모두 UNDECIDED · 사람 검토 {cand_e.get('reviewsRows', 0)}건", "style": "candidate"},
             {"key": "spatial", "label": "근접 주차 후보", "value": sum(1 for n in doc["@graph"] if n.get("@type") == "SpatialRelation"), "unit": "건",
-             "note": "반경 300m 직선거리 후보 · 이용 가능 여부 미확인 · 좌표계 미검증 포함", "style": "spatial"},
+             "note": "반경 300m 직선거리 후보 · 이용 가능 여부 미확인 · 전부 좌표계 미검증(crs_unverified)", "style": "spatial"},
         ],
         "lanes": [
             {"key": "ref", "label": "분류·행정구역 참조", "note": "공통 허브 — 같은 허브를 가리켜도 장소끼리 연결된 것이 아님"},
@@ -568,6 +568,13 @@ def main():
     # 생성 측정 규칙(이 화면): 트리플을 데이터셋에 귀속하는 근거 = (a) 주어 IRI 경로 place/{ds}/·source/{ds}/
     # (b) 행정구역 노드 → beopjeongdong, 데이터셋 노드 → catalog (c) 장소·원천 레코드가 아닌 파생 노드(조건 판정 등)는
     # wasDerivedFrom이 가리키는 원천 레코드의 데이터셋(관계 노드 SpatialRelation·MatchCandidate는 제외) (d) 목적어가 source/{ds}/인 관계 트리플은 그 데이터셋에도 귀속.
+    # 2026-12-04 그래프 수정 반영: (e) 주소 노드({장소}/address)의 schema:name은 주소 원문이므로 '이름' 행에 세지 않는다(주소 행은 장소의 schema:address로 센다)
+    # (f) 데이터셋 노드의 dcterms:modified(데이터 기준일)는 그 데이터셋에 속한 원천 레코드의 데이터셋에도 귀속한다.
+    ds_of_dataset = defaultdict(set)
+    for n in doc["@graph"]:
+        m0 = re.match(r"^/kogdt/source/([a-z]+)/", n.get("@id", ""))
+        if m0 and n.get("dcterms:isPartOf"):
+            ds_of_dataset[str(eng.ref(n["dcterms:isPartOf"]))].add(m0.group(1))
     gen_n = defaultdict(Counter)          # ds → 술어·클래스 CURIE → 트리플 수
     actual_dt = defaultdict(Counter)      # (ds, 노드 종류, 술어) → 값 종류
     for n in doc["@graph"]:
@@ -606,7 +613,13 @@ def main():
                 else:
                     d = ctx.describe(k, x)
                     kind = d.get("datatype") or ("@" + d["lang"] if d.get("lang") else "plain")
-                for d_ in dss | extra:
+                if kind_node == "/address" and pc == "schema:name":
+                    extra, cnt_dss = set(), set()          # (e)
+                elif nid.startswith("/kogdt/dataset/") and pc == "dcterms:modified":
+                    cnt_dss = dss | ds_of_dataset.get(nid, set())   # (f)
+                else:
+                    cnt_dss = dss
+                for d_ in cnt_dss | extra:
                     gen_n[d_][pc] += 1
                 for d_ in dss:
                     actual_dt[(d_, kind_node, pc)][kind] += 1
@@ -626,6 +639,22 @@ def main():
         if not rows_ or col not in rows_[0]:
             return None
         return sum(1 for r in rows_ if (r.get(col) or "").strip()), len(rows_)
+
+    # 설계 어휘는 없지만 원천 값이 조건 판정(kogdt:ConditionAssertion)으로만 들어간 행: 어휘표 비고가 그렇게 밝힌 행에 한해 판정 수를 센다.
+    COND_ROWS = {("Accessibility", "detail."): lambda t, st, rs, pid: t.startswith("ACCESSIBILITY") and rs != "ACC_DETAIL_NOT_COLLECTED",
+                 ("Parking", "운영요일"): lambda t, st, rs, pid: t == "OPERATING_HOURS" and "/place/parking/" in pid}
+
+    def cond_count(ds, raw_col, note):
+        if not ("조건 판정" in (note or "") and "으로만 반영" in (note or "")):
+            return 0
+        for (d0, r0), f in COND_ROWS.items():
+            if ds.startswith(d0) and (raw_col or "").startswith(r0):
+                return sum(1 for pid, cs in conds_by_place.items() for (t, st, rs, _) in cs if f(t, st, rs, pid))
+        return 0
+
+    # 독립 재감사(2026-12-04 수정 후)의 어휘표 행별 원천 대조 결과. 파일이 없으면 화면 자체 계보 대조만 쓴다.
+    AUDIT_COV = ROOT / "reports/gdt-type-separation-2026-12-05/reaudit/evidence/mapping_coverage.csv"
+    audit_cov = {int(x["mapping_row"]): x for x in rd(str(AUDIT_COV.relative_to(ROOT)).replace("\\", "/"))} if AUDIT_COV.exists() else {}
 
     D2 = []
     for i, r in enumerate(mx_e["rows"]):
@@ -649,7 +678,18 @@ def main():
             ver = "pass"
         else:
             ver = "partial"
-        gen = "yes" if triples > 0 else "no"
+        cond_n = cond_count(r["ds"], r["raw"], r["note"]) if triples == 0 else 0
+        gen = "yes" if triples > 0 else ("cond" if cond_n else "no")
+        # 화면 계보 대조가 없는 행은 독립 재감사 결과를 따로 표시한다(화면 대조와 합치지 않는다).
+        try:
+            av = None if r["outOfWorkbook"] else audit_cov.get(int(r["no"]))
+        except (TypeError, ValueError):
+            av = None
+        audit = None
+        if av:
+            audit = {"status": av["source_verified"], "compared": int(av["compared"]), "bad": int(av["mismatch_or_missing"]), "checks": av["checks"]}
+            if ver == "none" and gen in ("yes", "cond") and av["source_verified"] in ("VERIFIED_FULL", "VERIFIED_PARTIAL") and int(av["mismatch_or_missing"]) == 0:
+                ver = "audit"
         claim = r["wbGraph"] or ""
         claim_n = "claimed" if claim == "반영됨" else ("not_claimed" if claim == "미반영" else "other")
         flags = []
@@ -678,6 +718,8 @@ def main():
                     ok |= XSD_OK.get(x, {x})
                 if "@ko" in rg:
                     ok |= {"@ko"}
+                if re.match(r"^(schema|kogdt|skos|prov|dcterms):[A-Z]", rg):
+                    ok = {"IRI"}   # 치역이 클래스(노드)로 적힌 행: 값은 IRI여야 하고, 괄호 안 xsd는 그 노드 안쪽 값의 자료형 설명
                 # 노드 종류별로 따로 본다: 어느 한 종류라도 치역과 맞으면 그 종류가 이 행의 구현으로 본다
                 if not any(set(c) <= ok for c in groups.values()):
                     dt_issues.append({"term": t, "expected": rg, "actual": {kn or "(장소·레코드 본 노드)": dict(c) for kn, c in groups.items()}})
@@ -693,13 +735,13 @@ def main():
         lanes_n = n_chk
         D2.append({"i": i, "xlsxRow": r["xlsxRow"], "no": r["no"], "ds": r["ds"], "raw": r["raw"], "desc": r["desc"], "clean": r["clean"],
                    "terms": r["terms"], "range": r["range"], "rule": r["rule"], "review": r["review"], "wbGraph": claim, "claim": claim_n,
-                   "gen": gen, "triples": triples, "ver": ver, "checkCounts": cc, "specs": chk.get("specs", []), "flags": flags,
+                   "gen": gen, "triples": triples, "condN": cond_n, "audit": audit, "ver": ver, "checkCounts": cc, "specs": chk.get("specs", []), "flags": flags,
                    "dt": dt_issues, "nonEmpty": list(ne) if ne else None, "out": r["outOfWorkbook"], "note": r["note"],
                    "rawExists": ms.get("rawExists"), "cleanExists": ms.get("cleanExists"),
                    "examples": chk.get("examples", {})})
     wbD2 = [x for x in D2 if not x["out"]]
     FLAG_INFO = [
-        ("unverified", "JSON-LD에 생성됐으나 원천 대조 없음", "사실이 만들어졌지만 원천과 맞는지 확인한 적이 없다"),
+        ("unverified", "JSON-LD에 생성됐으나 원천 대조 없음", "사실이 만들어졌지만 화면 계보 대조와 독립 재감사 어느 쪽에서도 원천과 맞춰 보지 않았다"),
         ("claim", "어휘표 '그래프 반영' 기재 ≠ 실제", "어휘표 기재(반영됨/미반영)가 현행 JSON-LD와 다르다"),
         ("partial", "원천 대조가 부분 검증에 그침", "재현하지 않은 규칙(법정동 판정 등)이 포함된 대조"),
         ("datatype", "자료형이 어휘표 치역과 다름", "어휘표 치역의 xsd 자료형과 실제 리터럴 자료형이 다르다"),
@@ -718,9 +760,10 @@ def main():
         {"key": "claim", "label": "① 어휘표 '그래프 반영' 기재", "segs": [[k, lab, sum(1 for x in wbD2 if x["claim"] == k)] for k, lab in
                                                                     (("claimed", "반영됨"), ("not_claimed", "미반영"), ("other", "기타(—·비고 참조·빈칸)"))]},
         {"key": "gen", "label": "② JSON-LD 생성(해당 데이터셋 트리플)", "segs": [[k, lab, sum(1 for x in wbD2 if x["gen"] == k)] for k, lab in
-                                                                       (("yes", "생성됨"), ("no", "트리플 없음"))]},
+                                                                       (("yes", "생성됨"), ("cond", "설계 어휘 없음(조건 판정으로만)"), ("no", "트리플 없음"))]},
         {"key": "ver", "label": "③ 원천 사실 대조", "segs": [[k, lab, sum(1 for x in wbD2 if x["ver"] == k)] for k, lab in
-                                                        (("pass", "PASS"), ("partial", "부분 검증"), ("fail", "불일치"), ("none", "대조 없음(미검증)"))]},
+                                                        (("pass", "PASS(화면 계보 대조)"), ("audit", "재감사에서 대조·일치"), ("partial", "부분 검증"), ("fail", "불일치"),
+                                                         ("none", "대조 없음(미검증)"))]},
     ]
     for ax in axes:
         ax["segs"] = [s_ + [pct(s_[2], len(wbD2))] for s_ in ax["segs"]]
@@ -729,12 +772,14 @@ def main():
                "axes": axes, "exceptions": exc, "rows": D2,
                "headline": {"claim": next(e["rows"] for e in exc if e["key"] == "claim"), "unverifiedGen": next(e["rows"] for e in exc if e["key"] == "unverified"),
                             "datatype": next(e["rows"] for e in exc if e["key"] == "datatype"), "fail": next(e["rows"] for e in exc if e["key"] == "fail"),
-                            "checked": sum(1 for x in wbD2 if x["ver"] != "none"), "wbRows": len(wbD2),
+                            "checked": sum(1 for x in wbD2 if x["ver"] not in ("none", "audit")), "auditChecked": sum(1 for x in wbD2 if x["ver"] == "audit"),
+                            "condOnly": sum(1 for x in wbD2 if x["gen"] == "cond"), "generated": sum(1 for x in wbD2 if x["gen"] == "yes"),
+                            "auditSource": str(AUDIT_COV.relative_to(ROOT)).replace("\\", "/") if audit_cov else None, "wbRows": len(wbD2),
                             "unverifiedImpact": next(e["impact"] for e in exc if e["key"] == "unverified"),
                             "none": sum(1 for x in wbD2 if x["ver"] == "none")}}
-    write_csv("sceneD2_mapping_rows.csv", [{**{k: x[k] for k in ("xlsxRow", "ds", "raw", "terms", "review", "wbGraph", "gen", "triples", "ver")},
+    write_csv("sceneD2_mapping_rows.csv", [{**{k: x[k] for k in ("xlsxRow", "ds", "raw", "terms", "review", "wbGraph", "gen", "triples", "condN", "ver")},
                                             "flags": ";".join(x["flags"]), "out_of_workbook": x["out"]} for x in D2],
-              ["xlsxRow", "ds", "raw", "terms", "review", "wbGraph", "gen", "triples", "ver", "flags", "out_of_workbook"])
+              ["xlsxRow", "ds", "raw", "terms", "review", "wbGraph", "gen", "triples", "condN", "ver", "flags", "out_of_workbook"])
     write_csv("sceneD2_exceptions.csv", [{k: e[k] for k in ("key", "label", "rows", "impact")} for e in exc], ["key", "label", "rows", "impact"])
 
     # ───────────────────────── P1: 제외 흐름 · 품질 매트릭스 ─────────────────────────
@@ -765,7 +810,8 @@ def main():
                               "detail": dict(induty.most_common()) if k == "SCOPE_induty_not_in_service_set" else None} for k, v in sorted(X.items(), key=lambda kv: -len(kv[1]))],
                    "pct": {k: pct(len(v), len(R_ids)) for k, v in list(X.items()) + [("included", set(C_ids))]},
                    "checks": flow_checks, "ruleOrder": "scripts/clean/03_clean_foodservice.py — 폐업 판정이 먼저, 그다음 업종 판정(한 행에 사유 하나)",
-                   "note": "필터 매니페스트의 군산 행 수 18,402와 2행 차이(서로 다른 추출본) — 이 흐름은 정제 입력 파일 18,404행 기준"}}
+                   "note": "필터 기록의 18,402와 2행 차이는 원인이 확인됐다: 원천 추출은 소재지 주소 또는 인허가 기관명(INSTT_NM)에 군산시, 필터 기록은 주소만. "
+                           "그 2건(주소 성남시 수정구·완주군)은 모두 폐업이라 포함 5,975에 영향이 없다. 2026-12-04부터 정제 규칙이 주소에 군산시가 없는 행을 보류 파일로 보낸다(현재 0행)"}}
     # 품질 매트릭스: 데이터셋 × 검증 수준
     Q = []
     for src in ("tourapi", "accessibility", "pettour", "foodservice", "parking", "barrierfree"):
@@ -797,7 +843,7 @@ def main():
     sm = meta_e["scopes"]["sample"]
     mid = meta_e["scopes"]["midterm"]
     scope = [
-        {"key": "full", "label": "현행 전체 그래프", "role": "이 화면의 모든 차트", "asOf": "2026-12-01 생성 · 커밋 11d81ff",
+        {"key": "full", "label": "현행 전체 그래프", "role": "이 화면의 모든 차트", "asOf": "2026-12-04 재생성(P0~P2 수정 반영) · 미커밋 작업본, 기준 커밋 4290341",
          "files": [fmeta("data/entities.json"), fmeta("data/rdf/gdt.ttl")],
          "counts": {"triples": full["triples"], "places": full["placesTotal"], "iriRelations": full["iriRelations"], "candidates": len(cand_e["rows"]),
                     "sharedLinks": len(shared_links)},
@@ -819,7 +865,7 @@ def main():
     log("⑨ 출력 쓰기")
     now = datetime.now(KST).isoformat(timespec="seconds")
     meta = {"schema": SCHEMA, "generatedAt": now, "builder": "reports/gdt-visualization-redesign-2026-12-04/data/build_redesign_data.py",
-            "engine": {"file": ENGINE_SRC.relative_to(ROOT).as_posix(), "sha256": sha256(ENGINE_SRC), "note": "수정 없이 불러 출력 위치만 data/_engine/으로 바꿔 실행"},
+            "engine": {"file": ENGINE_SRC.relative_to(ROOT).as_posix(), "sha256": sha256(ENGINE_SRC), "note": "엔진 파일을 그대로 불러 출력 위치만 data/_engine/으로 바꿔 실행(엔진은 2026-12-04에 주소·우편번호·기준일 대조 명세를 고친 판)"},
             "scope": scope, "iri": iri_note, "specs": spec_table, "desc": desc_e, "stepCodes": meta_e["stepCodes"],
             "laneCols": ["spec", "rawRow", "raw", "cleanRow", "clean", "contractRow", "contract", "jsonld", "s1", "s2", "s3", "overall", "node", "desc"],
             "keymap": {k: [ctx.curie(ctx.key_info(k)[0]), ctx.key_info(k)[1] if ctx.key_info(k)[1] in ("@id", "@vocab") else

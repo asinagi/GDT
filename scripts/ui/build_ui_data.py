@@ -999,7 +999,10 @@ def build_dataset(ctx, dataset):
     meta_fmt = {"xml_file": XML_SAMPLE, "xml_sha256": sha256_file(XML_SAMPLE), "xml_contract_version": fs["xml_root"]["contractVersion"],
                 "xml_manifest_sha256": fs["xml_root"]["contractManifestSha256"], "xml_namespace": fs["xml_root"]["namespace"],
                 "xsd": XML_XSD, "dtd": XML_DTD, "jsonld_file": JSONLD_SAMPLE, "jsonld_sha256": sha256_file(JSONLD_SAMPLE),
-                "jsonld_context": fs["jsonld_context"], "jsonld_context_file": JSONLD_CONTEXT,
+                # The canonical JSON-LD embeds its context as an object (since 11d81ff). The screen shows a label, never the object.
+                "jsonld_context": fs["jsonld_context"] if isinstance(fs["jsonld_context"], str) else "문서에 포함(같은 내용: " + JSONLD_CONTEXT + ")",
+                "jsonld_context_protected": isinstance(fs["jsonld_context"], dict) and fs["jsonld_context"].get("@protected") is True,
+                "jsonld_context_file": JSONLD_CONTEXT,
                 "validation": {"generated": fs["validation"],
                                "logs": [{"check_id": r["check_id"], "result": r["result"], "item": r["item"], "detail": r["detail"],
                                          "log": lg["path"]}

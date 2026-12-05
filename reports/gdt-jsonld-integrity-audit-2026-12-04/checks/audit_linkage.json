@@ -1,0 +1,194 @@
+{
+ "script": "scripts/audit_linkage.py",
+ "command": "py -3.12 -X utf8 reports/gdt-jsonld-integrity-audit-2026-12-04/scripts/audit_linkage.py",
+ "ran_at": "2026-12-04T19:39:35+0900",
+ "seconds": 3.9,
+ "environment": {
+  "python": "3.12.1",
+  "platform": "Windows 11",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5"
+ },
+ "checks": [
+  {
+   "id": "LNK-01",
+   "title": "확정 원천 연결(기준 아닌 hasSourceRecord) 수 / 장소 수",
+   "status": "PASS",
+   "denominator": "장소 6610",
+   "measured": "186 연결 / 160 장소 (무장애 72, 반려동물 114)",
+   "expected": "186 / 160",
+   "evidence": "evidence/source_links_186.csv",
+   "note": ""
+  },
+  {
+   "id": "LNK-02",
+   "title": "TourAPI 330곳 연결 조합",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "없음 170 · 반려동물만 88 · 무장애만 46 · 둘 다 26",
+   "expected": "170/88/46/26",
+   "evidence": "evidence/source_links_186.csv",
+   "note": ""
+  },
+  {
+   "id": "LNK-03",
+   "title": "연결 근거 = 같은 contentid(ID_RULE)",
+   "status": "PASS",
+   "denominator": "186",
+   "measured": "186 · 계약 근거 {('SHARED_CONTENT_ID', 'ID_RULE'): 186}",
+   "expected": "186",
+   "evidence": "evidence/source_links_186.csv",
+   "note": "서비스가 달라도 같은 contentid는 같은 장소라는 가정(어휘표 1행 비고) 위의 연결이다"
+  },
+  {
+   "id": "LNK-04",
+   "title": "무장애 연결 72건의 이름 일치(보조 근거)",
+   "status": "PASS",
+   "denominator": "72",
+   "measured": "72",
+   "expected": "72",
+   "evidence": "evidence/source_links_186.csv",
+   "note": "반려동물 114건은 원천에 이름이 없어 이름 대조 불가"
+  },
+  {
+   "id": "LNK-05",
+   "title": "동일성 후보 수·결정",
+   "status": "PASS",
+   "denominator": "47",
+   "measured": "47 · {'UNDECIDED': 47}",
+   "expected": "47 · UNDECIDED 47",
+   "evidence": "evidence/match_candidates_47_review.csv",
+   "note": ""
+  },
+  {
+   "id": "LNK-06",
+   "title": "후보 거리 재계산 — 원천 좌표(반올림 전) 하버사인을 0.1 m로 반올림 = 저장값",
+   "status": "PASS",
+   "denominator": "47",
+   "measured": "47",
+   "expected": "47",
+   "evidence": "evidence/match_candidates_47_review.csv",
+   "note": ""
+  },
+  {
+   "id": "LNK-06b",
+   "title": "같은 후보 거리를 RDF 좌표(소수 6자리)로 재계산",
+   "status": "PARTIAL",
+   "denominator": "47",
+   "measured": "최대 차 0.120 m · 0.05 m 초과 25건",
+   "expected": "≤ 0.05 m",
+   "evidence": "evidence/match_candidates_47_review.csv",
+   "note": "후보 거리는 원천 좌표로, 그래프 좌표는 소수 6자리로 반올림돼 그래프 안에서 값이 최대 0.12 m 어긋난다. 판단에 영향은 없으나 distance 산출 근거를 노드에 적어야 한다"
+  },
+  {
+   "id": "LNK-07",
+   "title": "이름 유사도(저장값 vs 이 감사 재계산)",
+   "status": "INFO",
+   "denominator": "47",
+   "measured": "저장 1.0 40 · 재계산 1.0 32 · 정규화 이름 같음 32",
+   "expected": "",
+   "evidence": "evidence/match_candidates_47_review.csv",
+   "note": "재계산은 이 감사의 SequenceMatcher(공백·괄호 제거) — 원래 계산식이 아님"
+  },
+  {
+   "id": "LNK-08",
+   "title": "미확정 세 이유(주소 비교 불가·좌표계 미확인·법정동 비교 불가)가 47쌍 모두에 해당",
+   "status": "PASS",
+   "denominator": "47",
+   "measured": "셋 다 47 · 조합 {(True, True, True): 47}",
+   "expected": "47",
+   "evidence": "evidence/match_candidates_47_review.csv",
+   "note": ""
+  },
+  {
+   "id": "LNK-09",
+   "title": "검토 이력·결정 근거",
+   "status": "PASS",
+   "denominator": "47",
+   "measured": "검토 기록 0 · match_reviews.csv 행 0 · decision_source {'NONE': 47}",
+   "expected": "검토 0 · NONE",
+   "evidence": "evidence/match_candidates_47_review.csv",
+   "note": "검토 안 된 상태가 정상 기록됨 — 확정 근거 없음"
+  },
+  {
+   "id": "LNK-10",
+   "title": "ambiguous 표시 근거",
+   "status": "INFO",
+   "denominator": "47",
+   "measured": "저장 true 1 · 47쌍 안에서 한쪽이 겹치는 후보 0 · true인 후보: a59e81269264c1ff 같은 이름 식품접객업 2곳(500 m 안 2) · name_exact+distance_2m+ambiguous(2nd_score=100,name=새만금횟집)",
+   "expected": "",
+   "evidence": "evidence/match_candidates_47_review.csv",
+   "note": "ambiguous는 47쌍 목록이 아니라 이전 매칭의 2순위 후보(legacy_method '2nd_score=100')에서 왔다 — 2순위 후보 목록은 계약에 없어 원래 판단을 재현할 수 없다"
+  },
+  {
+   "id": "LNK-11",
+   "title": "공간 관계 수·상태",
+   "status": "PASS",
+   "denominator": "8499",
+   "measured": "8499 · {('NEARBY_PARKING', 'CANDIDATE', 'crs_unverified'): 8499} · 주어 {'foodservice': 8043, 'tourapi': 456} · 목적 {'parking': 8499}",
+   "expected": "8,499 · 전부 CANDIDATE",
+   "evidence": "evidence/spatial_relation_profile.csv",
+   "note": ""
+  },
+  {
+   "id": "LNK-12",
+   "title": "관계 evidence 문구의 순위가 rank와 같음",
+   "status": "PASS",
+   "denominator": "8499",
+   "measured": "불일치 0",
+   "expected": "0",
+   "evidence": "evidence/spatial_relation_profile.csv",
+   "note": "문구가 ‘직선거리 1위’로 고정이면 rank 2·3 관계에서 틀린 진술이 된다"
+  },
+  {
+   "id": "LNK-13",
+   "title": "300m 공영주차장 조건의 관측값 = 그 장소의 공간 관계 수",
+   "status": "PASS",
+   "denominator": "6297",
+   "measured": "불일치 0 · {('NO_INFORMATION', 'PARKING_NO_CANDIDATE', '관계 없음', '관측 후보 수=관계 수', '최단거리=최소 distanceM'): 2384, ('INDETERMINATE', 'PARKING_CANDIDATE_CRS_UNVERIFIED', '관계 있음', '관측 후보 수=관계 수', '최단거리=최소 distanceM'): 3913}",
+   "expected": "0",
+   "evidence": "evidence/spatial_relation_profile.csv",
+   "note": ""
+  },
+  {
+   "id": "LNK-14",
+   "title": "owl:sameAs·장소↔장소 직접 연결",
+   "status": "PASS",
+   "denominator": "장소 6610",
+   "measured": "sameAs 0 · 직접 0 {}",
+   "expected": "0 · 0",
+   "evidence": "evidence/entity_link_types.csv",
+   "note": "0은 ‘연결 없음’이 아니라 ‘확정 동일성 없음’ — 장소 사이 관계는 후보·공간 관계 노드를 거친다"
+  },
+  {
+   "id": "LNK-15",
+   "title": "연결 요소 — 허브 포함(모든 IRI 연결)",
+   "status": "INFO",
+   "denominator": "장소 6610",
+   "measured": "요소 1 · 고립 장소 0 · 2곳 이상 요소 1 · 최대 6610곳",
+   "expected": "",
+   "evidence": "evidence/connected_components.csv",
+   "note": "barrierfree+foodservice+parking+tourapi 1"
+  },
+  {
+   "id": "LNK-16",
+   "title": "연결 요소 — 허브 제외(행정구역·개념·데이터셋·산출물 노드 제외)",
+   "status": "INFO",
+   "denominator": "장소 6610",
+   "measured": "요소 2558 · 고립 장소 2510 · 2곳 이상 요소 48 · 최대 3159곳",
+   "expected": "",
+   "evidence": "evidence/connected_components.csv",
+   "note": "foodservice+parking 21; foodservice+parking+tourapi 16; foodservice+tourapi 11"
+  },
+  {
+   "id": "LNK-17",
+   "title": "연결 요소 — 개체 연결만(원천 연결·후보·공간 관계)",
+   "status": "INFO",
+   "denominator": "장소 6610",
+   "measured": "요소 2558 · 고립 장소 2510 · 2곳 이상 요소 48 · 최대 3159곳",
+   "expected": "",
+   "evidence": "evidence/connected_components.csv",
+   "note": "foodservice+parking 21; foodservice+parking+tourapi 16; foodservice+tourapi 11"
+  }
+ ]
+}

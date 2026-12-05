@@ -1,0 +1,11 @@
+﻿link_type,predicate,count,endpoints,decision,is_identity,evidence
+L1 확정 원천 연결,kogdt:hasSourceRecord(기준 레코드 제외),186,TourAPI 장소 160곳 → 무장애·반려동물 원천 레코드,확정(식별자 규칙 ID_RULE),아님(같은 장소의 다른 원천 레코드),evidence/source_links_186.csv
+L2 공유 참조(허브),kogdt:inAdminArea,6480,대상 노드 78개 · 최대 진입 6071(<admin/5213000000>),해당 없음,아님 — 같은 행정구역·분류·데이터셋을 가리킬 뿐 개체 간 관계가 아님,evidence/entity_link_types.csv
+L2 공유 참조(허브),kogdt:category,6610,대상 노드 13개 · 최대 진입 4764(kogdt:food),해당 없음,아님 — 같은 행정구역·분류·데이터셋을 가리킬 뿐 개체 간 관계가 아님,evidence/entity_link_types.csv
+L2 공유 참조(허브),kogdt:crsStatus,15100,대상 노드 3개 · 최대 진입 8499(<concept/crsStatus/crs_unverified>),해당 없음,아님 — 같은 행정구역·분류·데이터셋을 가리킬 뿐 개체 간 관계가 아님,evidence/entity_link_types.csv
+L2 공유 참조(허브),dcterms:isPartOf,6796,대상 노드 6개 · 최대 진입 5975(<dataset/FOODSERVICE-KR-20261006>),해당 없음,아님 — 같은 행정구역·분류·데이터셋을 가리킬 뿐 개체 간 관계가 아님,evidence/entity_link_types.csv
+L2 공유 참조(허브),prov:wasDerivedFrom,44951,대상 노드 6801개 · 최대 진입 5975(<artifact/data/clean/foodservice.csv>),해당 없음,아님 — 같은 행정구역·분류·데이터셋을 가리킬 뿐 개체 간 관계가 아님,evidence/entity_link_types.csv
+L3 미확정 동일성 후보,kogdt:MatchCandidate(candidateLeft·candidateRight),47,TourAPI 원천 레코드 ↔ 식품접객업 원천 레코드 (장소 노드끼리 직접 잇지 않음),"UNDECIDED 47 · 등급 {'HIGH': 40, 'MEDIUM': 7}",아님 — 후보일 뿐,evidence/match_candidates_47_review.csv
+L4 공간 관계(근접 주차장 후보),kogdt:SpatialRelation(relationSubject·relationObject),8499,주어 장소 3913곳 → 공영주차장,CANDIDATE(좌표계 미확인),아님 — 근접 후보,evidence/spatial_relation_profile.csv
+L4 조건 판정,"kogdt:ConditionAssertion(장소 경로 아래 노드, prov:wasDerivedFrom 원천)",14578,장소 1곳 ↔ 원천 레코드 1~2개,MET는 반려동물 4건뿐(RDF-29),아님,evidence/rdf_integrity_findings.csv
+L5 확정 동일성,owl:sameAs · 장소→장소 직접 술어,0,,없음,해당 없음,evidence/entity_link_types.csv

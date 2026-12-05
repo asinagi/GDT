@@ -27,6 +27,12 @@ PET = "/kogdt/place/tourapi/2605528"               # 경암동 철길마을
 CAND = "/kogdt/candidate/7c7a1c970c0563dc"          # 갈비스토리 ↔ 갈비스토리
 
 
+# 2026-12-04: 전체 트리플·IRI 관계 수를 고정 문자열로 기대하지 않고 화면 데이터(meta.js)의 값으로 맞춘다.
+_m = (ROOT / "docs/data_design/GDT_매핑_보기_assets/data/meta.js").read_text(encoding="utf-8")
+_full = json.loads(_m[_m.index("=") + 1:].rstrip().rstrip(";"))["scopes"]["full"]
+TRIPLES, IRI_REL = f"{_full['triples']:,}", f"{_full['iriRelations']:,}"
+
+
 def check(name, ok, detail=""):
     results.append({"test": name, "result": "PASS" if ok else "FAIL", "detail": str(detail)[:300]})
     print(("PASS " if ok else "FAIL ") + name + (" — " + str(detail)[:200] if detail else ""), flush=True)
@@ -51,7 +57,7 @@ def main():
         meta = pg.evaluate("window.GDTV_META.scopes")
         txt = pg.inner_text("#gv-main")
         check("개요: 기본 화면이 개요 탭", pg.get_attribute('[data-view="overview"]', "aria-selected") == "true")
-        check("개요: 현행·표본·중간발표 수치를 분리 표시", "467,485" in txt and "735" in txt and "438,477" in txt and "서로 다른 모집단" in txt)
+        check("개요: 현행·표본·중간발표 수치를 분리 표시", TRIPLES in txt and "735" in txt and "438,477" in txt and "서로 다른 모집단" in txt)
         check("개요: 장소→장소 직접 술어 0건 명시", "직접 잇는 술어는 0건" in txt)
         check("개요: 이름·좌표 후보를 교집합에서 분리", "교집합 아님" in txt)
         pg.click('[data-ev="flow:1:2"]')
@@ -111,7 +117,7 @@ def main():
         check("그래프: 후보 노드 파선 + UNDECIDED 라벨", cand.count() == 1 and cand.locator("rect").first.get_attribute("stroke-dasharray") == "6 4" and "UND" in (cand.text_content() or ""), "")
         check("그래프: rdf:type ≠ 동일성 안내문", "rdf:type" in pg.inner_text(".g-note") and "같다는 진술이 아닙니다" in pg.inner_text(".g-note"))
         stats = pg.inner_text(".g-stats")
-        check("그래프: 전체 트리플·IRI 관계·장소 간 직접 술어 분리 표기", "467,485" in stats and "251,841" in stats and "직접 술어 0" in stats, stats[:200])
+        check("그래프: 전체 트리플·IRI 관계·장소 간 직접 술어 분리 표기", TRIPLES in stats and IRI_REL in stats and "직접 술어 0" in stats, stats[:200])
         cand.click()
         pg.screenshot(path=str(SHOTS / "03_rdf_graph.png"), full_page=False)
         e = ev_text(pg)
@@ -165,7 +171,9 @@ def main():
         pg.wait_for_timeout(150)
         check("매트릭스: 키워드 검색", pg.locator("#mx-body tr").count() == 1 and "PRMS_DT" in pg.inner_text("#mx-body"))
         pg.locator('#mx-body button[data-col="claim"]').first.click()
-        check("매트릭스: 기재 '미반영' vs 실제 RDF 있음 차이 표시", "미반영 → 실제 있음" in pg.inner_text("#mx-body"))
+        # 2026-12-04: 어휘표 O열을 고쳐 PRMS_DT 행은 더 이상 '미반영 → 실제 있음'이 아니다. 기재와 실제가 맞으면 차이 표시가 없어야 한다.
+        _mx = pg.inner_text("#mx-body")
+        check("매트릭스: 기재와 실제가 맞는 행에는 차이 표시가 없음(수정 전: 미반영 → 실제 있음)", "반영됨" in _mx and "→ 실제" not in _mx, _mx[:120])
         pg.fill("#mx-q", "")
         pg.select_option("#mx-sort", "issue")
         pg.wait_for_timeout(150)

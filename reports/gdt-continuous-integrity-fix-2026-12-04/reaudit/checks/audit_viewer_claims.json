@@ -1,0 +1,34 @@
+{
+ "script": "scripts/audit_viewer_claims.py",
+ "command": "py -3.12 -X utf8 reports/reaudit/scripts/audit_viewer_claims.py",
+ "ran_at": "2026-12-05T00:09:38+0900",
+ "seconds": 3.1,
+ "environment": {
+  "python": "3.12.1",
+  "platform": "Windows 11",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5"
+ },
+ "checks": [
+  {
+   "id": "VW-01",
+   "title": "뷰어 수치·문구 대조",
+   "status": "PASS",
+   "denominator": "15",
+   "measured": "CONSISTENT 13, CONSISTENT_WITH_NOTE 2",
+   "expected": "",
+   "evidence": "evidence/viewer_corrections.csv",
+   "note": "2026-12-04 갱신된 뷰어를 재감사 결과와 대조"
+  },
+  {
+   "id": "VW-02",
+   "title": "뷰어 핵심 수치(170/88/46/26·186·0·47·8,499·18,404 분할·후보 47 상세)가 독립 결과와 같음",
+   "status": "PASS",
+   "denominator": "수치 항목",
+   "measured": "INCORRECT 0",
+   "expected": "0",
+   "evidence": "evidence/viewer_corrections.csv",
+   "note": ""
+  }
+ ]
+}

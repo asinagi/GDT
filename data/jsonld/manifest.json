@@ -43,7 +43,7 @@
     },
     {
       "path": "data/jsonld/namespace_config.json",
-      "sha256": "149ed044e210fd675e847d7a1d39754c9b13b85ebc06c8dd301afee629e6b7a2"
+      "sha256": "49630af96bfdb3bbaf75a10096f8bada0cc3fdd5038d93ec744e1ef868c934d2"
     },
     {
       "path": "data/metadata/datasets.csv",
@@ -59,7 +59,7 @@
     },
     {
       "path": "docs/data_design/GDT_매핑어휘표.xlsx",
-      "sha256": "9624e29bb87e63e6b0861d98918aeaaf2e717b1b3b23c57280488ef2ecf5a952"
+      "sha256": "7cd73cdc837abc1a89eeda47ee528ae4295cb876647dae6b69a4b813867d0d6e"
     },
     {
       "path": "scripts/contract/contract_data.py",
@@ -71,7 +71,7 @@
     },
     {
       "path": "scripts/course/graph_places.py",
-      "sha256": "e27b506deb894b1db9ae65626e27db7bb96d3e193f382e2e88e65aa5e0f1f19e"
+      "sha256": "718f4af292e15ca11fc9adde691b42a09a2c05c379132aea9a42a7bb1d3ca9f2"
     },
     {
       "path": "scripts/course/recommender.py",
@@ -91,7 +91,7 @@
     },
     {
       "path": "scripts/jsonld/graph_data.py",
-      "sha256": "22e4049e6f685558c101d23f75321c9c80615f2d0f92c8a39ae79efc949e61da"
+      "sha256": "47f57d47a69b8d51221ed327fb0b99634d69ce716c633a11ccfcf3022ffede73"
     },
     {
       "path": "scripts/jsonld/jdt_jsonld.py",
@@ -99,7 +99,7 @@
     },
     {
       "path": "scripts/jsonld/mapping_graph.py",
-      "sha256": "c7fca8641d1be9398a6ecebae294afd2eadd1c1bd730423b6137026bc1f9f633"
+      "sha256": "b00f895642ca39ad0707a062e84b466b4a1e15d52ddec8410f0e5a8cc4e7b15a"
     },
     {
       "path": "scripts/jsonld/test_mapping_runtime.py",
@@ -107,19 +107,23 @@
     },
     {
       "path": "scripts/jsonld/validate_mapping.py",
-      "sha256": "bdf3737a11604963d715e1db2a17f01a9730219174e18120cf42e1c20e4e3f7b"
+      "sha256": "0a5a65fd6a9334f51a53d15642ad7ddb2d485dff2c8d4df08008f57ab35f02e9"
+    },
+    {
+      "path": "scripts/jsonld/validate_shacl.py",
+      "sha256": "ee6e4766d545935f6c01a702182ec9d703e3805a6fdd00a09bdf2c66e4bb6328"
     }
   ],
   "outputs": [
     {
       "path": "data/entities.json",
-      "sha256": "150d49dab3a8473d70c3b97a5e1feda28129a1f011a29043672188126d3a3975",
-      "bytes": 30948263
+      "sha256": "d8a219e9752c1f605981df77f062e3503444ad2b63d0cd48ace76f8b47b23670",
+      "bytes": 32150324
     },
     {
       "path": "data/entities-draft.json",
-      "sha256": "382d8383b7a34092d5cd871374360c63a8b45c239e972990ad426ad90d0602b4",
-      "bytes": 188271,
+      "sha256": "d4befbac0f94e3d28d35437c3fc5edffdac05d7c311b39df0f7e351910971711",
+      "bytes": 191712,
       "selection": [
         {
           "place_id": "P-foodservice-1973001002173391",
@@ -189,54 +193,57 @@
     },
     {
       "path": "data/rdf/gdt.ttl",
-      "sha256": "526601769d230202fb32a0db9c2c939ad354bda1452c8620d8800f85a1f03210",
-      "bytes": 35124334
+      "sha256": "ded20ce212fbaca14d1ffab72cba7f1f4ebe06e9a567aa8c1e01dc906c00fd6a",
+      "bytes": 36405385
     },
     {
       "path": "data/rdf/kogdt_ontology.ttl",
-      "sha256": "932c80e5024afb898f1670366492426c5fdd0848f45e755a0e3c5a3faa981f1e",
-      "bytes": 5286
+      "sha256": "3f0817c4d9aeb89cf1ae9c3d6c7a9cca14134164eacd44295ca61fcc283ded1b",
+      "bytes": 5458
     },
     {
       "path": "data/jsonld/jdt_context.jsonld",
-      "sha256": "ed25d90692951bfc76ab861590adbdf717f4e1c9cf436b77933d1e074eec0b9b",
-      "bytes": 5063
+      "sha256": "98139ed152ab090d746d8e70eb7c361cab3cc798bb2a32c427c63b9891fa24bc",
+      "bytes": 5060
     }
   ],
-  "triples": 467485,
+  "triples": 480810,
   "classes": {
-    "https://knowledgemap.kr/kogdt/def/Place": 6610,
-    "https://schema.org/FoodEstablishment": 6143,
-    "https://knowledgemap.kr/kogdt/def/ConditionAssertion": 14578,
-    "https://schema.org/Bakery": 86,
-    "https://schema.org/ParkingFacility": 176,
-    "https://schema.org/TouristAttraction": 115,
-    "https://schema.org/LodgingBusiness": 29,
-    "https://schema.org/Store": 56,
-    "https://schema.org/Event": 8,
-    "https://schema.org/TouristTrip": 1,
-    "https://knowledgemap.kr/kogdt/def/SourceRecord": 6796,
-    "http://www.w3.org/2004/02/skos/core#Concept": 86,
-    "https://knowledgemap.kr/kogdt/def/SpatialRelation": 8499,
-    "http://www.w3.org/ns/prov#Activity": 1,
-    "https://knowledgemap.kr/kogdt/def/MatchCandidate": 47,
-    "https://knowledgemap.kr/kogdt/def/AdminArea": 141,
-    "http://vocab.datahub.kr/def/administrative-division/SpecialSelfGoverningProvince": 1,
     "http://vocab.datahub.kr/def/administrative-division/City": 1,
-    "https://knowledgemap.kr/kogdt/def/LegalDong": 139,
-    "https://schema.org/Dataset": 8,
-    "https://schema.org/PropertyValue": 6151,
-    "https://schema.org/LocationFeatureSpecification": 174,
-    "http://www.w3.org/ns/prov#Entity": 6,
-    "https://schema.org/Organization": 4,
+    "http://vocab.datahub.kr/def/administrative-division/SpecialSelfGoverningProvince": 1,
     "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property": 43,
     "http://www.w3.org/2000/01/rdf-schema#Class": 7,
+    "http://www.w3.org/2002/07/owl#DatatypeProperty": 15,
     "http://www.w3.org/2002/07/owl#ObjectProperty": 28,
-    "http://www.w3.org/2002/07/owl#DatatypeProperty": 15
+    "http://www.w3.org/2004/02/skos/core#Concept": 85,
+    "http://www.w3.org/ns/prov#Activity": 1,
+    "http://www.w3.org/ns/prov#Entity": 6,
+    "https://knowledgemap.kr/kogdt/def/AdminArea": 141,
+    "https://knowledgemap.kr/kogdt/def/ConditionAssertion": 14578,
+    "https://knowledgemap.kr/kogdt/def/LegalDong": 139,
+    "https://knowledgemap.kr/kogdt/def/MatchCandidate": 47,
+    "https://knowledgemap.kr/kogdt/def/Place": 6610,
+    "https://knowledgemap.kr/kogdt/def/SourceRecord": 6796,
+    "https://knowledgemap.kr/kogdt/def/SpatialRelation": 8499,
+    "https://schema.org/Bakery": 86,
+    "https://schema.org/Dataset": 8,
+    "https://schema.org/Event": 4,
+    "https://schema.org/FoodEstablishment": 6143,
+    "https://schema.org/LocationFeatureSpecification": 178,
+    "https://schema.org/LodgingBusiness": 29,
+    "https://schema.org/Organization": 4,
+    "https://schema.org/ParkingFacility": 176,
+    "https://schema.org/Place": 5,
+    "https://schema.org/PostalAddress": 6610,
+    "https://schema.org/PropertyValue": 6151,
+    "https://schema.org/Store": 56,
+    "https://schema.org/TouristAttraction": 115,
+    "https://schema.org/TouristTrip": 1
   },
   "supplementary": {
     "barrierfree_places": 129,
-    "festival_events": 4
+    "festival_events": 4,
+    "tourist_trips": 1
   },
   "validation": {
     "errors": [],
@@ -248,6 +255,7 @@
     "foodservice_input_rows": 18404,
     "foodservice_selected_rows": 5975,
     "foodservice_excluded_rows": 12429,
+    "pet_amenity_features": 4,
     "name_address_coordinate_id_category_license_checks": "PASS"
   },
   "mapping_rows": [
@@ -258,7 +266,8 @@
       "vocabulary": "schema:Dataset",
       "range": "—",
       "rule": null,
-      "review": "DS_URI"
+      "review": "DS_URI",
+      "graph_reflection": null
     },
     {
       "row": 3,
@@ -267,7 +276,8 @@
       "vocabulary": "kogdt:sourceId\n⊑ dcterms:identifier",
       "range": "xsd:string\nrdfs:Literal",
       "rule": "그대로(R01 PK 결측 검사)",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 4,
@@ -276,16 +286,18 @@
       "vocabulary": "schema:name",
       "range": "xsd:string @ko",
       "rule": "N1·N2 공백·NFC(원본 유지), N3~N6 파생 컬럼",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 5,
       "source": "TourAPI",
       "column": "addr1+addr2",
       "vocabulary": "schema:address",
-      "range": "xsd:string @ko (치역 PostalAddress 또는 Text)",
+      "range": "schema:PostalAddress (주소 원문은 그 노드의 schema:name, xsd:string @ko)",
       "rule": "addr1: addr1+addr2 결합(정규화 단계), R09 공백 정리\naddr2: addr1 뒤에 붙임(변경 = 정제 주소에 그대로 없는 행). 괄호 안 동 이름은 K1 근거",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 6,
@@ -294,7 +306,8 @@
       "vocabulary": "schema:postalCode",
       "range": "xsd:string",
       "rule": "그대로",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 7,
@@ -303,7 +316,8 @@
       "vocabulary": "schema:telephone",
       "range": "xsd:string",
       "rule": "공백 정리만",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 8,
@@ -312,7 +326,8 @@
       "vocabulary": "schema:latitude\nschema:longitude",
       "range": "xsd:decimal\nxsd:decimal",
       "rule": "범위 검사·소수 6자리 반올림",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 9,
@@ -321,7 +336,8 @@
       "vocabulary": "kogdt:inAdminArea\n⊑ schema:containedInPlace",
       "range": "kogdt:AdminArea\nschema:Place",
       "rule": "사전: scripts/clean/k1_beopjeong.py match_address(): 주소에 적힌 법정동명을 법정동코드표와 대조",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 10,
@@ -330,7 +346,8 @@
       "vocabulary": "kogdt:category\n⊑ dcterms:type\nrdf:type",
       "range": "skos:Concept\n—\nrdfs:Class (schema 클래스는 클래스 매핑 시트)",
       "rule": "K5 개념 매핑(kogdt:*)",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 11,
@@ -339,7 +356,8 @@
       "vocabulary": "skos:notation\nskos:ConceptScheme",
       "range": "xsd:string\n—",
       "rule": "그대로",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 12,
@@ -348,7 +366,8 @@
       "vocabulary": "skos:notation\nskos:broader\nskos:ConceptScheme",
       "range": "xsd:string\nskos:Concept\n—",
       "rule": "그대로",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 13,
@@ -357,7 +376,8 @@
       "vocabulary": "dcterms:created",
       "range": "xsd:dateTime",
       "rule": "YYYYMMDDhhmmss → ISO-8601 변환",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 14,
@@ -366,7 +386,8 @@
       "vocabulary": "dcterms:modified",
       "range": "xsd:dateTime",
       "rule": "YYYYMMDDhhmmss → ISO-8601 변환",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 15,
@@ -375,7 +396,8 @@
       "vocabulary": "schema:image\nschema:ImageObject",
       "range": "schema:ImageObject 또는 URL\n—",
       "rule": "그대로",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 16,
@@ -384,16 +406,18 @@
       "vocabulary": "schema:license",
       "range": "schema:CreativeWork 또는 URL (공공누리 유형 IRI 필요)",
       "rule": "정제본에 싣지 않음(화면 생성기는 필터본에서 따로 읽음)",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 17,
       "source": "TourAPI",
       "column": "(좌표 판정)",
       "vocabulary": "kogdt:crsStatus",
-      "range": "skos:Concept (현재 값은 문자열)",
+      "range": "skos:Concept (개념 IRI)",
       "rule": "사전: 좌표가 ok일 때만 기록",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 18,
@@ -402,7 +426,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "법정동으로 쓰지 않고 별도 보존",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 19,
@@ -411,7 +436,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 20,
@@ -420,7 +446,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "그대로 + 주소 판정과 교차 확인",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 21,
@@ -429,7 +456,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "그대로 + 교차 확인",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 22,
@@ -438,7 +466,8 @@
       "vocabulary": "schema:Dataset",
       "range": "—",
       "rule": null,
-      "review": "DS_URI"
+      "review": "DS_URI",
+      "graph_reflection": null
     },
     {
       "row": 23,
@@ -447,7 +476,8 @@
       "vocabulary": "kogdt:hasSourceRecord",
       "range": "kogdt:SourceRecord",
       "rule": "그대로",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 24,
@@ -456,7 +486,8 @@
       "vocabulary": "schema:name",
       "range": "xsd:string @ko",
       "rule": "N1·N2",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 25,
@@ -465,7 +496,8 @@
       "vocabulary": "schema:amenityFeature\nschema:LocationFeatureSpecification",
       "range": "schema:LocationFeatureSpecification\n—",
       "rule": "원문 보존, 텍스트 있음 → *_available=True",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 26,
@@ -474,16 +506,18 @@
       "vocabulary": "dcterms:created\ndcterms:modified",
       "range": "xsd:dateTime\nxsd:dateTime",
       "rule": "ISO-8601",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 27,
       "source": "Accessibility",
       "column": "(상세 수집 여부)",
       "vocabulary": "kogdt:reasonCode",
-      "range": "skos:Concept (현재 값은 문자열)",
+      "range": "skos:Concept (개념 IRI)",
       "rule": "fetched / not_collected",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 28,
@@ -492,7 +526,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "addr1+addr2, R09",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 29,
@@ -501,7 +536,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "공백 정리",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 30,
@@ -510,7 +546,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "범위 검사·반올림",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 31,
@@ -519,7 +556,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "범위 검사·반올림",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 32,
@@ -528,7 +566,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "원천 값 별도 보존(S2-B2 혼용 정리)",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 33,
@@ -537,7 +576,8 @@
       "vocabulary": "schema:Dataset",
       "range": "—",
       "rule": null,
-      "review": "DS_URI"
+      "review": "DS_URI",
+      "graph_reflection": null
     },
     {
       "row": 34,
@@ -546,16 +586,18 @@
       "vocabulary": "kogdt:hasSourceRecord",
       "range": "kogdt:SourceRecord",
       "rule": "군산 330곳에 없으면 review",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 35,
       "source": "PetTour",
       "column": "acmpyTypeCd",
       "vocabulary": "kogdt:conditionStatus\nkogdt:qualifier\nschema:amenityFeature",
-      "range": "skos:Concept (현재 값은 문자열)\nskos:Concept (현재 값은 문자열)\nschema:LocationFeatureSpecification",
+      "range": "skos:Concept (개념 IRI)\nskos:Concept (개념 IRI)\nschema:LocationFeatureSpecification",
       "rule": "HTML 제거·공백 정리(정규화 단계)",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 36,
@@ -564,16 +606,18 @@
       "vocabulary": "schema:description",
       "range": "xsd:string @ko",
       "rule": "HTML 제거·공백 정리(정규화 단계)",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 37,
       "source": "PetTour",
       "column": "status (조회 결과)",
       "vocabulary": "kogdt:reasonCode",
-      "range": "skos:Concept (현재 값은 문자열)",
+      "range": "skos:Concept (개념 IRI)",
       "rule": "그대로, NO_DATA에 메모",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 38,
@@ -582,7 +626,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "HTML 제거·공백 정리(정규화 단계)",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 39,
@@ -591,7 +636,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "HTML 제거·공백 정리(정규화 단계)",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 40,
@@ -600,7 +646,8 @@
       "vocabulary": "schema:Dataset",
       "range": "—",
       "rule": null,
-      "review": "DS_URI"
+      "review": "DS_URI",
+      "graph_reflection": null
     },
     {
       "row": 41,
@@ -609,7 +656,8 @@
       "vocabulary": "kogdt:sourceId\n⊑ dcterms:identifier",
       "range": "xsd:string\nrdfs:Literal",
       "rule": "그대로(R01·R06)",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 42,
@@ -618,7 +666,8 @@
       "vocabulary": "schema:identifier\nschema:PropertyValue\nschema:propertyID\nschema:value",
       "range": "schema:PropertyValue\n—\nxsd:string (\"LCNS_NO\")\nxsd:string (선행 0 보존)",
       "rule": "공백 정리",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 43,
@@ -627,7 +676,8 @@
       "vocabulary": "schema:name",
       "range": "xsd:string @ko",
       "rule": "N1·N2, N3~N6 파생",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 44,
@@ -636,16 +686,18 @@
       "vocabulary": "kogdt:category\n⊑ dcterms:type\nrdf:type\nschema:FoodEstablishment\nschema:Bakery",
       "range": "skos:Concept\n—\nrdfs:Class\n—\n— (제과점영업만)",
       "rule": "서비스 업종 3종 외 제외, K5 매핑",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 45,
       "source": "Foodservice",
       "column": "LOCP_ADDR",
       "vocabulary": "schema:address",
-      "range": "xsd:string @ko",
+      "range": "schema:PostalAddress (주소 원문은 그 노드의 schema:name, xsd:string @ko)",
       "rule": "R09, K1 판정",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 46,
@@ -654,7 +706,8 @@
       "vocabulary": "schema:latitude\nschema:longitude",
       "range": "xsd:decimal\nxsd:decimal",
       "rule": "범위 검사·반올림, 결측 보존(R02)",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 47,
@@ -663,7 +716,8 @@
       "vocabulary": "kogdt:licenseDate",
       "range": "xsd:date",
       "rule": "ISO 날짜",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 48,
@@ -672,7 +726,8 @@
       "vocabulary": "schema:hasCertification\nschema:Certification",
       "range": "schema:Certification\n—",
       "rule": "공백 정리",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 49,
@@ -681,7 +736,8 @@
       "vocabulary": "kogdt:conditionStatus",
       "range": "skos:Concept (원천은 enum Y/N)",
       "rule": "공백 정리",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 50,
@@ -690,7 +746,8 @@
       "vocabulary": "dcterms:created",
       "range": "xsd:dateTime",
       "rule": "ISO 변환",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 51,
@@ -699,7 +756,8 @@
       "vocabulary": "dcterms:modified",
       "range": "xsd:dateTime",
       "rule": "ISO 변환, 일괄 갱신 표시(R07b)",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 52,
@@ -708,7 +766,8 @@
       "vocabulary": "schema:telephone",
       "range": "xsd:string",
       "rule": "공백 정리",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 53,
@@ -717,7 +776,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "정제본에 싣지 않음",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 54,
@@ -726,7 +786,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "값이 있으면 SCOPE_closed 제외",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 55,
@@ -735,7 +796,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "정제본에 싣지 않음(원천 추출 조건에는 쓰임)",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 56,
@@ -744,7 +806,8 @@
       "vocabulary": "schema:Dataset",
       "range": "—",
       "rule": null,
-      "review": "DS_URI"
+      "review": "DS_URI",
+      "graph_reflection": null
     },
     {
       "row": 57,
@@ -753,7 +816,8 @@
       "vocabulary": "kogdt:sourceId\n⊑ dcterms:identifier",
       "range": "xsd:string\nrdfs:Literal",
       "rule": "PK로 사용, 등록부로 고정",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 58,
@@ -762,7 +826,8 @@
       "vocabulary": "kogdt:sourceNaturalId\n⊑ dcterms:identifier",
       "range": "xsd:string\nrdfs:Literal",
       "rule": "중복이면 표시(R11)",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 59,
@@ -771,16 +836,18 @@
       "vocabulary": "schema:name",
       "range": "xsd:string @ko",
       "rule": "N1·N2, N3~N6",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 60,
       "source": "Parking",
       "column": "소재지주소 (address)",
       "vocabulary": "schema:address",
-      "range": "xsd:string @ko",
+      "range": "schema:PostalAddress (주소 원문은 그 노드의 schema:name, xsd:string @ko)",
       "rule": "R09(addr_norm), 분절 의심 표시(R09b)",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 61,
@@ -789,7 +856,8 @@
       "vocabulary": "schema:latitude\nschema:longitude",
       "range": "xsd:decimal\nxsd:decimal",
       "rule": "범위 검사·반올림",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 62,
@@ -798,7 +866,8 @@
       "vocabulary": "kogdt:category\n⊑ dcterms:type\nrdf:type\nschema:ParkingFacility",
       "range": "skos:Concept\n—\nrdfs:Class\n—",
       "rule": "이름만 변경, K5 매핑",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 63,
@@ -807,7 +876,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: 공백 정리 후 값 그대로",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "미반영"
     },
     {
       "row": 64,
@@ -816,7 +886,8 @@
       "vocabulary": "schema:additionalProperty\nschema:PropertyValue\nschema:value",
       "range": "schema:PropertyValue\n—\nxsd:nonNegativeInteger",
       "rule": "이름만 변경, 0 이하 표시",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 65,
@@ -825,7 +896,8 @@
       "vocabulary": "schema:openingHoursSpecification\nschema:OpeningHoursSpecification",
       "range": "schema:OpeningHoursSpecification\n— (시각 값은 xsd:time)",
       "rule": "HH:MM 형식 검사",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 66,
@@ -834,7 +906,8 @@
       "vocabulary": "schema:isAccessibleForFree",
       "range": "xsd:boolean",
       "rule": "이름만 변경, 유료+요금 없음 표시\n무료/유료 문자열 → 참/거짓 변환 필요",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 67,
@@ -843,7 +916,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "이름만 변경",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 68,
@@ -852,7 +926,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: 공백 정리 후 값 그대로",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 69,
@@ -861,7 +936,8 @@
       "vocabulary": "schema:telephone",
       "range": "xsd:string",
       "rule": "공백 정리",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 70,
@@ -870,7 +946,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: 공백 정리 후 값 그대로",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 71,
@@ -879,16 +956,18 @@
       "vocabulary": "schema:amenityFeature\nschema:LocationFeatureSpecification\nschema:value",
       "range": "schema:LocationFeatureSpecification\n—\nxsd:boolean",
       "rule": "빈 값이면 표시\nY/N → xsd:boolean(schema:value)",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 72,
       "source": "Parking",
       "column": "데이터기준일자",
-      "vocabulary": "schema:dateModified",
+      "vocabulary": "dcterms:modified",
       "range": "xsd:date",
       "rule": "ISO 날짜",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 73,
@@ -897,7 +976,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: 공백 정리 후 값 그대로",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 74,
@@ -906,7 +986,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "이름만 변경",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 75,
@@ -915,7 +996,8 @@
       "vocabulary": "schema:Dataset",
       "range": "—",
       "rule": null,
-      "review": "DS_URI"
+      "review": "DS_URI",
+      "graph_reflection": null
     },
     {
       "row": 76,
@@ -924,7 +1006,8 @@
       "vocabulary": "kogdt:AdminArea\n⊑ schema:AdministrativeArea\nkoad:SpecialSelfGoverningProvince\nkoad:City\nkogdt:LegalDong\n⊑ kogdt:AdminArea\ndcterms:identifier",
       "range": "—\n—\n— (시도 수준: 전북특별자치도)\n— (시군구 수준: 군산시)\n— (읍면동·리 수준)\n—\nxsd:string (10자리, 선행 0 보존)",
       "rule": "값 변경 없음, 형식·중복 검사",
-      "review": "신규정의"
+      "review": "신규정의",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 77,
@@ -933,7 +1016,8 @@
       "vocabulary": "schema:name",
       "range": "xsd:string @ko",
       "rule": "그대로",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 78,
@@ -942,7 +1026,8 @@
       "vocabulary": "schema:containedInPlace\nkoad:isCityOf",
       "range": "schema:Place (상위 kogdt:AdminArea)\nkoad:SpecialSelfGoverningProvince (시군구 → 시도만)",
       "rule": "사전: 계층에 따라 하위 자리를 0으로 채움 (파생)",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 79,
@@ -951,7 +1036,8 @@
       "vocabulary": "dcterms:created",
       "range": "xsd:date",
       "rule": "그대로",
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 80,
@@ -960,7 +1046,8 @@
       "vocabulary": "schema:Dataset",
       "range": "—",
       "rule": null,
-      "review": "DS_URI"
+      "review": "DS_URI",
+      "graph_reflection": null
     },
     {
       "row": 81,
@@ -969,7 +1056,8 @@
       "vocabulary": "dcterms:isPartOf\nschema:Dataset",
       "range": "schema:Dataset\n—",
       "rule": null,
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 82,
@@ -978,7 +1066,8 @@
       "vocabulary": "schema:name",
       "range": "xsd:string @ko",
       "rule": null,
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 83,
@@ -987,7 +1076,8 @@
       "vocabulary": "schema:publisher\nschema:Organization",
       "range": "schema:Organization\n—",
       "rule": null,
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 84,
@@ -996,7 +1086,8 @@
       "vocabulary": "schema:license",
       "range": "schema:CreativeWork 또는 URL",
       "rule": null,
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 85,
@@ -1005,7 +1096,8 @@
       "vocabulary": "schema:url",
       "range": "xsd:anyURI",
       "rule": null,
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 86,
@@ -1014,7 +1106,8 @@
       "vocabulary": "prov:generatedAtTime",
       "range": "xsd:dateTime",
       "rule": null,
-      "review": "기반연계"
+      "review": "기반연계",
+      "graph_reflection": "미반영"
     },
     {
       "row": 87,
@@ -1023,7 +1116,8 @@
       "vocabulary": "schema:Dataset",
       "range": "—",
       "rule": null,
-      "review": "DS_URI"
+      "review": "DS_URI",
+      "graph_reflection": null
     },
     {
       "row": 88,
@@ -1032,10 +1126,11 @@
       "vocabulary": null,
       "range": null,
       "rule": null,
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     }
   ],
-  "held_rules": [
+  "review_flagged_rows": [
     {
       "row": 11,
       "source": "TourAPI",
@@ -1043,7 +1138,8 @@
       "vocabulary": "skos:notation\nskos:ConceptScheme",
       "range": "xsd:string\n—",
       "rule": "그대로",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 12,
@@ -1052,7 +1148,8 @@
       "vocabulary": "skos:notation\nskos:broader\nskos:ConceptScheme",
       "range": "xsd:string\nskos:Concept\n—",
       "rule": "그대로",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 15,
@@ -1061,7 +1158,8 @@
       "vocabulary": "schema:image\nschema:ImageObject",
       "range": "schema:ImageObject 또는 URL\n—",
       "rule": "그대로",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 16,
@@ -1070,7 +1168,8 @@
       "vocabulary": "schema:license",
       "range": "schema:CreativeWork 또는 URL (공공누리 유형 IRI 필요)",
       "rule": "정제본에 싣지 않음(화면 생성기는 필터본에서 따로 읽음)",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 18,
@@ -1079,7 +1178,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "법정동으로 쓰지 않고 별도 보존",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 19,
@@ -1088,7 +1188,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: N1+N2: NFC 정규화, 앞뒤 공백 제거, 연속 공백 1칸",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 20,
@@ -1097,7 +1198,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "그대로 + 주소 판정과 교차 확인",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 21,
@@ -1106,7 +1208,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "그대로 + 교차 확인",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 25,
@@ -1115,7 +1218,8 @@
       "vocabulary": "schema:amenityFeature\nschema:LocationFeatureSpecification",
       "range": "schema:LocationFeatureSpecification\n—",
       "rule": "원문 보존, 텍스트 있음 → *_available=True",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 28,
@@ -1124,7 +1228,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "addr1+addr2, R09",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 29,
@@ -1133,7 +1238,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "공백 정리",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 30,
@@ -1142,7 +1248,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "범위 검사·반올림",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 31,
@@ -1151,7 +1258,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "범위 검사·반올림",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 32,
@@ -1160,16 +1268,18 @@
       "vocabulary": null,
       "range": null,
       "rule": "원천 값 별도 보존(S2-B2 혼용 정리)",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 35,
       "source": "PetTour",
       "column": "acmpyTypeCd",
       "vocabulary": "kogdt:conditionStatus\nkogdt:qualifier\nschema:amenityFeature",
-      "range": "skos:Concept (현재 값은 문자열)\nskos:Concept (현재 값은 문자열)\nschema:LocationFeatureSpecification",
+      "range": "skos:Concept (개념 IRI)\nskos:Concept (개념 IRI)\nschema:LocationFeatureSpecification",
       "rule": "HTML 제거·공백 정리(정규화 단계)",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 38,
@@ -1178,7 +1288,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "HTML 제거·공백 정리(정규화 단계)",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 39,
@@ -1187,7 +1298,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "HTML 제거·공백 정리(정규화 단계)",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 46,
@@ -1196,7 +1308,8 @@
       "vocabulary": "schema:latitude\nschema:longitude",
       "range": "xsd:decimal\nxsd:decimal",
       "rule": "범위 검사·반올림, 결측 보존(R02)",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 48,
@@ -1205,7 +1318,8 @@
       "vocabulary": "schema:hasCertification\nschema:Certification",
       "range": "schema:Certification\n—",
       "rule": "공백 정리",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 49,
@@ -1214,7 +1328,8 @@
       "vocabulary": "kogdt:conditionStatus",
       "range": "skos:Concept (원천은 enum Y/N)",
       "rule": "공백 정리",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 50,
@@ -1223,7 +1338,8 @@
       "vocabulary": "dcterms:created",
       "range": "xsd:dateTime",
       "rule": "ISO 변환",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 51,
@@ -1232,7 +1348,8 @@
       "vocabulary": "dcterms:modified",
       "range": "xsd:dateTime",
       "rule": "ISO 변환, 일괄 갱신 표시(R07b)",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 52,
@@ -1241,7 +1358,8 @@
       "vocabulary": "schema:telephone",
       "range": "xsd:string",
       "rule": "공백 정리",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 53,
@@ -1250,7 +1368,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "정제본에 싣지 않음",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 54,
@@ -1259,7 +1378,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "값이 있으면 SCOPE_closed 제외",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 55,
@@ -1268,7 +1388,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "정제본에 싣지 않음(원천 추출 조건에는 쓰임)",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 61,
@@ -1277,7 +1398,8 @@
       "vocabulary": "schema:latitude\nschema:longitude",
       "range": "xsd:decimal\nxsd:decimal",
       "rule": "범위 검사·반올림",
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "반영됨"
     },
     {
       "row": 63,
@@ -1286,7 +1408,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: 공백 정리 후 값 그대로",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "미반영"
     },
     {
       "row": 65,
@@ -1295,7 +1418,8 @@
       "vocabulary": "schema:openingHoursSpecification\nschema:OpeningHoursSpecification",
       "range": "schema:OpeningHoursSpecification\n— (시각 값은 xsd:time)",
       "rule": "HH:MM 형식 검사",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 67,
@@ -1304,7 +1428,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "이름만 변경",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 68,
@@ -1313,7 +1438,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: 공백 정리 후 값 그대로",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 69,
@@ -1322,7 +1448,8 @@
       "vocabulary": "schema:telephone",
       "range": "xsd:string",
       "rule": "공백 정리",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 70,
@@ -1331,7 +1458,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: 공백 정리 후 값 그대로",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 73,
@@ -1340,7 +1468,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "사전: 공백 정리 후 값 그대로",
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
     },
     {
       "row": 74,
@@ -1349,7 +1478,8 @@
       "vocabulary": null,
       "range": null,
       "rule": "이름만 변경",
-      "review": "값확인필요"
+      "review": "값확인필요",
+      "graph_reflection": "—"
     },
     {
       "row": 84,
@@ -1358,7 +1488,8 @@
       "vocabulary": "schema:license",
       "range": "schema:CreativeWork 또는 URL",
       "rule": null,
-      "review": "이슈사항"
+      "review": "이슈사항",
+      "graph_reflection": "비고 참조"
     },
     {
       "row": 88,
@@ -1367,16 +1498,545 @@
       "vocabulary": null,
       "range": null,
       "rule": null,
-      "review": "제외"
+      "review": "제외",
+      "graph_reflection": "—"
+    }
+  ],
+  "workbook_graph_reflection": [
+    {
+      "row": 2,
+      "source": "TourAPI",
+      "column": "한국관광공사 TourAPI 전국 관광정보",
+      "graph_reflection": null
+    },
+    {
+      "row": 3,
+      "source": "TourAPI",
+      "column": "contentid",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 4,
+      "source": "TourAPI",
+      "column": "title",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 5,
+      "source": "TourAPI",
+      "column": "addr1+addr2",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 6,
+      "source": "TourAPI",
+      "column": "zipcode",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 7,
+      "source": "TourAPI",
+      "column": "tel",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 8,
+      "source": "TourAPI",
+      "column": "mapy·mapx",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 9,
+      "source": "TourAPI",
+      "column": "(주소 → 법정동 판정)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 10,
+      "source": "TourAPI",
+      "column": "contenttypeid",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 11,
+      "source": "TourAPI",
+      "column": "cat1·cat2·cat3",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 12,
+      "source": "TourAPI",
+      "column": "lclsSystm1·2·3",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 13,
+      "source": "TourAPI",
+      "column": "createdtime",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 14,
+      "source": "TourAPI",
+      "column": "modifiedtime",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 15,
+      "source": "TourAPI",
+      "column": "firstimage",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 16,
+      "source": "TourAPI",
+      "column": "cpyrhtDivCd",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 17,
+      "source": "TourAPI",
+      "column": "(좌표 판정)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 18,
+      "source": "TourAPI",
+      "column": "areacode·sigungucode",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 19,
+      "source": "TourAPI",
+      "column": "(파생)",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 20,
+      "source": "TourAPI",
+      "column": "lDongRegnCd",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 21,
+      "source": "TourAPI",
+      "column": "lDongSignguCd",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 22,
+      "source": "Accessibility",
+      "column": "한국관광공사 무장애 여행 정보 (KorWithService2) 전국 정규화 데이터",
+      "graph_reflection": null
+    },
+    {
+      "row": 23,
+      "source": "Accessibility",
+      "column": "contentid",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 24,
+      "source": "Accessibility",
+      "column": "title",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 25,
+      "source": "Accessibility",
+      "column": "detail.<항목 28개>",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 26,
+      "source": "Accessibility",
+      "column": "createdtime·modifiedtime",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 27,
+      "source": "Accessibility",
+      "column": "(상세 수집 여부)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 28,
+      "source": "Accessibility",
+      "column": "addr1",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 29,
+      "source": "Accessibility",
+      "column": "tel",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 30,
+      "source": "Accessibility",
+      "column": "mapy",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 31,
+      "source": "Accessibility",
+      "column": "mapx",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 32,
+      "source": "Accessibility",
+      "column": "areacode",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 33,
+      "source": "PetTour",
+      "column": "한국관광공사 TourAPI 군산시 반려동물 동반여행 정보",
+      "graph_reflection": null
+    },
+    {
+      "row": 34,
+      "source": "PetTour",
+      "column": "contentid",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 35,
+      "source": "PetTour",
+      "column": "acmpyTypeCd",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 36,
+      "source": "PetTour",
+      "column": "acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 37,
+      "source": "PetTour",
+      "column": "status (조회 결과)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 38,
+      "source": "PetTour",
+      "column": "acmpyPsblCpam",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 39,
+      "source": "PetTour",
+      "column": "etcAcmpyInfo",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 40,
+      "source": "Foodservice",
+      "column": "식품의약품안전처 식품접각업정보(I1200) 전국 전체 정규화 데이터",
+      "graph_reflection": null
+    },
+    {
+      "row": 41,
+      "source": "Foodservice",
+      "column": "BSN_LCNS_LEDG_NO",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 42,
+      "source": "Foodservice",
+      "column": "LCNS_NO",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 43,
+      "source": "Foodservice",
+      "column": "BSSH_NM",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 44,
+      "source": "Foodservice",
+      "column": "INDUTY_NM",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 45,
+      "source": "Foodservice",
+      "column": "LOCP_ADDR",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 46,
+      "source": "Foodservice",
+      "column": "SITE_Y·SITE_X",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 47,
+      "source": "Foodservice",
+      "column": "PRMS_DT",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 48,
+      "source": "Foodservice",
+      "column": "HG_LV(+ASGN_GIGAN_FROM·TO)",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 49,
+      "source": "Foodservice",
+      "column": "PET_OUTIN_YN",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 50,
+      "source": "Foodservice",
+      "column": "CRET_DTM",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 51,
+      "source": "Foodservice",
+      "column": "LAST_UPDT_DTM",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 52,
+      "source": "Foodservice",
+      "column": "TELNO",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 53,
+      "source": "Foodservice",
+      "column": "PRSDNT_NM",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 54,
+      "source": "Foodservice",
+      "column": "CLSBIZ_DT",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 55,
+      "source": "Foodservice",
+      "column": "INSTT_NM",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 56,
+      "source": "Parking",
+      "column": "군산시 공영주차장 정보 (제공된 정규화 파일)",
+      "graph_reflection": null
+    },
+    {
+      "row": 57,
+      "source": "Parking",
+      "column": "parking_id (등록부)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 58,
+      "source": "Parking",
+      "column": "주차장관리번호 (source_id)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 59,
+      "source": "Parking",
+      "column": "주차장명 (name)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 60,
+      "source": "Parking",
+      "column": "소재지주소 (address)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 61,
+      "source": "Parking",
+      "column": "위도·경도 (latitude·longitude)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 62,
+      "source": "Parking",
+      "column": "주차장유형",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 63,
+      "source": "Parking",
+      "column": "주차장구분",
+      "graph_reflection": "미반영"
+    },
+    {
+      "row": 64,
+      "source": "Parking",
+      "column": "주차구획수",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 65,
+      "source": "Parking",
+      "column": "운영요일·운영시각 (평일운영시작시각 외)",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 66,
+      "source": "Parking",
+      "column": "요금정보",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 67,
+      "source": "Parking",
+      "column": "주차기본요금 등",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 68,
+      "source": "Parking",
+      "column": "결제방법",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 69,
+      "source": "Parking",
+      "column": "전화번호",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 70,
+      "source": "Parking",
+      "column": "관리기관명",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 71,
+      "source": "Parking",
+      "column": "장애인전용주차구역보유여부",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 72,
+      "source": "Parking",
+      "column": "데이터기준일자",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 73,
+      "source": "Parking",
+      "column": "급지구분",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 74,
+      "source": "Parking",
+      "column": "운영요일",
+      "graph_reflection": "—"
+    },
+    {
+      "row": 75,
+      "source": "Beopjeongdong",
+      "column": "국토교통부 전국 법정동 코드 (K1 참조 데이터)",
+      "graph_reflection": null
+    },
+    {
+      "row": 76,
+      "source": "Beopjeongdong",
+      "column": "법정동코드",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 77,
+      "source": "Beopjeongdong",
+      "column": "시도명·시군구명·읍면동명·리명",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 78,
+      "source": "Beopjeongdong",
+      "column": "(코드 구조 → 상위 코드)",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 79,
+      "source": "Beopjeongdong",
+      "column": "생성일자",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 80,
+      "source": "Catalog",
+      "column": "데이터셋 목록 (data/metadata/datasets.csv)",
+      "graph_reflection": null
+    },
+    {
+      "row": 81,
+      "source": "Catalog",
+      "column": "dataset_id",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 82,
+      "source": "Catalog",
+      "column": "title",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 83,
+      "source": "Catalog",
+      "column": "provider",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 84,
+      "source": "Catalog",
+      "column": "license",
+      "graph_reflection": "비고 참조"
+    },
+    {
+      "row": 85,
+      "source": "Catalog",
+      "column": "portal_url",
+      "graph_reflection": "반영됨"
+    },
+    {
+      "row": 86,
+      "source": "Catalog",
+      "column": "retrieved_at",
+      "graph_reflection": "미반영"
+    },
+    {
+      "row": 87,
+      "source": "TouristSpots500",
+      "column": "한국관광공사 TourAPI 전국 관광정보 500건 표본 (검증용, 장소 미등록)",
+      "graph_reflection": null
+    },
+    {
+      "row": 88,
+      "source": "TouristSpots500",
+      "column": "(전체)",
+      "graph_reflection": "—"
     }
   ],
   "precision_notes": [
     "retrieved_at는 날짜만 있어 prov:generatedAtTime 날짜시각을 추정하지 않음",
     "Foodservice·Parking CRS는 원천 미선언 상태를 유지",
-    "무장애·반려동물 미확인 값을 MET/true로 승격하지 않음"
+    "무장애·반려동물 미확인 값을 MET/true로 승격하지 않음",
+    "보조 원천(무장애 음식점) 좌표도 원천 CRS 미선언 상태(assumed_wgs84_unverified)로 진술",
+    "동일성 후보 distanceM은 원천 좌표(반올림 전) 하버사인을 0.1 m로 반올림한 값, 공간 관계 distanceM은 정제 좌표(소수 6자리) 기준 — 두 값의 입력 좌표가 다름(최대 약 0.12 m)",
+    "축제 기간·설명·행사장·이모지는 공식 원천이 없어 진술하지 않음",
+    "반려동물 동반 특징(amenityFeature)은 PET_ACCOMPANY 판정이 MET인 장소에만 파생하고 원천의 전구역·일부구역 범위를 이름에 유지"
   ],
   "supplementary_mapping_policy": {
-    "barrierfree": "원격 main의 무장애 음식점 기능 보존. faclInfId를 원천 ID로 쓰고 이름·주소·좌표·출처만 공통 표준에 매핑. 개별 편의시설 존재를 추정하지 않음",
-    "festivals": "원격 main의 축제 기능 보존. 축제 ID, TourAPI 원천 레코드 출처 연결, 실제 입력된 시작/종료 날짜·설명·행사장 텍스트와 표시용 이모지를 schema:Event에 매핑. 빈 날짜를 채우지 않음"
+    "barrierfree": "원격 main의 무장애 음식점 기능 보존. faclInfId를 원천 ID로 쓰고 이름·주소·좌표·출처만 공통 표준에 매핑. 좌표계는 원천 미선언(assumed_wgs84_unverified). 분류는 원천 faclTyCd 그대로: 일반음식점 → kogdt:food, 휴게음식점·제과점 → kogdt:rest_or_bakery(kogdt:food의 하위, 카페/제과로 나누지 않음). 개별 편의시설 존재를 추정하지 않음",
+    "festivals": "원격 main의 축제 기능 보존. 축제 ID·이름과 TourAPI 원천 레코드 출처 연결만 schema:Event에 매핑. 기간·설명·행사장·이모지는 CSV 출처가 화면 시안이라 진술하지 않음(공식 원천 확보 후 추가). 축제와 장소를 잇는 관계도 근거가 없어 만들지 않음"
   }
 }

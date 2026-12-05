@@ -1,6 +1,6 @@
 # 독립 재계산 검증 결과
 
-- 실행: 2026-12-04T18:26:17+0900 · 64초 · **67/67 PASS**
+- 실행: 2026-12-05T02:07:55+0900 · 26초 · **67/67 PASS**
 - 방법: build_redesign_data.py·12-03 엔진을 import하지 않음. 원천·계약 CSV, xlsx, Turtle(rdflib)에서 재계산 후 화면 파생 파일과 비교.
 
 | 묶음 | 검사 | 기대 | 실제 | 결과 | 계산 방법 |
@@ -21,7 +21,7 @@
 | A | 반려동물 상태(미조회/정보 없음/동반 가능) | [216, 110, 4] | [216, 110, 4] | PASS | condition_assertions PET_ACCOMPANY |
 | A | 반려동물 조회 응답 ∩ TourAPI | 114 | 114 | PASS | tourapi_gunsan_pet_normalized.json(115) ∩ TourAPI |
 | A | 조회했으나 응답 없음(queried_absent) | 0 | 0 | PASS | 조회 응답 − 반려 연결 장소 |
-| B | 전체 트리플 | 467485 | 467485 | PASS | rdflib len(Graph) — data/rdf/gdt.ttl |
+| B | 전체 트리플(생성 로그 = 독립 해석) | 480810 | 480810 | PASS | logs/rdf_migration/validation.json triples vs rdflib len(Graph) — data/rdf/gdt.ttl |
 | B | Place 노드 | 6610 | 6610 | PASS | rdf:type kogdt:Place |
 | B | MatchCandidate | 47 | 47 | PASS | rdf:type kogdt:MatchCandidate |
 | B | SpatialRelation | 8499 | 8499 | PASS | rdf:type kogdt:SpatialRelation |
@@ -42,16 +42,16 @@
 | D1 | 좌표계 미검증이 한쪽 이상 | 47 | 47 | PASS | places.csv k2_crs_status ≠ declared_wgs84 |
 | D2 | 어휘표 컬럼 행(분모) | 79 | 79 | PASS | 주 시트 '번호'가 있는 행 |
 | D2 | 데이터셋 제목 행(분모 제외) | 8 | 8 | PASS | '번호'가 빈 행 |
-| D2 | ① 그래프 반영 기재(반영됨/미반영/기타) | [25, 21, 33] | [25, 21, 33] | PASS | '그래프 반영' 열 |
+| D2 | ① 그래프 반영 기재(반영됨/미반영/기타) = 화면 축 | [44, 2, 33] | [44, 2, 33] | PASS | 어휘표 '그래프 반영' 열을 다시 셈 vs sceneD2_summary.json |
 | D2 | 검토 표시 행(이슈사항·값확인필요) | 27 | 27 | PASS | '검토상황' 열 |
 | D2 | 행별 생성 트리플 수 일치(화면 CSV) | 0 | 0 | PASS | Turtle 독립 귀속 vs sceneD2_mapping_rows.csv triples |
-| D2 | ② 생성됨 행 | 45 | 45 | PASS | 트리플 > 0 |
-| D2 | '기재≠실제' 행 | 19 | 19 | PASS | (반영됨 ∧ 0) ∨ (미반영 ∧ >0) |
-| D2 | '기재≠실제' 행 번호 일치(화면 CSV) | [6, 7, 13, 14, 26, 36, 42, 47, 64, 66, 71, 72, 77, 78, 79, 81, 82, 83, 85] | [6, 7, 13, 14, 26, 36, 42, 47, 64, 66, 71, 72, 77, 78, 79, 81, 82, 83, 85] | PASS | 행 번호 집합 |
-| D2 | 예외 표의 claim 행 수 | 19 | 19 | PASS | sceneD2_exceptions.csv |
-| D2 | 12-03 화면 '기재≠실제'(재구성) | 18 | 18 | PASS | gdtv.js graphClaim() 규칙을 matrix.js에 적용 |
-| D2 | 12-03 대비 오탐 행 | [23, 27, 34, 35, 37, 76] | [23, 27, 34, 35, 37, 76] | PASS | 12-03에만 있는 행 |
-| D2 | 12-03 대비 누락 행 | [77, 78, 79, 81, 82, 83, 85] | [77, 78, 79, 81, 82, 83, 85] | PASS | 이번에만 있는 행 |
+| D2 | ② 생성됨 행 = 화면 축 | 45 | 45 | PASS | 트리플 > 0 |
+| D2 | '기재≠실제' 행(불변식: 없어야 함) | 0 | 0 | PASS | (반영됨 ∧ 0) ∨ (미반영 ∧ >0) |
+| D2 | '기재≠실제' 행 번호 일치(화면 CSV) | [] | [] | PASS | 행 번호 집합 |
+| D2 | 예외 표의 claim 행 수 = 다시 센 값 | 0 | 0 | PASS | sceneD2_exceptions.csv |
+| D2 | 조건 판정으로만 반영된 행과 판정 수(화면 CSV) | [(25, 756), (65, 176)] | [(25, 756), (65, 176)] | PASS | ConditionAssertion을 Turtle에서 다시 셈 — 무장애 상세(미수집 제외)·주차 운영시간 |
+| D2 | '재감사에서 대조·일치' 표시 행이 재감사 증거와 맞음 | [] | [] | PASS | reaudit/evidence/mapping_coverage.csv source_verified·불일치 0 |
+| D2 | 생성됐는데 어느 쪽 대조도 없는 행 | [] | [] | PASS | gen ∈ {yes, cond} ∧ ver = none |
 | P1 | 원천 행 | 18404 | 18404 | PASS | data/raw/foodservice/foodservice_gunsan_raw.csv |
 | P1 | 원천 키 중복 없음 | 18404 | 18404 | PASS | BSN_LCNS_LEDG_NO 고유 |
 | P1 | 포함/폐업/업종 제외 | [5975, 12051, 378] | [5975, 12051, 378] | PASS | 정제본 source_id · 제외 파일 excl_reason |
@@ -60,8 +60,8 @@
 | P1 | 제외 행 키 중복 없음 | 12429 | 12429 | PASS | 한 행에 사유 하나 |
 | P1 | 업종 제외 내역(값 분포) | [233, 89, 56] | [233, 89, 56] | PASS | INDUTY_NM 값별 행 수 — 이름: 유흥주점영업 233 · 위탁급식영업 89 · 단란주점 56 |
 | P1 | 화면 흐름 합 = 원천 | 18404 | 18404 | PASS | p1_foodservice_flow.csv |
-| scope | full · data/entities.json sha256 | 150d49dab3a8473d | 150d49dab3a8473d | PASS | 앞 16자리 비교 |
-| scope | full · data/rdf/gdt.ttl sha256 | 526601769d230202 | 526601769d230202 | PASS | 앞 16자리 비교 |
+| scope | full · data/entities.json sha256 | d8a219e9752c1f60 | d8a219e9752c1f60 | PASS | 앞 16자리 비교 |
+| scope | full · data/rdf/gdt.ttl sha256 | ded20ce212fbaca1 | ded20ce212fbaca1 | PASS | 앞 16자리 비교 |
 | scope | sample · docs/data_design/GDT_매핑_JSON-LD_표본.jsonld sha256 | f63ee3653be99f1d | f63ee3653be99f1d | PASS | 앞 16자리 비교 |
 | scope | midterm · audit/03_rdf_knowledge_graph_audit.md sha256 | 0ec9c90177c4bc89 | 0ec9c90177c4bc89 | PASS | 앞 16자리 비교 |
 | scope | midterm · docs/presentations/midterm_2026/captures/facts_check.md sha256 | e76b50a660dbb189 | e76b50a660dbb189 | PASS | 앞 16자리 비교 |

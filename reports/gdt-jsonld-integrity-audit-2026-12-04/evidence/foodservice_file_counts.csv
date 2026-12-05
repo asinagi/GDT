@@ -1,0 +1,10 @@
+﻿file,role,exists,bytes,sha256,key_column,rows,unique_keys,duplicate_keys,missing_key_rows,note
+data/raw/foodservice/foodservice_raw.csv,raw_nationwide,True,699261565,e9d9cdc4273f8a7e778d32a1d25ba99714b7f2ac802f3b5ed21479fc7f29fba4,BSN_LCNS_LEDG_NO,3160064,,,,"전국 파일: 키 집합은 군산 판정 행만 보관(주소만 18402, 기관만 18404, 둘 중 하나 18404)"
+data/raw/foodservice/foodservice_gunsan_raw.csv,raw_gunsan,True,4225244,64009f51ca52006e2fd1912c02d2561e89f5895b7a861ec03b5c2334c784a017,BSN_LCNS_LEDG_NO,18404,18404,0,0,
+data/normalized/foodservice_normalized.csv,norm_nationwide,True,991962956,c188c2dea65f451c4e673dd1c8b5d680416d7173958789156d19418170abc7f0,source_id,3160064,,,,전국 정규화: address에 '군산시' 18402행
+data/filtered/gunsan/foodservice_gunsan.csv,filtered_gunsan,True,5993598,3f03b34edb667864535b178d66244be2f3f01c88ff3f1a52b6cdaca7449ba0b2,source_id,18402,18402,0,0,
+data/review/foodservice_excluded.csv,excluded,True,3038326,5e96a49a31850dd53b27e9280f6a090bfde0e991793e411ad1a270958d535815,BSN_LCNS_LEDG_NO,12429,12429,0,0,
+data/review/foodservice_coord_hold.csv,coord_hold,True,1958,3cb3b81cbf8eff833d2f7ee02b366fbee42d574d0639709fa9496ec9e3202bef,BSN_LCNS_LEDG_NO,8,8,0,0,
+data/clean/foodservice.csv,clean,True,3934633,58aee1a0d7fb4a7c5018e3794a5396a8d1425757303ca4eb65f5ae72be1cf1ad,content_id,5975,5975,0,0,
+data/normalized/foodservice_gunsan_normalized.csv,norm_gunsan,True,1903105,8ec2abcf599d05fd82432280dc241ae7c573a8a09c2613d8301815fb933302f2,source_id,5975,5975,0,0,
+data/contract/source_records.csv,contract_records,True,1376723,092e52fdd96291f6224b81876be444e228cfb90d5eccebf3e244487f6a130588,source_id,5975,5975,0,0,

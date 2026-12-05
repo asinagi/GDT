@@ -14,16 +14,25 @@ const fest = read<FestivalData>('festivals.json');
 const byId = (id: string) => fest.festivals.find((f) => f.id === `fest:${id}`)!;
 
 describe('축제 목록', () => {
-  it('시안의 두 축제가 좌표와 함께 있고 기간이 맞다', () => {
-    expect(festivalPeriod(byId('time_travel'))).toBe('10.09(금) ~ 10.11(일)');
-    expect(festivalPeriod(byId('jjamppong'))).toBe('10.16(금) ~ 10.18(일)');
+  // 2026-12-04: 축제 기간·장소·설명은 공식 원천이 없어 그래프에서 진술하지 않는다(일정 미확인).
+  it('공식 근거가 없는 축제 기간은 내보내지 않는다(기간 미확인) — 이름·좌표는 유지', () => {
+    for (const f of fest.festivals) {
+      expect(f.start).toBe('');
+      expect(f.end).toBe('');
+      expect(f.venue).toBe('');
+      expect(f.desc).toBe('');
+      expect(festivalPeriod(f)).toBe('기간 미확인');
+      expect(festivalStatus(f)).toBe('unknown');
+    }
     expect(byId('jjamppong').lat).toBeGreaterThan(35);
   });
 
-  it('지난 축제는 종료, 기간이 없으면 일정 미확인', () => {
-    expect(festivalStatus(byId('time_travel'), new Date(2026, 10, 30))).toBe('ended');
-    expect(festivalStatus(byId('time_travel'), new Date(2026, 9, 10))).toBe('ongoing');
-    expect(festivalStatus(byId('time_travel'), new Date(2026, 8, 1))).toBe('upcoming');
+  it('기간 계산 규칙: 지난 축제는 종료, 기간이 없으면 일정 미확인(시험용 가짜 날짜)', () => {
+    const sample = { ...byId('time_travel'), start: '2026-10-09', end: '2026-10-11' };
+    expect(festivalPeriod(sample)).toBe('10.09(금) ~ 10.11(일)');
+    expect(festivalStatus(sample, new Date(2026, 10, 30))).toBe('ended');
+    expect(festivalStatus(sample, new Date(2026, 9, 10))).toBe('ongoing');
+    expect(festivalStatus(sample, new Date(2026, 8, 1))).toBe('upcoming');
     expect(festivalStatus(byId('beer_blues'))).toBe('unknown');
   });
 

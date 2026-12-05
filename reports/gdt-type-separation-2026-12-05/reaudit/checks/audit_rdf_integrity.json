@@ -1,0 +1,365 @@
+{
+ "script": "scripts/audit_rdf_integrity.py",
+ "command": "py -3.12 -X utf8 reports/reaudit/scripts/audit_rdf_integrity.py",
+ "ran_at": "2026-12-05T02:13:54+0900",
+ "seconds": 259.6,
+ "environment": {
+  "python": "3.12.1",
+  "platform": "Windows 11",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5"
+ },
+ "checks": [
+  {
+   "id": "RDF-01",
+   "title": "Turtle 해석",
+   "status": "PASS",
+   "denominator": "",
+   "measured": "480,810 트리플, 16초",
+   "expected": "",
+   "evidence": "data/rdf/gdt.ttl",
+   "note": ""
+  },
+  {
+   "id": "RDF-02",
+   "title": "JSON-LD 해석",
+   "status": "PASS",
+   "denominator": "",
+   "measured": "480,810 트리플, 19초",
+   "expected": "",
+   "evidence": "data/entities.json",
+   "note": ""
+  },
+  {
+   "id": "RDF-03",
+   "title": "JSON-LD ≡ Turtle (같은 2026-12-01 스냅숏)",
+   "status": "PASS",
+   "denominator": "480,810",
+   "measured": "트리플 집합 비교(빈 노드 0): Turtle에만 0 · JSON-LD에만 0",
+   "expected": "동일",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-04",
+   "title": "빈 노드 수",
+   "status": "PASS",
+   "denominator": "",
+   "measured": "Turtle 0 · JSON-LD 0",
+   "expected": "",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-05",
+   "title": "rdflib ill_typed 리터럴",
+   "status": "PASS",
+   "denominator": "480810",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-06",
+   "title": "JSON-LD @graph 노드 @id 중복",
+   "status": "PASS",
+   "denominator": "49769",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-07",
+   "title": "kogdt:Place 노드",
+   "status": "INFO",
+   "denominator": "",
+   "measured": "6,610 = foodservice 5975 + tourapi 330 + parking 176 + barrierfree 129",
+   "expected": "",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-08",
+   "title": "장소마다 schema 클래스 1개 이상",
+   "status": "PASS",
+   "denominator": "6610",
+   "measured": "6610",
+   "expected": "6610",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-09",
+   "title": "장소이면서 schema:Event/TouristTrip",
+   "status": "PASS",
+   "denominator": "6610",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-11",
+   "title": "술어별 값 형태가 주어 유형마다 한 가지",
+   "status": "PASS",
+   "denominator": "74",
+   "measured": "74/74",
+   "expected": "",
+   "evidence": "",
+   "note": "의도된 혼용(주어 유형별 일정): schema:value, dcterms:created, dcterms:modified"
+  },
+  {
+   "id": "RDF-12",
+   "title": "형식 붙은 리터럴의 어휘 형식(xsd:date·dateTime·decimal·integer·boolean·anyURI)",
+   "status": "PASS",
+   "denominator": "60874",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-13",
+   "title": "시간대 없는 xsd:dateTime",
+   "status": "INFO",
+   "denominator": "",
+   "measured": "804",
+   "expected": "",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-14",
+   "title": "리터럴의 구 네임스페이스·예시값·자리값 문자열(계약 코드로 확인된 것 제외)",
+   "status": "PASS",
+   "denominator": "17",
+   "measured": "설명 안 되는 것 0 · 계약 코드로 확인 17",
+   "expected": "설명 안 되는 것 0",
+   "evidence": "data/metadata/k5_category_skos_map.csv",
+   "note": "‘JDT:’ 표기는 계약 코드 문자열 그대로다(접두어를 kogdt로 바꾸면 계약과 달라진다). 표기 통일은 계약 개정 사안"
+  },
+  {
+   "id": "RDF-15",
+   "title": "IRI에 example.org·localhost·file:·urn:jdt·http://schema.org·공백 없음",
+   "status": "PASS",
+   "denominator": "480810",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "evidence/rdf_iri_namespaces.csv",
+   "note": "호스트: knowledgemap.kr, purl.org, schema.org, vocab.datahub.kr, www.w3.org"
+  },
+  {
+   "id": "RDF-16",
+   "title": "schema.org 표기(https만)",
+   "status": "PASS",
+   "denominator": "",
+   "measured": "http://schema.org 0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-17",
+   "title": "JSON-LD @context의 @base·kogdt·schema",
+   "status": "PASS",
+   "denominator": "",
+   "measured": "@base=https://knowledgemap.kr/kogdt/ kogdt=https://knowledgemap.kr/kogdt/def/ schema=https://schema.org/",
+   "expected": "",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-18",
+   "title": "내부 IRI 참조의 대상 정의",
+   "status": "PASS",
+   "denominator": "258587",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-19",
+   "title": "kogdt 술어·클래스가 그래프 안 온톨로지에 선언",
+   "status": "PASS",
+   "denominator": "48",
+   "measured": "48/48",
+   "expected": "",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-20",
+   "title": "개념 IRI(concept/…, 분류 def/…)가 skos:Concept",
+   "status": "PASS",
+   "denominator": "82",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-21",
+   "title": "좌표 범위(국내·군산 외곽 사각형)",
+   "status": "PASS",
+   "denominator": "6601",
+   "measured": "사각형 밖 0",
+   "expected": "",
+   "evidence": "",
+   "note": "사각형: 위도 35.70~36.20, 경도 125.90~127.00(어청도 포함 느슨한 경계). 밖이면 검토 대상이지 오류 단정 아님"
+  },
+  {
+   "id": "RDF-22",
+   "title": "좌표가 있는 장소의 좌표계 상태(crsStatus) 진술",
+   "status": "PASS",
+   "denominator": "6601",
+   "measured": "crsStatus 없음 0",
+   "expected": "",
+   "evidence": "",
+   "note": "foodservice: crsStatus=assumed_wgs84_unverified 5967; barrierfree: crsStatus=assumed_wgs84_unverified 129; tourapi: crsStatus=declared_wgs84 330; parking: crsStatus=assumed_wgs84_unverified 175"
+  },
+  {
+   "id": "RDF-23a",
+   "title": "W3C 형식 검사: RDFS 함의로 얻은 prov:Entity ∩ prov:Activity = ∅ (PROV-O 서로소)",
+   "status": "PASS",
+   "denominator": "36546",
+   "measured": "겹침 0 · 함의된 Entity 36,545(유형 선언 29,926 + 함의만 6,619) · Activity 1",
+   "expected": "겹침 0",
+   "evidence": "evidence/rdf_domain_range.csv",
+   "note": "rdfs:domain·range는 제약이 아니라 함의다. 함의 결과가 서로소 선언과 부딪힐 때만 형식 오류다"
+  },
+  {
+   "id": "RDF-23b",
+   "title": "PROV 정의역 함의: 유형 선언 없이 prov:Entity로 함의되는 주어의 진술(기록)",
+   "status": "INFO",
+   "denominator": "480810",
+   "measured": "6,619트리플",
+   "expected": "",
+   "evidence": "evidence/rdf_domain_range.csv",
+   "note": "장소·축제 노드의 prov:wasDerivedFrom. 형식상 유효하고 모순 없음(RDF-23a). 장소를 prov:Entity로 명시 선언할지는 결정 D-05에 따라 하지 않는다"
+  },
+  {
+   "id": "RDF-23",
+   "title": "schema.org 권고 정의역(domainIncludes) 안의 주어",
+   "status": "PASS",
+   "denominator": "480810",
+   "measured": "권고 정의역 밖 0트리플 (schema 0 · 기타 0) — 이전 집계 6,619 = PROV 함의 6,619 + 이 값",
+   "expected": "0",
+   "evidence": "evidence/rdf_domain_range.csv",
+   "note": "schema.org domainIncludes는 권고이며 형식 제약이 아니다. 남은 것은 행사·코스 유형 5곳의 주소·좌표·전화(RDF-09와 같은 정책 결정). 규칙 없는 술어: dcterms:spatial, skos:hiddenLabel"
+  },
+  {
+   "id": "RDF-24",
+   "title": "어휘표 기대 치역 안의 값",
+   "status": "PASS",
+   "denominator": "480810",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "evidence/rdf_domain_range.csv",
+   "note": ""
+  },
+  {
+   "id": "RDF-25",
+   "title": "kogdt 용어의 Object/Datatype·SKOS·자료형 규칙",
+   "status": "PASS",
+   "denominator": "41",
+   "measured": "0",
+   "expected": "",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-26",
+   "title": "SHACL 형상 검증(pyshacl, 추론 없음)",
+   "status": "PASS",
+   "denominator": "형상 13개 · 트리플 480,810",
+   "measured": "위반 0 · 경고 5",
+   "expected": "위반 0",
+   "evidence": "evidence/shacl_results.csv",
+   "note": "경고: 우편번호가 현행 5자리 형식이 아니다(원천 값 그대로) 5 · pyshacl 0.40.2"
+  },
+  {
+   "id": "RDF-27",
+   "title": "owl:sameAs 없음",
+   "status": "PASS",
+   "denominator": "480810",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-28",
+   "title": "동일성 판정이 모두 UNDECIDED",
+   "status": "PASS",
+   "denominator": "47",
+   "measured": "{'UNDECIDED': 47}",
+   "expected": "",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-29",
+   "title": "공간 관계 상태가 모두 CANDIDATE",
+   "status": "PASS",
+   "denominator": "8499",
+   "measured": "{'CANDIDATE': 8499}",
+   "expected": "",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-30",
+   "title": "MET 판정은 명시적 원천 근거에서만",
+   "status": "PASS",
+   "denominator": "14578",
+   "measured": "pettour/PET_EXPLICIT_ALLOWED 4",
+   "expected": "",
+   "evidence": "",
+   "note": "무장애 텍스트(ACC_TEXT_PRESENT)·식품접객업 Y/N(PET_SOURCE_MEANING_UNVERIFIED)은 INDETERMINATE로 남아야 함"
+  },
+  {
+   "id": "RDF-31",
+   "title": "무장애 원문 텍스트를 MET로 승격하지 않음",
+   "status": "PASS",
+   "denominator": "",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-32",
+   "title": "무장애 상세를 schema:amenityFeature로 진술하지 않음(어휘표 이슈사항 행 22)",
+   "status": "PASS",
+   "denominator": "",
+   "measured": "0",
+   "expected": "0",
+   "evidence": "",
+   "note": ""
+  },
+  {
+   "id": "RDF-33",
+   "title": "식품접객업 schema:address의 정밀도",
+   "status": "INFO",
+   "denominator": "5975",
+   "measured": "'https://knowledgemap.kr/kogdt/place/foodservice/2012001002182175/address' 1; 'https://knowledgemap.kr/kogdt/place/foodservice/2008001002180679/address' 1; 'https://knowledgemap.kr/kogdt/place/foodservice/2019001000017191/address' 1",
+   "expected": "",
+   "evidence": "",
+   "note": "원천 LOCP_ADDR가 시군구까지뿐 — 값은 원천에 충실하나 상세 주소가 아님(어휘표 행 40 비고와 같음)"
+  },
+  {
+   "id": "RDF-34",
+   "title": "11-24 표본의 경계 참조(표본 안에 정의 없음)를 전체 그래프에서 다시 확인",
+   "status": "INFO",
+   "denominator": "2",
+   "measured": "전체 그래프에 있음 2 · 없음 0",
+   "expected": "",
+   "evidence": "",
+   "note": "표본 735 트리플은 다른 스냅숏. 전체 그래프에 없는 IRI는 IRI 형식이 바뀐 것일 수 있어 '결측'으로 단정하지 않음. 예: "
+  }
+ ],
+ "stats_file": "evidence/rdf_stats.json"
+}

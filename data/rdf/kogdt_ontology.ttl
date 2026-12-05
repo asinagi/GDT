@@ -17,7 +17,8 @@
 <https://knowledgemap.kr/kogdt/def/MatchCandidate> a rdfs:Class ;
     rdfs:subClassOf prov:Entity .
 
-<https://knowledgemap.kr/kogdt/def/Place> a rdfs:Class .
+<https://knowledgemap.kr/kogdt/def/Place> a rdfs:Class ;
+    rdfs:subClassOf schema:Place .
 
 <https://knowledgemap.kr/kogdt/def/SourceRecord> a rdfs:Class ;
     rdfs:subClassOf prov:Entity .
@@ -35,7 +36,8 @@
         owl:DatatypeProperty .
 
 <https://knowledgemap.kr/kogdt/def/anchorSourceRecord> a rdf:Property,
-        owl:ObjectProperty .
+        owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:hadPrimarySource .
 
 <https://knowledgemap.kr/kogdt/def/candidateLeft> a rdf:Property,
         owl:ObjectProperty .
@@ -75,10 +77,12 @@
         owl:DatatypeProperty .
 
 <https://knowledgemap.kr/kogdt/def/distanceMethod> a rdf:Property,
-        owl:DatatypeProperty .
+        owl:DatatypeProperty ;
+    rdfs:subPropertyOf dcterms:description .
 
 <https://knowledgemap.kr/kogdt/def/evidence> a rdf:Property,
-        owl:DatatypeProperty .
+        owl:DatatypeProperty ;
+    rdfs:subPropertyOf dcterms:description .
 
 <https://knowledgemap.kr/kogdt/def/hasCondition> a rdf:Property,
         owl:ObjectProperty .

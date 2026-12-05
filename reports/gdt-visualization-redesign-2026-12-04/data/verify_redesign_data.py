@@ -154,7 +154,9 @@ def verify_B(g):
     from rdflib.namespace import OWL, RDF
     print("장면 B — 관계 확실성(Turtle을 rdflib로 다시 셈)")
     K = rdflib.Namespace(PFX["kogdt"])
-    check("B", "전체 트리플", 467485, len(g), "rdflib len(Graph) — data/rdf/gdt.ttl")
+    # 기대값을 고정 수치로 두지 않는다: 생성기 검증 로그의 트리플 수와 독립 해석(rdflib) 결과를 맞춘다.
+    logged = json.loads((ROOT / "logs/rdf_migration/validation.json").read_text(encoding="utf-8"))["triples"]
+    check("B", "전체 트리플(생성 로그 = 독립 해석)", logged, len(g), "logs/rdf_migration/validation.json triples vs rdflib len(Graph) — data/rdf/gdt.ttl")
     n_type = lambda c: len(set(g.subjects(RDF.type, c)))
     places = set(g.subjects(RDF.type, K.Place))
     check("B", "Place 노드", 6610, len(places), "rdf:type kogdt:Place")
@@ -236,7 +238,8 @@ def verify_D2(g):
     check("D2", "데이터셋 제목 행(분모 제외)", 8, len(title_rows), "'번호'가 빈 행")
     gc = Counter(d["그래프 반영"] for d in col_rows)
     other = len(col_rows) - gc["반영됨"] - gc["미반영"]
-    check("D2", "① 그래프 반영 기재(반영됨/미반영/기타)", [25, 21, 33], [gc["반영됨"], gc["미반영"], other], "'그래프 반영' 열")
+    ax = {r["key"]: r for r in json.loads((DER / "sceneD2_summary.json").read_text(encoding="utf-8"))["axes"]}
+    check("D2", "① 그래프 반영 기재(반영됨/미반영/기타) = 화면 축", [x[2] for x in ax["claim"]["segs"]], [gc["반영됨"], gc["미반영"], other], "어휘표 '그래프 반영' 열을 다시 셈 vs sceneD2_summary.json")
     rv = sum(1 for d in col_rows if d["검토상황"] in ("이슈사항", "값확인필요"))
     check("D2", "검토 표시 행(이슈사항·값확인필요)", 27, rv, "'검토상황' 열")
 
@@ -269,11 +272,25 @@ def verify_D2(g):
                     out.add(m2.group(1))
         ds_cache[s] = out
         return out
+    # 2026-12-04 그래프 수정 반영 규칙(빌더와 같은 규칙, 다른 구현): (e) 주소 노드의 schema:name은 이름 행에 세지 않는다
+    # (f) 데이터셋 노드의 dcterms:modified는 그 데이터셋에 속한 원천 레코드의 데이터셋에도 귀속한다.
+    DCT = Namespace(PFX["dcterms"])
+    SCH = Namespace(PFX["schema"])
+    ds_members = defaultdict(set)
+    for rec, dsn in g.subject_objects(DCT.isPartOf):
+        m0 = rx_src.match(str(rec))
+        if m0:
+            ds_members[dsn].add(m0.group(1))
+    rx_addr = re.compile("^" + re.escape(BASE) + r"place/[a-z]+/[^/]+/address$")
     gen = defaultdict(Counter)
     for s, p, o in g:
         if not isinstance(s, URIRef):
             continue
         dss = dss_of(s)
+        if p == SCH.name and rx_addr.match(str(s)):
+            continue
+        if p == DCT.modified and str(s).startswith(BASE + "dataset/"):
+            dss = dss | ds_members.get(s, set())
         if p == RDF.type:
             for d in dss:
                 gen[d][curie(str(o))] += 1
@@ -298,31 +315,37 @@ def verify_D2(g):
         if (d["그래프 반영"] == "반영됨" and n == 0) or (d["그래프 반영"] == "미반영" and n > 0):
             claim_rows.append(d["_row"])
     check("D2", "행별 생성 트리플 수 일치(화면 CSV)", 0, len(mism), "Turtle 독립 귀속 vs sceneD2_mapping_rows.csv triples" + (f" — 불일치 {mism[:5]}" if mism else ""))
-    check("D2", "② 생성됨 행", 45, sum(1 for d in col_rows if sum(gen[next((v for k, v in WB_DS.items() if d['데이터셋'].startswith(k)), d['데이터셋'].lower())][t] for t in dict.fromkeys(
+    check("D2", "② 생성됨 행 = 화면 축", next(x[2] for x in ax["gen"]["segs"] if x[0] == "yes"), sum(1 for d in col_rows if sum(gen[next((v for k, v in WB_DS.items() if d['데이터셋'].startswith(k)), d['데이터셋'].lower())][t] for t in dict.fromkeys(
         [t.strip() for t in d['매핑 어휘'].split('\n') if re.match(r'^[a-z]+:[A-Za-z]', t.strip()) and not t.strip().startswith('⊑')])) > 0), "트리플 > 0")
-    check("D2", "'기재≠실제' 행", 19, len(claim_rows), "(반영됨 ∧ 0) ∨ (미반영 ∧ >0)")
+    check("D2", "'기재≠실제' 행(불변식: 없어야 함)", 0, len(claim_rows), "(반영됨 ∧ 0) ∨ (미반영 ∧ >0)" + (f" — 행 {claim_rows}" if claim_rows else ""))
     viz_claim = sorted(int(r["xlsxRow"]) for r in drows("sceneD2_mapping_rows.csv") if r["xlsxRow"] and "claim" in r["flags"])
     check("D2", "'기재≠실제' 행 번호 일치(화면 CSV)", sorted(claim_rows), viz_claim, "행 번호 집합")
     exc = {r["key"]: int(r["rows"]) for r in drows("sceneD2_exceptions.csv")}
-    check("D2", "예외 표의 claim 행 수", 19, exc.get("claim"), "sceneD2_exceptions.csv")
+    check("D2", "예외 표의 claim 행 수 = 다시 센 값", len(claim_rows), exc.get("claim"), "sceneD2_exceptions.csv")
 
-    # 12-03 화면과의 차이(12-03 규칙을 그 화면 데이터로 재구성)
-    old = jsvar(ROOT / "docs/data_design/GDT_매핑_보기_assets/data/matrix.js")
-    old_claim = []
-    for r in old["rows"]:
-        if r.get("isTitle") or r.get("outOfWorkbook"):
-            continue
-        t = (r.get("measured") or {}).get("rdf") or []
-        props = [x for x in t if x.get("kind") == "property"]
-        cls = [x for x in t if x.get("kind") == "class"]
-        rd = bool(props and sum(x.get("ds") or 0 for x in props)) or bool(not (props and sum(x.get("ds") or 0 for x in props)) and not (props and any(x.get("all") for x in props)) and cls and any(x.get("all") for x in cls))
-        if (r["wbGraph"] == "미반영" and rd) or (r["wbGraph"] == "반영됨" and not rd):
-            old_claim.append(r["xlsxRow"])
-    fp = sorted(set(old_claim) - set(claim_rows))
-    fn = sorted(set(claim_rows) - set(old_claim))
-    check("D2", "12-03 화면 '기재≠실제'(재구성)", 18, len(old_claim), "gdtv.js graphClaim() 규칙을 matrix.js에 적용")
-    check("D2", "12-03 대비 오탐 행", [23, 27, 34, 35, 37, 76], fp, "12-03에만 있는 행")
-    check("D2", "12-03 대비 누락 행", [77, 78, 79, 81, 82, 83, 85], fn, "이번에만 있는 행")
+    # 2026-12-04 수정 후: 12-03 화면과의 행 번호 비교(18행·오탐 6·누락 7)는 수정 전 스냅숏에 대한 기록이라 여기서 다시 검사하지 않는다.
+    # 그 기록은 reports/gdt-jsonld-integrity-audit-2026-12-04/evidence/mapping_prior_rules_compare.csv 에 보존돼 있다.
+    # 조건 판정으로만 들어간 행(설계 어휘 트리플 0 + 비고가 그렇게 밝힘)의 판정 수를 Turtle에서 다시 센다.
+    viz_all = {int(r["xlsxRow"]): r for r in drows("sceneD2_mapping_rows.csv") if r["xlsxRow"]}
+    n_acc = sum(1 for c in cond_nodes if "/condition/ACCESSIBILITY" in str(c)
+                and not any(str(o).endswith("/ACC_DETAIL_NOT_COLLECTED") for o in g.objects(c, K.reasonCode)))
+    n_hours = sum(1 for c in cond_nodes if str(c).startswith(BASE + "place/parking/") and str(c).endswith("/condition/OPERATING_HOURS"))
+    cond_viz = sorted((x, int(r.get("condN") or 0)) for x, r in viz_all.items() if r["gen"] == "cond")
+    cond_exp = sorted((d["_row"], n) for d in col_rows for key, n in ((("Accessibility", "detail."), n_acc), (("Parking", "운영요일"), n_hours))
+                      if d["데이터셋"].startswith(key[0]) and d["원천 컬럼명"].startswith(key[1]) and "조건 판정" in d["비고"] and "으로만 반영" in d["비고"])
+    check("D2", "조건 판정으로만 반영된 행과 판정 수(화면 CSV)", cond_exp, cond_viz, "ConditionAssertion을 Turtle에서 다시 셈 — 무장애 상세(미수집 제외)·주차 운영시간")
+    aud = ROOT / "reports/gdt-type-separation-2026-12-05/reaudit/evidence/mapping_coverage.csv"
+    if aud.exists():
+        with open(aud, encoding="utf-8-sig", newline="") as f:
+            cov = {int(r["mapping_row"]): r for r in csv.DictReader(f)}
+        no_of = {d["_row"]: int(float(d["번호"])) for d in col_rows}
+        bad = [x for x, r in viz_all.items() if r["ver"] == "audit" and not (cov.get(no_of.get(x), {}).get("source_verified") in ("VERIFIED_FULL", "VERIFIED_PARTIAL")
+                                                                             and cov[no_of[x]]["mismatch_or_missing"] == "0")]
+        check("D2", "'재감사에서 대조·일치' 표시 행이 재감사 증거와 맞음", [], bad, "reaudit/evidence/mapping_coverage.csv source_verified·불일치 0")
+        left = [x for x, r in viz_all.items() if r["gen"] in ("yes", "cond") and r["ver"] == "none"]
+        check("D2", "생성됐는데 어느 쪽 대조도 없는 행", [], left, "gen ∈ {yes, cond} ∧ ver = none")
+    else:
+        skip("D2", "재감사 대조 표시 확인", "재감사 증거 파일 없음")
 
 
 # ───────────────────────── P1 흐름 ─────────────────────────

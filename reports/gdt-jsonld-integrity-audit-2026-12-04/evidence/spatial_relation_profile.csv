@@ -1,0 +1,11 @@
+﻿metric,value,count
+relationType/status/crs,"('NEARBY_PARKING', 'CANDIDATE', 'crs_unverified')",8499
+주어 장소 데이터셋,foodservice,8043
+주어 장소 데이터셋,tourapi,456
+목적 장소 데이터셋,parking,8499
+장소당 관계 수,1,1227
+장소당 관계 수,2,786
+장소당 관계 수,3,1900
+조건 PUBLIC_PARKING_WITHIN_300M 상태·사유·관계·관측,INDETERMINATE / PARKING_CANDIDATE_CRS_UNVERIFIED / 관계 있음 / 관측 후보 수=관계 수 / 최단거리=최소 distanceM,3913
+조건 PUBLIC_PARKING_WITHIN_300M 상태·사유·관계·관측,NO_INFORMATION / PARKING_NO_CANDIDATE / 관계 없음 / 관측 후보 수=관계 수 / 최단거리=최소 distanceM,2384
+evidence 문구의 'N위'와 rank 불일치,,0

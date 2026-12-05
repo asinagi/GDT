@@ -1,0 +1,81 @@
+﻿check_id,mapping_row,dataset,description,transform_rule_id,transform_rule,compared,match,omitted_ok,mismatch,mismatch_raw_clean,missing_in_rdf,unexpected_in_rdf,unsourced_fact,not_verified,status
+T-ID,1,tourapi,contentid → kogdt:sourceId,R-ID,같은 문자열(앞뒤 공백 없음),330,330,0,0,0,0,0,0,0,PASS
+T-NAME-P,2,tourapi,title → 장소 schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",330,330,0,0,0,0,0,0,0,PASS
+T-NAME-R,2,tourapi,title → 원천 레코드 schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",330,330,0,0,0,0,0,0,0,PASS
+T-ADDR,3,tourapi,addr1+addr2 → schema:address,R-ADDR12,"addr1·addr2를 각각 N1·N2 후 한 칸으로 결합, 다시 N1·N2",330,330,0,0,0,0,0,0,0,PASS
+T-ZIP,4,tourapi,zipcode → schema:postalCode,R-ID,같은 문자열(앞뒤 공백 없음),330,329,1,0,0,0,0,0,0,PASS
+T-TEL,5,tourapi,tel → schema:telephone,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",330,4,326,0,0,0,0,0,0,PASS
+T-LAT,6,tourapi,mapy → schema:latitude,R-COORD6,"실수 해석 → 소수 6자리 반올림(반올림 방식 두 가지 중 하나와 같으면 일치), 위경도 뒤바뀜이면 교환, RDF는 정제 문자열 그대로 xsd:decimal",330,330,0,0,0,0,0,0,0,PASS
+T-LNG,6,tourapi,mapx → schema:longitude,R-COORD6,"실수 해석 → 소수 6자리 반올림(반올림 방식 두 가지 중 하나와 같으면 일치), 위경도 뒤바뀜이면 교환, RDF는 정제 문자열 그대로 xsd:decimal",330,330,0,0,0,0,0,0,0,PASS
+T-ADMIN,7,tourapi,주소 판정 → kogdt:inAdminArea,R-ADMIN,정제 area_code → kogdt:inAdminArea admin/{code}. 원천 쪽은 부분 재현: 코드가 법정동 표에 있고 군산(52130)이며 동·리 수준이면 그 이름이 주소에 있음,330,329,1,0,0,0,0,0,0,PARTIAL
+T-CAT,8,tourapi,contenttypeid → kogdt:category,R-K5,원천 분류 → K5 개념(어휘표 '클래스 매핑' 원천 분류 열) → kogdt:category,330,330,0,0,0,0,0,0,0,PASS
+T-CLASS,8,tourapi,contenttypeid → rdf:type schema 클래스,R-CLASS,K5 개념 → schema 클래스(어휘표 '클래스 매핑' 제안 schema 클래스 열) → rdf:type,330,330,0,0,0,0,0,0,0,PASS
+T-CREATED,11,tourapi,createdtime → dcterms:created,R-DT14,"YYYYMMDDhhmmss → YYYY-MM-DDThh:mm:ss, xsd:dateTime",330,330,0,0,0,0,0,0,0,PASS
+T-MODIFIED,12,tourapi,modifiedtime → dcterms:modified,R-DT14,"YYYYMMDDhhmmss → YYYY-MM-DDThh:mm:ss, xsd:dateTime",330,330,0,0,0,0,0,0,0,PASS
+T-CRS,15,tourapi,좌표 판정 → kogdt:crsStatus,R-CRS,"TourAPI는 원천 WGS84 선언 → declared_wgs84, 그 밖은 선언 미확인 → assumed_wgs84_unverified(좌표가 있을 때만)",330,330,0,0,0,0,0,0,0,PASS
+T-SCOPE,1,tourapi,원천에 있으나 정제 범위 밖 TourAPI 항목이 그래프에 없어야 함,R-ID,같은 문자열(앞뒤 공백 없음),1,0,1,0,0,0,0,0,0,PASS
+A-LINK,20,accessibility,contentid → TourAPI 장소 kogdt:hasSourceRecord,R-LINK,같은 contentid의 TourAPI 장소가 kogdt:hasSourceRecord로 이 레코드를 가리킴(ID_RULE),72,72,0,0,0,0,0,0,0,PASS
+A-NAME,21,accessibility,title → 원천 레코드 schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",72,72,0,0,0,0,0,0,0,PASS
+A-CREATED,23,accessibility,createdtime → dcterms:created,R-DT14,"YYYYMMDDhhmmss → YYYY-MM-DDThh:mm:ss, xsd:dateTime",72,72,0,0,0,0,0,0,0,PASS
+A-MODIFIED,23,accessibility,modifiedtime → dcterms:modified,R-DT14,"YYYYMMDDhhmmss → YYYY-MM-DDThh:mm:ss, xsd:dateTime",72,72,0,0,0,0,0,0,0,PASS
+A-DETAIL,24,accessibility,상세 수집 여부 → 무장애 판정 kogdt:reasonCode,R-COND,"관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",72,72,0,0,0,0,0,0,0,PASS
+A-OBS,22,accessibility,무장애 상세 원문 → 관측 raw_value → kogdt:ConditionAssertion(상태·사유),R-COND,"관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",756,756,0,0,0,0,0,0,0,PASS
+P-TYPE,31,pettour,acmpyTypeCd → 반려동물 판정 상태·한정,R-COND,"관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",4,4,0,0,0,0,0,0,0,PASS
+P-STATUS,33,pettour,조회 결과 status → 반려동물 판정 사유,R-COND,"관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",110,110,0,0,0,0,0,0,0,PASS
+F-PET,44,foodservice,PET_OUTIN_YN → 반려동물 판정,R-COND,"관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",5975,5975,0,0,0,0,0,0,0,PASS
+K-HOURS,59,parking,운영시각 → 운영시간 판정,R-COND,"관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",176,176,0,0,0,0,0,0,0,PASS
+X-PARKOBS,(범위 밖),tourapi·foodservice,근접 주차장 후보 수 → 공영주차장 300m 판정(계약 계산값),R-COND,"관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",6297,6297,0,0,0,0,0,0,0,PASS
+COND-COUNT,(범위 밖),all,RDF 판정 노드 = 계약 명시 판정(관측 1건 이상),R-COND,"관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",1,1,0,0,0,0,0,0,0,PASS
+P-LINK,30,pettour,contentid → TourAPI 장소 kogdt:hasSourceRecord,R-LINK,같은 contentid의 TourAPI 장소가 kogdt:hasSourceRecord로 이 레코드를 가리킴(ID_RULE),114,114,0,0,0,0,0,0,0,PASS
+P-DESC,32,pettour,acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo → schema:description,R-JOIN,acmpy_psbl_cpam·acmpy_need_mtr·etc_acmpy_info 중 값 있는 것을 줄바꿈으로 결합 → schema:description@ko,114,2,112,0,0,0,0,0,0,PASS
+P-NAME,(어휘표 없음),pettour,반려동물 원천 레코드 schema:name(원천에 제목 없음 — TourAPI 제목),R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",114,114,0,0,0,0,0,0,0,PASS
+F-ID,36,foodservice,BSN_LCNS_LEDG_NO → kogdt:sourceId,R-ID,같은 문자열(앞뒤 공백 없음),5975,5975,0,0,0,0,0,0,0,PASS
+F-LCNS,37,foodservice,LCNS_NO → schema:identifier → PropertyValue,R-PV,중간 노드(schema:PropertyValue·LocationFeatureSpecification)에 값을 둔다,5975,5975,0,0,0,0,0,0,0,PASS
+F-NAME-P,38,foodservice,BSSH_NM → 장소 schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",5975,5975,0,0,0,0,0,0,0,PASS
+F-NAME-R,38,foodservice,BSSH_NM → 원천 레코드 schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",5975,5975,0,0,0,0,0,0,0,PASS
+F-CAT,39,foodservice,INDUTY_NM → kogdt:category,R-K5,원천 분류 → K5 개념(어휘표 '클래스 매핑' 원천 분류 열) → kogdt:category,5975,5975,0,0,0,0,0,0,0,PASS
+F-CLASS,39,foodservice,INDUTY_NM → rdf:type,R-CLASS,K5 개념 → schema 클래스(어휘표 '클래스 매핑' 제안 schema 클래스 열) → rdf:type,5975,5975,0,0,0,0,0,0,0,PASS
+F-ADDR,40,foodservice,LOCP_ADDR → schema:address,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",5975,5975,0,0,0,0,0,0,0,PASS
+F-LAT,41,foodservice,SITE_Y → schema:latitude,R-COORD6,"실수 해석 → 소수 6자리 반올림(반올림 방식 두 가지 중 하나와 같으면 일치), 위경도 뒤바뀜이면 교환, RDF는 정제 문자열 그대로 xsd:decimal",5975,5967,8,0,0,0,0,0,0,PASS
+F-LNG,41,foodservice,SITE_X → schema:longitude,R-COORD6,"실수 해석 → 소수 6자리 반올림(반올림 방식 두 가지 중 하나와 같으면 일치), 위경도 뒤바뀜이면 교환, RDF는 정제 문자열 그대로 xsd:decimal",5975,5967,8,0,0,0,0,0,0,PASS
+F-LDATE,42,foodservice,PRMS_DT → kogdt:licenseDate,R-D8,"YYYYMMDD → YYYY-MM-DD, xsd:date",5975,5975,0,0,0,0,0,0,0,PASS
+F-CRS,(어휘표 없음),foodservice,좌표 → kogdt:crsStatus(선언 미확인),R-CRS,"TourAPI는 원천 WGS84 선언 → declared_wgs84, 그 밖은 선언 미확인 → assumed_wgs84_unverified(좌표가 있을 때만)",5975,5967,8,0,0,0,0,0,0,PASS
+K-ID,51,parking,parking_id → kogdt:sourceId,R-ID,같은 문자열(앞뒤 공백 없음),176,176,0,0,0,0,0,0,0,PASS
+K-NID,52,parking,주차장관리번호 → kogdt:sourceNaturalId,R-ID,같은 문자열(앞뒤 공백 없음),176,176,0,0,0,0,0,0,0,PASS
+K-NAME,53,parking,주차장명 → schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",176,176,0,0,0,0,0,0,0,PASS
+K-ADDR,54,parking,소재지주소 → schema:address,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",176,176,0,0,0,0,0,0,0,PASS
+K-LAT,55,parking,위도 → schema:latitude,R-COORD6,"실수 해석 → 소수 6자리 반올림(반올림 방식 두 가지 중 하나와 같으면 일치), 위경도 뒤바뀜이면 교환, RDF는 정제 문자열 그대로 xsd:decimal",176,175,1,0,0,0,0,0,0,PASS
+K-LNG,55,parking,경도 → schema:longitude,R-COORD6,"실수 해석 → 소수 6자리 반올림(반올림 방식 두 가지 중 하나와 같으면 일치), 위경도 뒤바뀜이면 교환, RDF는 정제 문자열 그대로 xsd:decimal",176,175,1,0,0,0,0,0,0,PASS
+K-CAT,56,parking,주차장유형 → kogdt:category,R-K5,원천 분류 → K5 개념(어휘표 '클래스 매핑' 원천 분류 열) → kogdt:category,176,176,0,0,0,0,0,0,0,PASS
+K-CLASS,56,parking,주차장유형 → rdf:type,R-CLASS,K5 개념 → schema 클래스(어휘표 '클래스 매핑' 제안 schema 클래스 열) → rdf:type,176,176,0,0,0,0,0,0,0,PASS
+K-CAP,58,parking,주차구획수 → schema:additionalProperty → PropertyValue,R-NNI,"숫자만이면 xsd:nonNegativeInteger, 아니면 진술 없음",176,176,0,0,0,0,0,0,0,PASS
+K-FEE,60,parking,요금정보 → schema:isAccessibleForFree,R-BOOL-FEE,"무료 → true, 유료 → false, 그 밖 → 진술 없음",176,176,0,0,0,0,0,0,0,PASS
+K-DIS,65,parking,장애인전용주차구역보유여부 → schema:amenityFeature → LocationFeatureSpecification,R-BOOL-YN,"Y → true, N → false, 그 밖 → 진술 없음",176,174,2,0,0,0,0,0,0,PASS
+K-DATE,66,parking,데이터기준일자 → schema:dateModified,R-DISO,"YYYY-MM-DD 그대로, xsd:date",176,176,0,0,0,0,0,0,0,PASS
+K-CRS,(어휘표 없음),parking,좌표 → kogdt:crsStatus,R-CRS,"TourAPI는 원천 WGS84 선언 → declared_wgs84, 그 밖은 선언 미확인 → assumed_wgs84_unverified(좌표가 있을 때만)",176,175,1,0,0,0,0,0,0,PASS
+B-CODE,69,beopjeongdong,법정동코드 → kogdt:AdminArea admin/{code} · dcterms:identifier,R-ID,같은 문자열(앞뒤 공백 없음),141,141,0,0,0,0,0,0,0,PASS
+B-NAME,70,beopjeongdong,시도·시군구·읍면동·리명 → schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",141,141,0,0,0,0,0,0,0,PASS
+B-PARENT,71,beopjeongdong,코드 구조 → schema:containedInPlace,R-PARENT,"법정동코드 자릿수 구조: 리→읍면동(앞 8+00), 읍면동→시군구(앞 5+00000), 시군구→시도(앞 2+00000000)",141,140,1,0,0,0,0,0,0,PASS
+B-CREATED,72,beopjeongdong,생성일자 → dcterms:created,R-DISO,"YYYY-MM-DD 그대로, xsd:date",141,141,0,0,0,0,0,0,0,PASS
+C-ID,73,catalog,dataset_id → dataset/{id} dcterms:identifier,R-ID,같은 문자열(앞뒤 공백 없음),7,7,0,0,0,0,0,0,0,PASS
+C-TITLE,74,catalog,title → schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",7,7,0,0,0,0,0,0,0,PASS
+C-PUB,75,catalog,provider → schema:publisher → Organization schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",7,7,0,0,0,0,0,0,0,PASS
+C-URL,77,catalog,"portal_url → schema:url(xsd:anyURI, URL 형식일 때만)",R-ID,같은 문자열(앞뒤 공백 없음),7,5,2,0,0,0,0,0,0,PASS
+C-PARTOF,73,catalog,원천 레코드 dcterms:isPartOf = 계약 dataset_id,R-ID,같은 문자열(앞뒤 공백 없음),6667,6667,0,0,0,0,0,0,0,PASS
+SR-ROWID,(어휘표 없음),all,kogdt:cleanRowId = 정제 행 content_id,R-ID,같은 문자열(앞뒤 공백 없음),6667,6667,0,0,0,0,0,0,0,PASS
+SR-SHA1,(어휘표 없음),all,kogdt:cleanRowSha1 = 정제 행 해시,R-SHA1,"sha1(json.dumps(정제 행, ensure_ascii=False, sort_keys=True)) = kogdt:cleanRowSha1",6667,6667,0,0,0,0,0,0,0,PASS
+SR-NID,(어휘표 없음),all,kogdt:sourceNaturalId = 계약 source_natural_id,R-ID,같은 문자열(앞뒤 공백 없음),6667,6667,0,0,0,0,0,0,0,PASS
+SR-ART,(어휘표 없음),all,prov:wasDerivedFrom = 정제 파일 산출물,R-ID,같은 문자열(앞뒤 공백 없음),6667,6667,0,0,0,0,0,0,0,PASS
+OUT-BF-SEL,(어휘표 없음),barrierfree,보조 원천 243행 중 그래프에 넣을 행 선별,R-SEL-BF,보조 원천 선별(recommender.py: 폐업·이름 없음·편의점/약국 등 이름 패턴·군산 사각형 밖 제외) 재현,243,243,0,0,0,0,0,0,0,PASS
+OUT-BF-NAME,(어휘표 없음),barrierfree,faclNm → schema:name,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",129,129,0,0,0,0,0,0,0,PASS
+OUT-BF-ADDR,(어휘표 없음),barrierfree,lcMnad → schema:address,R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",129,129,0,0,0,0,0,0,0,PASS
+OUT-BF-LAT,(어휘표 없음),barrierfree,faclLat → schema:latitude,R-ID,같은 문자열(앞뒤 공백 없음),129,129,0,0,0,0,0,0,0,PASS
+OUT-BF-LNG,(어휘표 없음),barrierfree,faclLng → schema:longitude,R-ID,같은 문자열(앞뒤 공백 없음),129,129,0,0,0,0,0,0,0,PASS
+OUT-BF-CAT,(어휘표 없음),barrierfree,faclTyCd → kogdt:category(전부 food),R-K5,원천 분류 → K5 개념(어휘표 '클래스 매핑' 원천 분류 열) → kogdt:category,129,108,0,21,0,0,0,0,0,FAIL
+OUT-BF-CRS,(어휘표 없음),barrierfree,좌표계 상태,R-CRS,"TourAPI는 원천 WGS84 선언 → declared_wgs84, 그 밖은 선언 미확인 → assumed_wgs84_unverified(좌표가 있을 때만)",129,0,0,0,0,0,0,0,129,PARTIAL
+OUT-FEST-NAME,(어휘표 없음),festivals,축제 name → schema:name(TourAPI 제목과 대조),R-NFC,"N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",4,4,0,0,0,0,0,0,0,PASS
+OUT-FEST-PROV,(어휘표 없음),festivals,축제 → prov:wasDerivedFrom TourAPI 원천 레코드,R-ID,같은 문자열(앞뒤 공백 없음),4,4,0,0,0,0,0,0,0,PASS
+OUT-FEST-FACT,(어휘표 없음),festivals,start·end·desc·venue·emoji → schema:startDate·endDate·description·location·disambiguatingDescription,R-UNSOURCED,공식 원천에 없는 값: 출처 열(note)이 화면 시안을 가리킴,20,0,6,0,0,0,0,14,0,FAIL
+REL-DIST,(어휘표 없음),spatial,kogdt:distanceM = 하버사인 재계산(두 장소 RDF 좌표),R-HAV,"하버사인(R=6,371,008.8 m)으로 두 장소 좌표 거리 재계산, 0.1 m 반올림 허용(±0.051)",8499,8499,0,0,0,0,0,0,0,PASS
+REL-RADIUS,(어휘표 없음),spatial,거리 ≤ kogdt:radiusM,R-HAV,"하버사인(R=6,371,008.8 m)으로 두 장소 좌표 거리 재계산, 0.1 m 반올림 허용(±0.051)",8499,8499,0,0,0,0,0,0,0,PASS
+REL-RANK,(어휘표 없음),spatial,주어 장소별 rank = 거리 순위,R-HAV,"하버사인(R=6,371,008.8 m)으로 두 장소 좌표 거리 재계산, 0.1 m 반올림 허용(±0.051)",3913,3913,0,0,0,0,0,0,0,PASS

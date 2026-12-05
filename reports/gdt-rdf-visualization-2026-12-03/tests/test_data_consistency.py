@@ -136,7 +136,8 @@ def main():
     l = lane(pid, "foodservice.name")
     check("사례1 Foodservice 갈비스토리 BSSH_NM→schema:name", l and l[2] == r["BSSH_NM"] and l[7] == G[pid]["name"] and l[11] == "PASS", f"{r['BSSH_NM']} → {G[pid]['name']}")
     l = lane(pid, "foodservice.address")
-    check("사례1 LOCP_ADDR→schema:address", l and l[2] == r["LOCP_ADDR"] and l[7] == G[pid]["address"], f"{r['LOCP_ADDR']}")
+    check("사례1 LOCP_ADDR→schema:address", l and l[2] == r["LOCP_ADDR"] and l[7] == G[G[pid]["address"]]["name"]
+          and G[G[pid]["address"]]["@type"] == "schema:PostalAddress", f"{r['LOCP_ADDR']} (2026-12-04: 주소는 PostalAddress 노드의 schema:name)")
     l = lane(pid, "foodservice.licenseDate")
     exp = f"{r['PRMS_DT'][:4]}-{r['PRMS_DT'][4:6]}-{r['PRMS_DT'][6:8]}"
     check("사례1 PRMS_DT→kogdt:licenseDate", l and l[2] == r["PRMS_DT"] and l[7] == G[rid]["licenseDate"] == exp and l[8] == "R", f"{r['PRMS_DT']} → {G[rid]['licenseDate']}")

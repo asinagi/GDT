@@ -1,7 +1,7 @@
 {
  "schema": "gdtr-verify-1",
- "ranAt": "2026-12-04T18:26:17+0900",
- "seconds": 64,
+ "ranAt": "2026-12-05T02:07:55+0900",
+ "seconds": 26,
  "independence": "build_redesign_data.py·12-03 엔진을 import하지 않음. 원천·계약 CSV, xlsx, Turtle(rdflib)에서 재계산 후 화면 파생 파일과 비교.",
  "pass": 67,
  "total": 67,
@@ -155,11 +155,11 @@
   },
   {
    "group": "B",
-   "check": "전체 트리플",
-   "expected": 467485,
-   "actual": 467485,
+   "check": "전체 트리플(생성 로그 = 독립 해석)",
+   "expected": 480810,
+   "actual": 480810,
    "ok": true,
-   "how": "rdflib len(Graph) — data/rdf/gdt.ttl"
+   "how": "logs/rdf_migration/validation.json triples vs rdflib len(Graph) — data/rdf/gdt.ttl"
   },
   {
    "group": "B",
@@ -351,19 +351,19 @@
   },
   {
    "group": "D2",
-   "check": "① 그래프 반영 기재(반영됨/미반영/기타)",
+   "check": "① 그래프 반영 기재(반영됨/미반영/기타) = 화면 축",
    "expected": [
-    25,
-    21,
+    44,
+    2,
     33
    ],
    "actual": [
-    25,
-    21,
+    44,
+    2,
     33
    ],
    "ok": true,
-   "how": "'그래프 반영' 열"
+   "how": "어휘표 '그래프 반영' 열을 다시 셈 vs sceneD2_summary.json"
   },
   {
    "group": "D2",
@@ -383,7 +383,7 @@
   },
   {
    "group": "D2",
-   "check": "② 생성됨 행",
+   "check": "② 생성됨 행 = 화면 축",
    "expected": 45,
    "actual": 45,
    "ok": true,
@@ -391,121 +391,69 @@
   },
   {
    "group": "D2",
-   "check": "'기재≠실제' 행",
-   "expected": 19,
-   "actual": 19,
+   "check": "'기재≠실제' 행(불변식: 없어야 함)",
+   "expected": 0,
+   "actual": 0,
    "ok": true,
    "how": "(반영됨 ∧ 0) ∨ (미반영 ∧ >0)"
   },
   {
    "group": "D2",
    "check": "'기재≠실제' 행 번호 일치(화면 CSV)",
-   "expected": [
-    6,
-    7,
-    13,
-    14,
-    26,
-    36,
-    42,
-    47,
-    64,
-    66,
-    71,
-    72,
-    77,
-    78,
-    79,
-    81,
-    82,
-    83,
-    85
-   ],
-   "actual": [
-    6,
-    7,
-    13,
-    14,
-    26,
-    36,
-    42,
-    47,
-    64,
-    66,
-    71,
-    72,
-    77,
-    78,
-    79,
-    81,
-    82,
-    83,
-    85
-   ],
+   "expected": [],
+   "actual": [],
    "ok": true,
    "how": "행 번호 집합"
   },
   {
    "group": "D2",
-   "check": "예외 표의 claim 행 수",
-   "expected": 19,
-   "actual": 19,
+   "check": "예외 표의 claim 행 수 = 다시 센 값",
+   "expected": 0,
+   "actual": 0,
    "ok": true,
    "how": "sceneD2_exceptions.csv"
   },
   {
    "group": "D2",
-   "check": "12-03 화면 '기재≠실제'(재구성)",
-   "expected": 18,
-   "actual": 18,
+   "check": "조건 판정으로만 반영된 행과 판정 수(화면 CSV)",
+   "expected": [
+    [
+     25,
+     756
+    ],
+    [
+     65,
+     176
+    ]
+   ],
+   "actual": [
+    [
+     25,
+     756
+    ],
+    [
+     65,
+     176
+    ]
+   ],
    "ok": true,
-   "how": "gdtv.js graphClaim() 규칙을 matrix.js에 적용"
+   "how": "ConditionAssertion을 Turtle에서 다시 셈 — 무장애 상세(미수집 제외)·주차 운영시간"
   },
   {
    "group": "D2",
-   "check": "12-03 대비 오탐 행",
-   "expected": [
-    23,
-    27,
-    34,
-    35,
-    37,
-    76
-   ],
-   "actual": [
-    23,
-    27,
-    34,
-    35,
-    37,
-    76
-   ],
+   "check": "'재감사에서 대조·일치' 표시 행이 재감사 증거와 맞음",
+   "expected": [],
+   "actual": [],
    "ok": true,
-   "how": "12-03에만 있는 행"
+   "how": "reaudit/evidence/mapping_coverage.csv source_verified·불일치 0"
   },
   {
    "group": "D2",
-   "check": "12-03 대비 누락 행",
-   "expected": [
-    77,
-    78,
-    79,
-    81,
-    82,
-    83,
-    85
-   ],
-   "actual": [
-    77,
-    78,
-    79,
-    81,
-    82,
-    83,
-    85
-   ],
+   "check": "생성됐는데 어느 쪽 대조도 없는 행",
+   "expected": [],
+   "actual": [],
    "ok": true,
-   "how": "이번에만 있는 행"
+   "how": "gen ∈ {yes, cond} ∧ ver = none"
   },
   {
    "group": "P1",
@@ -590,16 +538,16 @@
   {
    "group": "scope",
    "check": "full · data/entities.json sha256",
-   "expected": "150d49dab3a8473d",
-   "actual": "150d49dab3a8473d",
+   "expected": "d8a219e9752c1f60",
+   "actual": "d8a219e9752c1f60",
    "ok": true,
    "how": "앞 16자리 비교"
   },
   {
    "group": "scope",
    "check": "full · data/rdf/gdt.ttl sha256",
-   "expected": "526601769d230202",
-   "actual": "526601769d230202",
+   "expected": "ded20ce212fbaca1",
+   "actual": "ded20ce212fbaca1",
    "ok": true,
    "how": "앞 16자리 비교"
   },

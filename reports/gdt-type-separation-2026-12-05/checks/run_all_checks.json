@@ -1,0 +1,242 @@
+{
+ "generated": "2026-12-05T02:32:28+09:00",
+ "seconds": 2245.4,
+ "totals": {
+  "PASS": 23,
+  "FAIL": 0,
+  "SKIPPED": 0
+ },
+ "steps": [
+  {
+   "step": "generate",
+   "title": "그래프 재생성(RDF·JSON-LD·manifest)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 scripts/jsonld/mapping_graph.py",
+   "cwd": ".",
+   "seconds": 301.6,
+   "summary": "480,810"
+  },
+  {
+   "step": "validate_mapping",
+   "title": "저장소 검증기(원천 ↔ 그래프 불변식)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 scripts/jsonld/validate_mapping.py",
+   "cwd": ".",
+   "seconds": 27.1,
+   "summary": "[]"
+  },
+  {
+   "step": "runtime_tests",
+   "title": "런타임 단위 시험",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 scripts/jsonld/test_mapping_runtime.py",
+   "cwd": ".",
+   "seconds": 7.1,
+   "summary": "Ran 5 tests"
+  },
+  {
+   "step": "check_jsonld",
+   "title": "JSON-LD 구조 검사",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 scripts/jsonld/check_jsonld.py",
+   "cwd": ".",
+   "seconds": 26.5,
+   "summary": "{\"triples\": 480810, \"errors\": [], \"core_places\": {\"tourapi\": 330, \"foodservice\": 5975, \"parking\": 176}, \"foodservice_input_rows\": 18404, \"foodservice_selected_rows\": 5975, \"foodservice_excluded_rows\":"
+  },
+  {
+   "step": "shacl",
+   "title": "SHACL 형상 검증(전체 그래프)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 scripts/jsonld/validate_shacl.py",
+   "cwd": ".",
+   "seconds": 200.9,
+   "summary": "\"conforms\": true \"violations\": 0 \"warnings\": 5"
+  },
+  {
+   "step": "clean_validate",
+   "title": "정제 검증(V1~)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 scripts/clean/09_validate.py",
+   "cwd": ".",
+   "seconds": 11.0,
+   "summary": "  \"\"\""
+  },
+  {
+   "step": "reaudit_sources",
+   "title": "재감사: 원천 → 정제 → RDF 값 대조",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-type-separation-2026-12-05/reaudit/scripts/audit_source_values.py",
+   "cwd": ".",
+   "seconds": 33.3,
+   "summary": "  PASS [REL-RANK] [행 (어휘표 없음)] 주어 장소별 rank = 거리 순위 — MATCH 3913"
+  },
+  {
+   "step": "reaudit_mapping",
+   "title": "재감사: 어휘표 79행 ↔ RDF",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-type-separation-2026-12-05/reaudit/scripts/audit_mapping.py",
+   "cwd": ".",
+   "seconds": 6.0,
+   "summary": "  PASS [MAP-13] 어휘표 ⊑ 상위 선언이 그래프 어휘에 있음 — 10 (기대 10)"
+  },
+  {
+   "step": "viewer1203_build",
+   "title": "12-03 뷰어 데이터 재빌드",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -I -X utf8 reports/gdt-rdf-visualization-2026-12-03/visualization/tools/build_viz_data.py",
+   "cwd": ".",
+   "seconds": 29.8,
+   "summary": "완료 28s · 장소 6610 · 샤드 128 · 후보 47 · 매트릭스 95행\n"
+  },
+  {
+   "step": "viewer1203_data",
+   "title": "12-03 뷰어 데이터 일치 검사",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -I -X utf8 reports/gdt-rdf-visualization-2026-12-03/tests/test_data_consistency.py",
+   "cwd": ".",
+   "seconds": 51.7,
+   "summary": "합계 = 샤드의 계보 줄 수 — 66,844 줄 · {'PASS': 59895, 'EMPTY': 468, 'PARTIAL': 6481}\nPASS 화면 파일에 절대경로·사용자명·대표자명·API 키 없음\nPASS DATA_PROVENANCE.json에 절대경로 없음\n\n합계 PASS 37 · FAIL 0 · 49.0s\n"
+  },
+  {
+   "step": "viewer1203_ui",
+   "title": "12-03 뷰어 브라우저 검사",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -I -X utf8 reports/gdt-rdf-visualization-2026-12-03/tests/test_ui_playwright.py",
+   "cwd": ".",
+   "seconds": 9.7,
+   "summary": "합계 PASS 43 · FAIL 0\n"
+  },
+  {
+   "step": "viewer1204_build",
+   "title": "12-04 뷰어 데이터 재빌드",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-visualization-redesign-2026-12-04/data/build_redesign_data.py",
+   "cwd": ".",
+   "seconds": 42.1,
+   "summary": "완료 28s · 장소 6610 · 샤드 128 · 후보 47 · 매트릭스 95행\n02:07:21 ② JSON-LD·계약·정제·검토 파일 읽기\n02:07:22 ③ 장면 A — 연결 공백·보완 정보 상태\n02:07:22 ④ 장면 B·C — 장소별 관계(레인)·계보\n02:07:24 ⑤ 장면 D-1 — 동일 장소 후보 비교\n02:07:24 ⑥ 장면 D-2 — 매핑 예외(설계·생성·검증 3축)\n02:07:26 ⑦ P1 — 식품접객업 제외 흐름(상호 배타 검증) · 품질 매트릭스\n02:07:26 ⑧ 데이터 범위 표\n02:07:26 ⑨ 출력 쓰기\n02:07:29 완료 42s · TourAPI 330 · 장소 6610 · 후보 47 · 매핑 행 87 · 뷰어 데이터 26.7 MB\n"
+  },
+  {
+   "step": "viewer1204_verify",
+   "title": "12-04 뷰어 수치 독립 재계산",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-visualization-redesign-2026-12-04/data/verify_redesign_data.py",
+   "cwd": ".",
+   "seconds": 27.2,
+   "summary": "67/67 PASS · 26s "
+  },
+  {
+   "step": "viewer1204_ui",
+   "title": "12-04 뷰어 브라우저 과업",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-visualization-redesign-2026-12-04/tests/test_viewer_tasks.py",
+   "cwd": ".",
+   "seconds": 19.8,
+   "summary": "64/64 PASS · 19s"
+  },
+  {
+   "step": "web_data",
+   "title": "서비스 화면 데이터 재생성(npm run data)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "npm run data",
+   "cwd": "web",
+   "seconds": 34.0,
+   "summary": "[course] 장소 6371곳 → data\\export\\course\\v1\\places.json"
+  },
+  {
+   "step": "web_unit",
+   "title": "서비스 화면 단위 시험(vitest)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "npx vitest run",
+   "cwd": "web",
+   "seconds": 3.0,
+   "summary": "Tests  49 passed (49)\n   Start at  02:08:52\n   Duration  594ms (tests 55%, import 34%, transform 7%, worker 4%)\n\n"
+  },
+  {
+   "step": "web_types",
+   "title": "서비스 화면 타입 검사",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "npm run typecheck",
+   "cwd": "web",
+   "seconds": 1.1,
+   "summary": "> tsc --noEmit -p tsconfig.json"
+  },
+  {
+   "step": "reaudit_all",
+   "title": "재감사 전체(8개 스크립트 + 회귀 시험)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-type-separation-2026-12-05/reaudit/scripts/run_all.py",
+   "cwd": ".",
+   "seconds": 401.2,
+   "summary": "합계: {'PASS': 154, 'INFO': 21}\n"
+  },
+  {
+   "step": "full_population",
+   "title": "전수 대조: 입력 파일에서 다시 만든 기대 트리플 = 그래프 트리플",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-type-separation-2026-12-05/scripts/full_population_check.py",
+   "cwd": ".",
+   "seconds": 24.7,
+   "summary": "그래프 480,810 · 기대 480,810 · 일치 480,810 · 그래프에만 0 · 기대에만 0"
+  },
+  {
+   "step": "round3",
+   "title": "회차 독립 검사(차이 분류·의미 분류표·연결 재집계·축제·우편번호·형상)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-type-separation-2026-12-05/scripts/round3_checks.py",
+   "cwd": ".",
+   "seconds": 40.6,
+   "summary": "합계: {'INFO': 4, 'PASS': 20} · 38초\n"
+  },
+  {
+   "step": "verify_cumulative",
+   "title": "누적 독립 검증(1차 수정 전 그래프 기준)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-type-separation-2026-12-05/scripts/verify_cumulative.py",
+   "cwd": ".",
+   "seconds": 74.6,
+   "summary": "합계: {'PASS': 68, 'INFO': 3} · 71초\n"
+  },
+  {
+   "step": "crosscheck",
+   "title": "검증기 교차 검사(직접 작성 판독기·결함 주입 10종·분리 형상 음성 시험)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-type-separation-2026-12-05/scripts/independent_crosscheck.py",
+   "cwd": ".",
+   "seconds": 273.9,
+   "summary": "합계: {'PASS': 5}\n"
+  },
+  {
+   "step": "determinism",
+   "title": "생성기 결정성(조건을 바꾼 2회 빌드 = 저장소 산출물)",
+   "status": "PASS",
+   "returncode": 0,
+   "command": "py -3.12 -X utf8 reports/gdt-type-separation-2026-12-05/scripts/check_determinism.py",
+   "cwd": ".",
+   "seconds": 598.4,
+   "summary": "결정성: PASS · 파일 6개 · 빌드 298.5초 + 299.7초\n"
+  }
+ ],
+ "partial_rerun": []
+}

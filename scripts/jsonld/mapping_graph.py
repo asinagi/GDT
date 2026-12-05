@@ -54,11 +54,22 @@ def config():
     return c
 
 
+SEPARATED = {}  # concept code -> schema class of the separate (non-place) entity; filled by workbook_rules()
+
+
 def workbook_rules(cfg):
     path = ROOT / cfg["mapping_workbook"]
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
     classes = {str(r[0]).split(":", 1)[1]: r[4]
                for r in wb["클래스 매핑"].iter_rows(min_row=3, max_row=14, values_only=True)}
+    # Concepts whose schema.org class is not a kind of place (grade NOT_PLACE: schema:Event, schema:TouristTrip).
+    # Such a record is emitted as two entities: the located place and the event/trip itself.
+    SEPARATED.clear()
+    SEPARATED.update({str(r[0]).split(":", 1)[1]: r[4]
+                      for r in wb["클래스 매핑"].iter_rows(min_row=3, max_row=14, values_only=True) if r[7] == "NOT_PLACE"})
+    for concept, cls in SEPARATED.items():
+        if cls not in ("schema:Event", "schema:TouristTrip"):
+            raise ValueError(f"No separation rule for NOT_PLACE class {cls} ({concept})")
     definitions = []
     enums = set()
     for row in wb["신규정의(kogdt)"].iter_rows(min_row=2, values_only=True):
@@ -72,7 +83,7 @@ def workbook_rules(cfg):
     mapping = []
     for n, row in enumerate(wb["매핑어휘표"].iter_rows(min_row=2, values_only=True), 2):
         mapping.append({"row": n, "source": row[1], "column": row[2], "vocabulary": row[9],
-                        "range": row[12], "rule": row[13], "review": row[16]})
+                        "range": row[12], "rule": row[13], "review": row[16], "graph_reflection": row[14]})
     # Do not silently use a different revision/schema when the workbook is edited.
     required = {("Foodservice", "PRMS_DT"): "kogdt:licenseDate",
                 ("Foodservice", "LCNS_NO"): "schema:identifier",
@@ -101,6 +112,8 @@ def context(cfg):
     for key in ("sourceSystem", "datasetId", "cleanFile", "producer", "sourceFile", "routable", "reviewer", "reviewedAt"):
         ctx.pop(key, None)
     ctx["licenseDate"] = {"@id": "kogdt:licenseDate", "@type": "xsd:date"}
+    # 2026-12-04 remediation: schema:address points to a schema:PostalAddress node, never a bare string.
+    ctx["address"] = {"@id": "schema:address", "@type": "@id"}
     return ctx
 
 
@@ -146,20 +159,49 @@ def prepare_nodes(d, cfg, classes):
                 for item in v:
                     if isinstance(item, dict):
                         transform(item)
+    dataset_ref_dates = {}
+    record_dataset = {x["@id"]: x.get("datasetId") for x in nodes if "SourceRecord" in node_types(x)}
+
+    def n_dataset(place):
+        return record_dataset[place["anchorSourceRecord"]]
+
+    # Workbook row 31 (PetTour acmpyTypeCd): only a MET judgement is also exposed as an amenity feature.
+    # The scope stated by the source (whole area / part of the area) stays in the feature name.
+    pet_scope = {"ALL_AREAS": "전구역", "PARTIAL_AREAS": "일부구역"}
+    pet_met = {}
+    for place in nodes:
+        for n in place.get("hasCondition", []) if "Place" in node_types(place) else []:
+            if n.get("conditionType") == "PET_ACCOMPANY" and n.get("conditionStatus") == "MET":
+                if n.get("qualifier") not in pet_scope:
+                    raise ValueError("PET_ACCOMPANY MET without a known area scope: " + n["@id"])
+                pet_met[place["@id"]] = (n["@id"], pet_scope[n["qualifier"]])
     for n in nodes:
+        if "AdminArea" in node_types(n):
+            continue  # Replaced below from the legal-dong table; do not leave its enum concepts behind.
         transform(n)
         if "Place" in node_types(n):
             n.pop("routable", None)  # Workbook DROP_DERIVED: compute from coordinates at runtime.
             src, sid = n["@id"].split("/")[1:]
             row = clean[src][sid]
             concept = n["category"].rsplit("/", 1)[1]
-            n["@type"] = ["Place", classes[concept]]
+            # A festival or a travel course is not a place. Its record still gives an address and coordinates,
+            # so the place node stays (same IRI, typed schema:Place) and add_supplementary() adds the event/trip entity.
+            n["@type"] = ["Place", "schema:Place" if concept in SEPARATED else classes[concept]]
+            addr_text = n.pop("address", None)
+            if addr_text:
+                # The source address is one undivided string. It is kept whole as the address node's name;
+                # street/locality parts are not invented. Postal code (TourAPI only) belongs to this node.
+                ai_ = base + n["@id"] + "/address"
+                n["schema:address"] = {"@id": ai_}
+                extra[ai_] = {"@id": ai_, "@type": "schema:PostalAddress", "schema:name": value(addr_text, lang="ko")}
             if src == "tourapi":
                 raw = tour[sid]
                 if row.get("tel"):
                     n["schema:telephone"] = row["tel"]
-                if raw.get("zipcode"):
-                    n["schema:postalCode"] = str(raw["zipcode"])
+                if raw.get("zipcode") and addr_text:
+                    extra[ai_]["schema:postalCode"] = str(raw["zipcode"])
+                elif raw.get("zipcode"):
+                    raise ValueError("TourAPI postal code without an address: " + sid)
             if src == "parking":
                 cap = row.get("capacity", "")
                 if cap.isdigit():
@@ -176,8 +218,19 @@ def prepare_nodes(d, cfg, classes):
                     extra[fi] = {"@id": fi, "@type": "schema:LocationFeatureSpecification",
                                  "schema:name": value("장애인전용주차구역", lang="ko"),
                                  "schema:value": row["disabled_parking"] == "Y"}
+                # 데이터기준일자 is the reference date of the provided dataset file, not a per-place edit date.
                 if row.get("k4_data_ref_date_iso"):
-                    n["schema:dateModified"] = value(row["k4_data_ref_date_iso"], "xsd:date")
+                    dataset_ref_dates.setdefault(n_dataset(n), set()).add(row["k4_data_ref_date_iso"])
+            if n["@id"] in pet_met:
+                if "schema:amenityFeature" in n:
+                    raise ValueError("Place already has an amenity feature: " + n["@id"])
+                cond_id, scope = pet_met.pop(n["@id"])
+                fi = base + n["@id"] + "/feature/pet-accompany"
+                n["schema:amenityFeature"] = {"@id": fi}
+                extra[fi] = {"@id": fi, "@type": "schema:LocationFeatureSpecification",
+                             "schema:name": value(f"반려동물 동반 가능({scope})", lang="ko"),
+                             "schema:value": True,
+                             "prov:wasDerivedFrom": {"@id": base + cond_id}}
         elif "SourceRecord" in node_types(n):
             src, sid = n["@id"].split("/")[1:]
             row = clean[src][sid]
@@ -215,6 +268,8 @@ def prepare_nodes(d, cfg, classes):
             # Reviewer/time stay in the review history until a PROV activity is defined.
             n.pop("reviewer", None)
             n.pop("reviewedAt", None)
+    if pet_met:
+        raise ValueError(f"PET_ACCOMPANY MET judgement without a place node: {sorted(pet_met)}")
     for n in nodes:
         if "Concept" in node_types(n):
             name = n["@id"].rsplit("/", 1)[1]
@@ -232,6 +287,8 @@ def prepare_nodes(d, cfg, classes):
         parent = row.get("parent_concept", "")
         if parent:
             pi = vocab + parent.split(":", 1)[1]
+            if ni in extra and pi != ni:
+                extra[ni]["skos:broader"] = {"@id": pi}  # a concept without a place still keeps its parent
             if pi != ni:
                 extra.setdefault(pi, {"@id": pi, "@type": "skos:Concept", "skos:notation": parent})
     # All Gunsan legal areas and their real parents, not only areas referenced by a place.
@@ -266,8 +323,15 @@ def prepare_nodes(d, cfg, classes):
         if re.fullmatch(r"https?://[^\s]+", url):
             n["schema:url"] = value(url, "xsd:anyURI")
         # retrieved_at is date precision only. Do not invent midnight as a retrieval timestamp.
+        ref = dataset_ref_dates.pop(dsid, set())
+        if len(ref) == 1:
+            n["dcterms:modified"] = value(next(iter(ref)), "xsd:date")
+        elif ref:
+            raise ValueError(f"Dataset {dsid} rows disagree on the reference date: {sorted(ref)}")
         nodes.append(n)
         extra[provider] = {"@id": provider, "@type": "schema:Organization", "schema:name": value(row["provider"], lang="ko")}
+    if dataset_ref_dates:
+        raise ValueError(f"Reference date for a dataset missing from the catalog: {sorted(dataset_ref_dates)}")
     nodes.extend(extra.values())
     return nodes
 
@@ -280,7 +344,17 @@ def add_supplementary(g, cfg):
     from scripts.course import recommender as R
     dataset = URIRef(base + "dataset/BARRIERFREE-GUNSAN")
     g.add((dataset, RDF.type, SCHEMA.Dataset))
+    # Identifier = the dataset key already used in the IRI (same convention as catalog datasets). Found missing by SHACL 2026-12-04.
+    g.add((dataset, DC.identifier, Literal("BARRIERFREE-GUNSAN")))
     g.add((dataset, SCHEMA.name, Literal("원격 main 제공 무장애 음식점 자료", lang="ko")))
+    # Source facility-type codes. The source merges 휴게음식점 and 제과점 into one code, so it is kept as one
+    # concept under kogdt:food instead of guessing cafe vs bakery (remediation 2026-12-04, ISS-04).
+    vocab = cfg["vocabulary"]
+    rest_or_bakery = URIRef(vocab + "rest_or_bakery")
+    bf_category = {"일반음식점": URIRef(vocab + "food"), "휴게음식점·제과점": rest_or_bakery, "휴게음식점·제과점 등": rest_or_bakery}
+    crs_unverified = URIRef(base + "concept/crsStatus/assumed_wgs84_unverified")
+    if (crs_unverified, RDF.type, SKOS.Concept) not in g:
+        raise ValueError("crsStatus concept assumed_wgs84_unverified is not defined")
     n = 0
     for r in read_rows(ROOT / "data/disabled_restaurant_gunsan.csv"):
         status, name = r.get("salStaNm", ""), r.get("faclNm", "")
@@ -293,35 +367,74 @@ def add_supplementary(g, cfg):
         p, sr = URIRef(base + "place/barrierfree/" + sid), URIRef(base + "source/barrierfree/" + sid)
         g.add((p, RDF.type, kg.Place));g.add((p, RDF.type, SCHEMA.FoodEstablishment))
         g.add((p, DC.identifier, Literal("P-barrierfree-" + sid)))
-        g.add((p, kg.category, URIRef(cfg["vocabulary"] + "food")))
+        ftype = r.get("faclTyCd", "").strip()
+        if ftype not in bf_category:
+            raise ValueError("Unmapped supplementary facility type: " + ftype)
+        g.add((p, kg.category, bf_category[ftype]))
+        if bf_category[ftype] == rest_or_bakery:
+            g.add((rest_or_bakery, RDF.type, SKOS.Concept))
+            g.add((rest_or_bakery, SKOS.notation, Literal("휴게음식점·제과점")))
+            g.add((rest_or_bakery, SKOS.prefLabel, Literal("휴게음식점·제과점", lang="ko")))
+            g.add((rest_or_bakery, SKOS.broader, URIRef(vocab + "food")))
+            if ftype != "휴게음식점·제과점":
+                g.add((rest_or_bakery, SKOS.hiddenLabel, Literal(ftype, lang="ko")))
         g.add((p, SCHEMA.name, Literal(name, lang="ko")))
         if r.get("lcMnad"):
-            g.add((p, SCHEMA.address, Literal(r["lcMnad"], lang="ko")))
+            a = URIRef(str(p) + "/address")
+            g.add((p, SCHEMA.address, a));g.add((a, RDF.type, SCHEMA.PostalAddress))
+            g.add((a, SCHEMA.name, Literal(r["lcMnad"], lang="ko")))
         g.add((p, SCHEMA.latitude, Literal(str(lat), datatype=XSD.decimal)))
         g.add((p, SCHEMA.longitude, Literal(str(lng), datatype=XSD.decimal)))
+        # The source declares no coordinate reference system: same status as the other undeclared sources.
+        g.add((p, kg.crsStatus, crs_unverified))
         g.add((p, kg.anchorSourceRecord, sr));g.add((p, kg.hasSourceRecord, sr));g.add((p, PROV.wasDerivedFrom, sr))
         g.add((sr, RDF.type, kg.SourceRecord));g.add((sr, kg.sourceId, Literal(sid)))
+        g.add((sr, DC.identifier, Literal("barrierfree:" + sid)))  # "{source}:{source_id}", same form as contract source records
         g.add((sr, DC.isPartOf, dataset))
         n += 1
     count = 0
+    events = {}
     for r in read_rows(ROOT / "data/festivals/gunsan_festivals.csv"):
         s = URIRef(base + "event/" + quote(r["id"], safe=""))
-        p = URIRef(base + "place/tourapi/" + r["content_id"])
+        source_record = URIRef(base + "source/tourapi/" + r["content_id"])
+        if (source_record, RDF.type, kg.SourceRecord) not in g:
+            raise ValueError("Festival row points to a TourAPI record that is not in the graph: " + r["content_id"])
         g.add((s, RDF.type, SCHEMA.Event));g.add((s, DC.identifier, Literal(r["id"])))
         g.add((s, SCHEMA.name, Literal(r["name"], lang="ko")))
-        g.add((s, PROV.wasDerivedFrom, URIRef(base + "source/tourapi/" + r["content_id"])))
-        for key, pred in (("start", SCHEMA.startDate), ("end", SCHEMA.endDate)):
-            if r.get(key):
-                g.add((s, pred, Literal(r[key], datatype=XSD.date)))
-        if r.get("desc"):
-            g.add((s, SCHEMA.description, Literal(r["desc"], lang="ko")))
-        if r.get("venue"):
-            g.add((s, SCHEMA.location, Literal(r["venue"], lang="ko")))
-        # Emoji is display metadata from the remote fixture, not a facility fact.
-        if r.get("emoji"):
-            g.add((s, SCHEMA.disambiguatingDescription, Literal(r["emoji"])))
+        g.add((s, PROV.wasDerivedFrom, source_record))
+        # start/end/desc/venue/emoji in this CSV come from a UI mock-up (see its note column), and the TourAPI
+        # record has no such fields. They are NOT asserted until an official source is attached (ISS-01).
+        # The location below is not the CSV venue column: it is the place node built from the address and
+        # coordinates of the same TourAPI record (addr1, mapx, mapy).
+        place = URIRef(base + "place/tourapi/" + r["content_id"])
+        if (place, kg.anchorSourceRecord, source_record) not in g or (place, kg.category, kg.event) not in g:
+            raise ValueError("Festival row does not match a TourAPI event record: " + r["content_id"])
+        g.add((s, SCHEMA.location, place))
+        events[place] = s
         count += 1
-    return {"barrierfree_places": n, "festival_events": count}
+    trips = 0
+    for concept, cls in sorted(SEPARATED.items()):
+        for place in sorted(g.subjects(kg.category, kg[concept])):
+            if (place, RDF.type, SCHEMA.Place) not in g:
+                raise ValueError(f"Separated record without a schema:Place node: {place}")
+            if cls == "schema:Event":
+                if place not in events:
+                    raise ValueError(f"TourAPI event record without an event entity: {place}")
+                continue
+            # schema:TouristTrip. The record gives one address and one coordinate pair and no stop list, so the
+            # trip only refers to that place as its spatial reference (dcterms:spatial). No itinerary is asserted.
+            source_record = g.value(place, kg.anchorSourceRecord)
+            sid = str(g.value(source_record, kg.sourceId))
+            t = URIRef(base + "trip/tourapi/" + quote(sid, safe=""))
+            g.add((t, RDF.type, SCHEMA.TouristTrip));g.add((t, DC.identifier, Literal(sid)))
+            for name in g.objects(place, SCHEMA.name):
+                g.add((t, SCHEMA.name, name))
+            g.add((t, PROV.wasDerivedFrom, source_record))
+            g.add((t, DC.spatial, place))
+            trips += 1
+    if len(events) != count:
+        raise ValueError("Two festival rows point to the same TourAPI record")
+    return {"barrierfree_places": n, "festival_events": count, "tourist_trips": trips}
 
 
 def ontology(definitions, cfg):
@@ -342,6 +455,16 @@ def ontology(definitions, cfg):
     g.add((kg.sourceNaturalId, RDFS.subPropertyOf, DC.identifier))
     g.add((kg.category, RDFS.subPropertyOf, DC.type))
     g.add((kg.inAdminArea, RDFS.subPropertyOf, SCHEMA.containedInPlace))
+    # Every super-property the workbook declares (decision code SUBPROPERTY) is emitted, not a fixed subset.
+    for row in definitions:
+        # kogdt:Place ⊑ schema:Place was deferred while festival/course records were typed as places only.
+        # The workbook row carries the decision; it is emitted when the row says SUBCLASS.
+        if row[9] == "SUBCLASS" and row[12] == "rdfs:subClassOf" and row[0] == "kogdt:Place":
+            g.add((kg.Place, RDFS.subClassOf, URIRef(row[11])))
+        if row[9] == "SUBPROPERTY" and row[12] == "rdfs:subPropertyOf":
+            if not (isinstance(row[11], str) and row[11].startswith("http")):
+                raise ValueError("Workbook super-property without an IRI: " + row[0])
+            g.add((URIRef(cfg["vocabulary"] + row[0].split(":", 1)[1]), RDFS.subPropertyOf, URIRef(row[11])))
     return g
 
 
@@ -432,13 +555,22 @@ def build(out_root=ROOT):
          "outputs": [{"path": p, "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b),
                       **({"selection": [{"place_id": pid, "reason": why} for pid, why in selection]} if p.endswith("entities-draft.json") else {})}
                      for p, b in outputs.items()],
-         "triples": len(g), "classes": dict(Counter(str(o) for o in g.objects(None, RDF.type))),
+         "triples": len(g), "classes": dict(sorted(Counter(str(o) for o in g.objects(None, RDF.type)).items())),  # sorted: byte-identical manifest on every run
          "supplementary": supplementary, "validation": validation,
          "mapping_rows": mappings,
-         "held_rules": [r for r in mappings if r["review"] in ("값확인필요", "이슈사항", "제외")],
+         # Review status only. Whether a row is actually generated is measured by the independent
+         # verifier, not claimed here (the former name "held_rules" read as an implementation status).
+         "review_flagged_rows": [r for r in mappings if r["review"] in ("값확인필요", "이슈사항", "제외")],
+         "workbook_graph_reflection": [{"row": r["row"], "source": r["source"], "column": r["column"],
+                                        "graph_reflection": r["graph_reflection"]} for r in mappings if r["column"]],
          "precision_notes": ["retrieved_at는 날짜만 있어 prov:generatedAtTime 날짜시각을 추정하지 않음",
                              "Foodservice·Parking CRS는 원천 미선언 상태를 유지",
-                             "무장애·반려동물 미확인 값을 MET/true로 승격하지 않음"],
+                             "무장애·반려동물 미확인 값을 MET/true로 승격하지 않음",
+                             "보조 원천(무장애 음식점) 좌표도 원천 CRS 미선언 상태(assumed_wgs84_unverified)로 진술",
+                             "동일성 후보 distanceM은 원천 좌표(반올림 전) 하버사인을 0.1 m로 반올림한 값, "
+                             "공간 관계 distanceM은 정제 좌표(소수 6자리) 기준 — 두 값의 입력 좌표가 다름(최대 약 0.12 m)",
+                             "축제 기간·설명·행사장·이모지는 공식 원천이 없어 진술하지 않음",
+                             "반려동물 동반 특징(amenityFeature)은 PET_ACCOMPANY 판정이 MET인 장소에만 파생하고 원천의 전구역·일부구역 범위를 이름에 유지"],
          "supplementary_mapping_policy": cfg["supplementary_sources"]}
     for path, b in outputs.items():
         atomic(out_root / path, b)

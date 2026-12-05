@@ -1,0 +1,3 @@
+﻿sheet,cell,no,current,proposed,note_to_add_in_R,basis
+매핑어휘표,R35,31,반영됨,"(팀 결정 필요) MET → schema:amenityFeature 파생을 구현하거나, 비고의 파생 문장을 ‘미구현’으로 고친다",kogdt:conditionStatus@C.pet.type 경로 4/4 | kogdt:qualifier@C.pet.type 경로 4/4 | schema:amenityFeature@PT.p.met 경로 0/4,D2 반영 기재 → 설계 어휘 일부만 생성
+매핑어휘표,R88,79,그래프 범위 밖,장소·레코드는 그래프 범위 밖. 카탈로그 노드 dataset/TOURAPI-ALL-SAMPLE-20261012만 있음,,ISS-20

@@ -12,7 +12,7 @@
     "SpatialRelation": "kogdt:SpatialRelation",
     "address": {
       "@id": "schema:address",
-      "@language": "ko"
+      "@type": "@id"
     },
     "addressSimilarity": {
       "@id": "kogdt:addressSimilarity",
@@ -828,6 +828,10 @@
     {
       "@id": "/kogdt/dataset/PARKING-GUNSAN-20260417",
       "@type": "schema:Dataset",
+      "dcterms:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-04-17"
+      },
       "identifier": "PARKING-GUNSAN-20260417",
       "name": "군산시 공영주차장 정보 (제공된 정규화 파일)",
       "schema:publisher": {
@@ -881,7 +885,7 @@
         "Place",
         "schema:FoodEstablishment"
       ],
-      "address": "전북특별자치도 군산시",
+      "address": "/kogdt/place/foodservice/1973001002173391/address",
       "anchorSourceRecord": "/kogdt/source/foodservice/1973001002173391",
       "category": "kogdt:food",
       "hasCondition": [
@@ -897,6 +901,11 @@
       "wasDerivedFrom": [
         "/kogdt/source/foodservice/1973001002173391"
       ]
+    },
+    {
+      "@id": "/kogdt/place/foodservice/1973001002173391/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시"
     },
     {
       "@id": "/kogdt/place/foodservice/1973001002173391/condition/PET_ACCOMPANY",
@@ -920,7 +929,7 @@
         "Place",
         "schema:FoodEstablishment"
       ],
-      "address": "전북특별자치도 군산시",
+      "address": "/kogdt/place/foodservice/1989001002173857/address",
       "anchorSourceRecord": "/kogdt/source/foodservice/1989001002173857",
       "category": "kogdt:food",
       "crsStatus": "/kogdt/concept/crsStatus/assumed_wgs84_unverified",
@@ -940,6 +949,11 @@
       "wasDerivedFrom": [
         "/kogdt/source/foodservice/1989001002173857"
       ]
+    },
+    {
+      "@id": "/kogdt/place/foodservice/1989001002173857/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시"
     },
     {
       "@id": "/kogdt/place/foodservice/1989001002173857/condition/PET_ACCOMPANY",
@@ -979,7 +993,7 @@
         "Place",
         "schema:FoodEstablishment"
       ],
-      "address": "전북특별자치도 군산시",
+      "address": "/kogdt/place/foodservice/1999001002176924/address",
       "anchorSourceRecord": "/kogdt/source/foodservice/1999001002176924",
       "category": "kogdt:food",
       "crsStatus": "/kogdt/concept/crsStatus/assumed_wgs84_unverified",
@@ -999,6 +1013,11 @@
       "wasDerivedFrom": [
         "/kogdt/source/foodservice/1999001002176924"
       ]
+    },
+    {
+      "@id": "/kogdt/place/foodservice/1999001002176924/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시"
     },
     {
       "@id": "/kogdt/place/foodservice/1999001002176924/condition/PET_ACCOMPANY",
@@ -1038,7 +1057,7 @@
         "Place",
         "schema:FoodEstablishment"
       ],
-      "address": "전북특별자치도 군산시",
+      "address": "/kogdt/place/foodservice/2008001002180648/address",
       "anchorSourceRecord": "/kogdt/source/foodservice/2008001002180648",
       "category": "kogdt:food",
       "crsStatus": "/kogdt/concept/crsStatus/assumed_wgs84_unverified",
@@ -1058,6 +1077,11 @@
       "wasDerivedFrom": [
         "/kogdt/source/foodservice/2008001002180648"
       ]
+    },
+    {
+      "@id": "/kogdt/place/foodservice/2008001002180648/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시"
     },
     {
       "@id": "/kogdt/place/foodservice/2008001002180648/condition/PET_ACCOMPANY",
@@ -1097,7 +1121,7 @@
         "Place",
         "schema:FoodEstablishment"
       ],
-      "address": "전북특별자치도 군산시",
+      "address": "/kogdt/place/foodservice/2008001002180707/address",
       "anchorSourceRecord": "/kogdt/source/foodservice/2008001002180707",
       "category": "kogdt:food",
       "crsStatus": "/kogdt/concept/crsStatus/assumed_wgs84_unverified",
@@ -1117,6 +1141,11 @@
       "wasDerivedFrom": [
         "/kogdt/source/foodservice/2008001002180707"
       ]
+    },
+    {
+      "@id": "/kogdt/place/foodservice/2008001002180707/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시"
     },
     {
       "@id": "/kogdt/place/foodservice/2008001002180707/condition/PET_ACCOMPANY",
@@ -1156,7 +1185,7 @@
         "Place",
         "schema:ParkingFacility"
       ],
-      "address": "전북특별자치도 군산시 동 국사길19, (금광동 , 베르하임)",
+      "address": "/kogdt/place/parking/PARK-0040/address",
       "anchorSourceRecord": "/kogdt/source/parking/PARK-0040",
       "category": "kogdt:parking_off_street",
       "crsStatus": "/kogdt/concept/crsStatus/assumed_wgs84_unverified",
@@ -1178,14 +1207,15 @@
       "schema:amenityFeature": {
         "@id": "/kogdt/place/parking/PARK-0040/feature/disabled-parking"
       },
-      "schema:dateModified": {
-        "@type": "xsd:date",
-        "@value": "2026-04-17"
-      },
       "schema:isAccessibleForFree": true,
       "wasDerivedFrom": [
         "/kogdt/source/parking/PARK-0040"
       ]
+    },
+    {
+      "@id": "/kogdt/place/parking/PARK-0040/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 동 국사길19, (금광동 , 베르하임)"
     },
     {
       "@id": "/kogdt/place/parking/PARK-0040/condition/OPERATING_HOURS",
@@ -1224,7 +1254,7 @@
         "Place",
         "schema:ParkingFacility"
       ],
-      "address": "전북특별자치도 군산시 월명1길3, (월명동 , 클래시움)",
+      "address": "/kogdt/place/parking/PARK-0090/address",
       "anchorSourceRecord": "/kogdt/source/parking/PARK-0090",
       "category": "kogdt:parking_off_street",
       "crsStatus": "/kogdt/concept/crsStatus/assumed_wgs84_unverified",
@@ -1246,14 +1276,15 @@
       "schema:amenityFeature": {
         "@id": "/kogdt/place/parking/PARK-0090/feature/disabled-parking"
       },
-      "schema:dateModified": {
-        "@type": "xsd:date",
-        "@value": "2026-04-17"
-      },
       "schema:isAccessibleForFree": true,
       "wasDerivedFrom": [
         "/kogdt/source/parking/PARK-0090"
       ]
+    },
+    {
+      "@id": "/kogdt/place/parking/PARK-0090/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 월명1길3, (월명동 , 클래시움)"
     },
     {
       "@id": "/kogdt/place/parking/PARK-0090/condition/OPERATING_HOURS",
@@ -1292,7 +1323,7 @@
         "Place",
         "schema:ParkingFacility"
       ],
-      "address": "전북특별자치도 군산시 오룡로 55-1 (명산동 )",
+      "address": "/kogdt/place/parking/PARK-0162/address",
       "anchorSourceRecord": "/kogdt/source/parking/PARK-0162",
       "category": "kogdt:parking_on_street",
       "crsStatus": "/kogdt/concept/crsStatus/assumed_wgs84_unverified",
@@ -1314,14 +1345,15 @@
       "schema:amenityFeature": {
         "@id": "/kogdt/place/parking/PARK-0162/feature/disabled-parking"
       },
-      "schema:dateModified": {
-        "@type": "xsd:date",
-        "@value": "2026-04-17"
-      },
       "schema:isAccessibleForFree": true,
       "wasDerivedFrom": [
         "/kogdt/source/parking/PARK-0162"
       ]
+    },
+    {
+      "@id": "/kogdt/place/parking/PARK-0162/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 오룡로 55-1 (명산동 )"
     },
     {
       "@id": "/kogdt/place/parking/PARK-0162/condition/OPERATING_HOURS",
@@ -1360,7 +1392,7 @@
         "Place",
         "schema:TouristAttraction"
       ],
-      "address": "전북특별자치도 군산시 내흥2길 197 (내흥동)",
+      "address": "/kogdt/place/tourapi/1034132/address",
       "anchorSourceRecord": "/kogdt/source/tourapi/1034132",
       "category": "kogdt:leisure_sports",
       "crsStatus": "/kogdt/concept/crsStatus/declared_wgs84",
@@ -1378,10 +1410,15 @@
       "longitude": "126.759228",
       "name": "[군산 구불길] 구불1길 비단강길",
       "placeStatus": "/kogdt/concept/placeStatus/ACTIVE",
-      "schema:postalCode": "54042",
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/1034132"
       ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/1034132/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 내흥2길 197 (내흥동)",
+      "schema:postalCode": "54042"
     },
     {
       "@id": "/kogdt/place/tourapi/1034132/condition/PET_ACCOMPANY",
@@ -1421,7 +1458,7 @@
         "Place",
         "schema:TouristAttraction"
       ],
-      "address": "전북특별자치도 군산시 동국사길 16 (금광동)",
+      "address": "/kogdt/place/tourapi/129509/address",
       "anchorSourceRecord": "/kogdt/source/tourapi/129509",
       "category": "kogdt:tourist_attraction",
       "crsStatus": "/kogdt/concept/crsStatus/declared_wgs84",
@@ -1437,10 +1474,15 @@
       "longitude": "126.707571",
       "name": "동국사(군산)",
       "placeStatus": "/kogdt/concept/placeStatus/ACTIVE",
-      "schema:postalCode": "54114",
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/129509"
       ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/129509/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 동국사길 16 (금광동)",
+      "schema:postalCode": "54114"
     },
     {
       "@id": "/kogdt/place/tourapi/129509/condition/PUBLIC_PARKING_WITHIN_300M",
@@ -1464,7 +1506,7 @@
         "Place",
         "schema:FoodEstablishment"
       ],
-      "address": "전북특별자치도 군산시 비응로 71 (비응도동)",
+      "address": "/kogdt/place/tourapi/1305903/address",
       "anchorSourceRecord": "/kogdt/source/tourapi/1305903",
       "category": "kogdt:food",
       "crsStatus": "/kogdt/concept/crsStatus/declared_wgs84",
@@ -1509,10 +1551,15 @@
       "longitude": "126.529287",
       "name": "등대로",
       "placeStatus": "/kogdt/concept/placeStatus/ACTIVE",
-      "schema:postalCode": "54003",
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/1305903"
       ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/1305903/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 비응로 71 (비응도동)",
+      "schema:postalCode": "54003"
     },
     {
       "@id": "/kogdt/place/tourapi/1305903/condition/ACCESSIBILITY.audioguide",
@@ -1984,7 +2031,7 @@
         "Place",
         "schema:TouristAttraction"
       ],
-      "address": "전북특별자치도 군산시 성산면 성덕리",
+      "address": "/kogdt/place/tourapi/1624685/address",
       "anchorSourceRecord": "/kogdt/source/tourapi/1624685",
       "category": "kogdt:tourist_attraction",
       "crsStatus": "/kogdt/concept/crsStatus/declared_wgs84",
@@ -2031,10 +2078,15 @@
       "longitude": "126.761108",
       "name": "금강호 관광지",
       "placeStatus": "/kogdt/concept/placeStatus/ACTIVE",
-      "schema:postalCode": "573-843,11",
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/1624685"
       ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/1624685/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 성산면 성덕리",
+      "schema:postalCode": "573-843,11"
     },
     {
       "@id": "/kogdt/place/tourapi/1624685/condition/ACCESSIBILITY.audioguide",
@@ -2522,7 +2574,7 @@
         "Place",
         "schema:FoodEstablishment"
       ],
-      "address": "전북특별자치도 군산시 비응안7길 13",
+      "address": "/kogdt/place/tourapi/2568786/address",
       "anchorSourceRecord": "/kogdt/source/tourapi/2568786",
       "category": "kogdt:food",
       "crsStatus": "/kogdt/concept/crsStatus/declared_wgs84",
@@ -2569,10 +2621,15 @@
       "longitude": "126.532511",
       "name": "새만금횟집",
       "placeStatus": "/kogdt/concept/placeStatus/ACTIVE",
-      "schema:postalCode": "54003",
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/2568786"
       ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/2568786/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 비응안7길 13",
+      "schema:postalCode": "54003"
     },
     {
       "@id": "/kogdt/place/tourapi/2568786/condition/ACCESSIBILITY.audioguide",
@@ -3060,7 +3117,7 @@
         "Place",
         "schema:FoodEstablishment"
       ],
-      "address": "전북특별자치도 군산시 서수송1길 12-5",
+      "address": "/kogdt/place/tourapi/2569129/address",
       "anchorSourceRecord": "/kogdt/source/tourapi/2569129",
       "category": "kogdt:food",
       "crsStatus": "/kogdt/concept/crsStatus/declared_wgs84",
@@ -3078,10 +3135,15 @@
       "longitude": "126.709328",
       "name": "해송",
       "placeStatus": "/kogdt/concept/placeStatus/ACTIVE",
-      "schema:postalCode": "54137",
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/2569129"
       ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/2569129/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 서수송1길 12-5",
+      "schema:postalCode": "54137"
     },
     {
       "@id": "/kogdt/place/tourapi/2569129/condition/PET_ACCOMPANY",
@@ -3121,7 +3183,7 @@
         "Place",
         "schema:TouristAttraction"
       ],
-      "address": "전북특별자치도 군산시 경촌4길 14 (경암동)",
+      "address": "/kogdt/place/tourapi/2605528/address",
       "anchorSourceRecord": "/kogdt/source/tourapi/2605528",
       "category": "kogdt:tourist_attraction",
       "crsStatus": "/kogdt/concept/crsStatus/declared_wgs84",
@@ -3168,10 +3230,18 @@
       "longitude": "126.736233",
       "name": "경암동 철길마을",
       "placeStatus": "/kogdt/concept/placeStatus/ACTIVE",
-      "schema:postalCode": "54033",
+      "schema:amenityFeature": {
+        "@id": "/kogdt/place/tourapi/2605528/feature/pet-accompany"
+      },
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/2605528"
       ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/2605528/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 경촌4길 14 (경암동)",
+      "schema:postalCode": "54033"
     },
     {
       "@id": "/kogdt/place/tourapi/2605528/condition/ACCESSIBILITY.audioguide",
@@ -3655,12 +3725,21 @@
       ]
     },
     {
+      "@id": "/kogdt/place/tourapi/2605528/feature/pet-accompany",
+      "@type": "schema:LocationFeatureSpecification",
+      "name": "반려동물 동반 가능(전구역)",
+      "schema:value": true,
+      "wasDerivedFrom": [
+        "/kogdt/place/tourapi/2605528/condition/PET_ACCOMPANY"
+      ]
+    },
+    {
       "@id": "/kogdt/place/tourapi/2606117",
       "@type": [
         "Place",
         "schema:TouristAttraction"
       ],
-      "address": "전북특별자치도 군산시 성산면 성덕리 181-1",
+      "address": "/kogdt/place/tourapi/2606117/address",
       "anchorSourceRecord": "/kogdt/source/tourapi/2606117",
       "category": "kogdt:tourist_attraction",
       "crsStatus": "/kogdt/concept/crsStatus/declared_wgs84",
@@ -3707,10 +3786,18 @@
       "longitude": "126.767049",
       "name": "금강습지생태공원",
       "placeStatus": "/kogdt/concept/placeStatus/ACTIVE",
-      "schema:postalCode": "54042",
+      "schema:amenityFeature": {
+        "@id": "/kogdt/place/tourapi/2606117/feature/pet-accompany"
+      },
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/2606117"
       ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/2606117/address",
+      "@type": "schema:PostalAddress",
+      "name": "전북특별자치도 군산시 성산면 성덕리 181-1",
+      "schema:postalCode": "54042"
     },
     {
       "@id": "/kogdt/place/tourapi/2606117/condition/ACCESSIBILITY.audioguide",
@@ -4191,6 +4278,15 @@
       "resolutionRule": "/kogdt/concept/resolutionRule/SINGLE_OBSERVATION",
       "wasDerivedFrom": [
         "/kogdt/source/tourapi/2606117"
+      ]
+    },
+    {
+      "@id": "/kogdt/place/tourapi/2606117/feature/pet-accompany",
+      "@type": "schema:LocationFeatureSpecification",
+      "name": "반려동물 동반 가능(일부구역)",
+      "schema:value": true,
+      "wasDerivedFrom": [
+        "/kogdt/place/tourapi/2606117/condition/PET_ACCOMPANY"
       ]
     },
     {
@@ -4904,7 +5000,10 @@
     },
     {
       "@id": "kogdt:Place",
-      "@type": "rdfs:Class"
+      "@type": "rdfs:Class",
+      "rdfs:subClassOf": {
+        "@id": "schema:Place"
+      }
     },
     {
       "@id": "kogdt:SourceRecord",
@@ -4942,7 +5041,10 @@
       "@id": "kogdt:parking",
       "@type": "Concept",
       "notation": "JDT:parking",
-      "prefLabel": "주차장"
+      "prefLabel": "주차장",
+      "skos:broader": {
+        "@id": "kogdt:place"
+      }
     },
     {
       "@id": "kogdt:parking_off_street",

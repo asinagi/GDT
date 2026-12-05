@@ -1,0 +1,52 @@
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms true ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://knowledgemap.kr/kogdt/place/tourapi/2945270/address> ;
+            sh:resultMessage "우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)" ;
+            sh:resultPath schema:postalCode ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+            sh:sourceShape _:nf8a9d677a5ab48cc94213d4ae61d8854b17 ;
+            sh:value "573450" ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://knowledgemap.kr/kogdt/place/tourapi/2784660/address> ;
+            sh:resultMessage "우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)" ;
+            sh:resultPath schema:postalCode ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+            sh:sourceShape _:nf8a9d677a5ab48cc94213d4ae61d8854b17 ;
+            sh:value "573951" ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://knowledgemap.kr/kogdt/place/tourapi/913309/address> ;
+            sh:resultMessage "우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)" ;
+            sh:resultPath schema:postalCode ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+            sh:sourceShape _:nf8a9d677a5ab48cc94213d4ae61d8854b17 ;
+            sh:value "573901" ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://knowledgemap.kr/kogdt/place/tourapi/1624685/address> ;
+            sh:resultMessage "우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)" ;
+            sh:resultPath schema:postalCode ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+            sh:sourceShape _:nf8a9d677a5ab48cc94213d4ae61d8854b17 ;
+            sh:value "573-843,11" ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://knowledgemap.kr/kogdt/place/tourapi/3364857/address> ;
+            sh:resultMessage "우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)" ;
+            sh:resultPath schema:postalCode ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+            sh:sourceShape _:nf8a9d677a5ab48cc94213d4ae61d8854b17 ;
+            sh:value "573030" ] .
+
+_:nf8a9d677a5ab48cc94213d4ae61d8854b17 sh:message "우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)" ;
+    sh:path schema:postalCode ;
+    sh:pattern "^[0-9]{5}$" ;
+    sh:severity sh:Warning .
+

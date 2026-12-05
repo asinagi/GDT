@@ -342,9 +342,9 @@ for src, rawk, ncol, acol, latc, lngc, catv, catc, wbds in (
          clean="name", contract=("places", "name"), f1=cmp_text, f3=j_text, wb=wb_name,
          rules=["N1·N2: 앞뒤 공백 제거·연속 공백 1칸·NFC(원문 유지). 괄호·지점명 분리는 파생 컬럼(name_norm 등)에만", "계약 places.name = 정제 name 그대로", "schema:name, 언어 태그 @ko (context의 name 정의)"],
          code=CODE_PLACE)
-    spec(id=f"{src}.address", src=src, label="주소", node="place", term="address", raw=(rawk, acol), raw_note=rnote,
+    spec(id=f"{src}.address", src=src, label="주소", node="place:/address", term="name", raw=(rawk, acol), raw_note=rnote,
          clean="addr", contract=("places", "addr"), f1=cmp_text, f3=j_text, wb=wb_addr,
-         rules=["원문 주소" + (" addr1 + ' ' + addr2 결합" if src == "tourapi" else "") + " · 공백 정리(NFC)", "계약 places.addr = 정제 addr", "schema:address @ko 문자열(PostalAddress 구조화는 미구현)"],
+         rules=["원문 주소" + (" addr1 + ' ' + addr2 결합" if src == "tourapi" else "") + " · 공백 정리(NFC)", "계약 places.addr = 정제 addr", "schema:address → {장소}/address(schema:PostalAddress) 노드의 schema:name @ko (2026-12-04 수정: 주소 노드로 옮김, 도로명·지번 분해는 하지 않음)"],
          code=CODE_PLACE)
     spec(id=f"{src}.latitude", src=src, label="위도", node="place", term="latitude", raw=(rawk, latc), raw_note=rnote,
          clean="lat", contract=("places", "lat"), f1=cmp_round6, f3=j_decimal, wb=wb_xy,
@@ -389,10 +389,10 @@ spec(id="tourapi.modified", src="tourapi", label="원천 수정일시", node="re
      clean="k4_modified_iso", f1=cmp_dt14, f3=j_text, wb=("TourAPI", "modifiedtime"),
      rules=["YYYYMMDDhhmmss → ISO-8601", "계약 표 없음: 정제 CSV 직접", "dcterms:modified xsd:dateTime (SourceRecord)"],
      code="scripts/jsonld/mapping_graph.py prepare_nodes(): k4_modified_iso → dcterms:modified")
-spec(id="tourapi.postalCode", src="tourapi", label="우편번호", node="place", term="schema:postalCode", raw=("raw_tourapi", "zipcode"),
+spec(id="tourapi.postalCode", src="tourapi", label="우편번호", node="place:/address", term="schema:postalCode", raw=("raw_tourapi", "zipcode"),
      clean="@filtered:zipcode", f1=cmp_text, f3=j_text, wb=("TourAPI", "zipcode"),
-     rules=["원문 그대로(군산 추출본 data/filtered/gunsan/tourapi_gunsan.csv)", "정제·계약 표를 거치지 않음: mapping_graph.py가 추출본을 직접 읽음", "schema:postalCode 문자열"],
-     code="scripts/jsonld/mapping_graph.py prepare_nodes(): tour[sid]['zipcode'] → schema:postalCode")
+     rules=["원문 그대로(군산 추출본 data/filtered/gunsan/tourapi_gunsan.csv)", "정제·계약 표를 거치지 않음: mapping_graph.py가 추출본을 직접 읽음", "schema:postalCode 문자열 — 장소가 아니라 schema:PostalAddress 노드에 진술(2026-12-04 수정)"],
+     code="scripts/jsonld/mapping_graph.py prepare_nodes(): tour[sid]['zipcode'] → {장소}/address schema:postalCode")
 spec(id="tourapi.telephone", src="tourapi", label="전화", node="place", term="schema:telephone", raw=("raw_tourapi", "tel"),
      clean="tel", f1=cmp_text, f3=j_text, wb=("TourAPI", "tel"),
      rules=["공백 정리", "계약 표 없음: 정제 CSV 직접", "schema:telephone 문자열(값 있는 곳만)"],
@@ -423,16 +423,17 @@ spec(id="parking.disabledParking", src="parking", label="장애인전용주차�
      clean="disabled_parking", f1=cmp_text, f3=j_yn_bool, wb=("Parking", "장애인전용주차구역보유여부"),
      rules=["원문 Y/N", "계약 표 없음. Y→true, N→false, 그 밖은 진술하지 않음", "schema:amenityFeature → LocationFeatureSpecification schema:value xsd:boolean"],
      code="scripts/jsonld/mapping_graph.py prepare_nodes(): disabled_parking")
-spec(id="parking.dateModified", src="parking", label="데이터기준일자", node="place", term="schema:dateModified", raw=("raw_parking", "데이터기준일자"),
+spec(id="parking.dateModified", src="parking", label="데이터기준일자", node="dataset", term="dcterms:modified", raw=("raw_parking", "데이터기준일자"),
      clean="k4_data_ref_date_iso", f1=cmp_date8, f3=j_text, wb=("Parking", "데이터기준일자"),
-     rules=["YYYY-MM-DD 형식 정규화(K4)", "계약 표 없음", "schema:dateModified xsd:date (장소 노드)"],
-     code="scripts/jsonld/mapping_graph.py prepare_nodes(): k4_data_ref_date_iso")
+     rules=["YYYY-MM-DD 형식 정규화(K4)", "계약 표 없음", "dcterms:modified xsd:date — 장소가 아니라 데이터셋 노드(dataset/PARKING-GUNSAN-20260417)에 한 번만 진술(2026-12-04 수정)"],
+     code="scripts/jsonld/mapping_graph.py prepare_nodes(): k4_data_ref_date_iso → dataset dcterms:modified")
 spec(id="parking.sourceNaturalId", src="parking", label="주차장관리번호", node="record", term="sourceNaturalId", raw=("raw_parking", "source_id"),
      raw_note="정규화 파일이 최초 보관본", clean="source_id", contract=("source_records", "source_natural_id"), f1=cmp_text, f3=j_text,
      wb=("Parking", "주차장관리번호 (source_id)"),
      rules=["원문 그대로", "계약 source_records.source_natural_id", "kogdt:sourceNaturalId ⊑ dcterms:identifier"], code=CODE_RECORD)
 for term, label, col in (("name", "장소명", "faclNm"), ("address", "주소", "lcMnad"), ("latitude", "위도", "faclLat"), ("longitude", "경도", "faclLng")):
-    spec(id=f"barrierfree.{term}", src="barrierfree", label=label, node="place", term=term, raw=("raw_barrierfree", col),
+    spec(id=f"barrierfree.{term}", src="barrierfree", label=label, node="place:/address" if term == "address" else "place",
+         term="name" if term == "address" else term, raw=("raw_barrierfree", col),
          raw_note="원격 main 제공 무장애 음식점 CSV(보조 자료). 정제·계약 단계 없음", clean=None,
          f1=None, f3=j_decimal if term in ("latitude", "longitude") else j_text, wb=None,
          rules=["(정제 단계 없음)", "(계약 단계 없음)", "mapping_graph.add_supplementary(): 원천 CSV → RDF 직접. 좌표는 str(float())"],
@@ -486,12 +487,50 @@ def main():
             cat_of_pred[nme] = c_
     rel_by_cat, rel_by_pred = Counter(), Counter()
     src_re = re.compile(r"/kogdt/(?:place|source)/([a-z]+)/")
+    # 2026-12-04 수정: 트리플을 데이터셋에 귀속하는 규칙을 12-04 화면·정합성 감사와 맞춘다(12-03 규칙은 주어 경로만 봐서
+    # 무장애·반려 조건 판정, 행정구역·데이터셋 노드를 놓쳤다 — 감사 MAP-07).
+    #   주어 경로 place|source/{ds}/ · 행정구역 노드 → beopjeongdong · 데이터셋 노드 → catalog ·
+    #   조건 판정 노드 → wasDerivedFrom 원천 레코드의 데이터셋 · 목적어가 source/{ds}/인 관계는 그 데이터셋에도 ·
+    #   주소 노드의 schema:name은 이름으로 세지 않음 · 데이터셋 노드의 dcterms:modified는 소속 레코드의 데이터셋에도.
+    osrc_re = re.compile(r"/kogdt/source/([a-z]+)/")
+    addr_re = re.compile(r"/kogdt/place/[a-z]+/[^/]+/address$")
+    P_WDF = URIRef("http://www.w3.org/ns/prov#wasDerivedFrom")
+    P_PART = URIRef("http://purl.org/dc/terms/isPartOf")
+    P_MOD = "http://purl.org/dc/terms/modified"
+    P_NAME = "https://schema.org/name"
+    cond_ds = defaultdict(set)
+    for c_node in g.subjects(RDF.type, URIRef(vocab + "ConditionAssertion")):
+        for w in g.objects(c_node, P_WDF):
+            mm = osrc_re.search(str(w))
+            if mm:
+                cond_ds[c_node].add(mm.group(1))
+    ds_members = defaultdict(set)
+    for rec_, dsn_ in g.subject_objects(P_PART):
+        mm = osrc_re.search(str(rec_))
+        if mm:
+            ds_members[dsn_].add(mm.group(1))
     for s, p, o in g:
         ps = str(p)
         pred_count[ps] += 1
-        m = src_re.search(str(s))
-        if m:
-            pred_src[ps][m.group(1)] += 1
+        ss = str(s)
+        m = src_re.search(ss)
+        dss = {m.group(1)} if m else set()
+        if "/kogdt/admin/" in ss:
+            dss.add("beopjeongdong")
+        if "/kogdt/dataset/" in ss:
+            dss.add("catalog")
+            if ps == P_MOD:
+                dss |= ds_members.get(s, set())
+        dss |= cond_ds.get(s, set())
+        if isinstance(o, URIRef):
+            mo = osrc_re.search(str(o))
+            if mo:
+                dss.add(mo.group(1))
+            if "/kogdt/dataset/" in str(o):   # 데이터셋 노드를 가리키는 관계(dcterms:isPartOf 등)는 카탈로그 행에도 귀속
+                dss.add("catalog")
+        if not (ps == P_NAME and addr_re.search(ss)):
+            for d_ in dss:
+                pred_src[ps][d_] += 1
         if p == RDF.type:
             type_count[str(o)] += 1
             continue
@@ -620,6 +659,10 @@ def main():
             node = pn
         elif s["node"].startswith("place:"):
             node = G.get(pid + s["node"].split(":", 1)[1])
+        elif s["node"] == "dataset":  # 이 장소의 원천 레코드가 속한 데이터셋 노드(데이터셋 수준 값)
+            rid = next((ref(r) for r in as_list(pn.get("hasSourceRecord")) if f"/source/{src}/" in ref(r)), None)
+            rec = G.get(rid) if rid else None
+            node = G.get(ref(rec["dcterms:isPartOf"])) if rec is not None and rec.get("dcterms:isPartOf") else None
         else:
             rid = next((ref(r) for r in as_list(pn.get("hasSourceRecord")) if f"/source/{src}/" in ref(r)), None)
             if rid:
@@ -907,7 +950,8 @@ def main():
     clean_headers = {"TourAPI": set(header(path("clean_tourapi"))), "Accessibility": set(header(path("clean_accessibility"))),
                      "Foodservice": set(header(path("clean_foodservice"))), "Parking": set(header(path("clean_parking"))),
                      "PetTour": set(header(path("clean_pettour")))}
-    ds_src = {"TourAPI": "tourapi", "Accessibility": "accessibility", "PetTour": "pettour", "Foodservice": "foodservice", "Parking": "parking"}
+    ds_src = {"TourAPI": "tourapi", "Accessibility": "accessibility", "PetTour": "pettour", "Foodservice": "foodservice", "Parking": "parking",
+              "Beopjeongdong": "beopjeongdong", "Catalog": "catalog"}
 
     def split_cols(t):
         parts = [x.strip() for x in re.split(r"[+·,]| 등| 외", t) if x.strip()]
@@ -1133,7 +1177,7 @@ def main():
         "schema": SCHEMA_VERSION, "generatedAt": datetime.now(KST).isoformat(timespec="seconds"),
         "builder": Path(__file__).resolve().relative_to(ROOT).as_posix(),
         "scopes": {
-            "full": {"label": "전체 그래프", "file": P["jsonld"], "ttl": P["ttl"], "asOf": "2026-12-01(생성) · 커밋 11d81ff(2026-12-03)",
+            "full": {"label": "전체 그래프", "file": P["jsonld"], "ttl": P["ttl"], "asOf": "2026-12-04 재생성(P0~P2 수정 반영) · 미커밋 작업본, 기준 커밋 4290341",
                      "triples": n_triples, "triplesLogged": validation.get("triples"),
                      "nodes": len(doc["@graph"]), "nodesByType": dict(nodes_by_type.most_common()),
                      "placesBySrc": dict(graph_place_src), "placesTotal": len(places), "corePlaces": validation.get("core_places"),

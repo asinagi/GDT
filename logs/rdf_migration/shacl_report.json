@@ -1,0 +1,34 @@
+{
+ "conforms": true,
+ "data": "data/rdf/gdt.ttl",
+ "shapes": "data/rdf/shapes/gdt_shapes.ttl",
+ "triples": 480810,
+ "node_shapes": 13,
+ "focus_nodes_by_shape": {
+  "PlaceShape": 6610,
+  "PostalAddressShape": 6610,
+  "SourceRecordShape": 6796,
+  "DatasetShape": 8,
+  "MatchCandidateShape": 47,
+  "SpatialRelationShape": 8499,
+  "ConditionAssertionShape": 14578,
+  "FestivalEventShape": 4,
+  "TouristTripShape": 1,
+  "PlaceIsNotEventShape": 6610,
+  "LocationFeatureShape": 178,
+  "PetMetHasFeatureShape": 14578
+ },
+ "violations": 0,
+ "violations_by_constraint": [],
+ "warnings": 5,
+ "warnings_by_constraint": [
+  {
+   "constraint": "https://schema.org/postalCode — 우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)",
+   "count": 5,
+   "example_focus_node": "https://knowledgemap.kr/kogdt/place/tourapi/2945270/address"
+  }
+ ],
+ "engine": "pyshacl 0.40.2 · rdflib 7.6.0",
+ "inference": "none",
+ "seconds": 197.3
+}

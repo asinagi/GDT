@@ -15,6 +15,12 @@ export default defineConfig({
     locale: 'ko-KR',
     timezoneId: 'Asia/Seoul',
     trace: 'off',
+    // 장소 찾기 화면은 들어갈 때 축제 팝업을 띄운다(코스 기능과 함께 추가됨). 팝업이 화면을 덮어 다른 조작을 가로채므로,
+    // 팝업과 무관한 이 시험들은 사용자가 '오늘 하루 보지 않기'를 고른 상태에서 시작한다(src/course/popupPref.ts와 같은 키).
+    storageState: {
+      cookies: [],
+      origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'hideGunsanMultiPopup', value: new Date().toDateString() }] }],
+    },
   },
   webServer: {
     command: 'npx vite preview --port 4173 --strictPort',

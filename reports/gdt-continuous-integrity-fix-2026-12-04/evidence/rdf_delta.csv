@@ -1,0 +1,29 @@
+﻿change,subject,predicate,object,object_form,issue_id,category,intended
+삭제,concept/adminLevel/dong,rdf:type,skos:Concept,IRI,CI-04,아무 노드도 가리키지 않던 행정구역 수준 개념(입력 어댑터의 잔재) 제거,Y
+삭제,concept/adminLevel/dong,skos:notation,dong,문자열,CI-04,아무 노드도 가리키지 않던 행정구역 수준 개념(입력 어댑터의 잔재) 제거,Y
+삭제,concept/adminLevel/eupmyeon,rdf:type,skos:Concept,IRI,CI-04,아무 노드도 가리키지 않던 행정구역 수준 개념(입력 어댑터의 잔재) 제거,Y
+삭제,concept/adminLevel/eupmyeon,skos:notation,eupmyeon,문자열,CI-04,아무 노드도 가리키지 않던 행정구역 수준 개념(입력 어댑터의 잔재) 제거,Y
+추가,kogdt:anchorSourceRecord,rdfs:subPropertyOf,prov:hadPrimarySource,IRI,CI-03,어휘표 ‘신규정의’ 시트가 선언한 상위 속성 누락분,Y
+추가,kogdt:distanceMethod,rdfs:subPropertyOf,dcterms:description,IRI,CI-03,어휘표 ‘신규정의’ 시트가 선언한 상위 속성 누락분,Y
+추가,kogdt:evidence,rdfs:subPropertyOf,dcterms:description,IRI,CI-03,어휘표 ‘신규정의’ 시트가 선언한 상위 속성 누락분,Y
+추가,kogdt:parking,skos:broader,kogdt:place,IRI,CI-02,장소 없는 분류 개념의 상위 개념 누락분,Y
+추가,place/tourapi/2605528,schema:amenityFeature,place/tourapi/2605528/feature/pet-accompany,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2605528/feature/pet-accompany,rdf:type,schema:LocationFeatureSpecification,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2605528/feature/pet-accompany,prov:wasDerivedFrom,place/tourapi/2605528/condition/PET_ACCOMPANY,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2605528/feature/pet-accompany,schema:name,반려동물 동반 가능(전구역),@ko,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2605528/feature/pet-accompany,schema:value,true,xsd:boolean,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2606117,schema:amenityFeature,place/tourapi/2606117/feature/pet-accompany,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2606117/feature/pet-accompany,rdf:type,schema:LocationFeatureSpecification,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2606117/feature/pet-accompany,prov:wasDerivedFrom,place/tourapi/2606117/condition/PET_ACCOMPANY,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2606117/feature/pet-accompany,schema:name,반려동물 동반 가능(일부구역),@ko,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/2606117/feature/pet-accompany,schema:value,true,xsd:boolean,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3018375,schema:amenityFeature,place/tourapi/3018375/feature/pet-accompany,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3018375/feature/pet-accompany,rdf:type,schema:LocationFeatureSpecification,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3018375/feature/pet-accompany,prov:wasDerivedFrom,place/tourapi/3018375/condition/PET_ACCOMPANY,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3018375/feature/pet-accompany,schema:name,반려동물 동반 가능(일부구역),@ko,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3018375/feature/pet-accompany,schema:value,true,xsd:boolean,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3532632,schema:amenityFeature,place/tourapi/3532632/feature/pet-accompany,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3532632/feature/pet-accompany,rdf:type,schema:LocationFeatureSpecification,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3532632/feature/pet-accompany,prov:wasDerivedFrom,place/tourapi/3532632/condition/PET_ACCOMPANY,IRI,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3532632/feature/pet-accompany,schema:name,반려동물 동반 가능(일부구역),@ko,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y
+추가,place/tourapi/3532632/feature/pet-accompany,schema:value,true,xsd:boolean,CI-01,반려동물 동반 MET 판정의 편의 시설 특징 파생(어휘표 31번),Y

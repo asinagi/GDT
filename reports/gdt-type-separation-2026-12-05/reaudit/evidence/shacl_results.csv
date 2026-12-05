@@ -1,0 +1,6 @@
+﻿severity,focus_node,path,value,message
+Warning,place/tourapi/3364857/address,https://schema.org/postalCode,573030,우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)
+Warning,place/tourapi/2784660/address,https://schema.org/postalCode,573951,우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)
+Warning,place/tourapi/1624685/address,https://schema.org/postalCode,"573-843,11",우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)
+Warning,place/tourapi/913309/address,https://schema.org/postalCode,573901,우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)
+Warning,place/tourapi/2945270/address,https://schema.org/postalCode,573450,우편번호가 현행 5자리 형식이 아니다(원천 값 그대로)

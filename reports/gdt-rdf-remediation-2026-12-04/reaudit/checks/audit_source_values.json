@@ -1,0 +1,850 @@
+{
+ "script": "scripts/audit_source_values.py",
+ "command": "py -3.12 -X utf8 reports/reaudit/scripts/audit_source_values.py",
+ "ran_at": "2026-12-04T22:02:05+0900",
+ "seconds": 33.5,
+ "environment": {
+  "python": "3.12.1",
+  "platform": "Windows 11",
+  "rdflib": "7.6.0",
+  "openpyxl": "3.1.5"
+ },
+ "checks": [
+  {
+   "id": "SRC-00",
+   "title": "원천값 대조 행 수(전체)",
+   "status": "INFO",
+   "denominator": "",
+   "measured": "142,538 행 · MATCH 142,045, OMITTED_OK 493",
+   "expected": "",
+   "evidence": "evidence/source_value_checks_all.csv.gz",
+   "note": ""
+  },
+  {
+   "id": "T-ID",
+   "title": "[행 1] contentid → kogdt:sourceId",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-NAME-P",
+   "title": "[행 2] title → 장소 schema:name",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-NAME-R",
+   "title": "[행 2] title → 원천 레코드 schema:name",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-ADDR",
+   "title": "[행 3] addr1+addr2 → schema:address",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-ZIP",
+   "title": "[행 4] zipcode → schema:postalCode",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 329, OMITTED_OK 1",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-TEL",
+   "title": "[행 5] tel → schema:telephone",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 4, OMITTED_OK 326",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-LAT",
+   "title": "[행 6] mapy → schema:latitude",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-LNG",
+   "title": "[행 6] mapx → schema:longitude",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-ADMIN",
+   "title": "[행 7] 주소 판정 → kogdt:inAdminArea",
+   "status": "PARTIAL",
+   "denominator": "330",
+   "measured": "MATCH 329, OMITTED_OK 1",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-CAT",
+   "title": "[행 8] contenttypeid → kogdt:category",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-CLASS",
+   "title": "[행 8] contenttypeid → rdf:type schema 클래스",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-CREATED",
+   "title": "[행 11] createdtime → dcterms:created",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-MODIFIED",
+   "title": "[행 12] modifiedtime → dcterms:modified",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-CRS",
+   "title": "[행 15] 좌표 판정 → kogdt:crsStatus",
+   "status": "PASS",
+   "denominator": "330",
+   "measured": "MATCH 330",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "T-SCOPE",
+   "title": "[행 1] 원천에 있으나 정제 범위 밖 TourAPI 항목이 그래프에 없어야 함",
+   "status": "PASS",
+   "denominator": "1",
+   "measured": "OMITTED_OK 1",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "A-LINK",
+   "title": "[행 20] contentid → TourAPI 장소 kogdt:hasSourceRecord",
+   "status": "PASS",
+   "denominator": "72",
+   "measured": "MATCH 72",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "A-NAME",
+   "title": "[행 21] title → 원천 레코드 schema:name",
+   "status": "PASS",
+   "denominator": "72",
+   "measured": "MATCH 72",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "A-CREATED",
+   "title": "[행 23] createdtime → dcterms:created",
+   "status": "PASS",
+   "denominator": "72",
+   "measured": "MATCH 72",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "A-MODIFIED",
+   "title": "[행 23] modifiedtime → dcterms:modified",
+   "status": "PASS",
+   "denominator": "72",
+   "measured": "MATCH 72",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "A-DETAIL",
+   "title": "[행 24] 상세 수집 여부 → 무장애 판정 kogdt:reasonCode",
+   "status": "PASS",
+   "denominator": "72",
+   "measured": "MATCH 72",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "A-OBS",
+   "title": "[행 22] 무장애 상세 원문 → 관측 raw_value → kogdt:ConditionAssertion(상태·사유)",
+   "status": "PASS",
+   "denominator": "756",
+   "measured": "MATCH 756",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "P-TYPE",
+   "title": "[행 31] acmpyTypeCd → 반려동물 판정 상태·한정",
+   "status": "PASS",
+   "denominator": "4",
+   "measured": "MATCH 4",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "P-STATUS",
+   "title": "[행 33] 조회 결과 status → 반려동물 판정 사유",
+   "status": "PASS",
+   "denominator": "110",
+   "measured": "MATCH 110",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-PET",
+   "title": "[행 44] PET_OUTIN_YN → 반려동물 판정",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-HOURS",
+   "title": "[행 59] 운영시각 → 운영시간 판정",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "X-PARKOBS",
+   "title": "[행 (범위 밖)] 근접 주차장 후보 수 → 공영주차장 300m 판정(계약 계산값)",
+   "status": "PASS",
+   "denominator": "6297",
+   "measured": "MATCH 6297",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "COND-COUNT",
+   "title": "[행 (범위 밖)] RDF 판정 노드 = 계약 명시 판정(관측 1건 이상)",
+   "status": "PASS",
+   "denominator": "1",
+   "measured": "MATCH 1",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "P-LINK",
+   "title": "[행 30] contentid → TourAPI 장소 kogdt:hasSourceRecord",
+   "status": "PASS",
+   "denominator": "114",
+   "measured": "MATCH 114",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "P-DESC",
+   "title": "[행 32] acmpyPsblCpam·acmpyNeedMtr·etcAcmpyInfo → schema:description",
+   "status": "PASS",
+   "denominator": "114",
+   "measured": "MATCH 2, OMITTED_OK 112",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "P-NAME",
+   "title": "[행 (어휘표 없음)] 반려동물 원천 레코드 schema:name(원천에 제목 없음 — TourAPI 제목)",
+   "status": "PASS",
+   "denominator": "114",
+   "measured": "MATCH 114",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-ID",
+   "title": "[행 36] BSN_LCNS_LEDG_NO → kogdt:sourceId",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-LCNS",
+   "title": "[행 37] LCNS_NO → schema:identifier → PropertyValue",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-NAME-P",
+   "title": "[행 38] BSSH_NM → 장소 schema:name",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-NAME-R",
+   "title": "[행 38] BSSH_NM → 원천 레코드 schema:name",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-CAT",
+   "title": "[행 39] INDUTY_NM → kogdt:category",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-CLASS",
+   "title": "[행 39] INDUTY_NM → rdf:type",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-ADDR",
+   "title": "[행 40] LOCP_ADDR → schema:address",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-LAT",
+   "title": "[행 41] SITE_Y → schema:latitude",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5967, OMITTED_OK 8",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-LNG",
+   "title": "[행 41] SITE_X → schema:longitude",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5967, OMITTED_OK 8",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-LDATE",
+   "title": "[행 42] PRMS_DT → kogdt:licenseDate",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5975",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "F-CRS",
+   "title": "[행 (어휘표 없음)] 좌표 → kogdt:crsStatus(선언 미확인)",
+   "status": "PASS",
+   "denominator": "5975",
+   "measured": "MATCH 5967, OMITTED_OK 8",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-ID",
+   "title": "[행 51] parking_id → kogdt:sourceId",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-NID",
+   "title": "[행 52] 주차장관리번호 → kogdt:sourceNaturalId",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-NAME",
+   "title": "[행 53] 주차장명 → schema:name",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-ADDR",
+   "title": "[행 54] 소재지주소 → schema:address",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-LAT",
+   "title": "[행 55] 위도 → schema:latitude",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 175, OMITTED_OK 1",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-LNG",
+   "title": "[행 55] 경도 → schema:longitude",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 175, OMITTED_OK 1",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-CAT",
+   "title": "[행 56] 주차장유형 → kogdt:category",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-CLASS",
+   "title": "[행 56] 주차장유형 → rdf:type",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-CAP",
+   "title": "[행 58] 주차구획수 → schema:additionalProperty → PropertyValue",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-FEE",
+   "title": "[행 60] 요금정보 → schema:isAccessibleForFree",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-DIS",
+   "title": "[행 65] 장애인전용주차구역보유여부 → schema:amenityFeature → LocationFeatureSpecification",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 174, OMITTED_OK 2",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-DATE",
+   "title": "[행 66] 데이터기준일자 → schema:dateModified",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 176",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "K-CRS",
+   "title": "[행 (어휘표 없음)] 좌표 → kogdt:crsStatus",
+   "status": "PASS",
+   "denominator": "176",
+   "measured": "MATCH 175, OMITTED_OK 1",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "B-CODE",
+   "title": "[행 69] 법정동코드 → kogdt:AdminArea admin/{code} · dcterms:identifier",
+   "status": "PASS",
+   "denominator": "141",
+   "measured": "MATCH 141",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "B-NAME",
+   "title": "[행 70] 시도·시군구·읍면동·리명 → schema:name",
+   "status": "PASS",
+   "denominator": "141",
+   "measured": "MATCH 141",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "B-PARENT",
+   "title": "[행 71] 코드 구조 → schema:containedInPlace",
+   "status": "PASS",
+   "denominator": "141",
+   "measured": "MATCH 140, OMITTED_OK 1",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "B-CREATED",
+   "title": "[행 72] 생성일자 → dcterms:created",
+   "status": "PASS",
+   "denominator": "141",
+   "measured": "MATCH 141",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "C-ID",
+   "title": "[행 73] dataset_id → dataset/{id} dcterms:identifier",
+   "status": "PASS",
+   "denominator": "7",
+   "measured": "MATCH 7",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "C-TITLE",
+   "title": "[행 74] title → schema:name",
+   "status": "PASS",
+   "denominator": "7",
+   "measured": "MATCH 7",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "C-PUB",
+   "title": "[행 75] provider → schema:publisher → Organization schema:name",
+   "status": "PASS",
+   "denominator": "7",
+   "measured": "MATCH 7",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "C-URL",
+   "title": "[행 77] portal_url → schema:url(xsd:anyURI, URL 형식일 때만)",
+   "status": "PASS",
+   "denominator": "7",
+   "measured": "MATCH 5, OMITTED_OK 2",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "C-PARTOF",
+   "title": "[행 73] 원천 레코드 dcterms:isPartOf = 계약 dataset_id",
+   "status": "PASS",
+   "denominator": "6667",
+   "measured": "MATCH 6667",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "SR-ROWID",
+   "title": "[행 (어휘표 없음)] kogdt:cleanRowId = 정제 행 content_id",
+   "status": "PASS",
+   "denominator": "6667",
+   "measured": "MATCH 6667",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "SR-SHA1",
+   "title": "[행 (어휘표 없음)] kogdt:cleanRowSha1 = 정제 행 해시",
+   "status": "PASS",
+   "denominator": "6667",
+   "measured": "MATCH 6667",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "SR-NID",
+   "title": "[행 (어휘표 없음)] kogdt:sourceNaturalId = 계약 source_natural_id",
+   "status": "PASS",
+   "denominator": "6667",
+   "measured": "MATCH 6667",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "SR-ART",
+   "title": "[행 (어휘표 없음)] prov:wasDerivedFrom = 정제 파일 산출물",
+   "status": "PASS",
+   "denominator": "6667",
+   "measured": "MATCH 6667",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-BF-SEL",
+   "title": "[행 (어휘표 없음)] 보조 원천 243행 중 그래프에 넣을 행 선별",
+   "status": "PASS",
+   "denominator": "243",
+   "measured": "MATCH 243",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-BF-NAME",
+   "title": "[행 (어휘표 없음)] faclNm → schema:name",
+   "status": "PASS",
+   "denominator": "129",
+   "measured": "MATCH 129",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-BF-ADDR",
+   "title": "[행 (어휘표 없음)] lcMnad → schema:address",
+   "status": "PASS",
+   "denominator": "129",
+   "measured": "MATCH 129",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-BF-LAT",
+   "title": "[행 (어휘표 없음)] faclLat → schema:latitude",
+   "status": "PASS",
+   "denominator": "129",
+   "measured": "MATCH 129",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-BF-LNG",
+   "title": "[행 (어휘표 없음)] faclLng → schema:longitude",
+   "status": "PASS",
+   "denominator": "129",
+   "measured": "MATCH 129",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-BF-CAT",
+   "title": "[행 (어휘표 없음)] faclTyCd → kogdt:category(원천 업종 값 그대로)",
+   "status": "PASS",
+   "denominator": "129",
+   "measured": "MATCH 129",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-BF-CRS",
+   "title": "[행 (어휘표 없음)] 좌표계 상태",
+   "status": "PASS",
+   "denominator": "129",
+   "measured": "MATCH 129",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-FEST-NAME",
+   "title": "[행 (어휘표 없음)] 축제 name → schema:name(TourAPI 제목과 대조)",
+   "status": "PASS",
+   "denominator": "4",
+   "measured": "MATCH 4",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-FEST-PROV",
+   "title": "[행 (어휘표 없음)] 축제 → prov:wasDerivedFrom TourAPI 원천 레코드",
+   "status": "PASS",
+   "denominator": "4",
+   "measured": "MATCH 4",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "OUT-FEST-FACT",
+   "title": "[행 (어휘표 없음)] start·end·desc·venue·emoji는 공식 원천이 없어 진술하지 않는다(schema:startDate·endDate·description·location·disambiguatingDescription 부재 확인)",
+   "status": "PASS",
+   "denominator": "20",
+   "measured": "OMITTED_OK 20",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "REL-DIST",
+   "title": "[행 (어휘표 없음)] kogdt:distanceM = 하버사인 재계산(두 장소 RDF 좌표)",
+   "status": "PASS",
+   "denominator": "8499",
+   "measured": "MATCH 8499",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "REL-RADIUS",
+   "title": "[행 (어휘표 없음)] 거리 ≤ kogdt:radiusM",
+   "status": "PASS",
+   "denominator": "8499",
+   "measured": "MATCH 8499",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  },
+  {
+   "id": "REL-RANK",
+   "title": "[행 (어휘표 없음)] 주어 장소별 rank = 거리 순위",
+   "status": "PASS",
+   "denominator": "3913",
+   "measured": "MATCH 3913",
+   "expected": "",
+   "evidence": "evidence/source_check_coverage.csv",
+   "note": ""
+  }
+ ],
+ "rules": {
+  "R-ID": "같은 문자열(앞뒤 공백 없음)",
+  "R-NFC": "N1·N2: NFC, 앞뒤 공백 제거, 연속 공백 1칸",
+  "R-ADDR12": "addr1·addr2를 각각 N1·N2 후 한 칸으로 결합, 다시 N1·N2",
+  "R-COORD6": "실수 해석 → 소수 6자리 반올림(반올림 방식 두 가지 중 하나와 같으면 일치), 위경도 뒤바뀜이면 교환, RDF는 정제 문자열 그대로 xsd:decimal",
+  "R-DT14": "YYYYMMDDhhmmss → YYYY-MM-DDThh:mm:ss, xsd:dateTime",
+  "R-D8": "YYYYMMDD → YYYY-MM-DD, xsd:date",
+  "R-DISO": "YYYY-MM-DD 그대로, xsd:date",
+  "R-K5": "원천 분류 → K5 개념(어휘표 '클래스 매핑' 원천 분류 열) → kogdt:category",
+  "R-CLASS": "K5 개념 → schema 클래스(어휘표 '클래스 매핑' 제안 schema 클래스 열) → rdf:type",
+  "R-CRS": "TourAPI는 원천 WGS84 선언 → declared_wgs84, 그 밖은 선언 미확인 → assumed_wgs84_unverified(좌표가 있을 때만)",
+  "R-ADMIN": "정제 area_code → kogdt:inAdminArea admin/{code}. 원천 쪽은 부분 재현: 코드가 법정동 표에 있고 군산(52130)이며 동·리 수준이면 그 이름이 주소에 있음",
+  "R-LINK": "같은 contentid의 TourAPI 장소가 kogdt:hasSourceRecord로 이 레코드를 가리킴(ID_RULE)",
+  "R-HTML": "HTML 태그 제거(<br>은 줄바꿈), 줄마다 앞뒤 공백 제거, NFC",
+  "R-JOIN": "acmpy_psbl_cpam·acmpy_need_mtr·etc_acmpy_info 중 값 있는 것을 줄바꿈으로 결합 → schema:description@ko",
+  "R-BOOL-FEE": "무료 → true, 유료 → false, 그 밖 → 진술 없음",
+  "R-BOOL-YN": "Y → true, N → false, 그 밖 → 진술 없음",
+  "R-NNI": "숫자만이면 xsd:nonNegativeInteger, 아니면 진술 없음",
+  "R-PV": "중간 노드(schema:PropertyValue·LocationFeatureSpecification)에 값을 둔다",
+  "R-PARENT": "법정동코드 자릿수 구조: 리→읍면동(앞 8+00), 읍면동→시군구(앞 5+00000), 시군구→시도(앞 2+00000000)",
+  "R-COND": "관측 raw_value = 원천 필드 값(R-HTML), RDF 판정(상태·사유·한정·충돌·규칙·관측수·관측ID) = 계약 판정",
+  "R-SHA1": "sha1(json.dumps(정제 행, ensure_ascii=False, sort_keys=True)) = kogdt:cleanRowSha1",
+  "R-HAV": "하버사인(R=6,371,008.8 m)으로 두 장소 좌표 거리 재계산, 0.1 m 반올림 허용(±0.051)",
+  "R-SEL-BF": "보조 원천 선별(recommender.py: 폐업·이름 없음·편의점/약국 등 이름 패턴·군산 사각형 밖 제외) 재현",
+  "R-UNSOURCED": "공식 원천에 없는 값: 출처 열(note)이 화면 시안을 가리킴"
+ }
+}
