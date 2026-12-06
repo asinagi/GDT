@@ -48,6 +48,67 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* 출발·시간·장소 수·링크 복사 */
+.cplan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.cplan__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--h-chip);
+  padding: 0 var(--s-2) 0 var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--g-card);
+}
+.cplan__item span {
+  color: var(--muted);
+}
+.cplan__item select,
+.cplan__item input {
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+}
+.cplan__note {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.croute__over {
+  color: var(--st-indet);
+  font-weight: 500;
+}
+.cstop__time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cstop__kakao {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--action);
+  text-decoration: none;
+}
+.cstop__kakao:hover {
+  text-decoration: underline;
+}
 .cpanel__list {
   flex: 1;
   overflow-y: auto;
