@@ -1,0 +1,41 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "0000",
+      "resultMsg": "OK"
+    },
+    "body": {
+      "items": {
+        "item": [
+          {
+            "contentid": "3364857",
+            "contenttypeid": "15",
+            "sponsor1": "군산시",
+            "sponsor1tel": "063-454-3912, 3913",
+            "sponsor2": "",
+            "sponsor2tel": "",
+            "eventenddate": "20261011",
+            "playtime": "12:00~22:00",
+            "eventplace": "군산시 백년광장 일원",
+            "eventhomepage": "",
+            "agelimit": "",
+            "bookingplace": "",
+            "placeinfo": "",
+            "subevent": "",
+            "program": "1. 메인프로그램\n- 중식 판매부스\n2. 부대프로그램\n- 먹거리 부스\n3. 소비자 참여 프로그램\n- 보글보글 소원 짬뽕탕, K-관광섬을 이겨라\n4. 기타 내용\n- 초청 셰프 부스, 공연 프로그램(밴드, 마술 등)",
+            "eventstartdate": "20261009",
+            "usetimefestival": "무료",
+            "discountinfofestival": "",
+            "spendtimefestival": "",
+            "festivalgrade": "",
+            "progresstype": "",
+            "festivaltype": ""
+          }
+        ]
+      },
+      "numOfRows": 1,
+      "pageNo": 1,
+      "totalCount": 1
+    }
+  }
+}
