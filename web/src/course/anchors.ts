@@ -43,6 +43,13 @@ export const MENU_VARIANTS: Record<string, string[]> = {
 };
 /** 음식 이야기지만 메뉴가 아닌 말(식당을 고르는 기준이 될 수 없다) */
 const GENERIC_FOOD = new Set(['맛집', '식당', '음식', '음식점', '밥', '밥집', '먹거리', '요리', '점심', '저녁', '아침', '간식', '식사']);
+/** 가게 이름에 자주 들어가지만 음식이 아닌 말(엄마손식당, 할매국밥, 우리집…): 동행·몸 상태·장소를 말할 때 쓰인다 */
+const NOT_MENU = new Set([
+  '엄마', '아빠', '어머니', '아버지', '어머님', '아버님', '부모', '부모님', '할머니', '할아버지', '할매', '할배',
+  '아이', '아기', '애기', '아들', '딸', '친구', '가족', '동생', '언니', '오빠', '누나', '형', '남편', '아내', '와이프',
+  '연인', '커플', '우리', '우리집', '고향', '시골', '무릎', '다리', '허리', '장애', '휠체어', '유모차',
+  '강아지', '반려견', '고양이', '바다', '호수', '공원', '산', '섬', '시내', '동네',
+]);
 /** 다른 표기도 함께(낱말 안에 들어 있어도: 아귀찜 → 아구찜, 돈가스정식 → 돈까스정식) */
 const withVariants = (ws: string[]) =>
   [...new Set(ws.flatMap((w) => [w, ...Object.entries(MENU_VARIANTS).flatMap(([a, bs]) => (w.includes(a) ? bs.map((x) => w.replace(a, x)) : []))]))];
@@ -191,7 +198,7 @@ export function resolveAnchors(
   /** 메뉴 자동 인식: 목록에 없어도 군산 식당 이름에 들어 있는 음식이면 메뉴로 본다(예: 마라탕, 쌀국수, 곱창).
    * 동네 이름·가게 이름·일반적인 말은 빼고, 그 말이 들어간 이름의 대부분(80% 이상)이 식당일 때만. */
   const dataMenu = (key: string): string[] => {
-    if (key.length < 2 || key.length > 8 || GENERIC_FOOD.has(key) || NOT_PLACE.test(key)) return [];
+    if (key.length < 2 || key.length > 8 || GENERIC_FOOD.has(key) || NOT_MENU.has(key) || NOT_PLACE.test(key)) return [];
     if (triggers.has(key) && !MENU_WORDS.includes(key)) return [];
     if (/(동|읍|면|리|점|시|구|군)$/.test(key) || [...areaWords].some((a) => a === key || a.startsWith(key))) return [];
     if (pool.some((e) => e.key === key)) return []; // 정확한 가게 이름
