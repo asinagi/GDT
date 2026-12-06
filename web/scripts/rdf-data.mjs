@@ -8,11 +8,16 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const manifest = join(ROOT, 'data/jsonld/manifest.json');
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+// Windows에서 core.autocrlf=true로 받으면 텍스트 파일이 CRLF가 되어 지문이 달라진다.
+// 기록(LF 기준)과 같은지 볼 때는 CRLF→LF로 바꾼 지문도 함께 본다(바이너리는 원래 지문으로 맞는다).
+const shaLf = (p) => createHash('sha256')
+  .update(Buffer.from(readFileSync(p).toString('latin1').replaceAll('\r\n', '\n'), 'latin1')).digest('hex');
+const sameFile = (p, expected) => sha(p) === expected || shaLf(p) === expected;
 let current = false;
 try {
   const m = JSON.parse(readFileSync(manifest, 'utf8'));
   current = m.schema === 'gdt-mapping-rdf-v1' && [...m.inputs, ...m.outputs].every(
-    (f) => existsSync(join(ROOT, f.path)) && sha(join(ROOT, f.path)) === f.sha256,
+    (f) => existsSync(join(ROOT, f.path)) && sameFile(join(ROOT, f.path), f.sha256),
   );
 } catch { /* Missing or stale graph is built below. */ }
 if (!current) {
