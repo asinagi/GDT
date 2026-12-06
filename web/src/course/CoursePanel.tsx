@@ -1,7 +1,7 @@
 // 장소 찾기 화면 오른쪽에 띄우는 코스 추천 패널. 위쪽 기존 검색창에 문장을 넣으면 열린다.
 // 필터는 기존 필터 칩(유형·반려동물·무장애·주차) 값을 그대로 쓰고, 경로를 누르면 같은 지도에 초록 선을 그린다.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Accessibility, Car, Footprints, ParkingSquare, PartyPopper, Utensils, X } from 'lucide-react';
+import { Accessibility, Car, Clock, ExternalLink, Footprints, Link2, ParkingSquare, PartyPopper, Utensils, X } from 'lucide-react';
 import { CONFIG } from '../config';
 import type { FilterState } from '../domain/filters';
 import type { PlaceSummary } from '../data/types';
@@ -9,6 +9,11 @@ import { courseParams, fetchCourses, type CourseResponse, type CourseRoute, type
 import { attachRoads } from './road';
 import { applyFestivals, loadFestivals, serializePicks, STATUS_LABEL, type FestivalData, type FestivalPick } from './festival';
 import { useCourseLayer, type MapHandle } from './courseLayer';
+import { BUDGET_OPTIONS, clock, DEFAULT_START, fitBudget, parseClock, schedule, STOP_OPTIONS } from './plan';
+
+/** 카카오맵 검색으로 연다(길안내는 카카오맵에서). 좌표·경로는 넘기지 않고 이름만(config.ts addressSearch) */
+const kakaoUrl = (s: CourseStop) => CONFIG.addressSearch.url.replace('{q}', encodeURIComponent(`군산 ${s.name}`));
+const budgetLabel = (m: number) => (m ? `${m / 60}시간 안에` : '시간 제한 없음');
 import '../styles/course.css';
 
 /** 패널 폭을 못 잴 때의 기본값. 실제 폭은 course.css의 --cpanel-w(화면 폭에 따라 460~620px). */
@@ -59,8 +64,12 @@ function StopIcon({ s }: { s: CourseStop }) {
   return s.kind === 'food' ? <Utensils size={14} aria-hidden /> : <Footprints size={14} aria-hidden />;
 }
 
-function RouteCard({ r, selected, hoveredStop, openPlaceId, onSelect, onHoverStop, onRemoveFestival, onOpenPlace }: {
+function RouteCard({ r, selected, hoveredStop, openPlaceId, onSelect, onHoverStop, onRemoveFestival, onOpenPlace, startMin, budget }: {
   r: CourseRoute;
+  /** 출발 시각(분) */
+  startMin: number;
+  /** 시간 제한(분, 0 = 없음) */
+  budget: number;
   selected: boolean;
   hoveredStop: string | null;
   /** 왼쪽에 상세가 열려 있는 장소 */
@@ -71,12 +80,16 @@ function RouteCard({ r, selected, hoveredStop, openPlaceId, onSelect, onHoverSto
   onOpenPlace: (placeId: string) => void;
 }) {
   const fests = r.stops.filter((s) => s.kind === 'festival').length;
+  const times = schedule(r, startMin);
+  const over = budget > 0 && r.total_minutes > budget;
   return (
     <li className={`croute${selected ? ' is-selected' : ''}`}>
       <button type="button" className="croute__head" aria-pressed={selected} onClick={onSelect}>
         <span className="croute__badge">{r.label}</span>
         <span className="croute__meta">
-          장소 {r.stops.length}곳{fests ? `(축제 ${fests})` : ''} · 운전 {r.distance_km}km {hm(r.drive_minutes)} · 체류 포함 약 {hm(r.total_minutes)}
+          장소 {r.stops.length}곳{fests ? `(축제 ${fests})` : ''} · 운전 {r.distance_km}km {hm(r.drive_minutes)} · 체류 포함 약 {hm(r.total_minutes)} ·{' '}
+          {clock(startMin)}~{clock(times.end)}
+          {over && <span className="croute__over"> 시간 초과(꼭 들를 곳만 남김)</span>}
           <span className={`croute__kind${r.polyline_kind === 'road' ? ' is-road' : ''}`}>{r.polyline_kind === 'road' ? '도로 경로' : '직선·어림'}</span>
         </span>
         <span className="croute__total">{pct(r.score)}점</span>
@@ -87,7 +100,7 @@ function RouteCard({ r, selected, hoveredStop, openPlaceId, onSelect, onHoverSto
       </div>
       {selected && (
         <ol className="cstops">
-          {r.stops.map((s) => (
+          {r.stops.map((s, k) => (
             <li
               key={s.id}
               id={`stop-${s.id}`}
@@ -102,6 +115,12 @@ function RouteCard({ r, selected, hoveredStop, openPlaceId, onSelect, onHoverSto
                     <Car size={13} aria-hidden /> {s.leg.distance_km}km · {hm(s.leg.minutes)}
                   </p>
                 )}
+                <p className="cstop__time">
+                  <Clock size={13} aria-hidden /> {clock(times.stops[k].arrive)}~{clock(times.stops[k].depart)} ({hm(s.stay_minutes)})
+                  <a className="cstop__kakao" href={kakaoUrl(s)} target="_blank" rel="noreferrer" aria-label={`${s.name} 카카오맵에서 열기(새 창)`}>
+                    카카오맵 <ExternalLink size={12} aria-hidden />
+                  </a>
+                </p>
                 <p className="cstop__name">
                   <StopIcon s={s} />{' '}
                   {s.place_id ? (
@@ -165,6 +184,12 @@ export interface CoursePanelProps {
   openPlaceId: string | null;
   /** 축제 팝업 열기(팝업은 장소 찾기 화면이 띄운다) */
   onOpenFestivals: () => void;
+  /** 경유지 수(3~6, 기본 5) · 시간 제한(분, 0 = 없음) · 출발 시각("10:00") */
+  stops: number;
+  budget: number;
+  start: string;
+  /** 위 세 값을 바꾼다(URL cs·tb·ts에 남는다) */
+  onPlan: (p: { stops?: number; budget?: number; start?: string }) => void;
   onClose: () => void;
   /** 오른쪽 아래 경로가 있는지(기존 지도 장소 마커를 숨길지) 알려 준다 */
   onHasRoutes: (has: boolean) => void;
@@ -174,6 +199,18 @@ export interface CoursePanelProps {
 
 export default function CoursePanel(props: CoursePanelProps) {
   const { query, filters, picks, routeId, onRoute, onPicks, onClose, onOpenFestivals, onOpenPlace, openPlaceId, map, reducedMotion } = props;
+  const { stops: nStops, budget, start, onPlan } = props;
+  const startMin = parseClock(start);
+  const [copied, setCopied] = useState(false);
+  const copyLink = () => {
+    navigator.clipboard?.writeText(window.location.href).then(
+      () => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      },
+      () => undefined,
+    );
+  };
   const panel = useRef<HTMLElement>(null);
   const [base, setBase] = useState<Load>({ status: 'loading' });
   const [view, setView] = useState<CourseResponse | null>(null);
@@ -186,7 +223,7 @@ export default function CoursePanel(props: CoursePanelProps) {
   }, []);
 
   // 1) 추천: 문장 + 기존 필터 칩
-  const apiKey = courseParams({ ...filters, q: query }).toString();
+  const apiKey = courseParams({ ...filters, q: query }, nStops).toString();
   useEffect(() => {
     const ac = new AbortController();
     setBase({ status: 'loading' });
@@ -206,11 +243,12 @@ export default function CoursePanel(props: CoursePanelProps) {
       return;
     }
     const ac = new AbortController();
-    const v = applyFestivals(base.data, picks, fdata);
+    // 축제를 넣고 → 시간 제한에 맞게 줄이고 → 도로 경로를 받는다
+    const v = fitBudget(applyFestivals(base.data, picks, fdata), { budget });
     setView(v);
     attachRoads(v, setView, ac.signal).catch(() => undefined);
     return () => ac.abort();
-  }, [base, festKey, fdata]);
+  }, [base, festKey, fdata, budget]);
 
   const routes = view?.routes ?? [];
   const selected = routeId && routes.some((r) => r.id === routeId) ? routeId : routes[0]?.id ?? null;
@@ -246,6 +284,36 @@ export default function CoursePanel(props: CoursePanelProps) {
         <button type="button" className="iconbtn" onClick={onClose} aria-label="코스 추천 닫기">
           <X size={20} aria-hidden />
         </button>
+      </div>
+      <div className="cplan" role="group" aria-label="코스 조건">
+        <label className="cplan__item">
+          <span>출발</span>
+          <input type="time" value={start} step={600} onChange={(e) => onPlan({ start: e.target.value || DEFAULT_START })} />
+        </label>
+        <label className="cplan__item">
+          <span>시간</span>
+          <select value={budget} onChange={(e) => onPlan({ budget: Number(e.target.value) })}>
+            {BUDGET_OPTIONS.map((m) => (
+              <option key={m} value={m}>
+                {budgetLabel(m)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="cplan__item">
+          <span>장소</span>
+          <select value={nStops} onChange={(e) => onPlan({ stops: Number(e.target.value) })}>
+            {STOP_OPTIONS.map((n) => (
+              <option key={n} value={n}>
+                {n}곳
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="cchip cchip--fest" onClick={copyLink}>
+          <Link2 size={15} aria-hidden /> {copied ? '복사했어요' : '링크 복사'}
+        </button>
+        {budget > 0 && budget <= 180 && <p className="cplan__note">3시간 이하는 짧게 둘러보기 기준(관광지 40분·식사 50분·축제 60분)으로 계산합니다.</p>}
       </div>
       {view && (
         <p className="cintent">
@@ -322,6 +390,8 @@ export default function CoursePanel(props: CoursePanelProps) {
               onRemoveFestival={removeFestival}
               openPlaceId={openPlaceId}
               onOpenPlace={onOpenPlace}
+              startMin={startMin}
+              budget={budget}
             />
           ))}
         </ol>

@@ -14,26 +14,32 @@ const fest = read<FestivalData>('festivals.json');
 const byId = (id: string) => fest.festivals.find((f) => f.id === `fest:${id}`)!;
 
 describe('축제 목록', () => {
-  // 2026-12-04: 축제 기간·장소·설명은 공식 원천이 없어 그래프에서 진술하지 않는다(일정 미확인).
-  it('공식 근거가 없는 축제 기간은 내보내지 않는다(기간 미확인) — 이름·좌표는 유지', () => {
+  // 2026-12-04: 그래프는 축제 기간을 진술하지 않는다(ISS-01). 2026-12-06: 기간·장소는 공식 원천
+  // TourAPI detailIntro2(data/festivals/festival_dates_tourapi.csv)에서 받아 코스 DTO에만 채운다. 설명은 비운다.
+  it('축제 기간·장소는 TourAPI 공식 값 — 이름·좌표는 유지, 설명은 비움', () => {
+    const official = Object.fromEntries(
+      readFileSync(fileURLToPath(new URL('../../../data/festivals/festival_dates_tourapi.csv', import.meta.url)), 'utf-8')
+        .trim().split('\n').slice(1).map((l) => l.split(',')).map(([id, , , start, end]) => [id, { start, end }]),
+    );
     for (const f of fest.festivals) {
-      expect(f.start).toBe('');
-      expect(f.end).toBe('');
-      expect(f.venue).toBe('');
+      const o = official[f.id.replace('fest:', '')];
+      expect(f.start).toBe(o?.start ?? '');
+      expect(f.end).toBe(o?.end ?? '');
       expect(f.desc).toBe('');
-      expect(festivalPeriod(f)).toBe('기간 미확인');
-      expect(festivalStatus(f)).toBe('unknown');
+      if (o) expect(festivalPeriod(f)).not.toBe('기간 미확인');
     }
+    expect(byId('jjamppong').start).toBe('2026-10-09');
     expect(byId('jjamppong').lat).toBeGreaterThan(35);
   });
 
-  it('기간 계산 규칙: 지난 축제는 종료, 기간이 없으면 일정 미확인(시험용 가짜 날짜)', () => {
-    const sample = { ...byId('time_travel'), start: '2026-10-09', end: '2026-10-11' };
+  it('기간 계산 규칙: 지난 축제는 종료, 기간이 없으면 일정 미확인', () => {
+    const sample = byId('jjamppong'); // 2026-10-09 ~ 10-11 (TourAPI)
     expect(festivalPeriod(sample)).toBe('10.09(금) ~ 10.11(일)');
     expect(festivalStatus(sample, new Date(2026, 10, 30))).toBe('ended');
     expect(festivalStatus(sample, new Date(2026, 9, 10))).toBe('ongoing');
     expect(festivalStatus(sample, new Date(2026, 8, 1))).toBe('upcoming');
-    expect(festivalStatus(byId('beer_blues'))).toBe('unknown');
+    expect(festivalStatus({ ...sample, start: '', end: '' })).toBe('unknown');
+    expect(festivalPeriod({ ...sample, start: '', end: '' })).toBe('기간 미확인');
   });
 
   it('URL 값 ?fest=time_travel,jjamppong 을 읽고 쓴다(예전 1:형식은 번호를 버리고, 잘못된 값·중복은 버린다)', () => {

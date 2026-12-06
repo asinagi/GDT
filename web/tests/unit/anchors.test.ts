@@ -119,3 +119,41 @@ describe('메뉴·축제를 말한 문장', () => {
     }
   });
 });
+
+describe('메뉴 자동 인식(목록에 없어도 식당 이름 데이터로)', () => {
+  const menuOf = (q: string) => resolveAnchors(q, data, ui, fest).menu;
+
+  it('목록에 없던 음식도 메뉴로 알아듣고, 그 음식 이름이 들어간 식당 후보를 모은다', () => {
+    for (const [q, word] of [
+      ['마라탕 먹고 싶어', '마라탕'],
+      ['쌀국수 먹으러', '쌀국수'],
+      ['곱창 먹고 산책', '곱창'],
+      ['추어탕 한그릇', '추어탕'],
+    ] as const) {
+      const m = menuOf(q);
+      expect(m?.text, q).toBe(word);
+      expect(m!.pool.length, q).toBeGreaterThan(0);
+      expect(m!.pool.every((p) => p.kind === 'food' && m!.words.some((w) => p.name.replace(/\s+/g, '').includes(w))), q).toBe(true);
+    }
+  });
+
+  it('다른 표기도 함께 찾는다(돈가스 ↔ 돈까스, 아귀찜 ↔ 아구찜)', () => {
+    expect(menuOf('돈가스 먹고싶어')?.words).toEqual(expect.arrayContaining(['돈가스', '돈까스']));
+    expect(menuOf('아귀찜 먹으러 가자')?.words).toEqual(expect.arrayContaining(['아귀찜', '아구찜']));
+  });
+
+  it('동네 이름·가게 이름·일반적인 말은 메뉴가 아니다', () => {
+    for (const q of ['수송동 산책', '나운 공원', '은파에서 산책', '맛집 가고 싶어', '이성당 가고 싶어', '고래설렁탕 들렀다가']) {
+      expect(menuOf(q), q).toBeNull();
+    }
+  });
+});
+
+describe('"축제"를 따로 말했을 때만 축제를 넣는다', () => {
+  it('없는 축제 이름(불꽃축제)은 다른 축제로 바꾸지 않고 찾지 못함으로만', () => {
+    const a = resolveAnchors('고래설렁탕 들렀다가 메가커피 가고 불꽃축제 가고싶어', data, ui, fest);
+    expect(a.unmatched).toEqual(['불꽃축제']);
+    expect(a.festivals).toEqual([]);
+    expect(resolveAnchors('아이랑 축제 가고 싶어', data, ui, fest).festivals.length).toBeGreaterThan(0);
+  });
+});

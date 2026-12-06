@@ -1,0 +1,41 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "0000",
+      "resultMsg": "OK"
+    },
+    "body": {
+      "items": {
+        "item": [
+          {
+            "contentid": "3483210",
+            "contenttypeid": "15",
+            "sponsor1": "유레카협동조합",
+            "sponsor1tel": "010-9267-4166",
+            "sponsor2": "",
+            "sponsor2tel": "",
+            "eventenddate": "20260412",
+            "playtime": "12:00~22:00",
+            "eventplace": "은파호수공원",
+            "eventhomepage": "",
+            "agelimit": "",
+            "bookingplace": "",
+            "placeinfo": "",
+            "subevent": "",
+            "program": "- 주요 프로그램 : 벚꽃 야시장 먹거리 부스\n- 부대 행사 및 프로그램 : 플리마켓 및 지역 상생 판매존 운영 / 공연 프로그램(버스킹 및 문화공연 등) / 체험 프로그램(게임,스탬프투어 등) / 야간 관광 포토존 운영",
+            "eventstartdate": "20260328",
+            "usetimefestival": "무료",
+            "discountinfofestival": "",
+            "spendtimefestival": "",
+            "festivalgrade": "",
+            "progresstype": "선택안함",
+            "festivaltype": ""
+          }
+        ]
+      },
+      "numOfRows": 1,
+      "pageNo": 1,
+      "totalCount": 1
+    }
+  }
+}

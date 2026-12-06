@@ -36,8 +36,19 @@ export const MENU_WORDS = [
   '피자', '햄버거', '파스타', '빵', '베이커리', '떡볶이', '분식', '커피', '디저트', '설렁탕', '곰탕', '감자탕', '해장국',
   '족발', '보쌈', '닭갈비', '삼계탕', '장어', '조개', '쭈꾸미', '낙지', '갈비탕', '육개장', '김치찌개', '된장찌개',
 ];
+/** 같은 음식의 다른 표기. 하나를 말하면 둘 다 찾는다. */
+export const MENU_VARIANTS: Record<string, string[]> = {
+  돈가스: ['돈까스'], 돈까스: ['돈가스'], 아귀: ['아구'], 아구: ['아귀'], 주꾸미: ['쭈꾸미'], 쭈꾸미: ['주꾸미'],
+  자장: ['짜장'], 짜장: ['자장'], 순댓국: ['순대국'], 순대국: ['순댓국'], 곰장어: ['꼼장어'], 꼼장어: ['곰장어'],
+};
+/** 음식 이야기지만 메뉴가 아닌 말(식당을 고르는 기준이 될 수 없다) */
+const GENERIC_FOOD = new Set(['맛집', '식당', '음식', '음식점', '밥', '밥집', '먹거리', '요리', '점심', '저녁', '아침', '간식', '식사']);
+/** 다른 표기도 함께(낱말 안에 들어 있어도: 아귀찜 → 아구찜, 돈가스정식 → 돈까스정식) */
+const withVariants = (ws: string[]) =>
+  [...new Set(ws.flatMap((w) => [w, ...Object.entries(MENU_VARIANTS).flatMap(([a, bs]) => (w.includes(a) ? bs.map((x) => w.replace(a, x)) : []))]))];
+
 /** "축제"·"페스티벌"처럼 축제 이름 없이 축제에 가고 싶다는 말 */
-const FESTIVAL_WORD = /(축제|페스티벌|야시장)/;
+const FESTIVAL_WORD_ONLY = /^(축제|페스티벌|야시장|행사)$/;
 const STATUS_RANK = { ongoing: 0, upcoming: 1, unknown: 2, ended: 3 } as const;
 const MAX_CHAIN = 40;
 
@@ -166,15 +177,39 @@ export function resolveAnchors(
   let menuText = '';
   let menuWords: string[] = [];
   let menuPos: number | null = null; // 메뉴를 말한 자리: 그 앞에 말한 장소 수(갈비탕 먹고 → 박물관이면 0)
-  const takeMenu = (text: string, key: string, pos: number | null): boolean => {
-    if (pool.some((e) => e.key === key) || ALIASES[key]) return false;
-    const ws = menuWordsIn(key);
-    if (!ws.length) return false;
-    if (!menuWords.length) {
-      menuText = text;
-      menuWords = key.length > ws[0].length ? [key, ...ws] : ws;
-      menuPos = pos;
+  // 동네 이름("수송", "나운동")은 지점명("○○ 수송점") 때문에 식당 이름에 많이 나와도 메뉴가 아니다
+  const areaWords = new Set<string>();
+  for (const s of uiPlaces ?? []) {
+    for (const a of [s.area?.label, s.area?.group_label]) {
+      if (!a) continue;
+      const k = norm(a);
+      areaWords.add(k);
+      if (k.length >= 3) areaWords.add(k.replace(/(동|읍|면|리)$/, ''));
     }
+  }
+  const foodEntries = pool.filter((e) => e.place.kind === 'food');
+  /** 메뉴 자동 인식: 목록에 없어도 군산 식당 이름에 들어 있는 음식이면 메뉴로 본다(예: 마라탕, 쌀국수, 곱창).
+   * 동네 이름·가게 이름·일반적인 말은 빼고, 그 말이 들어간 이름의 대부분(80% 이상)이 식당일 때만. */
+  const dataMenu = (key: string): string[] => {
+    if (key.length < 2 || key.length > 8 || GENERIC_FOOD.has(key) || NOT_PLACE.test(key)) return [];
+    if (triggers.has(key) && !MENU_WORDS.includes(key)) return [];
+    if (/(동|읍|면|리|점|시|구|군)$/.test(key) || [...areaWords].some((a) => a === key || a.startsWith(key))) return [];
+    if (pool.some((e) => e.key === key)) return []; // 정확한 가게 이름
+    if (key.length === 2 && pool.some((e) => e.rank === 0 && e.place.kind === 'spot' && e.key.startsWith(key))) return []; // 지명(은파)
+    const ws = withVariants([key]);
+    const food = foodEntries.filter((e) => ws.some((w) => e.key.includes(w))).length;
+    const all = pool.filter((e) => ws.some((w) => e.key.includes(w))).length;
+    return food >= (key.length >= 3 ? 1 : 2) && food >= all * 0.8 ? ws : [];
+  };
+  const takeMenu = (text: string, key: string, pos: number | null): boolean => {
+    if (menuWords.length) return false; // 메뉴는 하나만(두 번째 음식 이름은 가게 이름으로 찾는다)
+    if (pool.some((e) => e.key === key) || ALIASES[key]) return false;
+    const listed = menuWordsIn(key);
+    const ws = listed.length ? withVariants(key.length > listed[0].length ? [key, ...listed] : listed) : dataMenu(key);
+    if (!ws.length) return false;
+    menuText = text;
+    menuWords = ws;
+    menuPos = pos;
     return true;
   };
 
@@ -267,7 +302,10 @@ export function resolveAnchors(
     : null;
   // "축제"만 말하고 어떤 축제인지 안 말했으면 경로마다 한 곳씩
   const festivals =
-    fest && FESTIVAL_WORD.test(norm(query)) && !places.some((p) => p.kind === 'festival')
+    fest &&
+    // '축제'·'페스티벌'을 따로 말했을 때만("불꽃축제"처럼 없는 축제 이름은 '찾지 못한 곳'으로만 알린다)
+    query.split(/[\s,·/→>]+/).some((t) => FESTIVAL_WORD_ONLY.test(norm(stripSuffix(t)))) &&
+    !places.some((p) => p.kind === 'festival')
       ? [...fest.festivals]
           .sort((a, b) => STATUS_RANK[festivalStatus(a)] - STATUS_RANK[festivalStatus(b)])
           .map(asPlace)

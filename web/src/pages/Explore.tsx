@@ -19,6 +19,7 @@ import { ActiveFilterChips, FilterBar, FilterButton, FilterSheet, ScopeNotice, S
 import { PlaceList, PlaceStatusLines } from '../components/PlaceCard';
 import type { MapStatus } from '../map/MapView';
 import { parsePicks, serializePicks } from '../course/festival';
+import { DEFAULT_START, DEFAULT_STOPS } from '../course/plan';
 import type { MapHandle } from '../course/courseLayer';
 import { preloadIntents, searchMode } from '../course/searchMode';
 import { hiddenToday } from '../course/popupPref';
@@ -81,7 +82,7 @@ function useExploreState() {
 }
 
 /** 코스 추천 URL 값: cq = 검색창에 넣은 여행 문장, route = 고른 경로, fest = 넣은 축제(1:jjamppong). */
-const COURSE_PARAMS = ['cq', 'route', 'fest'] as const;
+const COURSE_PARAMS = ['cq', 'route', 'fest', 'cs', 'tb', 'ts'] as const; // cs = 경유지 수, tb = 시간 제한(분), ts = 출발 시각
 
 export function ExplorePage({ placeId }: { placeId: string | null }) {
   const { state, qs, update, params, setCourse } = useExploreState();
@@ -257,6 +258,16 @@ export function ExplorePage({ placeId }: { placeId: string | null }) {
             onPicks={(p) => setCourse({ fest: serializePicks(p) })}
             onClose={() => setCourse({ cq: '', route: '' })}
             onOpenFestivals={() => setFestOpen(true)}
+            stops={Number(params.get('cs')) || DEFAULT_STOPS}
+            budget={Number(params.get('tb')) || 0}
+            start={params.get('ts') || DEFAULT_START}
+            onPlan={(p) =>
+              setCourse({
+                ...(p.stops !== undefined ? { cs: p.stops === DEFAULT_STOPS ? '' : String(p.stops) } : {}),
+                ...(p.budget !== undefined ? { tb: p.budget ? String(p.budget) : '' } : {}),
+                ...(p.start !== undefined ? { ts: p.start === DEFAULT_START ? '' : p.start } : {}),
+              })
+            }
             openPlaceId={placeId}
             onOpenPlace={(id) => navigate(`/places/${encodeURIComponent(id)}${location.search}`, { state: { fromList: true } })}
             onHasRoutes={setCourseHasRoutes}

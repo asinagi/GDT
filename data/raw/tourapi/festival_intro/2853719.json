@@ -1,0 +1,41 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "0000",
+      "resultMsg": "OK"
+    },
+    "body": {
+      "items": {
+        "item": [
+          {
+            "contentid": "2853719",
+            "contenttypeid": "15",
+            "sponsor1": "군산시",
+            "sponsor1tel": "063-454-5252",
+            "sponsor2": "",
+            "sponsor2tel": "",
+            "eventenddate": "20260614",
+            "playtime": "12:00~22:00",
+            "eventplace": "군산근대역사박물관 주차장",
+            "eventhomepage": "",
+            "agelimit": "",
+            "bookingplace": "",
+            "placeinfo": "",
+            "subevent": "",
+            "program": "1. 군산맥주 라인업 : 메인쿤브루잉, 운룡양조, 크래프트월명, 해적브루잉\n2. 군산맥아 로컬맥주 라인업 : 화수브루어리, 아리랑브루어리, 대천맥주, 더랜치브루잉, 이히브루, 히든트랙\n3. 국외 교류도시맥주 라인업 : 중국 연태시(GISBELLE), 중국 청도시(TSINGTAO), 일본 다카마쓰시(SETOUCHI BEER), 일본 가고시마시(HIFUYOMI BREWING), 대만 신북시(TAIWAN HEAD BREWERS), 미국 타코마시(SEVEN SEAS BREWING)\n4. 블루스밴드 라인업 : 강산에밴드, 김종서밴드, 김경호밴드, 신촌블루스, Hurricane Yukawa & Kazuhiko Ohnogi, Dave Spector, Sonny King 등 \n5. 군산맛집 30개 부스",
+            "eventstartdate": "20260612",
+            "usetimefestival": "유료(6,000원-지역상품권 5천원 지급)",
+            "discountinfofestival": "",
+            "spendtimefestival": "",
+            "festivalgrade": "",
+            "progresstype": "선택안함",
+            "festivaltype": ""
+          }
+        ]
+      },
+      "numOfRows": 1,
+      "pageNo": 1,
+      "totalCount": 1
+    }
+  }
+}
